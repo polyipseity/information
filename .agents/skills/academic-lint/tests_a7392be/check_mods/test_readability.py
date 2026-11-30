@@ -282,8 +282,10 @@ def test_rules_are_registered_under_their_own_names():
 
 def test_scoring_ignores_the_scored_notes_own_headings(tmp_path):
     """A note cannot certify its own body by naming the term in a heading."""
+    own_text = "## intermodulation\n" + VOCABULARY_NOTE
+    (tmp_path / "note.md").write_text(own_text, encoding="utf-8")
     own = score_text(
-        "## intermodulation\n" + VOCABULARY_NOTE,
+        own_text,
         str(tmp_path),
         str(tmp_path / "note.md"),
     )

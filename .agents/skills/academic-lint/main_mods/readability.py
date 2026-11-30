@@ -4,7 +4,7 @@ Seven textstat scores are computed for each topic note and compared against a si
 
 Prose and cards are measured apart, because they are read differently. A paragraph is read for sense, so its cards and its references are removed first. A card is read as a prompt and an answer, so only the card block is measured, and a note with too few cards to score says nothing.
 
-Maths, code, headings, image lines, and link targets carry no reading difficulty and are removed before counting. textstat computes the seven scores from what remains. It cannot leave a course's own terms out of its difficult-word count, so those terms now score like any other word. The scores describe the shape of the text, not whether a reader understands it: they are a target to write toward and never a number to game by padding or shredding a sentence.
+Maths, code, headings, image lines, and link targets carry no reading difficulty and are removed before counting. textstat computes the seven scores from what remains. Terms another note teaches are masked before Gunning Fog and Dale-Chall count difficult words. A term no other note teaches scores like any other word. The scores describe the shape of the text, not whether a reader understands it: they are a target to write toward and never a number to game by padding or shredding a sentence.
 """
 
 from collections.abc import Sequence
