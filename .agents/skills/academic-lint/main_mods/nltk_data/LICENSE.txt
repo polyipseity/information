@@ -1,4 +1,10 @@
 
+Vendored NLTK data provenance. The three archives come from the upstream nltk_data repository paths: corpora/cmudict.zip, corpora/words.zip, and taggers/averaged_perceptron_tagger_eng.zip.
+
+Data licence groups are listed at https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/DATASET-LICENSES.md; per-package notices stay inside the archives where present.
+
+The Apache-2.0 text below is NLTK's own code licence. It is not the licence for the vendored data packages.
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/

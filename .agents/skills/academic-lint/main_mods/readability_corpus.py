@@ -10,14 +10,18 @@ needed: with only an archive on nltk's path,
 ``nltk.data.find("corpora/cmudict")`` raises ``LookupError`` even though the
 corpus loads, and textstat probes exactly that unpacked name.
 
-Only packages with clear redistribution terms are vendored. The decision
-follows the licence groups at
-https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/DATASET-LICENSES.md.
-cmudict is Copyright 1998 Carnegie Mellon University and unrestricted: "Use of
-this dictionary, for any research or commercial purpose, is completely
-unrestricted. If you use or redistribute this material, we would appreciate
-acknowlegement of its origin." The nltk wrapper is Apache-2.0, with its text
-beside the archives.
+Only packages with clear redistribution terms are vendored. The licence
+groups at
+https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/DATASET-LICENSES.md
+put `words` in the public domain and `averaged_perceptron_tagger_eng` under
+MIT, while leaving cmudict unclassified. The cmudict README carries
+Copyright (C) 1993-2008 Carnegie Mellon University and permits redistribution
+with that notice retained. The `words` README names `en` as the English word
+list from https://en.wikipedia.org/wiki/Words_(Unix) and `en-basic` as
+C.K. Ogden's 850 Basic English words from 1932. The tagger archive has no
+licence file. Both README files stay inside their archives. The Apache-2.0
+text in `nltk_data/LICENSE.txt` is NLTK's own code licence, not a licence for
+the data.
 """
 
 import atexit
