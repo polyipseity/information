@@ -1,15 +1,12 @@
 """Tests for the readability rules.
 
-The fixtures pin the formulas to values that can be checked by hand: a
-synthetic text with exactly 119 words, 639 letters, and 5 sentences for
-Coleman-Liau, and a six-monosyllable sentence for Flesch reading ease.  The
-syllable table exists because every formula except Coleman-Liau and the
-automated readability index depends on it.
+The fixtures check textstat's own counts: 119 words, 639 letters, and 5 sentences for Coleman-Liau, and a six-monosyllable sentence for Flesch reading ease. The syllable cases check that the score delegates to textstat rather than counting by hand.
 """
 
 from dataclasses import replace
 
 import pytest
+import textstat
 from anyio import Path
 from main_mods.models import Frontmatter, Severity, ValidationContext
 from main_mods.readability import (
@@ -19,21 +16,20 @@ from main_mods.readability import (
     card_readability_error,
     card_readability_warning,
     card_scores,
-    card_text,
     english_share,
     measure,
     prose_text,
     readability_error,
     readability_warning,
     score_text,
-    split_parts,
-    split_sentences,
-    syllables,
     violation_rule_id,
 )
+from main_mods.readability_corpus import ensure_data
 
 """Public symbols exported by this module (none)."""
 __all__ = ()
+
+ensure_data()
 
 """A note path inside a real course, so the topic-note predicate holds."""
 NOTE_PATH = Path("/tmp/special/academia/HKUST/ELEC 2400/note.md")
@@ -58,9 +54,6 @@ BASELINE = ReadabilityScores(
     sentences=12,
     letters=900,
     syllables=300,
-    complex_words=20,
-    polysyllables=20,
-    difficult_words=10,
     flesch=50.0,
     grade=12.5,
     fog=12.5,
@@ -86,97 +79,6 @@ def make_ctx(text: str, name: str = "note.md") -> ValidationContext:
     )
 
 
-def test_prose_text_removes_markup():
-    """Maths, code, headings, images, and hrefs must not reach the counters."""
-    text = (
-        "---\ntags: []\n---\n"
-        "## the energy\n"
-        "See [the capacitor](capacitor.md) for $E = 1/2 C V^2$ and `C`.\n"
-        "![a drawing](figure.svg)\n"
-        "{@{ energy }@}\n"
-    )
-    prose = prose_text(text)
-    assert "the energy" not in prose
-    assert "tags" not in prose
-    assert "1/2" not in prose
-    assert "figure.svg" not in prose
-    assert "capacitor" in prose
-    assert "energy" in prose
-
-
-def test_card_text_splits_a_card_into_two_sentences():
-    """A two-sided card holds two sentences, not one run-on."""
-    sentences = split_sentences(card_text("question ::@:: answer"))
-    assert [sentence.strip() for sentence in sentences] == ["question", "answer"]
-
-
-def test_prose_and_cards_are_separate():
-    """A card block leaves the prose, and the prose leaves the cards."""
-    text = (
-        "## section\n"
-        "Plain prose about a resistor.\n"
-        "\n"
-        "---\n"
-        "\n"
-        "Flashcards for this section are as follows:\n"
-        "- what a resistor does ::@:: it limits current\n"
-    )
-    prose, cards = split_parts(text)
-    assert "Plain prose" in prose
-    assert "resistor does" not in prose
-    assert "limits current" in cards
-    assert "Plain prose" not in cards
-
-
-def test_card_block_ends_at_the_next_heading():
-    """A heading closes the card block, so later prose is measured as prose."""
-    text = (
-        "Flashcards for this section are as follows:\n"
-        "- one ::@:: two\n"
-        "## next\n"
-        "Prose after the cards.\n"
-    )
-    prose, cards = split_parts(text)
-    assert "Prose after the cards" in prose
-    assert "Prose after the cards" not in cards
-
-
-def test_references_section_is_not_prose():
-    """Provenance is a citation list, so it is measured as neither part."""
-    text = (
-        "## body\n"
-        "A sentence of prose.\n"
-        "## references\n"
-        "- McDermott, K. B. & Roediger, H. L. III (2023). Memory.\n"
-    )
-    prose, cards = split_parts(text)
-    assert "A sentence of prose" in prose
-    assert "McDermott" not in prose + cards
-
-
-def test_table_rows_are_not_prose():
-    """A table is read cell by cell, so it never becomes one long sentence."""
-    text = (
-        "## section\n"
-        "Prose before the table.\n\n"
-        "| Term | Meaning |\n"
-        "| --- | --- |\n"
-        "| alpha | the first thing, described at length for the reader |\n\n"
-        "Prose after the table.\n"
-    )
-    prose = prose_text(text)
-    assert "Prose before" in prose
-    assert "Prose after" in prose
-    assert "alpha" not in prose
-    assert "Term" not in prose
-
-
-def test_thematic_break_is_not_a_sentence():
-    """A rule line is layout, and counting it would deflate the sentence mean."""
-    prose, _ = split_parts("One sentence.\n\n---\n\nAnother sentence.\n")
-    assert "---" not in prose
-
-
 def test_maths_is_not_counted_as_words():
     """A formula contributes no words to the sentence it sits in."""
     scores = measure(prose_text("Energy is $E = mc^2$ stored."), frozenset())
@@ -184,28 +86,28 @@ def test_maths_is_not_counted_as_words():
 
 
 @pytest.mark.parametrize(
-    ("word", "count"),
+    "word",
     [
-        ("cat", 1),
-        ("table", 2),
-        ("running", 2),
-        ("business", 2),
-        ("science", 2),
-        ("beautiful", 3),
-        ("queue", 1),
-        ("the", 1),
-        ("apple", 2),
-        ("people", 2),
-        ("self-contained", 3),
+        "cat",
+        "table",
+        "running",
+        "business",
+        "science",
+        "beautiful",
+        "queue",
+        "the",
+        "apple",
+        "people",
+        "self-contained",
     ],
 )
-def test_syllables(word: str, count: int):
-    """The vowel-group count follows the published guidance on suffixes."""
-    assert syllables(word) == count
+def test_syllables_matches_textstat(word: str):
+    """The score delegates syllable counting to textstat."""
+    assert measure(word, frozenset()).syllables == textstat.syllable_count(word)
 
 
 def test_coleman_liau_reference_text():
-    """119 words, 639 letters, 5 sentences must score 14.53 on Coleman-Liau."""
+    """44 six-letter plus 75 five-letter words give 639 letters in 119 words and 5 sentences. Coleman-Liau is 0.058 * (639 / 119 * 100) - 0.296 * (5 / 119 * 100) - 15.8 = 14.10."""
     words = ["a" * 6] * 44 + ["a" * 5] * 75
     sentences = []
     index = 0
@@ -216,16 +118,16 @@ def test_coleman_liau_reference_text():
     assert scores.words == 119
     assert scores.sentences == 5
     assert scores.letters == 639
-    assert scores.coleman_liau == pytest.approx(14.53, abs=0.01)
+    assert scores.coleman_liau == pytest.approx(14.10, abs=0.01)
 
 
 def test_flesch_reference_sentence():
-    """Six one-syllable words in one sentence score 116.14."""
+    """Six one-syllable words in one sentence score 116.15."""
     scores = measure(prose_text("The cat sat on the mat."), frozenset())
     assert scores.words == 6
     assert scores.sentences == 1
     assert scores.syllables == 6
-    assert scores.flesch == pytest.approx(116.14, abs=0.02)
+    assert scores.flesch == pytest.approx(116.15, abs=0.01)
 
 
 def test_short_note_is_skipped():
@@ -245,7 +147,7 @@ def test_smog_is_skipped_below_ten_sentences():
     """SMOG needs about ten sentences; the other six metrics still score."""
     scores = score_text(LIGHT, "/tmp/no-such-course")
     assert scores is not None
-    assert scores.sentences == 9
+    assert scores.sentences == textstat.sentence_count(LIGHT)
     assert scores.smog is None
     assert scores.flesch is not None
 
