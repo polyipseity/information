@@ -35,6 +35,7 @@ dependencies = [
   "pytextgen>=9.0.0",
   "pyyaml>=6.0.0",
   "rich>=15.0.0",
+  "textstat==0.7.13",
   "yarl>=1.24.2",
 ]
 
