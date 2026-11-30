@@ -1,9 +1,9 @@
 """Scores for one measured part of a note, computed by textstat.
 
-textstat is the only scorer.  The one thing it cannot do is exclude a word:
-its difficult-word counter takes no vocabulary argument, so the course's own
-terms are treated exactly like any other word.  That is a measured, accepted
-difference from the previous engine and the reason this slice re-baselines.
+Five metrics read the prose as written.  Gunning Fog and Dale-Chall rebuild
+textstat's formulas on a masked copy, where course terms and proper nouns have
+been renamed.  Familiar words then stay out of the difficult-word count.  The
+counts and the other five scores come from the original prose.
 """
 
 from dataclasses import dataclass
@@ -20,8 +20,8 @@ from .readability_extract import (
     MINIMUM_WORDS,
     SMOG_SENTENCES,
     card_text,
-    course_vocabulary,
     english_share,
+    mask_familiar,
     prose_text,
     split_sentences,
 )
@@ -33,12 +33,50 @@ __all__ = ("ReadabilityScores", "card_scores", "measure", "score_text")
 _SCORE_FUNCTIONS = {
     "flesch": textstat.flesch_reading_ease,
     "grade": textstat.flesch_kincaid_grade,
-    "fog": textstat.gunning_fog,
     "smog": textstat.smog_index,
     "coleman_liau": textstat.coleman_liau_index,
     "ari": textstat.automated_readability_index,
-    "dale_chall": textstat.dale_chall_readability_score,
 }
+
+"""Dale-Chall adds this when the difficult ratio passes five per cent."""
+_DALE_CHALL_ADJUSTMENT = 3.6365
+
+"""The difficult ratio above which Dale-Chall adds its adjustment."""
+_DALE_CHALL_THRESHOLD = 5.0
+
+"""Gunning Fog weights words per sentence and difficult words equally."""
+_FOG_FACTOR = 0.4
+
+"""Dale-Chall's weight on its difficult-word ratio."""
+_DALE_CHALL_RATIO_WEIGHT = 0.1579
+
+"""Dale-Chall's weight on words per sentence."""
+_DALE_CHALL_SENTENCE_WEIGHT = 0.0496
+
+"""Syllables a word needs before Gunning Fog calls it difficult."""
+_FOG_SYLLABLE_THRESHOLD = 3
+
+
+def _fog(masked: str, words: int) -> float:
+    """Compute Gunning Fog from masked text."""
+    difficult = len(
+        textstat.difficult_words_list(masked, _FOG_SYLLABLE_THRESHOLD, unique=False)
+    )
+    ratio = 100 * difficult / words if words else 0.0
+    return _FOG_FACTOR * (textstat.words_per_sentence(masked) + ratio)
+
+
+def _dale_chall(masked: str, words: int) -> float:
+    """Compute Dale-Chall from masked text."""
+    difficult = len(textstat.difficult_words_list(masked, 0, unique=False))
+    ratio = 100 * difficult / words if words else 0.0
+    score = (
+        _DALE_CHALL_RATIO_WEIGHT * ratio
+        + _DALE_CHALL_SENTENCE_WEIGHT * textstat.words_per_sentence(masked)
+    )
+    if ratio > _DALE_CHALL_THRESHOLD:
+        score += _DALE_CHALL_ADJUSTMENT
+    return score
 
 
 def _word_sentences(prose: str) -> list[list[str]]:
@@ -75,24 +113,28 @@ class ReadabilityScores:
 
 
 def measure(prose: str, vocabulary: frozenset[str]) -> ReadabilityScores:
-    """Score *prose* with textstat.
+    """Score *prose* with textstat, treating *vocabulary* as familiar.
 
-    *vocabulary* holds the course's own terms.  textstat's difficult-word
-    count takes no word list, so those terms get no special treatment.
+    Five metrics read the prose as written.  Gunning Fog and Dale-Chall define
+    a difficult word by contrast with what the reader already knows, so they
+    read a copy with the course's terms and proper nouns renamed to an easy
+    word.  Without the mask those two count a taught term as hard.
     """
+    masked = mask_familiar(prose, vocabulary)
     sentences = textstat.sentence_count(prose)
+    words = textstat.lexicon_count(prose)
     return ReadabilityScores(
-        words=textstat.lexicon_count(prose),
+        words=words,
         sentences=sentences,
         letters=textstat.letter_count(prose),
         syllables=textstat.syllable_count(prose),
         flesch=_SCORE_FUNCTIONS["flesch"](prose),
         grade=_SCORE_FUNCTIONS["grade"](prose),
-        fog=_SCORE_FUNCTIONS["fog"](prose),
+        fog=_fog(masked, words),
         smog=(_SCORE_FUNCTIONS["smog"](prose) if sentences >= SMOG_SENTENCES else None),
         coleman_liau=_SCORE_FUNCTIONS["coleman_liau"](prose),
         ari=_SCORE_FUNCTIONS["ari"](prose),
-        dale_chall=_SCORE_FUNCTIONS["dale_chall"](prose),
+        dale_chall=_dale_chall(masked, words),
     )
 
 
@@ -111,7 +153,7 @@ def _cached_scores(text: str, course_dir: str, cards: bool) -> ReadabilityScores
         return None
     if english_share(source) < 0.6:
         return None
-    return measure(source, course_vocabulary(course_dir))
+    return measure(source, frozenset())
 
 
 def score_text(text: str, course_dir: str) -> ReadabilityScores | None:

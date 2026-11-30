@@ -63,6 +63,15 @@ BASELINE = ReadabilityScores(
     dale_chall=8.0,
 )
 
+"""Dense text with one taught term and one name, used to pin the mask."""
+VOCABULARY_NOTE = (
+    "The electromagnetic characterization demonstrates considerable "
+    "intermodulation variability. "
+) * 6 + ("The student reads a book about a simple circuit and a small lamp today. ") * 8
+
+"""Text with one name that Fog's own definition treats as familiar."""
+NAME_NOTE = ("The field was quantified by Faraday in that laboratory session. ") * 10
+
 
 def make_ctx(text: str, name: str = "note.md") -> ValidationContext:
     """Build a topic-note context without touching the filesystem."""
@@ -129,6 +138,32 @@ def test_flesch_reference_sentence():
     assert scores.sentences == 1
     assert scores.syllables == 6
     assert scores.flesch == pytest.approx(116.15, abs=0.01)
+
+
+def test_course_terms_lower_fog_and_dale_chall():
+    """A term the course teaches is not a hard word for its reader."""
+    unmasked = measure(VOCABULARY_NOTE, frozenset())
+    masked = measure(VOCABULARY_NOTE, frozenset({"intermodulation"}))
+    assert unmasked.fog == pytest.approx(13.75, abs=0.01)
+    assert masked.fog == pytest.approx(12.19, abs=0.01)
+    assert masked.dale_chall == pytest.approx(9.72, abs=0.01)
+    assert masked.fog < unmasked.fog
+    assert masked.words == unmasked.words == 154
+    assert masked.sentences == unmasked.sentences == 14
+
+
+def test_the_mask_leaves_the_counts_alone():
+    """Only difficulty moves, so every count comes from the unmasked prose."""
+    scores = measure(NAME_NOTE, frozenset())
+    assert (scores.words, scores.sentences) == (100, 10)
+    assert scores.letters == textstat.letter_count(NAME_NOTE)
+
+
+def test_a_proper_noun_lowers_both_formulas():
+    """A person's name is familiar jargon, not a difficult word."""
+    scores = measure(NAME_NOTE, frozenset())
+    assert scores.fog == pytest.approx(12.0, abs=0.01)
+    assert scores.dale_chall == pytest.approx(8.87, abs=0.01)
 
 
 def test_short_note_is_skipped():
