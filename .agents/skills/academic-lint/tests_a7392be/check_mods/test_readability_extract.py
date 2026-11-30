@@ -177,6 +177,22 @@ def test_a_name_shaped_proper_noun_is_masked():
     )
 
 
+def test_a_name_after_an_abbreviation_is_masked():
+    """An abbreviation's full stop is not a sentence boundary."""
+    prose = "The result, e.g. Faraday in that session, is well known."
+    assert mask_familiar(prose, frozenset()) == (
+        "The result, e.g. thing in that session, is well known."
+    )
+
+
+def test_a_possessive_name_is_masked():
+    """An apostrophe stays inside the name, so it cannot block the mask."""
+    prose = "The field followed Faraday's notes in that session."
+    assert mask_familiar(prose, frozenset()) == (
+        "The field followed thing notes in that session."
+    )
+
+
 def test_masking_is_case_insensitive_for_course_terms():
     """A heading word is familiar whatever case the body uses."""
     prose = "Admittance and admittance differ here."

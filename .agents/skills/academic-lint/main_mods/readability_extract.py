@@ -268,23 +268,34 @@ def mask_familiar(prose: str, vocabulary: frozenset[str]) -> str:
 
     textstat defines a difficult word by contrast with what the reader knows,
     which is a course term or a proper noun, so those tokens are renamed
-    before the formula sees them.  Renaming in place keeps every full stop and
-    word boundary, so no count other than difficulty moves.
+    before the formula sees them.  The shared splitter names sentence starts,
+    so the full stop in an abbreviation does not disqualify a name after it.
+    An apostrophe belongs to the name, so a possessive is masked as well.
+    Renaming in place keeps every full stop and word boundary, so no count
+    other than difficulty moves.
     """
     matches = list(_WORD_RE.finditer(prose))
     if not matches:
         return prose
+    starts: set[int] = set()
+    cursor = 0
+    for sentence in split_sentences(prose):
+        at = prose.find(sentence, cursor)
+        if at < 0:
+            continue
+        first = _WORD_RE.search(sentence)
+        if first is not None:
+            starts.add(at + first.start())
+        cursor = at + len(sentence)
     tags = nltk.pos_tag([match.group() for match in matches], lang="eng")
     spans: list[tuple[int, int]] = []
     for index, match in enumerate(matches):
         token = match.group()
-        before = prose[: match.start()].rstrip()
-        starts_sentence = not before or before[-1] in ".!?"
         named = (
-            not starts_sentence
+            match.start() not in starts
             and tags[index][1] == "NNP"
             and token[:1].isupper()
-            and token[1:].isalpha()
+            and token[1:].replace("'", "").isalpha()
         )
         if token.lower() in vocabulary or named:
             spans.append((match.start(), match.end()))
