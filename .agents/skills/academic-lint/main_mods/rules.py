@@ -2087,8 +2087,10 @@ def section_example_heading(ctx: ValidationContext) -> list[ValidationMessage]:
     return errors
 
 
+"""Characters after which a sentence-initial capital is not a name."""
 _NOT_A_NAME_PRECEDERS = frozenset(".!?:;»”'\")]*_-|")
 
+"""A word with a letter or digit and optionally an internal capital or hyphen."""
 _HEADING_WORD = re.compile(r"[^\W\d_][\w'\u2019-]*", re.UNICODE)
 
 

@@ -14,6 +14,7 @@ from .utils import FRONT_RE
 
 """Public symbols exported by this module."""
 __all__ = (
+    "ABBREVIATIONS",
     "card_text",
     "course_contributions",
     "course_dir",
@@ -24,6 +25,7 @@ __all__ = (
     "prose_text",
     "split_parts",
     "split_sentences",
+    "WORD_RE",
 )
 
 """Placeholder used while protecting abbreviations and decimal points."""
@@ -59,6 +61,9 @@ _ABBREVIATIONS = (
     "tabs.",
 )
 
+"""Public alias of the abbreviations the sentence splitter protects."""
+ABBREVIATIONS = _ABBREVIATIONS
+
 """Shortest note the rules speak about, in words."""
 MINIMUM_WORDS = 120
 """Shortest note the rules speak about, in sentences."""
@@ -74,6 +79,9 @@ SMOG_SENTENCES = 10
 
 """Word pattern; a token always starts with a letter."""
 _WORD_RE = re.compile(r"[A-Za-z][A-Za-z'\-]*")
+
+"""Public alias of the token pattern, for modules that split the same text."""
+WORD_RE = _WORD_RE
 
 """The separator line that opens a section's card block."""
 _CARD_SEPARATOR_RE = re.compile(

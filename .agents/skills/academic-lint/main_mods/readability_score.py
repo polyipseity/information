@@ -13,12 +13,12 @@ import textstat
 
 from .readability_corpus import ensure_data
 from .readability_extract import (
-    _WORD_RE,
     MINIMUM_CARD_SENTENCES,
     MINIMUM_CARD_WORDS,
     MINIMUM_SENTENCES,
     MINIMUM_WORDS,
     SMOG_SENTENCES,
+    WORD_RE,
     card_text,
     course_contributions,
     english_share,
@@ -85,7 +85,7 @@ def _word_sentences(prose: str) -> list[list[str]]:
     """Return the words of each sentence, dropping sentences with no words."""
     result: list[list[str]] = []
     for sentence in split_sentences(prose):
-        words = [token.strip("'-") for token in _WORD_RE.findall(sentence)]
+        words = [token.strip("'-") for token in WORD_RE.findall(sentence)]
         kept = [word for word in words if word]
         if kept:
             result.append(kept)

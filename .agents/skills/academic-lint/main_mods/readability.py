@@ -12,16 +12,7 @@ from dataclasses import dataclass
 
 from .models import Severity, ValidationContext, ValidationMessage
 from .readability_extract import (
-    MINIMUM_CARD_SENTENCES,
-    MINIMUM_CARD_WORDS,
-    MINIMUM_SENTENCES,
-    MINIMUM_WORDS,
-    SMOG_SENTENCES,
-    card_text,
     course_dir,
-    english_share,
-    prose_text,
-    split_parts,
     split_sentences,
 )
 from .readability_score import (
@@ -36,25 +27,16 @@ from .utils import is_topic_note
 """Public symbols exported by this module."""
 __all__ = (
     "BANDS",
-    "MINIMUM_CARD_SENTENCES",
-    "MINIMUM_CARD_WORDS",
-    "MINIMUM_SENTENCES",
-    "MINIMUM_WORDS",
     "RULE_REGISTRY",
-    "SMOG_SENTENCES",
     "Band",
     "ReadabilityScores",
     "card_readability_error",
     "card_readability_warning",
     "card_scores",
-    "card_text",
-    "english_share",
     "measure",
-    "prose_text",
     "readability_error",
     "readability_warning",
     "score_text",
-    "split_parts",
     "split_sentences",
     "violation_rule_id",
 )

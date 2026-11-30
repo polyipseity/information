@@ -16,15 +16,19 @@ from main_mods.readability import (
     card_readability_error,
     card_readability_warning,
     card_scores,
-    english_share,
     measure,
-    prose_text,
     readability_error,
     readability_warning,
     score_text,
     violation_rule_id,
 )
 from main_mods.readability_corpus import ensure_data
+from main_mods.readability_extract import (
+    ABBREVIATIONS,
+    english_share,
+    prose_text,
+    split_sentences,
+)
 
 """Public symbols exported by this module (none)."""
 __all__ = ()
@@ -303,3 +307,11 @@ def test_a_term_another_note_teaches_counts_as_familiar(tmp_path):
     )
     assert shared is not None
     assert shared.fog == pytest.approx(12.19, abs=0.01)
+
+
+def test_every_abbreviation_survives_a_sentence_split():
+    """The splitter protects each listed abbreviation, so its count is a contract."""
+    assert len(ABBREVIATIONS) == 26
+    for abbreviation in ABBREVIATIONS:
+        prose = f"The value is measured, {abbreviation} it holds."
+        assert len(split_sentences(prose)) == 1, abbreviation
