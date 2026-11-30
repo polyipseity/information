@@ -1,8 +1,16 @@
-"""Tests for extracting the parts of a note that readability rules measure."""
+"""Tests for extracting the parts of a note that readability rules measure.
+
+The familiarity tests pin which terms come from other notes, and check that
+masking leaves every word boundary and full stop in place.
+"""
 
 import pytest
+from main_mods.readability_corpus import ensure_data
 from main_mods.readability_extract import (
     card_text,
+    familiar_vocabulary,
+    mask_familiar,
+    note_contribution,
     prose_text,
     split_parts,
     split_sentences,
@@ -10,6 +18,8 @@ from main_mods.readability_extract import (
 
 """Public symbols exported by this module (none)."""
 __all__ = ()
+
+ensure_data()
 
 
 def test_prose_text_removes_markup():
@@ -117,3 +127,59 @@ def test_thematic_break_is_not_a_sentence():
 def test_splitter_protects_extended_abbreviations(prose: str, expected: int):
     """An abbreviation keeps its dot; an ordinary word does not."""
     assert len(split_sentences(prose)) == expected
+
+
+def test_a_note_contributes_its_headings_and_aliases():
+    """Familiarity comes from what the course names, not from body prose."""
+    text = (
+        "---\naliases:\n  - Kirchhoff voltage law\n---\n"
+        "## Admittance\nAdmittance is not this note's contribution.\n"
+    )
+    contribution = note_contribution(text)
+    assert {"admittance", "kirchhoff", "voltage", "law"} <= contribution
+    assert "contribution" not in contribution
+
+
+def test_the_scored_note_is_left_out_of_its_own_vocabulary():
+    """A note's own headings cannot certify its own body as familiar."""
+    contributions = {
+        "/course/a.md": frozenset({"alpha"}),
+        "/course/b.md": frozenset({"beta"}),
+    }
+    assert familiar_vocabulary(contributions, "/course/a.md") == frozenset({"beta"})
+
+
+def test_a_single_note_course_has_no_familiar_terms():
+    """With no other note, there is nothing the reader is assumed to know."""
+    contributions = {"/course/a.md": frozenset({"alpha"})}
+    assert familiar_vocabulary(contributions, "/course/a.md") == frozenset()
+
+
+def test_masking_keeps_words_and_sentences_intact():
+    """Only the token changes, so counts other than difficulty cannot move."""
+    prose = "Intermodulation appears. The student reads a book."
+    masked = mask_familiar(prose, frozenset({"intermodulation"}))
+    assert masked == "thing appears. The student reads a book."
+    assert masked.count(".") == prose.count(".")
+
+
+def test_a_sentence_initial_capital_is_not_taken_for_a_name():
+    """A capitalized first word is grammar, not a proper noun."""
+    prose = "Electromagnetic characterization matters here."
+    assert mask_familiar(prose, frozenset()) == prose
+
+
+def test_a_name_shaped_proper_noun_is_masked():
+    """A capitalized non-initial word inside a sentence is a name."""
+    prose = "The field was quantified by Faraday in that session."
+    assert mask_familiar(prose, frozenset()) == (
+        "The field was quantified by thing in that session."
+    )
+
+
+def test_masking_is_case_insensitive_for_course_terms():
+    """A heading word is familiar whatever case the body uses."""
+    prose = "Admittance and admittance differ here."
+    assert mask_familiar(prose, frozenset({"admittance"})) == (
+        "thing and thing differ here."
+    )

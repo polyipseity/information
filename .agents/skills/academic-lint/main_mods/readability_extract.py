@@ -1,21 +1,26 @@
 """Extract the text the readability rules measure.
 
-A note has prose and a card block. The prose score reads one and the card score reads the other. This module removes frontmatter, headings, references, maths, code, markup, and tables before scoring. It also counts how much of the text is English and collects the course's own headings and aliases.
+A note has prose and a card block. The prose score reads one and the card score reads the other. This module removes frontmatter, headings, references, maths, code, markup, and tables before scoring. It also counts how much of the text is English and collects the terms each note contributes, so a score can mask words the course has already introduced.
 """
 
 import re
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
+
+import nltk
 
 from .utils import FRONT_RE
 
 """Public symbols exported by this module."""
 __all__ = (
     "card_text",
+    "course_contributions",
     "course_dir",
-    "course_vocabulary",
     "english_share",
+    "familiar_vocabulary",
+    "mask_familiar",
+    "note_contribution",
     "prose_text",
     "split_parts",
     "split_sentences",
@@ -194,28 +199,91 @@ def english_share(text: str) -> float:
     return sum(1 for char in letters if char.isascii()) / len(letters)
 
 
-@lru_cache(maxsize=None)
-def course_vocabulary(course_dir: str) -> frozenset[str]:
-    """Return the words used by the course's headings and aliases.
+"""A word the formula may treat as familiar, standing in for the real token."""
+_FAMILIAR_PLACEHOLDER = "thing"
 
-    The scorer receives these words. textstat has no way to accept a word
-    list, so it counts them like any other word.
+
+def note_contribution(text: str) -> frozenset[str]:
+    """Return the terms one note contributes to its course's vocabulary.
+
+    A heading names a concept the course teaches, and an alias names the same
+    concept another way, so both count as familiar.  Body prose does not: a
+    word merely used in a sentence is not thereby introduced.
+    """
+    words: set[str] = set()
+    for match in re.finditer(r"^#{1,6}\s+(.+)$", text, flags=re.MULTILINE):
+        words.update(_terms(match.group(1)))
+    front = FRONT_RE.match(text)
+    if front:
+        words.update(_alias_terms(front.group(1)))
+    return frozenset(words)
+
+
+@lru_cache(maxsize=None)
+def course_contributions(course_dir: str) -> dict[str, frozenset[str]]:
+    """Map each note path in *course_dir* to the terms it contributes.
+
+    One scan serves the whole course, so scoring N notes stays one pass over
+    the directory rather than N passes.
     """
     root = Path(course_dir)
     if not root.is_dir():
-        return frozenset()
-    words: set[str] = set()
+        return {}
+    contributions: dict[str, frozenset[str]] = {}
     for note in sorted(root.rglob("*.md")):
         try:
             text = note.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        for match in re.finditer(r"^#{1,6}\s+(.+)$", text, flags=re.MULTILINE):
-            words.update(_terms(match.group(1)))
-        front = FRONT_RE.match(text)
-        if front:
-            words.update(_alias_terms(front.group(1)))
-    return frozenset(words)
+        contributions[str(note.resolve())] = note_contribution(text)
+    return contributions
+
+
+def familiar_vocabulary(
+    contributions: Mapping[str, frozenset[str]], note_path: str
+) -> frozenset[str]:
+    """Return the terms every note but *note_path* contributes.
+
+    A note's own headings describe what it is about, so crediting them would
+    let the note certify its own body as familiar.  A term another note
+    introduces is one the reader has already met.
+    """
+    resolved = str(Path(note_path).resolve())
+    others = [terms for path, terms in contributions.items() if path != resolved]
+    if not others:
+        return frozenset()
+    return frozenset().union(*others)
+
+
+def mask_familiar(prose: str, vocabulary: frozenset[str]) -> str:
+    """Rename each familiar token in *prose* to a short easy word.
+
+    textstat defines a difficult word by contrast with what the reader knows,
+    which is a course term or a proper noun, so those tokens are renamed
+    before the formula sees them.  Renaming in place keeps every full stop and
+    word boundary, so no count other than difficulty moves.
+    """
+    matches = list(_WORD_RE.finditer(prose))
+    if not matches:
+        return prose
+    tags = nltk.pos_tag([match.group() for match in matches], lang="eng")
+    spans: list[tuple[int, int]] = []
+    for index, match in enumerate(matches):
+        token = match.group()
+        before = prose[: match.start()].rstrip()
+        starts_sentence = not before or before[-1] in ".!?"
+        named = (
+            not starts_sentence
+            and tags[index][1] == "NNP"
+            and token[:1].isupper()
+            and token[1:].isalpha()
+        )
+        if token.lower() in vocabulary or named:
+            spans.append((match.start(), match.end()))
+    masked = prose
+    for start, end in reversed(spans):
+        masked = masked[:start] + _FAMILIAR_PLACEHOLDER + masked[end:]
+    return masked
 
 
 def _terms(line: str) -> set[str]:
