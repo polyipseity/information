@@ -20,7 +20,9 @@ from .readability_extract import (
     MINIMUM_WORDS,
     SMOG_SENTENCES,
     card_text,
+    course_contributions,
     english_share,
+    familiar_vocabulary,
     mask_familiar,
     prose_text,
     split_sentences,
@@ -139,7 +141,9 @@ def measure(prose: str, vocabulary: frozenset[str]) -> ReadabilityScores:
 
 
 @lru_cache(maxsize=None)
-def _cached_scores(text: str, course_dir: str, cards: bool) -> ReadabilityScores | None:
+def _cached_scores(
+    text: str, course_dir: str, note_path: str, cards: bool
+) -> ReadabilityScores | None:
     """Score one part of *text* once, however many rules ask about it."""
     ensure_data()
     textstat.set_lang("en_US")
@@ -153,14 +157,15 @@ def _cached_scores(text: str, course_dir: str, cards: bool) -> ReadabilityScores
         return None
     if english_share(source) < 0.6:
         return None
-    return measure(source, frozenset())
+    vocabulary = familiar_vocabulary(course_contributions(course_dir), note_path)
+    return measure(source, vocabulary)
 
 
-def score_text(text: str, course_dir: str) -> ReadabilityScores | None:
+def score_text(text: str, course_dir: str, note_path: str) -> ReadabilityScores | None:
     """Score one note's prose, or return ``None`` when it is too short."""
-    return _cached_scores(text, course_dir, False)
+    return _cached_scores(text, course_dir, note_path, False)
 
 
-def card_scores(text: str, course_dir: str) -> ReadabilityScores | None:
+def card_scores(text: str, course_dir: str, note_path: str) -> ReadabilityScores | None:
     """Score one note's cards, or return ``None`` when there are too few."""
-    return _cached_scores(text, course_dir, True)
+    return _cached_scores(text, course_dir, note_path, True)

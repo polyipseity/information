@@ -181,7 +181,7 @@ def _scores_for(
     if not is_topic_note(ctx):
         return None
     scorer = card_scores if cards else score_text
-    return scorer(ctx.text, course_dir(ctx.path.parts))
+    return scorer(ctx.text, course_dir(ctx.path.parts), str(ctx.path))
 
 
 def _report(

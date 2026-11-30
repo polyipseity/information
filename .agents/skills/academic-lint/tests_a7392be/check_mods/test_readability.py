@@ -169,20 +169,24 @@ def test_a_proper_noun_lowers_both_formulas():
 def test_short_note_is_skipped():
     """Below 120 words a score is noise, so nothing is reported."""
     text = " ".join(["This sentence has ten simple words in it total."] * 5)
-    assert score_text(text, "/tmp/no-such-course") is None
+    assert (
+        score_text(text, "/tmp/no-such-course", "/tmp/no-such-course/note.md") is None
+    )
 
 
 def test_non_english_note_is_skipped():
     """A note in another script is not measured in English units."""
     text = "老子是道家學派的創始人。他主張無為而治。"
     assert english_share(text) == 0.0
-    assert score_text(text, "/tmp/no-such-course") is None
+    assert (
+        score_text(text, "/tmp/no-such-course", "/tmp/no-such-course/note.md") is None
+    )
 
 
 def test_smog_is_skipped_below_ten_sentences():
     """SMOG needs about ten sentences; the other six metrics still score."""
     assert LIGHT.count(".") == 9
-    scores = score_text(LIGHT, "/tmp/no-such-course")
+    scores = score_text(LIGHT, "/tmp/no-such-course", "/tmp/no-such-course/note.md")
     assert scores is not None
     assert scores.sentences == 9
     assert scores.smog is None
@@ -249,7 +253,9 @@ def test_card_rules_skip_a_note_with_few_cards():
         "- electromagnetic characterization ::@:: intermodulation variability\n"
     )
     ctx = make_ctx(text)
-    assert card_scores(text, "/tmp/no-such-course") is None
+    assert (
+        card_scores(text, "/tmp/no-such-course", "/tmp/no-such-course/note.md") is None
+    )
     assert card_readability_warning(ctx) == []
     assert card_readability_error(ctx) == []
 
@@ -272,3 +278,26 @@ def test_rules_are_registered_under_their_own_names():
         "ari",
         "dale_chall",
     }
+
+
+def test_scoring_ignores_the_scored_notes_own_headings(tmp_path):
+    """A note cannot certify its own body by naming the term in a heading."""
+    own = score_text(
+        "## intermodulation\n" + VOCABULARY_NOTE,
+        str(tmp_path),
+        str(tmp_path / "note.md"),
+    )
+    assert own is not None
+    assert own.fog == pytest.approx(13.75, abs=0.01)
+
+
+def test_a_term_another_note_teaches_counts_as_familiar(tmp_path):
+    """A term a different note introduces is one the reader has met."""
+    (tmp_path / "other.md").write_text("## intermodulation\n", encoding="utf-8")
+    shared = score_text(
+        "## unrelated\n" + VOCABULARY_NOTE,
+        str(tmp_path),
+        str(tmp_path / "note.md"),
+    )
+    assert shared is not None
+    assert shared.fog == pytest.approx(12.19, abs=0.01)
