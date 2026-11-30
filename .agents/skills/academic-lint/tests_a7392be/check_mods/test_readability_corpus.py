@@ -31,6 +31,7 @@ def test_loader_extracts_and_nltk_finds_every_package(monkeypatch: pytest.Monkey
     """Extraction puts real trees where nltk looks, with download impossible."""
 
     def boom(*args: object, **kwargs: object) -> None:
+        """Refuse any download attempt."""
         raise AssertionError("nltk.download must not be called")
 
     monkeypatch.setattr(nltk, "download", boom)
