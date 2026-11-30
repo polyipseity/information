@@ -45,7 +45,7 @@ A file under `private/special/academia` validates as if it sat at its mirrored p
 
 ## Blind spots
 
-A clean run is a shape check, not a content check, and a value that is internally consistent but wrong still passes. `session_datetime_order` compares the `datetime:` values as written, so it cannot tell a session carrying another section's weekday, time, or venue; no rule compares a session against the section recorded in `## logistics`, or an ordinal against the sessions around it in its week. A `status: unscheduled` session holding a wrong slot is as invisible to the linter as a correct one. Two things it does check: `session_topic_source_unit` rejects a `- topic:` that names the material (`class note 5`, `notes #5 and #6`, `handout`, `slides`, `remaining material`) instead of the subject, and `session_missing_topic` rejects a session that has a date and no topic at all. Neither can tell whether the sections listed under a session are the ones that class actually taught, so verifying that against the course's module list is the author's job, per "Which session gets which material" and "Session ordering" in `academic-crud-course-index`.
+A clean run is a shape check, not a content check, and a value that is internally consistent but wrong still passes. A readability pass is also a shape check: textstat cannot tell a course term from padding, so a note can score clean and still teach nothing. `session_datetime_order` compares the `datetime:` values as written, so it cannot tell a session carrying another section's weekday, time, or venue; no rule compares a session against the section recorded in `## logistics`, or an ordinal against the sessions around it in its week. A `status: unscheduled` session holding a wrong slot is as invisible to the linter as a correct one. Two things it does check: `session_topic_source_unit` rejects a `- topic:` that names the material (`class note 5`, `notes #5 and #6`, `handout`, `slides`, `remaining material`) instead of the subject, and `session_missing_topic` rejects a session that has a date and no topic at all. Neither can tell whether the sections listed under a session are the ones that class actually taught, so verifying that against the course's module list is the author's job, per "Which session gets which material" and "Session ordering" in `academic-crud-course-index`.
 
 In a whole-course run the warnings can come from untouched files. Re-run on the edited file to tell a pre-existing warning from an introduced one, and report the pre-existing ones instead of fixing them.
 
@@ -100,7 +100,7 @@ Unjustified depth usually means the file boundary is wrong, so split the note in
 
 ## Readability rules
 
-Seven standard metrics score each topic note against a single density limit:
+Seven metrics from textstat 0.7.13 score each topic note against a single density limit:
 
 | Metric | Fails above |
 | --- | --- |
@@ -114,9 +114,9 @@ Seven standard metrics score each topic note against a single density limit:
 
 Only one direction counts. Text denser than the limit is the defect; plain prose under every limit is the target, so nothing fires for writing simply. A note with one or two metrics past the limit gets `readability_warning`, three or more get `readability_error`.
 
-Prose and cards are measured apart, because they are read differently. The prose score leaves out frontmatter, headings, maths, code, the `Flashcards for this section are as follows:` separator and everything under it, and the `## references` list. The card score measures that block alone, and reports `card_readability_warning` or `card_readability_error` from the same limits. Prose needs 120 words and 8 sentences to score, cards need 60 words and 4 sentences, and a note that is mostly non-English is skipped.
+Prose and cards are measured apart, because they are read differently. The prose score leaves out frontmatter, headings, maths, code, the `Flashcards for this section are as follows:` separator and everything under it, and the `## references` list. The card score measures that block alone, and reports `card_readability_warning` or `card_readability_error` from the same limits. Prose needs 120 words and 8 sentences to score, cards need 60 words and 4 sentences, and a note that is mostly non-English is skipped. The sentence splitter is ours, not textstat's. It protects the 26 abbreviations listed in `main_mods/readability_extract.py`, in any case, and keeps decimal points inside numbers.
 
-A word the course already uses as a heading or alias is jargon and never counts as difficult, which is Fog's own definition, not an exemption.
+textstat has no vocabulary hook, so course terms and proper nouns count as ordinary words. The resulting verdict changes were measured and accepted. Its nltk data is vendored under `main_mods/nltk_data` and extracted once per run, so a lint never reaches the network.
 
 The seven metrics measure the shape of the text, not whether it teaches anything. Padding a sentence or shredding one into fragments moves a score and is a worse defect than the one reported. The fix for a failing metric is structural: merge or split sections, break up the longest sentences, cut clauses that carry no fact. A failing card means it asks two things at once or pads an answer that should be one term.
 
@@ -132,6 +132,8 @@ Files in this directory:
 | --- | --- |
 | `main.py` | Entry point for the validator CLI |
 | `main_mods/` | Validation rules, models, and registry |
+| `main_mods/readability_corpus.py` | Extracts the vendored nltk data, or raises; never downloads |
+| `main_mods/nltk_data/` | Packed nltk archives textstat reads |
 | `tests_a7392be/` | Validator test suite |
 
 ## References
