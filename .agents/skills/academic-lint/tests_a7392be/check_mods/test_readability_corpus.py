@@ -6,6 +6,7 @@ import nltk
 import pytest
 import textstat
 from main_mods.readability_corpus import CorpusMissing, bundled_root, ensure_data
+from main_mods.readability_score import measure
 
 """Public symbols exported by this module (none)."""
 __all__ = ()
@@ -71,6 +72,7 @@ def test_every_metric_scores_without_a_download(monkeypatch: pytest.MonkeyPatch)
         textstat.syllable_count,
     ):
         assert function(prose) is not None
+    assert measure(prose, frozenset()).words > 0
 
 
 def test_loader_is_idempotent():
