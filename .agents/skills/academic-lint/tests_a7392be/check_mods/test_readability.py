@@ -86,23 +86,24 @@ def test_maths_is_not_counted_as_words():
 
 
 @pytest.mark.parametrize(
-    "word",
+    ("word", "syllables"),
     [
-        "cat",
-        "table",
-        "running",
-        "business",
-        "science",
-        "beautiful",
-        "queue",
-        "the",
-        "apple",
-        "people",
-        "self-contained",
+        ("cat", 1),
+        ("table", 2),
+        ("running", 2),
+        ("business", 2),
+        ("science", 2),
+        ("beautiful", 3),
+        ("queue", 1),
+        ("the", 1),
+        ("apple", 2),
+        ("people", 2),
+        ("self-contained", 3),
     ],
 )
-def test_syllables_matches_textstat(word: str):
-    """The score delegates syllable counting to textstat."""
+def test_syllables_are_pinned(word: str, syllables: int):
+    """Syllable counts are CMUdict facts, so a drift means the data changed."""
+    assert measure(word, frozenset()).syllables == syllables
     assert measure(word, frozenset()).syllables == textstat.syllable_count(word)
 
 
@@ -145,6 +146,7 @@ def test_non_english_note_is_skipped():
 
 def test_smog_is_skipped_below_ten_sentences():
     """SMOG needs about ten sentences; the other six metrics still score."""
+    assert LIGHT.count(".") == 9
     scores = score_text(LIGHT, "/tmp/no-such-course")
     assert scores is not None
     assert scores.sentences == 9
