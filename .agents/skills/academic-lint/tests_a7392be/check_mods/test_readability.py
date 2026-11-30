@@ -147,7 +147,7 @@ def test_smog_is_skipped_below_ten_sentences():
     """SMOG needs about ten sentences; the other six metrics still score."""
     scores = score_text(LIGHT, "/tmp/no-such-course")
     assert scores is not None
-    assert scores.sentences == textstat.sentence_count(LIGHT)
+    assert scores.sentences == 9
     assert scores.smog is None
     assert scores.flesch is not None
 

@@ -166,7 +166,11 @@ def card_text(text: str) -> str:
 
 def split_sentences(prose: str) -> list[str]:
     """Split *prose* into sentences, protecting abbreviations in any case."""
-    pattern = "|".join(re.escape(abbreviation) for abbreviation in _ABBREVIATIONS)
+    pattern = (
+        r"\b(?:"
+        + "|".join(re.escape(abbreviation) for abbreviation in _ABBREVIATIONS)
+        + r")"
+    )
     protected = re.sub(
         pattern,
         lambda match: match.group().replace(".", _DOT),
@@ -192,11 +196,10 @@ def english_share(text: str) -> float:
 
 @lru_cache(maxsize=None)
 def course_vocabulary(course_dir: str) -> frozenset[str]:
-    """Return the words the course's own headings and aliases use.
+    """Return the words used by the course's headings and aliases.
 
-    Every heading in the course names a concept the notes are entitled to
-    use without penalty, which is exactly the familiar jargon Gunning Fog
-    tells you to leave out of the complex-word count.
+    The scorer receives these words. textstat has no way to accept a word
+    list, so it counts them like any other word.
     """
     root = Path(course_dir)
     if not root.is_dir():

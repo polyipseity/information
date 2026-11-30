@@ -110,8 +110,10 @@ def test_thematic_break_is_not_a_sentence():
         ("Vol. 3, pp. 12-19, viz. the annex.", 1),
         ("Two sentences here. And another.", 2),
         ("Refs. 3 and 4 are cited.", 1),
+        ("I use the app. It is small.", 2),
+        ("I play the piano. Much is clear.", 2),
     ],
 )
 def test_splitter_protects_extended_abbreviations(prose: str, expected: int):
-    """A protected abbreviation never ends a sentence."""
+    """An abbreviation keeps its dot; an ordinary word does not."""
     assert len(split_sentences(prose)) == expected
