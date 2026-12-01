@@ -168,6 +168,7 @@ def _discover_snapshot_cases() -> list[str]:
         "hydrogen atom",
         "Zeeman effect",
         "Hilbert's Nullstellensatz",
+        "max-flow min-cut theorem",
     }
     return [c for c in all_cases if c in slow]
 
