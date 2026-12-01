@@ -1,0 +1,3525 @@
+<div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr">
+  <div
+    class="shortdescription nomobile noexcerpt noprint searchaux"
+    style="display: none"
+  >
+    Equivalence of optimization problems
+  </div>
+  <p>
+    In
+    <a href="/wiki/Computer_science" title="Computer science"
+      >computer science</a
+    >
+    and
+    <a
+      href="/wiki/Optimization_(mathematics)"
+      class="mw-redirect"
+      title="Optimization (mathematics)"
+      >optimization theory</a
+    >, the <b>max-flow min-cut theorem</b> states that in a
+    <a href="/wiki/Flow_network" title="Flow network">flow network</a>, the
+    maximum amount of flow passing from the
+    <a
+      href="/wiki/Glossary_of_graph_theory#Direction"
+      title="Glossary of graph theory"
+      ><i>source</i></a
+    >
+    to the
+    <a
+      href="/wiki/Glossary_of_graph_theory#Direction"
+      title="Glossary of graph theory"
+      ><i>sink</i></a
+    >
+    is equal to the total weight of the edges in a
+    <a href="/wiki/Minimum_cut" title="Minimum cut">minimum cut</a>, i.e., the
+    smallest total weight of the edges which if removed would disconnect the
+    source from the sink.
+  </p>
+  <p>
+    For example, imagine a network of pipes carrying water from a reservoir (the
+    source) to a city (the sink). Each pipe has a capacity representing the
+    maximum amount of water that can flow through it per unit of time. The
+    max-flow min-cut theorem tells us that the maximum amount of water that can
+    reach the city is limited by the smallest total capacity of any set of pipes
+    that, if cut, would completely isolate the reservoir from the city. This
+    smallest total capacity is the min-cut. So, if there's a bottleneck in the
+    pipe network, represented by a small min-cut, that bottleneck will determine
+    the overall maximum flow of water to the city.
+  </p>
+  <p>
+    This is a special case of the
+    <a href="/wiki/Dual_problem" class="mw-redirect" title="Dual problem"
+      >duality theorem</a
+    >
+    for
+    <a href="/wiki/Linear_program" class="mw-redirect" title="Linear program"
+      >linear programs</a
+    >
+    and can be used to derive
+    <a href="/wiki/Menger%27s_theorem" title="Menger&#39;s theorem"
+      >Menger's theorem</a
+    >
+    and the
+    <a
+      href="/wiki/K%C5%91nig%27s_theorem_(graph_theory)"
+      title="Kőnig&#39;s theorem (graph theory)"
+      >Kőnig–Egerváry theorem</a
+    >.<sup id="cite&#95;ref-1" class="reference"
+      ><a href="#cite_note-1"
+        ><span class="cite-bracket">&#91;</span>1<span class="cite-bracket"
+          >&#93;</span
+        ></a
+      ></sup
+    >
+  </p>
+  <div id="toc" class="toc" role="navigation" aria-labelledby="mw-toc-heading">
+    <input
+      type="checkbox"
+      role="button"
+      id="toctogglecheckbox"
+      class="toctogglecheckbox"
+      style="display: none"
+    />
+    <div class="toctitle" lang="en" dir="ltr">
+      <h2 id="mw-toc-heading">Contents</h2>
+      <span class="toctogglespan"
+        ><label class="toctogglelabel" for="toctogglecheckbox"></label
+      ></span>
+    </div>
+    <ul>
+      <li class="toclevel-1 tocsection-1">
+        <a href="#Definitions_and_statement"
+          ><span class="tocnumber">1</span>
+          <span class="toctext">Definitions and statement</span></a
+        >
+        <ul>
+          <li class="toclevel-2 tocsection-2">
+            <a href="#Network"
+              ><span class="tocnumber">1.1</span>
+              <span class="toctext">Network</span></a
+            >
+          </li>
+          <li class="toclevel-2 tocsection-3">
+            <a href="#Flows"
+              ><span class="tocnumber">1.2</span>
+              <span class="toctext">Flows</span></a
+            >
+          </li>
+          <li class="toclevel-2 tocsection-4">
+            <a href="#Cuts"
+              ><span class="tocnumber">1.3</span>
+              <span class="toctext">Cuts</span></a
+            >
+          </li>
+          <li class="toclevel-2 tocsection-5">
+            <a href="#Main_theorem"
+              ><span class="tocnumber">1.4</span>
+              <span class="toctext">Main theorem</span></a
+            >
+          </li>
+        </ul>
+      </li>
+      <li class="toclevel-1 tocsection-6">
+        <a href="#Example"
+          ><span class="tocnumber">2</span>
+          <span class="toctext">Example</span></a
+        >
+      </li>
+      <li class="toclevel-1 tocsection-7">
+        <a href="#Linear_program_formulation"
+          ><span class="tocnumber">3</span>
+          <span class="toctext">Linear program formulation</span></a
+        >
+      </li>
+      <li class="toclevel-1 tocsection-8">
+        <a href="#Application"
+          ><span class="tocnumber">4</span>
+          <span class="toctext">Application</span></a
+        >
+        <ul>
+          <li class="toclevel-2 tocsection-9">
+            <a href="#Cederbaum&#39;s_maximum_flow_theorem"
+              ><span class="tocnumber">4.1</span>
+              <span class="toctext">Cederbaum's maximum flow theorem</span></a
+            >
+          </li>
+          <li class="toclevel-2 tocsection-10">
+            <a href="#Generalized_max-flow_min-cut_theorem"
+              ><span class="tocnumber">4.2</span>
+              <span class="toctext"
+                >Generalized max-flow min-cut theorem</span
+              ></a
+            >
+          </li>
+          <li class="toclevel-2 tocsection-11">
+            <a href="#Menger&#39;s_theorem"
+              ><span class="tocnumber">4.3</span>
+              <span class="toctext">Menger's theorem</span></a
+            >
+          </li>
+          <li class="toclevel-2 tocsection-12">
+            <a href="#Project_selection_problem"
+              ><span class="tocnumber">4.4</span>
+              <span class="toctext">Project selection problem</span></a
+            >
+          </li>
+          <li class="toclevel-2 tocsection-13">
+            <a href="#Image_segmentation_problem"
+              ><span class="tocnumber">4.5</span>
+              <span class="toctext">Image segmentation problem</span></a
+            >
+          </li>
+        </ul>
+      </li>
+      <li class="toclevel-1 tocsection-14">
+        <a href="#History"
+          ><span class="tocnumber">5</span>
+          <span class="toctext">History</span></a
+        >
+      </li>
+      <li class="toclevel-1 tocsection-15">
+        <a href="#Proof"
+          ><span class="tocnumber">6</span>
+          <span class="toctext">Proof</span></a
+        >
+      </li>
+      <li class="toclevel-1 tocsection-16">
+        <a href="#See_also"
+          ><span class="tocnumber">7</span>
+          <span class="toctext">See also</span></a
+        >
+      </li>
+      <li class="toclevel-1 tocsection-17">
+        <a href="#References"
+          ><span class="tocnumber">8</span>
+          <span class="toctext">References</span></a
+        >
+      </li>
+    </ul>
+  </div>
+
+  <div class="mw-heading mw-heading2">
+    <h2 id="Definitions_and_statement">Definitions and statement</h2>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=1"
+        title="Edit section: Definitions and statement"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=1"
+        title="Edit section&#39;s source code: Definitions and statement"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <p>
+    The theorem equates two quantities: the maximum flow through a network, and
+    the minimum capacity of a cut of the network. To state the theorem, each of
+    these notions must first be defined.
+  </p>
+  <div class="mw-heading mw-heading3">
+    <h3 id="Network">Network</h3>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=2"
+        title="Edit section: Network"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=2"
+        title="Edit section&#39;s source code: Network"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <p>A <b>network</b> consists of</p>
+  <ul>
+    <li>
+      a finite
+      <a href="/wiki/Directed_graph" title="Directed graph">directed graph</a>
+      <style data-mw-deduplicate="TemplateStyles:r1384732841">
+        .mw-parser-output .texhtml {
+          font-family: "Nimbus Roman No9 L", "Times New Roman", Times, serif;
+          font-size: 118%;
+          line-height: 1;
+          font-variant-numeric: lining-nums tabular-nums;
+          font-kerning: none;
+        }
+        .mw-parser-output .texhtml .texhtml {
+          font-size: 100%;
+        }
+        .mw-parser-output .texhtml-big {
+          font-size: 165%;
+        }
+        .mw-parser-output .mvar {
+          font-style: italic;
+        }
+        @media (min-width: 420px) {
+          .mw-parser-output .texhtml {
+            white-space: nowrap;
+          }
+        }</style
+      ><span class="texhtml"><i>G</i> = (<i>V</i>, <i>E</i>)</span>, where
+      <i>V</i> denotes the
+      <a href="/wiki/Finite_set" title="Finite set">finite set</a> of vertices
+      and
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml"><i>E</i> ⊆ <i>V</i>×<i>V</i></span> is the set of
+      directed edges;
+    </li>
+    <li>
+      a <b>source</b>
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml"><i>s</i> ∈ <i>V</i></span> and a <b>sink</b>
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml"><i>t</i> ∈ <i>V</i></span
+      >;
+    </li>
+    <li>
+      a <b>capacity</b> function, which is a mapping
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mi>c</mi><mo stretchy="false">:</mo><mi>E</mi
+            ><mo stretchy="false">→</mo
+            ><msup
+              ><mrow data-mjx-texclass="ORD"><mi>ℝ</mi></mrow
+              ><mrow data-mjx-texclass="ORD"
+                ><mo stretchy="false">+</mo></mrow
+              ></msup
+            ></mstyle
+          ></mrow
+        ></math
+      >
+      denoted by
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">c<sub>uv</sub></span> or
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml"><i>c</i>(<i>u</i>, <i>v</i>)</span> for
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml">(<i>u</i>,<i>v</i>) ∈ <i>E</i></span
+      >. It represents the maximum amount of flow that can pass through an edge.
+    </li>
+  </ul>
+  <div class="mw-heading mw-heading3">
+    <h3 id="Flows">Flows</h3>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=3"
+        title="Edit section: Flows"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=3"
+        title="Edit section&#39;s source code: Flows"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <p>
+    A <b>flow</b> through a network is a mapping
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"
+          ><mi>f</mi><mo stretchy="false">:</mo><mi>E</mi
+          ><mo stretchy="false">→</mo
+          ><msup
+            ><mrow data-mjx-texclass="ORD"><mi>ℝ</mi></mrow
+            ><mrow data-mjx-texclass="ORD"
+              ><mo stretchy="false">+</mo></mrow
+            ></msup
+          ></mstyle
+        ></mrow
+      ></math
+    >
+    denoted by
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"
+          ><msub
+            ><mi>f</mi
+            ><mrow data-mjx-texclass="ORD"
+              ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+            ></msub
+          ></mstyle
+        ></mrow
+      ></math
+    >
+    or
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"
+          ><mi>f</mi><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi
+          ><mo stretchy="false">)</mo></mstyle
+        ></mrow
+      ></math
+    >, subject to the following two constraints:
+  </p>
+  <ol>
+    <li>
+      <b>Capacity Constraint</b>: For every edge
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi
+            ><mo stretchy="false">)</mo><mo stretchy="false">∈</mo
+            ><mi>E</mi></mstyle
+          ></mrow
+        ></math
+      >,
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>f</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">≤</mo
+            ><msub
+              ><mi>c</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">.</mo></mstyle
+          ></mrow
+        ></math
+      >
+    </li>
+    <li>
+      <b>Conservation of Flows</b>: For each vertex
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"><mi>v</mi></mstyle></mrow
+        ></math
+      >
+      apart from
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"><mi>s</mi></mstyle></mrow
+        ></math
+      >
+      and
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"><mi>t</mi></mstyle></mrow
+        ></math
+      >
+      (i.e. the source and sink, respectively), the following equality holds:<br /><math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mo stretchy="false">{</mo><mi>u</mi
+                  ><mo stretchy="false">:</mo><mo stretchy="false">(</mo
+                  ><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo
+                  ><mo stretchy="false">∈</mo><mi>E</mi
+                  ><mo stretchy="false">}</mo></mrow
+                ></mrow
+              ></msub
+            ><msub
+              ><mi>f</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">=</mo
+            ><msub
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mo stretchy="false">{</mo><mi>w</mi
+                  ><mo stretchy="false">:</mo><mo stretchy="false">(</mo
+                  ><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="false">)</mo
+                  ><mo stretchy="false">∈</mo><mi>E</mi
+                  ><mo stretchy="false">}</mo></mrow
+                ></mrow
+              ></msub
+            ><msub
+              ><mi>f</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>v</mi><mi>w</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">.</mo></mstyle
+          ></mrow
+        ></math
+      >
+    </li>
+  </ol>
+  <p>
+    A flow can be visualized as a physical flow of a fluid through the network,
+    following the direction of each edge. The capacity constraint then says that
+    the volume flowing through each edge per unit time is less than or equal to
+    the maximum capacity of the edge, and the conservation constraint says that
+    the amount that flows into each vertex equals the amount flowing out of each
+    vertex, apart from the source and sink vertices.
+  </p>
+  <p>The <b>value</b> of a flow is defined by</p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mo stretchy="false">|</mo><mi>f</mi><mo stretchy="false">|</mo
+            ><mo stretchy="false">=</mo
+            ><msub
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mo stretchy="false">{</mo><mi>v</mi
+                  ><mo stretchy="false">:</mo><mo stretchy="false">(</mo
+                  ><mi>s</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo
+                  ><mo stretchy="false">∈</mo><mi>E</mi
+                  ><mo stretchy="false">}</mo></mrow
+                ></mrow
+              ></msub
+            ><msub
+              ><mi>f</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>s</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">=</mo
+            ><msub
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mo stretchy="false">{</mo><mi>v</mi
+                  ><mo stretchy="false">:</mo><mo stretchy="false">(</mo
+                  ><mi>v</mi><mo>,</mo><mi>t</mi><mo stretchy="false">)</mo
+                  ><mo stretchy="false">∈</mo><mi>E</mi
+                  ><mo stretchy="false">}</mo></mrow
+                ></mrow
+              ></msub
+            ><msub
+              ><mi>f</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>v</mi><mi>t</mi></mrow></mrow
+              ></msub
+            ><mo>,</mo></mstyle
+          ></mrow
+        ></math
+      >
+    </dd>
+  </dl>
+  <p>
+    where as above
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"><mi>s</mi></mstyle></mrow
+      ></math
+    >
+    is the source and
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"><mi>t</mi></mstyle></mrow
+      ></math
+    >
+    is the sink of the network. In the fluid analogy, it represents the amount
+    of fluid entering the network at the source. Because of the conservation
+    axiom for flows, this is the same as the amount of flow leaving the network
+    at the sink.
+  </p>
+  <p>The maximum flow problem asks for the largest flow on a given network.</p>
+  <blockquote>
+    <p>
+      <b
+        ><a href="/wiki/Maximum_flow_problem" title="Maximum flow problem"
+          >Maximum Flow Problem.</a
+        ></b
+      >
+      Maximize
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mo stretchy="false">|</mo><mi>f</mi
+            ><mo stretchy="false">|</mo></mstyle
+          ></mrow
+        ></math
+      >, that is, to route as much flow as possible from
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"><mi>s</mi></mstyle></mrow
+        ></math
+      >
+      to
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"><mi>t</mi></mstyle></mrow
+        ></math
+      >.
+    </p>
+  </blockquote>
+  <div class="mw-heading mw-heading3">
+    <h3 id="Cuts">Cuts</h3>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=4"
+        title="Edit section: Cuts"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=4"
+        title="Edit section&#39;s source code: Cuts"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <p>
+    The other half of the max-flow min-cut theorem refers to a different aspect
+    of a network: the collection of cuts. An <b>s-t cut</b>
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"><i>C</i> = (<i>S</i>, <i>T</i>)</span> is a
+    partition of
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">V</span> such that
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"><i>s</i> ∈ <i>S</i></span> and
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"><i>t</i> ∈ <i>T</i></span
+    >. That is, an <i>s</i>-<i>t</i> cut is a division of the vertices of the
+    network into two parts, with the source in one part and the sink in the
+    other. The <b>cut-set</b>
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"
+          ><msub
+            ><mi>X</mi><mrow data-mjx-texclass="ORD"><mi>C</mi></mrow></msub
+          ></mstyle
+        ></mrow
+      ></math
+    >
+    of a cut
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">C</span> is the set of edges that connect the
+    source part of the cut to the sink part:
+  </p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>X</mi><mrow data-mjx-texclass="ORD"><mi>C</mi></mrow></msub
+            ><mo stretchy="false">:=</mo><mo stretchy="false">{</mo
+            ><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi
+            ><mo stretchy="false">)</mo><mo stretchy="false">∈</mo><mi>E</mi
+            ><mtext>&#160;</mtext><mo stretchy="false">:</mo
+            ><mtext>&#160;</mtext><mi>u</mi><mo stretchy="false">∈</mo><mi>S</mi
+            ><mo>,</mo><mi>v</mi><mo stretchy="false">∈</mo><mi>T</mi
+            ><mo stretchy="false">}</mo><mo stretchy="false">=</mo
+            ><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">×</mo
+            ><mi>T</mi><mo stretchy="false">)</mo><mo stretchy="false">∩</mo
+            ><mi>E</mi><mo stretchy="false">.</mo></mstyle
+          ></mrow
+        ></math
+      >
+    </dd>
+  </dl>
+  <p>
+    Thus, if all the edges in the cut-set of
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">C</span> are removed, then no positive flow is
+    possible, because there is no path in the resulting graph from the source to
+    the sink.
+  </p>
+  <p>
+    The <b>capacity</b> of an <i>s-t cut</i> is the sum of the capacities of the
+    edges in its cut-set,
+  </p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mi>c</mi><mo stretchy="false">(</mo><mi>S</mi><mo>,</mo><mi>T</mi
+            ><mo stretchy="false">)</mo><mo stretchy="false">=</mo
+            ><msub
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi
+                  ><mo stretchy="false">)</mo><mo stretchy="false">∈</mo
+                  ><msub
+                    ><mi>X</mi
+                    ><mrow data-mjx-texclass="ORD"><mi>C</mi></mrow></msub
+                  ></mrow
+                ></mrow
+              ></msub
+            ><msub
+              ><mi>c</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">=</mo
+            ><msub
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mo stretchy="false">(</mo><mi>i</mi><mo>,</mo><mi>j</mi
+                  ><mo stretchy="false">)</mo><mo stretchy="false">∈</mo
+                  ><mi>E</mi></mrow
+                ></mrow
+              ></msub
+            ><msub
+              ><mi>c</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>i</mi><mi>j</mi></mrow></mrow
+              ></msub
+            ><msub
+              ><mi>d</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>i</mi><mi>j</mi></mrow></mrow
+              ></msub
+            ><mo>,</mo></mstyle
+          ></mrow
+        ></math
+      >
+    </dd>
+  </dl>
+  <p>
+    where
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"
+          ><msub
+            ><mi>d</mi
+            ><mrow data-mjx-texclass="ORD"
+              ><mrow data-mjx-texclass="ORD"><mi>i</mi><mi>j</mi></mrow></mrow
+            ></msub
+          ><mo stretchy="false">=</mo><mn>1</mn></mstyle
+        ></mrow
+      ></math
+    >
+    if
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"
+          ><mi>i</mi><mo stretchy="false">∈</mo><mi>S</mi></mstyle
+        ></mrow
+      ></math
+    >
+    and
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"
+          ><mi>j</mi><mo stretchy="false">∈</mo><mi>T</mi></mstyle
+        ></mrow
+      ></math
+    >,
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"><mn>0</mn></mstyle></mrow
+      ></math
+    >
+    otherwise.
+  </p>
+  <p>
+    There are typically many cuts in a graph, but cuts with smaller weights are
+    often more difficult to find.
+  </p>
+  <dl>
+    <dd>
+      <b>Minimum s-t Cut Problem.</b> Minimize
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml"><i>c</i>(<i>S</i>, <i>T</i>)</span>, that is,
+      determine
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">S</span> and
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">T</span> such that the capacity of the s-t
+      cut is minimal.
+    </dd>
+  </dl>
+  <div class="mw-heading mw-heading3">
+    <h3 id="Main_theorem">Main theorem</h3>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=5"
+        title="Edit section: Main theorem"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=5"
+        title="Edit section&#39;s source code: Main theorem"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <p>
+    In the above situation, one can prove that the value of any flow through a
+    network is less than or equal to the capacity of any <i>s-t</i> cut, and
+    that furthermore a flow with maximal value and a cut with minimal capacity
+    exist. The main theorem links the maximum flow value with the minimum cut
+    capacity of the network.
+  </p>
+  <dl>
+    <dd>
+      <b>Max-flow min-cut theorem.</b> The maximum value of an s-t flow is equal
+      to the minimum capacity over all s-t cuts.
+    </dd>
+  </dl>
+  <div class="mw-heading mw-heading2">
+    <h2 id="Example">Example</h2>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=6"
+        title="Edit section: Example"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=6"
+        title="Edit section&#39;s source code: Example"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <figure class="mw-default-size mw-halign-right" typeof="mw:File/Thumb">
+    <a href="/wiki/File:Max_flow.svg" class="mw-file-description"
+      ><img
+        src="//thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Max_flow.svg/250px-Max_flow.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail"
+        decoding="async"
+        loading="lazy"
+        width="250"
+        height="136"
+        class="mw-file-element"
+        srcset="
+          //thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Max_flow.svg/500px-Max_flow.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x
+        "
+        data-file-width="790"
+        data-file-height="430"
+    /></a>
+    <figcaption>
+      A maximal flow in a network. Each edge is labeled with <i>f/c</i>, where
+      <i>f</i> is the flow over the edge and <i>c</i> is the edge's capacity.
+      The flow value is 5. There are several minimal <i>s</i>-<i>t</i> cuts with
+      capacity 5; one is <i>S</i>={<i>s</i>,<i>p</i>} and <i>T</i>={<i>o</i>,
+      <i>q</i>, <i>r</i>, <i>t</i>}.
+    </figcaption>
+  </figure>
+  <p>
+    The figure on the right shows a flow in a network. The numerical annotation
+    on each arrow, in the form <i>f</i>/<i>c</i>, indicates the flow (<i>f</i>)
+    and the capacity (<i>c</i>) of the arrow. The flows emanating from the
+    source total five (2+3=5), as do the flows into the sink (2+3=5),
+    establishing that the flow's value is 5.
+  </p>
+  <p>
+    One <i>s</i>-<i>t</i> cut with value 5 is given by
+    <i>S</i>={<i>s</i>,<i>p</i>} and <i>T</i>={<i>o</i>, <i>q</i>, <i>r</i>,
+    <i>t</i>}. The capacities of the edges that cross this cut are 3 and 2,
+    giving a cut capacity of 3+2=5. (The arrow from <i>o</i> to <i>p</i> is not
+    considered, as it points from <i>T</i> back to <i>S</i>.)
+  </p>
+  <p>
+    The value of the flow is equal to the capacity of the cut, showing that the
+    flow is a maximal flow and the cut is a minimal cut.
+  </p>
+  <p>
+    Note that the flow through each of the two arrows that connect <i>S</i> to
+    <i>T</i> is at full capacity; this is always the case: a minimal cut
+    represents a 'bottleneck' of the system.
+  </p>
+  <div class="mw-heading mw-heading2">
+    <h2 id="Linear_program_formulation">Linear program formulation</h2>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=7"
+        title="Edit section: Linear program formulation"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=7"
+        title="Edit section&#39;s source code: Linear program formulation"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <p>
+    The max-flow problem and min-cut problem can be formulated as two
+    <a href="/wiki/Dual_linear_program" title="Dual linear program"
+      >primal-dual</a
+    >
+    <a href="/wiki/Linear_programming" title="Linear programming"
+      >linear programs</a
+    >.<sup id="cite&#95;ref-2" class="reference"
+      ><a href="#cite_note-2"
+        ><span class="cite-bracket">&#91;</span>2<span class="cite-bracket"
+          >&#93;</span
+        ></a
+      ></sup
+    >
+  </p>
+  <table class="wikitable" rules="" cellspacing="0" cellpadding="0" border="0">
+    <tbody>
+      <tr>
+        <th></th>
+        <th style="border: 1px solid darkgrey">
+          <p>Max-flow (Primal)</p>
+        </th>
+        <th
+          style="
+            border-top: 1px solid darkgrey;
+            border-bottom: 1px solid darkgrey;
+            border-right: 1px solid darkgrey;
+          "
+        >
+          <p>Min-cut (Dual)</p>
+        </th>
+      </tr>
+      <tr>
+        <td><b>variables</b></td>
+        <td
+          style="
+            border-right: 1px solid darkgrey;
+            border-left: 1px solid darkgrey;
+            padding: 1em;
+          "
+          valign="top"
+          align="left"
+        >
+          <p>
+            <math
+              class="mwe-math-element mwe-math-element-inline"
+              xmlns="http://www.w3.org/1998/Math/MathML"
+              ><mrow data-mjx-texclass="ORD"
+                ><mstyle displaystyle="true" scriptlevel="0"
+                  ><msub
+                    ><mi>f</mi
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mrow data-mjx-texclass="ORD"
+                        ><mi>u</mi><mi>v</mi></mrow
+                      ></mrow
+                    ></msub
+                  ></mstyle
+                ></mrow
+              ></math
+            >
+            <math
+              class="mwe-math-element mwe-math-element-inline"
+              xmlns="http://www.w3.org/1998/Math/MathML"
+              ><mrow data-mjx-texclass="ORD"
+                ><mstyle displaystyle="true" scriptlevel="0"
+                  ><mi mathvariant="normal">∀</mi><mo stretchy="false">(</mo
+                  ><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo
+                  ><mo stretchy="false">∈</mo><mi>E</mi></mstyle
+                ></mrow
+              ></math
+            >
+            <i>[two variables per edge, one in each direction]</i>
+          </p>
+        </td>
+        <td
+          style="border-right: 1px solid darkgrey; padding: 1em"
+          valign="top"
+          align="left"
+        >
+          <p>
+            <math
+              class="mwe-math-element mwe-math-element-inline"
+              xmlns="http://www.w3.org/1998/Math/MathML"
+              ><mrow data-mjx-texclass="ORD"
+                ><mstyle displaystyle="true" scriptlevel="0"
+                  ><msub
+                    ><mi>d</mi
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mrow data-mjx-texclass="ORD"
+                        ><mi>u</mi><mi>v</mi></mrow
+                      ></mrow
+                    ></msub
+                  ></mstyle
+                ></mrow
+              ></math
+            >
+            <math
+              class="mwe-math-element mwe-math-element-inline"
+              xmlns="http://www.w3.org/1998/Math/MathML"
+              ><mrow data-mjx-texclass="ORD"
+                ><mstyle displaystyle="true" scriptlevel="0"
+                  ><mi mathvariant="normal">∀</mi><mo stretchy="false">(</mo
+                  ><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo
+                  ><mo stretchy="false">∈</mo><mi>E</mi></mstyle
+                ></mrow
+              ></math
+            >
+            <i>[a variable per edge]</i>
+          </p>
+          <p>
+            <math
+              class="mwe-math-element mwe-math-element-inline"
+              xmlns="http://www.w3.org/1998/Math/MathML"
+              ><mrow data-mjx-texclass="ORD"
+                ><mstyle displaystyle="true" scriptlevel="0"
+                  ><msub
+                    ><mi>z</mi
+                    ><mrow data-mjx-texclass="ORD"><mi>v</mi></mrow></msub
+                  ></mstyle
+                ></mrow
+              ></math
+            >
+            <math
+              class="mwe-math-element mwe-math-element-inline"
+              xmlns="http://www.w3.org/1998/Math/MathML"
+              ><mrow data-mjx-texclass="ORD"
+                ><mstyle displaystyle="true" scriptlevel="0"
+                  ><mi mathvariant="normal">∀</mi><mi>v</mi
+                  ><mo stretchy="false">∈</mo><mi>V</mi
+                  ><mo stretchy="false">∖</mo><mo stretchy="false">{</mo
+                  ><mi>s</mi><mo>,</mo><mi>t</mi
+                  ><mo stretchy="false">}</mo></mstyle
+                ></mrow
+              ></math
+            >
+            <i>[a variable per non-terminal node]</i>
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td><b>objective</b></td>
+        <td
+          style="
+            border-right: 1px solid darkgrey;
+            border-left: 1px solid darkgrey;
+            padding: 1em;
+          "
+          valign="top"
+          align="left"
+        >
+          <p>
+            maximize
+            <math
+              class="mwe-math-element mwe-math-element-inline"
+              xmlns="http://www.w3.org/1998/Math/MathML"
+              ><mrow data-mjx-texclass="ORD"
+                ><mstyle displaystyle="true" scriptlevel="0"
+                  ><msub
+                    ><mo movablelimits="false" stretchy="false">∑</mo
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mrow data-mjx-texclass="ORD"
+                        ><mi>v</mi><mo stretchy="false">:</mo
+                        ><mo stretchy="false">(</mo><mi>s</mi><mo>,</mo
+                        ><mi>v</mi><mo stretchy="false">)</mo
+                        ><mo stretchy="false">∈</mo><mi>E</mi></mrow
+                      ></mrow
+                    ></msub
+                  ><msub
+                    ><mi>f</mi
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mrow data-mjx-texclass="ORD"
+                        ><mi>s</mi><mi>v</mi></mrow
+                      ></mrow
+                    ></msub
+                  ></mstyle
+                ></mrow
+              ></math
+            >
+          </p>
+          <p><i>[max total flow from source]</i></p>
+        </td>
+        <td
+          style="border-right: 1px solid darkgrey; padding: 1em"
+          valign="top"
+          align="left"
+        >
+          <p>
+            minimize
+            <math
+              class="mwe-math-element mwe-math-element-inline"
+              xmlns="http://www.w3.org/1998/Math/MathML"
+              ><mrow data-mjx-texclass="ORD"
+                ><mstyle displaystyle="true" scriptlevel="0"
+                  ><msub
+                    ><mo movablelimits="false" stretchy="false">∑</mo
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mrow data-mjx-texclass="ORD"
+                        ><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo
+                        ><mi>v</mi><mo stretchy="false">)</mo
+                        ><mo stretchy="false">∈</mo><mi>E</mi></mrow
+                      ></mrow
+                    ></msub
+                  ><msub
+                    ><mi>c</mi
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mrow data-mjx-texclass="ORD"
+                        ><mi>u</mi><mi>v</mi></mrow
+                      ></mrow
+                    ></msub
+                  ><msub
+                    ><mi>d</mi
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mrow data-mjx-texclass="ORD"
+                        ><mi>u</mi><mi>v</mi></mrow
+                      ></mrow
+                    ></msub
+                  ></mstyle
+                ></mrow
+              ></math
+            >
+          </p>
+          <p><i>[min total capacity of edges in cut]</i></p>
+        </td>
+      </tr>
+      <tr>
+        <td><b>constraints</b></td>
+        <td
+          style="
+            border-left: 1px solid darkgrey;
+            border-bottom: 1px solid darkgrey;
+            border-right: 1px solid darkgrey;
+            padding: 1em;
+          "
+          valign="top"
+        >
+          <p>subject to</p>
+          <dl>
+            <dd>
+              <math
+                class="mwe-math-element mwe-math-element-inline"
+                xmlns="http://www.w3.org/1998/Math/MathML"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mstyle displaystyle="true" scriptlevel="0"
+                    ><mtable displaystyle="true"
+                      ><mtr
+                        ><mtd class="mwe-math-columnalign-r"
+                          ><msub
+                            ><mi>f</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mrow data-mjx-texclass="ORD"
+                                ><mi>u</mi><mi>v</mi></mrow
+                              ></mrow
+                            ></msub
+                          ></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mo stretchy="false">≤</mo
+                          ><msub
+                            ><mi>c</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mrow data-mjx-texclass="ORD"
+                                ><mi>u</mi><mi>v</mi></mrow
+                              ></mrow
+                            ></msub
+                          ></mtd
+                        ><mtd class="mwe-math-columnalign-r"></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mi mathvariant="normal">∀</mi
+                          ><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo
+                          ><mi>v</mi><mo stretchy="false">)</mo
+                          ><mo stretchy="false">∈</mo><mi>E</mi></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd class="mwe-math-columnalign-r"
+                          ><munder
+                            ><mo movablelimits="false" stretchy="false">∑</mo
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mi>u</mi></mrow
+                            ></munder
+                          ><msub
+                            ><mi>f</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mrow data-mjx-texclass="ORD"
+                                ><mi>u</mi><mi>v</mi></mrow
+                              ></mrow
+                            ></msub
+                          ><mo stretchy="false">−</mo
+                          ><munder
+                            ><mo movablelimits="false" stretchy="false">∑</mo
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mi>w</mi></mrow
+                            ></munder
+                          ><msub
+                            ><mi>f</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mrow data-mjx-texclass="ORD"
+                                ><mi>v</mi><mi>w</mi></mrow
+                              ></mrow
+                            ></msub
+                          ></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mo stretchy="false">=</mo><mn>0</mn></mtd
+                        ><mtd class="mwe-math-columnalign-r"></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mi>v</mi><mo stretchy="false">∈</mo><mi>V</mi
+                          ><mo stretchy="false">∖</mo><mo stretchy="false">{</mo
+                          ><mi>s</mi><mo>,</mo><mi>t</mi
+                          ><mo stretchy="false">}</mo></mtd
+                        ></mtr
+                      ></mtable
+                    ></mstyle
+                  ></mrow
+                ></math
+              >
+            </dd>
+          </dl>
+          <p>
+            <i
+              >[a constraint per edge and a constraint per non-terminal node]</i
+            >
+          </p>
+        </td>
+        <td
+          style="
+            border-bottom: 1px solid darkgrey;
+            border-right: 1px solid darkgrey;
+            padding: 1em;
+          "
+          valign="top"
+        >
+          <p>subject to</p>
+          <dl>
+            <dd>
+              <math
+                class="mwe-math-element mwe-math-element-inline"
+                xmlns="http://www.w3.org/1998/Math/MathML"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mstyle displaystyle="true" scriptlevel="0"
+                    ><mtable displaystyle="true"
+                      ><mtr
+                        ><mtd class="mwe-math-columnalign-r"
+                          ><msub
+                            ><mi>d</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mrow data-mjx-texclass="ORD"
+                                ><mi>u</mi><mi>v</mi></mrow
+                              ></mrow
+                            ></msub
+                          ><mo stretchy="false">−</mo
+                          ><msub
+                            ><mi>z</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mi>u</mi></mrow
+                            ></msub
+                          ><mo stretchy="false">+</mo
+                          ><msub
+                            ><mi>z</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mi>v</mi></mrow
+                            ></msub
+                          ></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mo stretchy="false">≥</mo><mn>0</mn></mtd
+                        ><mtd class="mwe-math-columnalign-r"></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mi mathvariant="normal">∀</mi
+                          ><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo
+                          ><mi>v</mi><mo stretchy="false">)</mo
+                          ><mo stretchy="false">∈</mo><mi>E</mi><mo>,</mo
+                          ><mi>u</mi><mo stretchy="false">≠</mo><mi>s</mi
+                          ><mo>,</mo><mi>v</mi><mo stretchy="false">≠</mo
+                          ><mi>t</mi></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd class="mwe-math-columnalign-r"
+                          ><msub
+                            ><mi>d</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mrow data-mjx-texclass="ORD"
+                                ><mi>s</mi><mi>v</mi></mrow
+                              ></mrow
+                            ></msub
+                          ><mo stretchy="false">+</mo
+                          ><msub
+                            ><mi>z</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mi>v</mi></mrow
+                            ></msub
+                          ></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mo stretchy="false">≥</mo><mn>1</mn></mtd
+                        ><mtd class="mwe-math-columnalign-r"></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mi mathvariant="normal">∀</mi
+                          ><mo stretchy="false">(</mo><mi>s</mi><mo>,</mo
+                          ><mi>v</mi><mo stretchy="false">)</mo
+                          ><mo stretchy="false">∈</mo><mi>E</mi><mo>,</mo
+                          ><mi>v</mi><mo stretchy="false">≠</mo><mi>t</mi></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd class="mwe-math-columnalign-r"
+                          ><msub
+                            ><mi>d</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mrow data-mjx-texclass="ORD"
+                                ><mi>u</mi><mi>t</mi></mrow
+                              ></mrow
+                            ></msub
+                          ><mo stretchy="false">−</mo
+                          ><msub
+                            ><mi>z</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mi>u</mi></mrow
+                            ></msub
+                          ></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mo stretchy="false">≥</mo><mn>0</mn></mtd
+                        ><mtd class="mwe-math-columnalign-r"></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mi mathvariant="normal">∀</mi
+                          ><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo
+                          ><mi>t</mi><mo stretchy="false">)</mo
+                          ><mo stretchy="false">∈</mo><mi>E</mi><mo>,</mo
+                          ><mi>u</mi><mo stretchy="false">≠</mo><mi>s</mi></mtd
+                        ></mtr
+                      ><mtr
+                        ><mtd class="mwe-math-columnalign-r"
+                          ><msub
+                            ><mi>d</mi
+                            ><mrow data-mjx-texclass="ORD"
+                              ><mrow data-mjx-texclass="ORD"
+                                ><mi>s</mi><mi>t</mi></mrow
+                              ></mrow
+                            ></msub
+                          ></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mo stretchy="false">≥</mo><mn>1</mn></mtd
+                        ><mtd class="mwe-math-columnalign-r"></mtd
+                        ><mtd class="mwe-math-columnalign-l"
+                          ><mrow data-mjx-texclass="ORD"
+                            ><mtext>if&#xa0;</mtext></mrow
+                          ><mo stretchy="false">(</mo><mi>s</mi><mo>,</mo
+                          ><mi>t</mi><mo stretchy="false">)</mo
+                          ><mo stretchy="false">∈</mo><mi>E</mi></mtd
+                        ></mtr
+                      ></mtable
+                    ></mstyle
+                  ></mrow
+                ></math
+              >
+            </dd>
+          </dl>
+          <p><i>[a constraint per edge]</i></p>
+        </td>
+      </tr>
+      <tr>
+        <td><b>sign constraints</b></td>
+        <td>
+          <math
+            class="mwe-math-element mwe-math-element-inline"
+            xmlns="http://www.w3.org/1998/Math/MathML"
+            ><mrow data-mjx-texclass="ORD"
+              ><mstyle displaystyle="true" scriptlevel="0"
+                ><mtable displaystyle="true"
+                  ><mtr
+                    ><mtd class="mwe-math-columnalign-r"
+                      ><msub
+                        ><mi>f</mi
+                        ><mrow data-mjx-texclass="ORD"
+                          ><mrow data-mjx-texclass="ORD"
+                            ><mi>u</mi><mi>v</mi></mrow
+                          ></mrow
+                        ></msub
+                      ></mtd
+                    ><mtd class="mwe-math-columnalign-l"
+                      ><mo stretchy="false">≥</mo><mn>0</mn></mtd
+                    ><mtd class="mwe-math-columnalign-r"></mtd
+                    ><mtd class="mwe-math-columnalign-l"
+                      ><mi mathvariant="normal">∀</mi><mo stretchy="false">(</mo
+                      ><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo
+                      ><mo stretchy="false">∈</mo><mi>E</mi></mtd
+                    ></mtr
+                  ></mtable
+                ></mstyle
+              ></mrow
+            ></math
+          >
+        </td>
+        <td>
+          <math
+            class="mwe-math-element mwe-math-element-inline"
+            xmlns="http://www.w3.org/1998/Math/MathML"
+            ><mrow data-mjx-texclass="ORD"
+              ><mstyle displaystyle="true" scriptlevel="0"
+                ><mtable displaystyle="true"
+                  ><mtr
+                    ><mtd class="mwe-math-columnalign-r"
+                      ><msub
+                        ><mi>d</mi
+                        ><mrow data-mjx-texclass="ORD"
+                          ><mrow data-mjx-texclass="ORD"
+                            ><mi>u</mi><mi>v</mi></mrow
+                          ></mrow
+                        ></msub
+                      ></mtd
+                    ><mtd class="mwe-math-columnalign-l"
+                      ><mo stretchy="false">≥</mo><mn>0</mn></mtd
+                    ><mtd class="mwe-math-columnalign-r"></mtd
+                    ><mtd class="mwe-math-columnalign-l"
+                      ><mi mathvariant="normal">∀</mi><mo stretchy="false">(</mo
+                      ><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo
+                      ><mo stretchy="false">∈</mo><mi>E</mi></mtd
+                    ></mtr
+                  ><mtr
+                    ><mtd class="mwe-math-columnalign-r"
+                      ><msub
+                        ><mi>z</mi
+                        ><mrow data-mjx-texclass="ORD"><mi>v</mi></mrow></msub
+                      ></mtd
+                    ><mtd class="mwe-math-columnalign-l"
+                      ><mo stretchy="false">∈</mo
+                      ><mrow data-mjx-texclass="ORD"><mi>ℝ</mi></mrow></mtd
+                    ><mtd class="mwe-math-columnalign-r"></mtd
+                    ><mtd class="mwe-math-columnalign-l"
+                      ><mi mathvariant="normal">∀</mi><mi>v</mi
+                      ><mo stretchy="false">∈</mo><mi>V</mi
+                      ><mo stretchy="false">∖</mo><mo stretchy="false">{</mo
+                      ><mi>s</mi><mo>,</mo><mi>t</mi
+                      ><mo stretchy="false">}</mo></mtd
+                    ></mtr
+                  ></mtable
+                ></mstyle
+              ></mrow
+            ></math
+          >
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    The max-flow LP is straightforward. The dual LP is obtained using the
+    algorithm described in
+    <a href="/wiki/Dual_linear_program" title="Dual linear program"
+      >dual linear program</a
+    >: the variables and sign constraints of the dual correspond to the
+    constraints of the primal, and the constraints of the dual correspond to the
+    variables and sign constraints of the primal. The resulting LP requires some
+    explanation. The interpretation of the variables in the min-cut LP is:
+  </p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>d</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">=</mo
+            ><mrow data-mjx-texclass="ORD"
+              ><mo data-mjx-texclass="OPEN">{</mo
+              ><mtable
+                ><mtr
+                  ><mtd class="mwe-math-columnalign-l"><mn>1</mn><mo>,</mo></mtd
+                  ><mtd class="mwe-math-columnalign-l"
+                    ><mrow data-mjx-texclass="ORD"><mtext>if&#xa0;</mtext></mrow
+                    ><mi>u</mi><mo stretchy="false">∈</mo><mi>S</mi
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mtext>&#xa0;and&#xa0;</mtext></mrow
+                    ><mi>v</mi><mo stretchy="false">∈</mo><mi>T</mi
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mtext>&#xa0;(the edge&#xa0;</mtext></mrow
+                    ><mi>u</mi><mi>v</mi
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mtext>&#xa0;is in the cut)&#xa0;</mtext></mrow
+                    ></mtd
+                  ></mtr
+                ><mtr
+                  ><mtd class="mwe-math-columnalign-l"><mn>0</mn><mo>,</mo></mtd
+                  ><mtd class="mwe-math-columnalign-l"
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mtext>otherwise</mtext></mrow
+                    ></mtd
+                  ></mtr
+                ></mtable
+              ><mo
+                data-mwe-fence="true"
+                stretchy="true"
+                symmetric="true"
+                data-mjx-texclass="CLOSE"
+              ></mo></mrow></mstyle></mrow
+      ></math>
+    </dd>
+  </dl>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>z</mi><mrow data-mjx-texclass="ORD"><mi>v</mi></mrow></msub
+            ><mo stretchy="false">=</mo
+            ><mrow data-mjx-texclass="ORD"
+              ><mo data-mjx-texclass="OPEN">{</mo
+              ><mtable
+                ><mtr
+                  ><mtd class="mwe-math-columnalign-l"><mn>1</mn><mo>,</mo></mtd
+                  ><mtd class="mwe-math-columnalign-l"
+                    ><mrow data-mjx-texclass="ORD"><mtext>if&#xa0;</mtext></mrow
+                    ><mi>v</mi><mo stretchy="false">∈</mo><mi>S</mi></mtd
+                  ></mtr
+                ><mtr
+                  ><mtd class="mwe-math-columnalign-l"><mn>0</mn><mo>,</mo></mtd
+                  ><mtd class="mwe-math-columnalign-l"
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mtext>otherwise</mtext></mrow
+                    ></mtd
+                  ></mtr
+                ></mtable
+              ><mo
+                data-mwe-fence="true"
+                stretchy="true"
+                symmetric="true"
+                data-mjx-texclass="CLOSE"
+              ></mo></mrow></mstyle></mrow
+      ></math>
+    </dd>
+  </dl>
+  <p>
+    The minimization objective sums the capacity over all the edges that are
+    contained in the cut.
+  </p>
+  <p>
+    The constraints guarantee that the variables indeed represent a legal
+    cut:<sup id="cite&#95;ref-3" class="reference"
+      ><a href="#cite_note-3"
+        ><span class="cite-bracket">&#91;</span>3<span class="cite-bracket"
+          >&#93;</span
+        ></a
+      ></sup
+    >
+  </p>
+  <ul>
+    <li>
+      The constraints
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>d</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">−</mo
+            ><msub
+              ><mi>z</mi><mrow data-mjx-texclass="ORD"><mi>u</mi></mrow></msub
+            ><mo stretchy="false">+</mo
+            ><msub
+              ><mi>z</mi><mrow data-mjx-texclass="ORD"><mi>v</mi></mrow></msub
+            ><mo stretchy="false">≥</mo><mn>0</mn></mstyle
+          ></mrow
+        ></math
+      >
+      (equivalent to
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>d</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">≥</mo
+            ><msub
+              ><mi>z</mi><mrow data-mjx-texclass="ORD"><mi>u</mi></mrow></msub
+            ><mo stretchy="false">−</mo
+            ><msub
+              ><mi>z</mi><mrow data-mjx-texclass="ORD"><mi>v</mi></mrow></msub
+            ></mstyle
+          ></mrow
+        ></math
+      >) guarantee that, for non-terminal nodes <i>u,v</i>, if <i>u</i> is in
+      <i>S</i> and <i>v</i> is in <i>T</i>, then the edge (<i>u</i>,<i>v</i>) is
+      counted in the cut (<math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>d</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">≥</mo><mn>1</mn></mstyle
+          ></mrow
+        ></math
+      >).
+    </li>
+    <li>
+      The constraints
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>d</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>s</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">+</mo
+            ><msub
+              ><mi>z</mi><mrow data-mjx-texclass="ORD"><mi>v</mi></mrow></msub
+            ><mo stretchy="false">≥</mo><mn>1</mn></mstyle
+          ></mrow
+        ></math
+      >
+      (equivalent to
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>d</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>s</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">≥</mo><mn>1</mn><mo stretchy="false">−</mo
+            ><msub
+              ><mi>z</mi><mrow data-mjx-texclass="ORD"><mi>v</mi></mrow></msub
+            ></mstyle
+          ></mrow
+        ></math
+      >) guarantee that, if <i>v</i> is in <i>T</i>, then the edge
+      <i>(s,v)</i> is counted in the cut (since <i>s</i> is by definition in
+      <i>S</i>).
+    </li>
+    <li>
+      The constraints
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>d</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>t</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">−</mo
+            ><msub
+              ><mi>z</mi><mrow data-mjx-texclass="ORD"><mi>u</mi></mrow></msub
+            ><mo stretchy="false">≥</mo><mn>0</mn></mstyle
+          ></mrow
+        ></math
+      >
+      (equivalent to
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><msub
+              ><mi>d</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>t</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">≥</mo
+            ><msub
+              ><mi>z</mi><mrow data-mjx-texclass="ORD"><mi>u</mi></mrow></msub
+            ></mstyle
+          ></mrow
+        ></math
+      >) guarantee that, if <i>u</i> is in <i>S</i>, then the edge
+      <i>(u,t)</i> is counted in the cut (since <i>t</i> is by definition in
+      <i>T</i>).
+    </li>
+  </ul>
+  <p>
+    Note that, since this is a minimization problem, we do not have to guarantee
+    that an edge is <i>not</i> in the cut - we only have to guarantee that each
+    edge that should be in the cut, is summed in the objective function.
+  </p>
+  <p>
+    The equality in the <b>max-flow min-cut theorem</b> follows from the
+    <a href="/wiki/Dual_linear_program" title="Dual linear program"
+      >strong duality theorem in linear programming</a
+    >, which states that if the primal program has an optimal solution,
+    <i>x</i>*, then the dual program also has an optimal solution, <i>y</i>*,
+    such that the optimal values formed by the two solutions are equal.
+  </p>
+  <div class="mw-heading mw-heading2">
+    <h2 id="Application">Application</h2>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=8"
+        title="Edit section: Application"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=8"
+        title="Edit section&#39;s source code: Application"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <div class="mw-heading mw-heading3">
+    <h3 id="Cederbaum's_maximum_flow_theorem">
+      <span id="Cederbaum.27s_maximum_flow_theorem"></span>Cederbaum's maximum
+      flow theorem
+    </h3>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=9"
+        title="Edit section: Cederbaum&#39;s maximum flow theorem"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=9"
+        title="Edit section&#39;s source code: Cederbaum&#39;s maximum flow theorem"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <style data-mw-deduplicate="TemplateStyles:r1368532237">
+    .mw-parser-output .hatnote {
+      font-style: italic;
+    }
+    .mw-parser-output div.hatnote {
+      padding-left: 1.6em;
+      margin-bottom: 0.5em;
+    }
+    .mw-parser-output .hatnote i {
+      font-style: normal;
+    }
+    .mw-parser-output .hatnote + .mw-empty-elt + .hatnote {
+      margin-top: -0.5em;
+    }
+    @media print {
+      body.ns-0 .mw-parser-output .hatnote {
+        display: none !important;
+      }
+    }
+  </style>
+  <div role="note" class="hatnote navigation-not-searchable">
+    See also:
+    <a
+      href="/wiki/Cederbaum%27s_maximum_flow_theorem"
+      title="Cederbaum&#39;s maximum flow theorem"
+      >Cederbaum's maximum flow theorem</a
+    >
+  </div>
+  <p>
+    The maximum flow problem can be formulated as the maximization of the
+    electrical current through a network composed of nonlinear resistive
+    elements.<sup id="cite&#95;ref-4" class="reference"
+      ><a href="#cite_note-4"
+        ><span class="cite-bracket">&#91;</span>4<span class="cite-bracket"
+          >&#93;</span
+        ></a
+      ></sup
+    >
+    In this formulation, the limit of the current
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml">&#8201;<i>I</i><sub>in</sub> </span> between the
+    input terminals of the
+    <a href="/wiki/Electrical_network" title="Electrical network"
+      >electrical network</a
+    >
+    as the input voltage
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"><i>V</i><sub>in</sub></span> approaches
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"
+          ><mi mathvariant="normal">∞</mi></mstyle
+        ></mrow
+      ></math
+    >, is equal to the weight of the minimum-weight cut set.
+  </p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><munder
+              ><mo>lim</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><msub
+                    ><mi>V</mi
+                    ><mrow data-mjx-texclass="ORD"
+                      ><mrow data-mjx-texclass="ORD"
+                        ><mtext>in</mtext></mrow
+                      ></mrow
+                    ></msub
+                  ><mo stretchy="false">→</mo
+                  ><mi mathvariant="normal">∞</mi></mrow
+                ></mrow
+              ></munder
+            ><mo stretchy="false">(</mo
+            ><msub
+              ><mi>I</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>i</mi><mi>n</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">)</mo><mo stretchy="false">=</mo
+            ><munder
+              ><mo>min</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><msub
+                  ><mi>X</mi
+                  ><mrow data-mjx-texclass="ORD"><mi>C</mi></mrow></msub
+                ></mrow
+              ></munder
+            ><munder
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi
+                  ><mo stretchy="false">)</mo><mo stretchy="false">∈</mo
+                  ><msub
+                    ><mi>X</mi
+                    ><mrow data-mjx-texclass="ORD"><mi>C</mi></mrow></msub
+                  ></mrow
+                ></mrow
+              ></munder
+            ><msub
+              ><mi>c</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ></mstyle
+          ></mrow
+        ></math
+      >
+    </dd>
+  </dl>
+  <div class="mw-heading mw-heading3">
+    <h3 id="Generalized_max-flow_min-cut_theorem">
+      Generalized max-flow min-cut theorem
+    </h3>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=10"
+        title="Edit section: Generalized max-flow min-cut theorem"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=10"
+        title="Edit section&#39;s source code: Generalized max-flow min-cut theorem"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <p>
+    In addition to edge capacity, consider there is capacity at each vertex,
+    that is, a mapping
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"
+          ><mi>c</mi><mo stretchy="false">:</mo><mi>V</mi
+          ><mo stretchy="false">→</mo
+          ><msup
+            ><mrow data-mjx-texclass="ORD"><mi>ℝ</mi></mrow
+            ><mrow data-mjx-texclass="ORD"
+              ><mo stretchy="false">+</mo></mrow
+            ></msup
+          ></mstyle
+        ></mrow
+      ></math
+    >
+    denoted by
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"><i>c</i>(<i>v</i>)</span>, such that the flow
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml">&#8201;<i>f</i>&#8201;</span> has to satisfy not
+    only the capacity constraint and the conservation of flows, but also the
+    vertex capacity constraint
+  </p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mi mathvariant="normal">∀</mi><mi>v</mi><mo stretchy="false">∈</mo
+            ><mi>V</mi><mo stretchy="false">∖</mo><mo stretchy="false">{</mo
+            ><mi>s</mi><mo>,</mo><mi>t</mi><mo stretchy="false">}</mo
+            ><mo stretchy="false">:</mo><mspace width="2em"></mspace
+            ><msub
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mo stretchy="false">{</mo><mi>u</mi
+                  ><mo stretchy="false">∈</mo><mi>V</mi
+                  ><mo stretchy="false">∣</mo><mo stretchy="false">(</mo
+                  ><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo
+                  ><mo stretchy="false">∈</mo><mi>E</mi
+                  ><mo stretchy="false">}</mo></mrow
+                ></mrow
+              ></msub
+            ><msub
+              ><mi>f</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">≤</mo><mi>c</mi><mo stretchy="false">(</mo
+            ><mi>v</mi><mo stretchy="false">)</mo
+            ><mo stretchy="false">.</mo></mstyle
+          ></mrow
+        ></math
+      >
+    </dd>
+  </dl>
+  <p>
+    In other words, the amount of <i>flow</i> passing through a vertex cannot
+    exceed its capacity. Define an <i>s-t cut</i> to be the set of vertices and
+    edges such that for any path from <i>s</i> to <i>t</i>, the path contains a
+    member of the cut. In this case, the <i>capacity of the cut</i> is the sum
+    of the capacity of each edge and vertex in it.
+  </p>
+  <p>
+    In this new definition, the
+    <b>generalized max-flow min-cut theorem</b> states that the maximum value of
+    an s-t flow is equal to the minimum capacity of an s-t cut in the new sense.
+  </p>
+  <div class="mw-heading mw-heading3">
+    <h3 id="Menger's_theorem">
+      <span id="Menger.27s_theorem"></span>Menger's theorem
+    </h3>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=11"
+        title="Edit section: Menger&#39;s theorem"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=11"
+        title="Edit section&#39;s source code: Menger&#39;s theorem"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <link
+    rel="mw-deduplicated-inline-style"
+    href="mw-data:TemplateStyles:r1368532237"
+  />
+  <div role="note" class="hatnote navigation-not-searchable">
+    See also:
+    <a
+      href="/wiki/Menger%27s_Theorem"
+      class="mw-redirect"
+      title="Menger&#39;s Theorem"
+      >Menger's Theorem</a
+    >
+  </div>
+  <p>
+    In the undirected edge-disjoint paths problem, we are given an undirected
+    graph
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"><i>G</i> = (<i>V</i>, <i>E</i>)</span> and two
+    vertices
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">s</span> and
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">t</span>, and we have to find the maximum
+    number of edge-disjoint s-t paths in
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">G</span>.
+  </p>
+  <p>
+    <b>Menger's theorem</b> states that the maximum number of edge-disjoint s-t
+    paths in an undirected graph is equal to the minimum number of edges in an
+    s-t cut-set.
+  </p>
+  <div class="mw-heading mw-heading3">
+    <h3 id="Project_selection_problem">Project selection problem</h3>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=12"
+        title="Edit section: Project selection problem"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=12"
+        title="Edit section&#39;s source code: Project selection problem"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <figure class="mw-default-size mw-halign-right" typeof="mw:File/Thumb">
+    <a
+      href="/wiki/File:Max-flow_min-cut_project-selection.svg"
+      class="mw-file-description"
+      ><img
+        src="//thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Max-flow_min-cut_project-selection.svg/250px-Max-flow_min-cut_project-selection.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail"
+        decoding="async"
+        loading="lazy"
+        width="250"
+        height="447"
+        class="mw-file-element"
+        srcset="
+          //thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Max-flow_min-cut_project-selection.svg/500px-Max-flow_min-cut_project-selection.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x
+        "
+        data-file-width="231"
+        data-file-height="413"
+    /></a>
+    <figcaption>
+      A network formulation of the project selection problem with the optimal
+      solution
+    </figcaption>
+  </figure>
+  <p>
+    In the project selection problem, there are
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">n</span> projects and
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">m</span> machines. Each project
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">p<sub>i</sub></span> yields revenue
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"
+      ><i>r</i>(<i>p<sub>i</sub></i
+      >)</span
+    >
+    and each machine
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">q<sub>j</sub></span> costs
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"
+      ><i>c</i>(<i>q<sub>j</sub></i
+      >)</span
+    >
+    to purchase. We want to select a subset of the project, and purchase a
+    subset of the machines, to maximize the total profit (revenue of the
+    selected projects minus cost of the purchased machines). We must obey the
+    following constraint: each project specifies a set of machines which must be
+    purchased if the project is selected. (Each machine, once purchased, can be
+    used by any selected project.)
+  </p>
+  <p>
+    To solve the problem, let
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">P</span> be the set of projects
+    <i>not</i> selected and
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">Q</span> be the set of machines purchased, then
+    the problem can be formulated as,
+  </p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mo>max</mo><mo>&#x2061;</mo><mo stretchy="false">{</mo><mi>g</mi
+            ><mo stretchy="false">}</mo><mo stretchy="false">=</mo
+            ><munder
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"><mi>i</mi></mrow></munder
+            ><mi>r</mi><mo stretchy="false">(</mo
+            ><msub
+              ><mi>p</mi><mrow data-mjx-texclass="ORD"><mi>i</mi></mrow></msub
+            ><mo stretchy="false">)</mo><mo stretchy="false">−</mo
+            ><munder
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><msub
+                    ><mi>p</mi
+                    ><mrow data-mjx-texclass="ORD"><mi>i</mi></mrow></msub
+                  ><mo stretchy="false">∈</mo><mi>P</mi></mrow
+                ></mrow
+              ></munder
+            ><mi>r</mi><mo stretchy="false">(</mo
+            ><msub
+              ><mi>p</mi><mrow data-mjx-texclass="ORD"><mi>i</mi></mrow></msub
+            ><mo stretchy="false">)</mo><mo stretchy="false">−</mo
+            ><munder
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><msub
+                    ><mi>q</mi
+                    ><mrow data-mjx-texclass="ORD"><mi>j</mi></mrow></msub
+                  ><mo stretchy="false">∈</mo><mi>Q</mi></mrow
+                ></mrow
+              ></munder
+            ><mi>c</mi><mo stretchy="false">(</mo
+            ><msub
+              ><mi>q</mi><mrow data-mjx-texclass="ORD"><mi>j</mi></mrow></msub
+            ><mo stretchy="false">)</mo><mo stretchy="false">.</mo></mstyle
+          ></mrow
+        ></math
+      >
+    </dd>
+  </dl>
+  <p>
+    Since the first term does not depend on the choice of
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">P</span> and
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">Q</span>, this maximization problem can be
+    formulated as a minimization problem instead, that is,
+  </p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mo>min</mo><mo>&#x2061;</mo><mo stretchy="false">{</mo
+            ><msup><mi>g</mi><mo>&#x2032;</mo></msup
+            ><mo stretchy="false">}</mo><mo stretchy="false">=</mo
+            ><munder
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><msub
+                    ><mi>p</mi
+                    ><mrow data-mjx-texclass="ORD"><mi>i</mi></mrow></msub
+                  ><mo stretchy="false">∈</mo><mi>P</mi></mrow
+                ></mrow
+              ></munder
+            ><mi>r</mi><mo stretchy="false">(</mo
+            ><msub
+              ><mi>p</mi><mrow data-mjx-texclass="ORD"><mi>i</mi></mrow></msub
+            ><mo stretchy="false">)</mo><mo stretchy="false">+</mo
+            ><munder
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><msub
+                    ><mi>q</mi
+                    ><mrow data-mjx-texclass="ORD"><mi>j</mi></mrow></msub
+                  ><mo stretchy="false">∈</mo><mi>Q</mi></mrow
+                ></mrow
+              ></munder
+            ><mi>c</mi><mo stretchy="false">(</mo
+            ><msub
+              ><mi>q</mi><mrow data-mjx-texclass="ORD"><mi>j</mi></mrow></msub
+            ><mo stretchy="false">)</mo><mo stretchy="false">.</mo></mstyle
+          ></mrow
+        ></math
+      >
+    </dd>
+  </dl>
+  <p>
+    The above minimization problem can then be formulated as a minimum-cut
+    problem by constructing a network, where the source is connected to the
+    projects with capacity
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"
+      ><i>r</i>(<i>p<sub>i</sub></i
+      >)</span
+    >, and the sink is connected by the machines with capacity
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"
+      ><i>c</i>(<i>q<sub>j</sub></i
+      >)</span
+    >. An edge
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"
+      >(<i>p<sub>i</sub></i
+      >, <i>q<sub>j</sub></i
+      >)</span
+    >
+    with <i>infinite</i> capacity is added if project
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">p<sub>i</sub></span> requires machine
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">q<sub>j</sub></span
+    >. The s-t cut-set represents the projects and machines in
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">P</span> and
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">Q</span> respectively. By the max-flow min-cut
+    theorem, one can solve the problem as a
+    <a href="/wiki/Maximum_flow_problem" title="Maximum flow problem"
+      >maximum flow problem</a
+    >.
+  </p>
+  <p>
+    The figure on the right gives a network formulation of the following project
+    selection problem:
+  </p>
+  <table class="wikitable" style="text-align: center; width: 500px" border="1">
+    <tbody>
+      <tr>
+        <th width="20px"></th>
+        <th width="100px">
+          <p>
+            Project
+            <link
+              rel="mw-deduplicated-inline-style"
+              href="mw-data:TemplateStyles:r1384732841"
+            /><span class="texhtml"
+              ><i>r</i>(<i>p<sub>i</sub></i
+              >)</span
+            >
+          </p>
+        </th>
+        <th width="100px">
+          <p>
+            Machine
+            <link
+              rel="mw-deduplicated-inline-style"
+              href="mw-data:TemplateStyles:r1384732841"
+            /><span class="texhtml"
+              ><i>c</i>(<i>q<sub>j</sub></i
+              >)</span
+            >
+          </p>
+        </th>
+        <th></th>
+      </tr>
+      <tr>
+        <th>1</th>
+        <td>100</td>
+        <td>200</td>
+        <td align="left" style="padding-left: 1em">
+          <p>Project 1 requires machines 1 and 2.</p>
+        </td>
+      </tr>
+      <tr>
+        <th>2</th>
+        <td>200</td>
+        <td>100</td>
+        <td align="left" style="padding-left: 1em">
+          <p>Project 2 requires machine 2.</p>
+        </td>
+      </tr>
+      <tr>
+        <th>3</th>
+        <td>150</td>
+        <td>50</td>
+        <td align="left" style="padding-left: 1em">
+          <p>Project 3 requires machine 3.</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    The minimum capacity of an s-t cut is 250 and the sum of the revenue of each
+    project is 450; therefore the maximum profit <i>g</i> is 450 − 250 = 200, by
+    selecting projects
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"><i>p</i><sub>2</sub></span> and
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"><i>p</i><sub>3</sub></span
+    >.
+  </p>
+  <p>
+    The idea here is to 'flow' each project's profits through the 'pipes' of its
+    machines. If we cannot fill the pipe from a machine, the machine's return is
+    less than its cost, and the min cut algorithm will find it cheaper to cut
+    the project's profit edge instead of the machine's cost edge.
+  </p>
+  <div class="mw-heading mw-heading3">
+    <h3 id="Image_segmentation_problem">Image segmentation problem</h3>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=13"
+        title="Edit section: Image segmentation problem"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=13"
+        title="Edit section&#39;s source code: Image segmentation problem"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <link
+    rel="mw-deduplicated-inline-style"
+    href="mw-data:TemplateStyles:r1368532237"
+  />
+  <div role="note" class="hatnote navigation-not-searchable">
+    See also:
+    <a href="/wiki/Maximum_flow_problem" title="Maximum flow problem"
+      >Maximum flow problem</a
+    >
+  </div>
+  <figure class="mw-default-size" typeof="mw:File/Thumb">
+    <a href="/wiki/File:Image_segmentation.jpg" class="mw-file-description"
+      ><img
+        src="//thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Image_segmentation.jpg/250px-Image_segmentation.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail"
+        decoding="async"
+        loading="lazy"
+        width="250"
+        height="284"
+        class="mw-file-element"
+        srcset="
+          //thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Image_segmentation.jpg/500px-Image_segmentation.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x
+        "
+        data-file-width="575"
+        data-file-height="653"
+    /></a>
+    <figcaption>Each black node denotes a pixel.</figcaption>
+  </figure>
+  <p>
+    In the
+    <a href="/wiki/Image_segmentation" title="Image segmentation"
+      >image segmentation</a
+    >
+    problem, there are
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">n</span> pixels. Each pixel
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">i</span> can be assigned a foreground value
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">&#8201;f<sub>i</sub></span> or a background
+    value
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">b<sub>i</sub></span
+    >. There is a penalty of
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">p<sub>ij</sub></span> if pixels
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">i, j</span> are adjacent and have different
+    assignments. The problem is to assign pixels to foreground or background
+    such that the sum of their values minus the penalties is maximum.
+  </p>
+  <p>
+    Let
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">P</span> be the set of pixels assigned to
+    foreground and
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">Q</span> be the set of points assigned to
+    background, then the problem can be formulated as,
+  </p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mo>max</mo><mo>&#x2061;</mo><mo stretchy="false">{</mo><mi>g</mi
+            ><mo stretchy="false">}</mo><mo stretchy="false">=</mo
+            ><munder
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mi>i</mi><mo stretchy="false">∈</mo><mi>P</mi></mrow
+                ></mrow
+              ></munder
+            ><msub
+              ><mi>f</mi><mrow data-mjx-texclass="ORD"><mi>i</mi></mrow></msub
+            ><mo stretchy="false">+</mo
+            ><munder
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mi>i</mi><mo stretchy="false">∈</mo><mi>Q</mi></mrow
+                ></mrow
+              ></munder
+            ><msub
+              ><mi>b</mi><mrow data-mjx-texclass="ORD"><mi>i</mi></mrow></msub
+            ><mo stretchy="false">−</mo
+            ><munder
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mi>i</mi><mo stretchy="false">∈</mo><mi>P</mi><mo>,</mo
+                  ><mi>j</mi><mo stretchy="false">∈</mo><mi>Q</mi
+                  ><mo stretchy="false">∨</mo><mi>j</mi
+                  ><mo stretchy="false">∈</mo><mi>P</mi><mo>,</mo><mi>i</mi
+                  ><mo stretchy="false">∈</mo><mi>Q</mi></mrow
+                ></mrow
+              ></munder
+            ><msub
+              ><mi>p</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>i</mi><mi>j</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">.</mo></mstyle
+          ></mrow
+        ></math
+      >
+    </dd>
+  </dl>
+  <p>
+    This maximization problem can be formulated as a minimization problem
+    instead, that is,
+  </p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mo>min</mo><mo>&#x2061;</mo><mo stretchy="false">{</mo
+            ><msup><mi>g</mi><mo>&#x2032;</mo></msup
+            ><mo stretchy="false">}</mo><mo stretchy="false">=</mo
+            ><munder
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mi>i</mi><mo stretchy="false">∈</mo><mi>P</mi><mo>,</mo
+                  ><mi>j</mi><mo stretchy="false">∈</mo><mi>Q</mi
+                  ><mo stretchy="false">∨</mo><mi>j</mi
+                  ><mo stretchy="false">∈</mo><mi>P</mi><mo>,</mo><mi>i</mi
+                  ><mo stretchy="false">∈</mo><mi>Q</mi></mrow
+                ></mrow
+              ></munder
+            ><msub
+              ><mi>p</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>i</mi><mi>j</mi></mrow></mrow
+              ></msub
+            ><mo stretchy="false">.</mo></mstyle
+          ></mrow
+        ></math
+      >
+    </dd>
+  </dl>
+  <p>
+    The above minimization problem can be formulated as a minimum-cut problem by
+    constructing a network where the source (orange node) is connected to all
+    the pixels with capacity
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">&#8201;f<sub>i</sub></span
+    >, and the sink (purple node) is connected by all the pixels with capacity
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">b<sub>i</sub></span
+    >. Two edges (<link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">i, j</span>) and (<link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">j, i</span>) with
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">p<sub>ij</sub></span> capacity are added
+    between two adjacent pixels. The s-t cut-set then represents the pixels
+    assigned to the foreground in
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">P</span> and pixels assigned to background in
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">Q</span>.
+  </p>
+  <div class="mw-heading mw-heading2">
+    <h2 id="History">History</h2>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=14"
+        title="Edit section: History"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=14"
+        title="Edit section&#39;s source code: History"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <p>
+    An account of the discovery of the theorem was given by
+    <a href="/wiki/L._R._Ford_Jr." title="L. R. Ford Jr.">Ford</a> and
+    <a href="/wiki/D._R._Fulkerson" title="D. R. Fulkerson">Fulkerson</a> in
+    1962:<sup id="cite&#95;ref-5" class="reference"
+      ><a href="#cite_note-5"
+        ><span class="cite-bracket">&#91;</span>5<span class="cite-bracket"
+          >&#93;</span
+        ></a
+      ></sup
+    >
+  </p>
+  <p>
+    "Determining a maximal steady state flow from one point to another in a
+    network subject to capacity limitations on arcs ... was posed to the authors
+    in the spring of 1955 by T.E. Harris, who, in conjunction with General F. S.
+    Ross (Ret.) had formulated a simplified model of railway traffic flow, and
+    pinpointed this particular problem as the central one suggested by the
+    model. It was not long after this until the main result, Theorem 5.1, which
+    we call the max-flow min-cut theorem, was conjectured and established.<sup
+      id="cite&#95;ref-6"
+      class="reference"
+      ><a href="#cite_note-6"
+        ><span class="cite-bracket">&#91;</span>6<span class="cite-bracket"
+          >&#93;</span
+        ></a
+      ></sup
+    >
+    A number of proofs have since appeared."<sup
+      id="cite&#95;ref-7"
+      class="reference"
+      ><a href="#cite_note-7"
+        ><span class="cite-bracket">&#91;</span>7<span class="cite-bracket"
+          >&#93;</span
+        ></a
+      ></sup
+    ><sup id="cite&#95;ref-8" class="reference"
+      ><a href="#cite_note-8"
+        ><span class="cite-bracket">&#91;</span>8<span class="cite-bracket"
+          >&#93;</span
+        ></a
+      ></sup
+    ><sup id="cite&#95;ref-9" class="reference"
+      ><a href="#cite_note-9"
+        ><span class="cite-bracket">&#91;</span>9<span class="cite-bracket"
+          >&#93;</span
+        ></a
+      ></sup
+    >
+  </p>
+  <div class="mw-heading mw-heading2">
+    <h2 id="Proof">Proof</h2>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=15"
+        title="Edit section: Proof"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=15"
+        title="Edit section&#39;s source code: Proof"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <p>
+    Let
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"><i>G</i> = (<i>V</i>, <i>E</i>)</span> be a network
+    (directed graph) with
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">s</span> and
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">t</span> being the source and the sink of
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">G</span> respectively.
+  </p>
+  <p>
+    Consider the flow
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml">&#8201;<i>f</i>&#8201;</span> computed for
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">G</span> by
+    <a
+      href="/wiki/Ford%E2%80%93Fulkerson_algorithm"
+      title="Ford–Fulkerson algorithm"
+      >Ford–Fulkerson algorithm</a
+    >. In the residual graph
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"
+      >(<i>G<sub>f</sub></i
+      >&#8201;)</span
+    >
+    obtained for
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">G</span> (after the final flow assignment by
+    <a
+      href="/wiki/Ford%E2%80%93Fulkerson_algorithm"
+      title="Ford–Fulkerson algorithm"
+      >Ford–Fulkerson algorithm</a
+    >), define two subsets of vertices as follows:
+  </p>
+  <ol>
+    <li>
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">A</span>: the set of vertices reachable from
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">s</span> in
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">G<sub>f</sub></span>
+    </li>
+    <li>
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">A<sup>c</sup></span
+      >: the set of remaining vertices i.e.
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">V − A</span>
+    </li>
+  </ol>
+  <p>
+    <b>Claim.</b>
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"
+      >value(&#8201;<i>f</i>&#8201;) = <i>c</i>(<i>A</i>, <i>A<sup>c</sup></i
+      >)</span
+    >, where the <b>capacity</b> of an <i>s-t cut</i> is defined by
+  </p>
+  <dl>
+    <dd>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mi>c</mi><mo stretchy="false">(</mo><mi>S</mi><mo>,</mo><mi>T</mi
+            ><mo stretchy="false">)</mo><mo stretchy="false">=</mo
+            ><msub
+              ><mo movablelimits="false" stretchy="false">∑</mo
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"
+                  ><mo stretchy="false">(</mo><mi>u</mi><mo>,</mo><mi>v</mi
+                  ><mo stretchy="false">)</mo><mo stretchy="false">∈</mo
+                  ><mi>S</mi><mo stretchy="false">×</mo><mi>T</mi></mrow
+                ></mrow
+              ></msub
+            ><msub
+              ><mi>c</mi
+              ><mrow data-mjx-texclass="ORD"
+                ><mrow data-mjx-texclass="ORD"><mi>u</mi><mi>v</mi></mrow></mrow
+              ></msub
+            ></mstyle
+          ></mrow
+        ></math
+      >.
+    </dd>
+  </dl>
+  <p>
+    Now, we know,
+    <math
+      class="mwe-math-element mwe-math-element-inline"
+      xmlns="http://www.w3.org/1998/Math/MathML"
+      ><mrow data-mjx-texclass="ORD"
+        ><mstyle displaystyle="true" scriptlevel="0"
+          ><mi>v</mi><mi>a</mi><mi>l</mi><mi>u</mi><mi>e</mi
+          ><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo
+          ><mo stretchy="false">=</mo
+          ><msub
+            ><mi>f</mi
+            ><mrow data-mjx-texclass="ORD"
+              ><mrow data-mjx-texclass="ORD"
+                ><mi>o</mi><mi>u</mi><mi>t</mi></mrow
+              ></mrow
+            ></msub
+          ><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo
+          ><mo stretchy="false">−</mo
+          ><msub
+            ><mi>f</mi
+            ><mrow data-mjx-texclass="ORD"
+              ><mrow data-mjx-texclass="ORD"><mi>i</mi><mi>n</mi></mrow></mrow
+            ></msub
+          ><mo stretchy="false">(</mo><mi>A</mi
+          ><mo stretchy="false">)</mo></mstyle
+        ></mrow
+      ></math
+    >
+    for any subset of vertices,
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml mvar">A</span>. Therefore, for
+    <link
+      rel="mw-deduplicated-inline-style"
+      href="mw-data:TemplateStyles:r1384732841"
+    /><span class="texhtml"
+      >value(&#8201;<i>f</i>&#8201;) = <i>c</i>(<i>A</i>, <i>A<sup>c</sup></i
+      >)</span
+    >
+    we need:
+  </p>
+  <ul>
+    <li>
+      All <i>outgoing edges</i> from the cut must be <b>fully saturated</b>.
+    </li>
+    <li>All <i>incoming edges</i> to the cut must have <b>zero flow</b>.</li>
+  </ul>
+  <p>To prove the above claim we consider two cases:</p>
+  <ul>
+    <li>
+      In
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">G</span>, there exists an
+      <i>outgoing edge</i>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi
+            ><mo stretchy="false">)</mo><mo>,</mo><mi>x</mi
+            ><mo stretchy="false">∈</mo><mi>A</mi><mo>,</mo><mi>y</mi
+            ><mo stretchy="false">∈</mo
+            ><msup
+              ><mi>A</mi><mrow data-mjx-texclass="ORD"><mi>c</mi></mrow></msup
+            ></mstyle
+          ></mrow
+        ></math
+      >
+      such that it is not saturated, i.e.,
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml"
+        >&#8201;<i>f</i>&#8201;(<i>x</i>, <i>y</i>) &lt;
+        <i>c<sub>xy</sub></i></span
+      >. This implies, that there exists a <b>forward edge</b> from
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">x</span> to
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">y</span> in
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">G<sub>f</sub></span
+      >, therefore there exists a path from
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">s</span> to
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">y</span> in
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">G<sub>f</sub></span
+      >, which is a contradiction. Hence, any outgoing edge
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml">(<i>x</i>, <i>y</i>)</span> is fully saturated.
+    </li>
+  </ul>
+  <ul>
+    <li>
+      In
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">G</span>, there exists an
+      <i>incoming edge</i>
+      <math
+        class="mwe-math-element mwe-math-element-inline"
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        ><mrow data-mjx-texclass="ORD"
+          ><mstyle displaystyle="true" scriptlevel="0"
+            ><mo stretchy="false">(</mo><mi>y</mi><mo>,</mo><mi>x</mi
+            ><mo stretchy="false">)</mo><mo>,</mo><mi>x</mi
+            ><mo stretchy="false">∈</mo><mi>A</mi><mo>,</mo><mi>y</mi
+            ><mo stretchy="false">∈</mo
+            ><msup
+              ><mi>A</mi><mrow data-mjx-texclass="ORD"><mi>c</mi></mrow></msup
+            ></mstyle
+          ></mrow
+        ></math
+      >
+      such that it carries some non-zero flow, i.e.,
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml"
+        >&#8201;<i>f</i>&#8201;(<i>y</i>, <i>x</i>) &gt; 0</span
+      >. This implies, that there exists a <b>backward edge</b> from
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">x</span> to
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">y</span> in
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">G<sub>f</sub></span
+      >, therefore there exists a path from
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">s</span> to
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">y</span> in
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml mvar">G<sub>f</sub></span
+      >, which is again a contradiction. Hence, any incoming edge
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1384732841"
+      /><span class="texhtml">(<i>y</i>, <i>x</i>)</span> must have zero flow.
+    </li>
+  </ul>
+  <p>
+    Both of the above statements prove that the capacity of cut obtained in the
+    above described manner is equal to the flow obtained in the network. Also,
+    the flow was obtained by
+    <a
+      href="/wiki/Ford-Fulkerson_algorithm"
+      class="mw-redirect"
+      title="Ford-Fulkerson algorithm"
+      >Ford-Fulkerson algorithm</a
+    >, so it is the
+    <a href="/wiki/Max-flow" class="mw-redirect" title="Max-flow">max-flow</a>
+    of the network as well.
+  </p>
+  <p>
+    Also, since any flow in the network is always less than or equal to capacity
+    of every cut possible in a network, the above described cut is also the
+    <a href="/wiki/Min-cut" class="mw-redirect" title="Min-cut">min-cut</a>
+    which obtains the
+    <a href="/wiki/Max-flow" class="mw-redirect" title="Max-flow">max-flow</a>.
+  </p>
+  <p>
+    A corollary from this proof is that the maximum flow through any set of
+    edges in a cut of a graph is equal to the minimum capacity of all previous
+    cuts.
+  </p>
+  <div class="mw-heading mw-heading2">
+    <h2 id="See_also">See also</h2>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=16"
+        title="Edit section: See also"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=16"
+        title="Edit section&#39;s source code: See also"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <ul>
+    <li>
+      <a
+        href="/wiki/Approximate_max-flow_min-cut_theorem"
+        title="Approximate max-flow min-cut theorem"
+        >Approximate max-flow min-cut theorem</a
+      >
+    </li>
+    <li>
+      <a
+        href="/wiki/Edmonds%E2%80%93Karp_algorithm"
+        title="Edmonds–Karp algorithm"
+        >Edmonds–Karp algorithm</a
+      >
+    </li>
+    <li><a href="/wiki/Flow_network" title="Flow network">Flow network</a></li>
+    <li>
+      <a
+        href="/wiki/Ford%E2%80%93Fulkerson_algorithm"
+        title="Ford–Fulkerson algorithm"
+        >Ford–Fulkerson algorithm</a
+      >
+    </li>
+    <li>
+      <a href="/wiki/GNRS_conjecture" title="GNRS conjecture"
+        >GNRS conjecture</a
+      >
+    </li>
+    <li>
+      <a href="/wiki/Linear_programming" title="Linear programming"
+        >Linear programming</a
+      >
+    </li>
+    <li>
+      <a href="/wiki/Maximum_flow" class="mw-redirect" title="Maximum flow"
+        >Maximum flow</a
+      >
+    </li>
+    <li>
+      <a href="/wiki/Menger%27s_theorem" title="Menger&#39;s theorem"
+        >Menger's theorem</a
+      >
+    </li>
+    <li><a href="/wiki/Minimum_cut" title="Minimum cut">Minimum cut</a></li>
+  </ul>
+  <div class="mw-heading mw-heading2">
+    <h2 id="References">References</h2>
+    <span class="mw-editsection"
+      ><span class="mw-editsection-bracket">[</span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;veaction=edit&amp;section=17"
+        title="Edit section: References"
+        class="mw-editsection-visualeditor"
+        ><span>edit</span></a
+      ><span class="mw-editsection-divider"> | </span
+      ><a
+        href="/w/index.php?title=Max-flow_min-cut_theorem&amp;action=edit&amp;section=17"
+        title="Edit section&#39;s source code: References"
+        ><span>edit source</span></a
+      ><span class="mw-editsection-bracket">]</span></span
+    >
+  </div>
+  <style data-mw-deduplicate="TemplateStyles:r1327269900">
+    .mw-parser-output .reflist-columns-2 {
+      column-width: 30em;
+    }
+    .mw-parser-output .reflist-columns-3 {
+      column-width: 25em;
+    }
+    body.skin-vector-2022 .mw-parser-output .reflist-columns-2 {
+      column-width: 27em;
+    }
+    body.skin-vector-2022 .mw-parser-output .reflist-columns-3 {
+      column-width: 22.5em;
+    }
+    .mw-parser-output .references[data-mw-group="upper-alpha"] {
+      list-style-type: upper-alpha;
+    }
+    .mw-parser-output .references[data-mw-group="upper-roman"] {
+      list-style-type: upper-roman;
+    }
+    .mw-parser-output .references[data-mw-group="lower-alpha"] {
+      list-style-type: lower-alpha;
+    }
+    .mw-parser-output .references[data-mw-group="lower-greek"] {
+      list-style-type: lower-greek;
+    }
+    .mw-parser-output .references[data-mw-group="lower-roman"] {
+      list-style-type: lower-roman;
+    }
+    .mw-parser-output div.reflist-liststyle-upper-alpha .references {
+      list-style-type: upper-alpha;
+    }
+    .mw-parser-output div.reflist-liststyle-upper-roman .references {
+      list-style-type: upper-roman;
+    }
+    .mw-parser-output div.reflist-liststyle-lower-alpha .references {
+      list-style-type: lower-alpha;
+    }
+    .mw-parser-output div.reflist-liststyle-lower-greek .references {
+      list-style-type: lower-greek;
+    }
+    .mw-parser-output div.reflist-liststyle-lower-roman .references {
+      list-style-type: lower-roman;
+    }
+  </style>
+  <div>
+    <div class="mw-references-wrap">
+      <ol class="references">
+        <li id="cite&#95;note-1">
+          <span class="mw-cite-backlink"
+            ><b><a href="#cite_ref-1">^</a></b></span
+          >
+          <span class="reference-text"
+            ><style data-mw-deduplicate="TemplateStyles:r1333433106">
+              .mw-parser-output cite.citation {
+                font-style: inherit;
+                word-wrap: break-word;
+              }
+              .mw-parser-output .citation q {
+                quotes: '"' '"' "'" "'";
+              }
+              .mw-parser-output .citation:target {
+                background-color: rgba(0, 127, 255, 0.133);
+              }
+              .mw-parser-output .id-lock-free.id-lock-free a {
+                background: url("//upload.wikimedia.org/wikipedia/commons/6/65/Lock-green.svg")
+                  right 0.1em center/9px no-repeat;
+              }
+              .mw-parser-output .id-lock-limited.id-lock-limited a,
+              .mw-parser-output .id-lock-registration.id-lock-registration a {
+                background: url("//upload.wikimedia.org/wikipedia/commons/d/d6/Lock-gray-alt-2.svg")
+                  right 0.1em center/9px no-repeat;
+              }
+              .mw-parser-output .id-lock-subscription.id-lock-subscription a {
+                background: url("//upload.wikimedia.org/wikipedia/commons/a/aa/Lock-red-alt-2.svg")
+                  right 0.1em center/9px no-repeat;
+              }
+              .mw-parser-output .cs1-ws-icon a {
+                background: url("//upload.wikimedia.org/wikipedia/commons/4/4c/Wikisource-logo.svg")
+                  right 0.1em center/12px no-repeat;
+              }
+              body:not(.skin-timeless):not(.skin-minerva)
+                .mw-parser-output
+                .id-lock-free
+                a,
+              body:not(.skin-timeless):not(.skin-minerva)
+                .mw-parser-output
+                .id-lock-limited
+                a,
+              body:not(.skin-timeless):not(.skin-minerva)
+                .mw-parser-output
+                .id-lock-registration
+                a,
+              body:not(.skin-timeless):not(.skin-minerva)
+                .mw-parser-output
+                .id-lock-subscription
+                a,
+              body:not(.skin-timeless):not(.skin-minerva)
+                .mw-parser-output
+                .cs1-ws-icon
+                a {
+                background-size: contain;
+                padding: 0 1em 0 0;
+              }
+              .mw-parser-output .cs1-code {
+                color: inherit;
+                background: inherit;
+                border: none;
+                padding: inherit;
+              }
+              .mw-parser-output .cs1-hidden-error {
+                display: none;
+                color: var(--color-error, #bf3c2c);
+              }
+              .mw-parser-output .cs1-visible-error {
+                color: var(--color-error, #bf3c2c);
+              }
+              .mw-parser-output .cs1-maint {
+                display: none;
+                color: #085;
+                margin-left: 0.3em;
+              }
+              .mw-parser-output .cs1-kern-left {
+                padding-left: 0.2em;
+              }
+              .mw-parser-output .cs1-kern-right {
+                padding-right: 0.2em;
+              }
+              .mw-parser-output .citation .mw-selflink {
+                font-weight: inherit;
+              }
+              @media screen {
+                .mw-parser-output .cs1-format {
+                  font-size: 95%;
+                }
+                html.skin-theme-clientpref-night .mw-parser-output .cs1-maint {
+                  color: #18911f;
+                }
+              }
+              @media screen and (prefers-color-scheme: dark) {
+                html.skin-theme-clientpref-os .mw-parser-output .cs1-maint {
+                  color: #18911f;
+                }
+              }</style
+            ><cite id="CITEREFDantzigFulkerson1964" class="citation journal cs1"
+              >Dantzig, G.B.; Fulkerson, D.R. (9 September 1964).
+              <a
+                rel="nofollow"
+                class="external text"
+                href="https://web.archive.org/web/20180505093256/http://www.dtic.mil/dtic/tr/fulltext/u2/605014.pdf"
+                >"On the max-flow min-cut theorem of networks"</a
+              >
+              <span class="cs1-format">(PDF)</span>. <i>RAND Corporation</i>:
+              13. Archived from
+              <a
+                rel="nofollow"
+                class="external text"
+                href="http://www.dtic.mil/dtic/tr/fulltext/u2/605014.pdf"
+                >the original</a
+              >
+              <span class="cs1-format">(PDF)</span> on 5 May 2018.</cite
+            ><span
+              title="ctx&#95;ver=Z39.88-2004&amp;rft&#95;val&#95;fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=RAND+Corporation&amp;rft.atitle=On+the+max-flow+min-cut+theorem+of+networks&amp;rft.pages=13&amp;rft.date=1964-09-09&amp;rft.aulast=Dantzig&amp;rft.aufirst=G.B.&amp;rft.au=Fulkerson%2C+D.R.&amp;rft&#95;id=http%3A%2F%2Fwww.dtic.mil%2Fdtic%2Ftr%2Ffulltext%2Fu2%2F605014.pdf&amp;rfr&#95;id=info%3Asid%2Fen.wikipedia.org%3AMax-flow+min-cut+theorem"
+              class="Z3988"
+            ></span
+          ></span>
+        </li>
+        <li id="cite&#95;note-2">
+          <span class="mw-cite-backlink"
+            ><b><a href="#cite_ref-2">^</a></b></span
+          >
+          <span class="reference-text"
+            ><link
+              rel="mw-deduplicated-inline-style"
+              href="mw-data:TemplateStyles:r1333433106" /><cite
+              id="CITEREFTrevisan"
+              class="citation web cs1"
+              >Trevisan, Luca.
+              <a
+                rel="nofollow"
+                class="external text"
+                href="http://theory.stanford.edu/~trevisan/cs261/lecture15.pdf"
+                >"Lecture 15 from CS261: Optimization"</a
+              >
+              <span class="cs1-format">(PDF)</span>.</cite
+            ><span
+              title="ctx&#95;ver=Z39.88-2004&amp;rft&#95;val&#95;fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=unknown&amp;rft.btitle=Lecture+15+from+CS261%3A+Optimization&amp;rft.aulast=Trevisan&amp;rft.aufirst=Luca&amp;rft&#95;id=http%3A%2F%2Ftheory.stanford.edu%2F~trevisan%2Fcs261%2Flecture15.pdf&amp;rfr&#95;id=info%3Asid%2Fen.wikipedia.org%3AMax-flow+min-cut+theorem"
+              class="Z3988"
+            ></span
+          ></span>
+        </li>
+        <li id="cite&#95;note-3">
+          <span class="mw-cite-backlink"
+            ><b><a href="#cite_ref-3">^</a></b></span
+          >
+          <span class="reference-text"
+            ><link
+              rel="mw-deduplicated-inline-style"
+              href="mw-data:TemplateStyles:r1333433106" /><cite
+              id="CITEREFKeller"
+              class="citation web cs1"
+              >Keller, Orgad.
+              <a
+                rel="nofollow"
+                class="external text"
+                href="http://u.cs.biu.ac.il/~rosenfa5/Alg2/LP.ppt"
+                >"LP min-cut max-flow presentation"</a
+              >.</cite
+            ><span
+              title="ctx&#95;ver=Z39.88-2004&amp;rft&#95;val&#95;fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=unknown&amp;rft.btitle=LP+min-cut+max-flow+presentation&amp;rft.aulast=Keller&amp;rft.aufirst=Orgad&amp;rft&#95;id=http%3A%2F%2Fu.cs.biu.ac.il%2F~rosenfa5%2FAlg2%2FLP.ppt&amp;rfr&#95;id=info%3Asid%2Fen.wikipedia.org%3AMax-flow+min-cut+theorem"
+              class="Z3988"
+            ></span
+          ></span>
+        </li>
+        <li id="cite&#95;note-4">
+          <span class="mw-cite-backlink"
+            ><b><a href="#cite_ref-4">^</a></b></span
+          >
+          <span class="reference-text"
+            ><link
+              rel="mw-deduplicated-inline-style"
+              href="mw-data:TemplateStyles:r1333433106" /><cite
+              id="CITEREFCederbaum1962"
+              class="citation journal cs1"
+              >Cederbaum, I. (August 1962). "On the optimal operation of
+              communication nets". <i>Journal of the Franklin Institute</i>.
+              <b>274</b> (2): <span class="nowrap">130–</span>141.
+              <a
+                href="/wiki/Doi_(identifier)"
+                class="mw-redirect"
+                title="Doi (identifier)"
+                >doi</a
+              >:<a
+                rel="nofollow"
+                class="external text"
+                href="https://doi.org/10.1016%2F0016-0032%2862%2990401-5"
+                >10.1016/0016-0032(62)90401-5</a
+              >.</cite
+            ><span
+              title="ctx&#95;ver=Z39.88-2004&amp;rft&#95;val&#95;fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&amp;rft.genre=article&amp;rft.jtitle=Journal+of+the+Franklin+Institute&amp;rft.atitle=On+the+optimal+operation+of+communication+nets&amp;rft.volume=274&amp;rft.issue=2&amp;rft.pages=130-141&amp;rft.date=1962-08&amp;rft&#95;id=info%3Adoi%2F10.1016%2F0016-0032%2862%2990401-5&amp;rft.aulast=Cederbaum&amp;rft.aufirst=I.&amp;rfr&#95;id=info%3Asid%2Fen.wikipedia.org%3AMax-flow+min-cut+theorem"
+              class="Z3988"
+            ></span
+          ></span>
+        </li>
+        <li id="cite&#95;note-5">
+          <span class="mw-cite-backlink"
+            ><b><a href="#cite_ref-5">^</a></b></span
+          >
+          <span class="reference-text"
+            ><a href="/wiki/L._R._Ford_Jr." title="L. R. Ford Jr."
+              >L. R. Ford Jr.</a
+            >
+            &amp;
+            <a href="/wiki/D._R._Fulkerson" title="D. R. Fulkerson"
+              >D. R. Fulkerson</a
+            >
+            (1962) <i>Flows in Networks</i>, page 1,
+            <a
+              href="/wiki/Princeton_University_Press"
+              title="Princeton University Press"
+              >Princeton University Press</a
+            >
+            <link
+              rel="mw-deduplicated-inline-style"
+              href="mw-data:TemplateStyles:r1333433106"
+            /><a
+              href="/wiki/MR_(identifier)"
+              class="mw-redirect"
+              title="MR (identifier)"
+              >MR</a
+            >&#160;<a
+              rel="nofollow"
+              class="external text"
+              href="https://mathscinet.ams.org/mathscinet-getitem?mr=0159700"
+              >0159700</a
+            ></span
+          >
+        </li>
+        <li id="cite&#95;note-6">
+          <span class="mw-cite-backlink"
+            ><b><a href="#cite_ref-6">^</a></b></span
+          >
+          <span class="reference-text"
+            >L. R. Ford Jr. and D. R. Fulkerson (1956) "Maximal flow through a
+            network",
+            <a
+              href="/wiki/Canadian_Journal_of_Mathematics"
+              title="Canadian Journal of Mathematics"
+              >Canadian Journal of Mathematics</a
+            >
+            8: 399–404</span
+          >
+        </li>
+        <li id="cite&#95;note-7">
+          <span class="mw-cite-backlink"
+            ><b><a href="#cite_ref-7">^</a></b></span
+          >
+          <span class="reference-text"
+            >P. Elias, A. Feinstein, and C. E. Shannon (1956) "A note on the
+            maximum flow through a network", IRE. Transactions on Information
+            Theory, 2(4): 117–119</span
+          >
+        </li>
+        <li id="cite&#95;note-8">
+          <span class="mw-cite-backlink"
+            ><b><a href="#cite_ref-8">^</a></b></span
+          >
+          <span class="reference-text"
+            ><a href="/wiki/George_Dantzig" title="George Dantzig"
+              >George Dantzig</a
+            >
+            and D. R. Fulkerson (1956) "On the Max-Flow MinCut Theorem of
+            Networks", in <i>Linear Inequalities</i>, Ann. Math. Studies, no.
+            38, Princeton, New Jersey</span
+          >
+        </li>
+        <li id="cite&#95;note-9">
+          <span class="mw-cite-backlink"
+            ><b><a href="#cite_ref-9">^</a></b></span
+          >
+          <span class="reference-text"
+            >L. R. Ford &amp; D. R. Fulkerson (1957) "A simple algorithm for
+            finding the maximum network flows and an application to the
+            Hitchcock problem", <i>Canadian Journal of Mathematics</i> 9:
+            210–18</span
+          >
+        </li>
+      </ol>
+    </div>
+  </div>
+  <ul>
+    <li>
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1333433106"
+      /><cite id="CITEREFEugene&#95;Lawler2001" class="citation book cs1"
+        ><a href="/wiki/Eugene_Lawler" title="Eugene Lawler">Eugene Lawler</a>
+        (2001). "4.5. Combinatorial Implications of Max-Flow Min-Cut Theorem,
+        4.6. Linear Programming Interpretation of Max-Flow Min-Cut Theorem".
+        <i>Combinatorial Optimization: Networks and Matroids</i>. Dover.
+        pp.&#160;<span class="nowrap">117–</span>120.
+        <a
+          href="/wiki/ISBN_(identifier)"
+          class="mw-redirect"
+          title="ISBN (identifier)"
+          >ISBN</a
+        >&#160;<a
+          href="/wiki/Special:BookSources/0-486-41453-1"
+          title="Special:BookSources/0-486-41453-1"
+          ><bdi>0-486-41453-1</bdi></a
+        >.</cite
+      ><span
+        title="ctx&#95;ver=Z39.88-2004&amp;rft&#95;val&#95;fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=bookitem&amp;rft.atitle=4.5.+Combinatorial+Implications+of+Max-Flow+Min-Cut+Theorem%2C+4.6.+Linear+Programming+Interpretation+of+Max-Flow+Min-Cut+Theorem&amp;rft.btitle=Combinatorial+Optimization%3A+Networks+and+Matroids&amp;rft.pages=117-120&amp;rft.pub=Dover&amp;rft.date=2001&amp;rft.isbn=0-486-41453-1&amp;rft.au=Eugene+Lawler&amp;rfr&#95;id=info%3Asid%2Fen.wikipedia.org%3AMax-flow+min-cut+theorem"
+        class="Z3988"
+      ></span>
+    </li>
+    <li>
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1333433106"
+      /><cite
+        id="CITEREFChristos&#95;H.&#95;Papadimitriou,&#95;Kenneth&#95;Steiglitz1998"
+        class="citation book cs1"
+        ><a
+          href="/wiki/Christos_H._Papadimitriou"
+          class="mw-redirect"
+          title="Christos H. Papadimitriou"
+          >Christos H. Papadimitriou</a
+        >,
+        <a href="/wiki/Kenneth_Steiglitz" title="Kenneth Steiglitz"
+          >Kenneth Steiglitz</a
+        >
+        (1998). "6.1 The Max-Flow, Min-Cut Theorem".
+        <i>Combinatorial Optimization: Algorithms and Complexity</i>. Dover.
+        pp.&#160;<span class="nowrap">120–</span>128.
+        <a
+          href="/wiki/ISBN_(identifier)"
+          class="mw-redirect"
+          title="ISBN (identifier)"
+          >ISBN</a
+        >&#160;<a
+          href="/wiki/Special:BookSources/0-486-40258-4"
+          title="Special:BookSources/0-486-40258-4"
+          ><bdi>0-486-40258-4</bdi></a
+        >.</cite
+      ><span
+        title="ctx&#95;ver=Z39.88-2004&amp;rft&#95;val&#95;fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=bookitem&amp;rft.atitle=6.1+The+Max-Flow%2C+Min-Cut+Theorem&amp;rft.btitle=Combinatorial+Optimization%3A+Algorithms+and+Complexity&amp;rft.pages=120-128&amp;rft.pub=Dover&amp;rft.date=1998&amp;rft.isbn=0-486-40258-4&amp;rft.au=Christos+H.+Papadimitriou%2C+Kenneth+Steiglitz&amp;rfr&#95;id=info%3Asid%2Fen.wikipedia.org%3AMax-flow+min-cut+theorem"
+        class="Z3988"
+      ></span>
+    </li>
+    <li>
+      <link
+        rel="mw-deduplicated-inline-style"
+        href="mw-data:TemplateStyles:r1333433106"
+      /><cite
+        id="CITEREFVijay&#95;V.&#95;Vazirani2004"
+        class="citation book cs1"
+        ><a href="/wiki/Vijay_Vazirani" title="Vijay Vazirani"
+          >Vijay V. Vazirani</a
+        >
+        (2004). "12. Introduction to LP-Duality".
+        <i>Approximation Algorithms</i>. Springer. pp.&#160;<span class="nowrap"
+          >93–</span
+        >100.
+        <a
+          href="/wiki/ISBN_(identifier)"
+          class="mw-redirect"
+          title="ISBN (identifier)"
+          >ISBN</a
+        >&#160;<a
+          href="/wiki/Special:BookSources/3-540-65367-8"
+          title="Special:BookSources/3-540-65367-8"
+          ><bdi>3-540-65367-8</bdi></a
+        >.</cite
+      ><span
+        title="ctx&#95;ver=Z39.88-2004&amp;rft&#95;val&#95;fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&amp;rft.genre=bookitem&amp;rft.atitle=12.+Introduction+to+LP-Duality&amp;rft.btitle=Approximation+Algorithms&amp;rft.pages=93-100&amp;rft.pub=Springer&amp;rft.date=2004&amp;rft.isbn=3-540-65367-8&amp;rft.au=Vijay+V.+Vazirani&amp;rfr&#95;id=info%3Asid%2Fen.wikipedia.org%3AMax-flow+min-cut+theorem"
+        class="Z3988"
+      ></span>
+    </li>
+  </ul>
+  <!--
+NewPP limit report
+Parsed by mw‐api‐ext.eqiad.main‐7c654994b‐g5hnh
+Cached time: 20261117200007
+Cache expiry: 2592000
+Cache expiry source: Module:Citation/CS1 (os.date(%Y))
+Reduced expiry: false
+Complications: [vary‐revision‐sha1, prevent‐selective‐update, show‐toc]
+CPU time usage: 0.195 seconds
+Real time usage: 0.232 seconds
+Preprocessor visited node count: 2865/1000000
+Revision size: 24791/2097152 bytes
+Post‐expand include size: 25981/2097152 bytes
+Template argument size: 3664/2097152 bytes
+Highest expansion depth: 8/100
+Expensive parser function count: 3/500
+Unstrip recursion depth: 1/20
+Unstrip post‐expand size: 109091/5000000 bytes
+Lua time usage: 0.080/10.000 seconds
+Lua memory usage: 5832844/52428800 bytes
+Number of Wikibase entities loaded: 0/500
+-->
+  <!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%  174.053      1 -total
+ 35.75%   62.222      1 Template:Reflist
+ 24.27%   42.243      2 Template:Cite_journal
+ 22.35%   38.908      1 Template:Short_description
+ 15.22%   26.492      2 Template:Pagetype
+ 14.74%   25.656     33 Template:Math
+  6.92%   12.049      3 Template:Cite_book
+  6.39%   11.122      3 Template:See_also
+  5.41%    9.416     36 Template:Main_other
+  5.06%    8.809      2 Template:Cite_web
+-->
+
+  <!-- Render ID 7d10963b-e2c1-11f1-9f3a-1d70bd44c670 -->
+
+  <!-- Saved in parser cache with key enwiki:pcache:78130:|#|:idhash:canonical and timestamp 20261117200007 and revision id 1352773911. Rendering was triggered because: unknown
+ -->
+</div>
