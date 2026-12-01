@@ -123,7 +123,7 @@ async def _assert_redirect_symlinks(
         to_name = _fix_stem(
             _fix_name_maybe(info.to, replace_underscores=True, names_map=names_map)
         )
-        if from_name != to_name:
+        if from_name.casefold() != to_name.casefold():
             expected[f"{from_name}.md"] = f"{to_name}.md"
 
     actual: dict[str, str] = {}
