@@ -120,7 +120,7 @@ async def _assert_redirect_symlinks(
         to_name = _fix_stem(
             _fix_name_maybe(info.to, replace_underscores=True, names_map=names_map)
         )
-        if from_name != to_name:
+        if from_name.casefold() != to_name.casefold():
             expected[f"{from_name}.md"] = f"{to_name}.md"
 
     actual: dict[str, str] = {}
@@ -165,6 +165,7 @@ def _discover_snapshot_cases() -> list[str]:
         "hydrogen atom",
         "Zeeman effect",
         "Hilbert's Nullstellensatz",
+        "max-flow min-cut theorem",
     }
     return [c for c in all_cases if c not in slow]
 

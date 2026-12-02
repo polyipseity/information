@@ -1582,9 +1582,20 @@ class WikiHtmlConverter:
             match = _PROCESS_STRINGS_BI_REGEX.match(strings)
             if not match:
                 return _wrap_bare_url(strings)
-            config.prefix = f"{match[1]}{config.prefix}"
-            config.suffix += match[3]
-            return _wrap_bare_url(match[2])
+            leading = match[1]
+            inner = match[2]
+            trailing = match[3]
+            # Move collapsible whitespace (except hair space U+200A) outside the
+            # emphasis markers so boundary spacing doesn't become `_ text_`.
+            while inner and inner[0].isspace() and inner[0] != "\u200a":
+                leading += inner[0]
+                inner = inner[1:]
+            while inner and inner[-1].isspace() and inner[-1] != "\u200a":
+                trailing = inner[-1] + trailing
+                inner = inner[:-1]
+            config.prefix = f"{leading}{config.prefix}"
+            config.suffix += trailing
+            return _wrap_bare_url(inner)
 
         config.process_strings = process
         if ele.name in _TD_OR_TH:

@@ -1,0 +1,422 @@
+{
+  "api_titles": [
+    "Edmonds–Karp algorithm",
+    "Minimum cut",
+    "Dual linear program",
+    "Cederbaum's maximum flow theorem",
+    "Princeton University Press",
+    "Approximate max-flow min-cut theorem",
+    "Linear program",
+    "Glossary of graph theory",
+    "George Dantzig",
+    "Optimization (mathematics)",
+    "Canadian Journal of Mathematics",
+    "Vijay Vazirani",
+    "L. R. Ford Jr.",
+    "Electrical network",
+    "Ford–Fulkerson algorithm",
+    "MR (identifier)",
+    "Menger's theorem",
+    "Computer science",
+    "Maximum flow",
+    "Dual problem",
+    "Linear programming",
+    "Ford-Fulkerson algorithm",
+    "Eugene Lawler",
+    "Finite set",
+    "Flow network",
+    "Min-cut",
+    "Kenneth Steiglitz",
+    "Max-flow",
+    "Christos H. Papadimitriou",
+    "Menger's Theorem",
+    "Directed graph",
+    "ISBN (identifier)",
+    "Image segmentation",
+    "Doi (identifier)",
+    "Kőnig's theorem (graph theory)",
+    "GNRS conjecture",
+    "Maximum flow problem",
+    "D. R. Fulkerson"
+  ],
+  "api_responses": [
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Linear program",
+            "to": "Linear programming"
+          },
+          {
+            "from": "Menger's Theorem",
+            "to": "Menger's theorem"
+          },
+          {
+            "from": "Christos H. Papadimitriou",
+            "to": "Christos Papadimitriou"
+          },
+          {
+            "from": "Maximum flow",
+            "to": "Maximum flow problem"
+          },
+          {
+            "from": "Max-flow",
+            "to": "Maximum flow problem"
+          },
+          {
+            "from": "Min-cut",
+            "to": "Minimum cut"
+          },
+          {
+            "from": "Ford-Fulkerson algorithm",
+            "to": "Ford–Fulkerson algorithm"
+          },
+          {
+            "from": "Optimization (mathematics)",
+            "to": "Mathematical optimization"
+          },
+          {
+            "from": "Dual problem",
+            "to": "Duality (optimization)",
+            "tofragment": "Dual problem"
+          },
+          {
+            "from": "ISBN (identifier)",
+            "to": "ISBN"
+          },
+          {
+            "from": "Doi (identifier)",
+            "to": "Digital object identifier"
+          },
+          {
+            "from": "MR (identifier)",
+            "to": "Mathematical Reviews"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 5323,
+            "ns": 0,
+            "title": "Computer science"
+          },
+          {
+            "pageid": 9559,
+            "ns": 0,
+            "title": "Electrical network"
+          },
+          {
+            "pageid": 11742,
+            "ns": 0,
+            "title": "Finite set"
+          },
+          {
+            "pageid": 13111,
+            "ns": 0,
+            "title": "George Dantzig"
+          },
+          {
+            "pageid": 14919,
+            "ns": 0,
+            "title": "ISBN"
+          },
+          {
+            "pageid": 43730,
+            "ns": 0,
+            "title": "Linear programming"
+          },
+          {
+            "pageid": 52033,
+            "ns": 0,
+            "title": "Mathematical optimization"
+          },
+          {
+            "pageid": 53777,
+            "ns": 0,
+            "title": "Ford–Fulkerson algorithm"
+          },
+          {
+            "pageid": 239230,
+            "ns": 0,
+            "title": "Edmonds–Karp algorithm"
+          },
+          {
+            "pageid": 239238,
+            "ns": 0,
+            "title": "D. R. Fulkerson"
+          },
+          {
+            "pageid": 325802,
+            "ns": 0,
+            "title": "Glossary of graph theory"
+          },
+          {
+            "pageid": 403165,
+            "ns": 0,
+            "title": "Maximum flow problem"
+          },
+          {
+            "pageid": 422994,
+            "ns": 0,
+            "title": "Digital object identifier"
+          },
+          {
+            "pageid": 505717,
+            "ns": 0,
+            "title": "Image segmentation"
+          },
+          {
+            "pageid": 645676,
+            "ns": 0,
+            "title": "Flow network"
+          },
+          {
+            "pageid": 1155738,
+            "ns": 0,
+            "title": "Menger's theorem"
+          },
+          {
+            "pageid": 1251967,
+            "ns": 0,
+            "title": "Princeton University Press"
+          },
+          {
+            "pageid": 1485646,
+            "ns": 0,
+            "title": "Mathematical Reviews"
+          },
+          {
+            "pageid": 3007036,
+            "ns": 0,
+            "title": "Vijay Vazirani"
+          },
+          {
+            "pageid": 3372717,
+            "ns": 0,
+            "title": "Duality (optimization)"
+          },
+          {
+            "pageid": 3509428,
+            "ns": 0,
+            "title": "Christos Papadimitriou"
+          },
+          {
+            "pageid": 3562453,
+            "ns": 0,
+            "title": "Minimum cut"
+          },
+          {
+            "pageid": 5465118,
+            "ns": 0,
+            "title": "Kőnig's theorem (graph theory)"
+          },
+          {
+            "pageid": 6096633,
+            "ns": 0,
+            "title": "Kenneth Steiglitz"
+          },
+          {
+            "pageid": 7183185,
+            "ns": 0,
+            "title": "L. R. Ford Jr."
+          },
+          {
+            "pageid": 15772894,
+            "ns": 0,
+            "title": "Dual linear program"
+          },
+          {
+            "pageid": 19721986,
+            "ns": 0,
+            "title": "Directed graph"
+          },
+          {
+            "pageid": 19916093,
+            "ns": 0,
+            "title": "Canadian Journal of Mathematics"
+          },
+          {
+            "pageid": 28830309,
+            "ns": 0,
+            "title": "Eugene Lawler"
+          },
+          {
+            "pageid": 44528136,
+            "ns": 0,
+            "title": "Approximate max-flow min-cut theorem"
+          },
+          {
+            "pageid": 59652628,
+            "ns": 0,
+            "title": "GNRS conjecture"
+          },
+          {
+            "pageid": 61173505,
+            "ns": 0,
+            "title": "Cederbaum's maximum flow theorem"
+          }
+        ]
+      }
+    }
+  ],
+  "redirect_cache": {
+    "Linear program": {
+      "to": "Linear programming",
+      "tofragment": ""
+    },
+    "Menger's Theorem": {
+      "to": "Menger's theorem",
+      "tofragment": ""
+    },
+    "Christos H. Papadimitriou": {
+      "to": "Christos Papadimitriou",
+      "tofragment": ""
+    },
+    "Maximum flow": {
+      "to": "Maximum flow problem",
+      "tofragment": ""
+    },
+    "Max-flow": {
+      "to": "Maximum flow problem",
+      "tofragment": ""
+    },
+    "Min-cut": {
+      "to": "Minimum cut",
+      "tofragment": ""
+    },
+    "Ford-Fulkerson algorithm": {
+      "to": "Ford–Fulkerson algorithm",
+      "tofragment": ""
+    },
+    "Optimization (mathematics)": {
+      "to": "Mathematical optimization",
+      "tofragment": ""
+    },
+    "Dual problem": {
+      "to": "Duality (optimization)",
+      "tofragment": "Dual problem"
+    },
+    "ISBN (identifier)": {
+      "to": "ISBN",
+      "tofragment": ""
+    },
+    "Doi (identifier)": {
+      "to": "Digital object identifier",
+      "tofragment": ""
+    },
+    "MR (identifier)": {
+      "to": "Mathematical Reviews",
+      "tofragment": ""
+    },
+    "Edmonds–Karp algorithm": {
+      "to": "Edmonds–Karp algorithm",
+      "tofragment": ""
+    },
+    "Minimum cut": {
+      "to": "Minimum cut",
+      "tofragment": ""
+    },
+    "Dual linear program": {
+      "to": "Dual linear program",
+      "tofragment": ""
+    },
+    "Cederbaum's maximum flow theorem": {
+      "to": "Cederbaum's maximum flow theorem",
+      "tofragment": ""
+    },
+    "Princeton University Press": {
+      "to": "Princeton University Press",
+      "tofragment": ""
+    },
+    "Approximate max-flow min-cut theorem": {
+      "to": "Approximate max-flow min-cut theorem",
+      "tofragment": ""
+    },
+    "Glossary of graph theory": {
+      "to": "Glossary of graph theory",
+      "tofragment": ""
+    },
+    "George Dantzig": {
+      "to": "George Dantzig",
+      "tofragment": ""
+    },
+    "Canadian Journal of Mathematics": {
+      "to": "Canadian Journal of Mathematics",
+      "tofragment": ""
+    },
+    "Vijay Vazirani": {
+      "to": "Vijay Vazirani",
+      "tofragment": ""
+    },
+    "L. R. Ford Jr.": {
+      "to": "L. R. Ford Jr.",
+      "tofragment": ""
+    },
+    "Electrical network": {
+      "to": "Electrical network",
+      "tofragment": ""
+    },
+    "Ford–Fulkerson algorithm": {
+      "to": "Ford–Fulkerson algorithm",
+      "tofragment": ""
+    },
+    "Menger's theorem": {
+      "to": "Menger's theorem",
+      "tofragment": ""
+    },
+    "Computer science": {
+      "to": "Computer science",
+      "tofragment": ""
+    },
+    "Linear programming": {
+      "to": "Linear programming",
+      "tofragment": ""
+    },
+    "Eugene Lawler": {
+      "to": "Eugene Lawler",
+      "tofragment": ""
+    },
+    "Finite set": {
+      "to": "Finite set",
+      "tofragment": ""
+    },
+    "Flow network": {
+      "to": "Flow network",
+      "tofragment": ""
+    },
+    "Kenneth Steiglitz": {
+      "to": "Kenneth Steiglitz",
+      "tofragment": ""
+    },
+    "Directed graph": {
+      "to": "Directed graph",
+      "tofragment": ""
+    },
+    "Image segmentation": {
+      "to": "Image segmentation",
+      "tofragment": ""
+    },
+    "Kőnig's theorem (graph theory)": {
+      "to": "Kőnig's theorem (graph theory)",
+      "tofragment": ""
+    },
+    "GNRS conjecture": {
+      "to": "GNRS conjecture",
+      "tofragment": ""
+    },
+    "Maximum flow problem": {
+      "to": "Maximum flow problem",
+      "tofragment": ""
+    },
+    "D. R. Fulkerson": {
+      "to": "D. R. Fulkerson",
+      "tofragment": ""
+    }
+  },
+  "image_metadata": {
+    "File:Max flow.svg": "An example of a flow network with a maximum flow. The source is s, and the sink t. The numbers denote flow and capacity.",
+    "File:Image segmentation.jpg": "Each black node denotes a pixel.",
+    "File:Max-flow min-cut project-selection.svg": "Network formulation of the project selection problem."
+  },
+  "name_map_overrides": {}
+}
