@@ -15,6 +15,8 @@ from .utils import FRONT_RE
 """Public symbols exported by this module."""
 __all__ = (
     "ABBREVIATIONS",
+    "alt_text",
+    "card_alt_text",
     "card_text",
     "course_contributions",
     "course_dir",
@@ -167,6 +169,26 @@ def _clean(text: str) -> str:
     return body.replace("|", " ")
 
 
+"""An image, whose brackets hold the alt text a screen reader reads."""
+_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\([^)]*\)")
+
+
+def _alt_text(text: str) -> str:
+    """Return the alt text of every image in *text*, as one readable block.
+
+    Alt text is a phrase a screen reader speaks in place of a picture, so it
+    is prose the learner hears and no picture replaces it.  Its markup is
+    still markup, though: maths and code inside an alt string carry no
+    reading difficulty either.
+    """
+    parts: list[str] = []
+    for match in _IMAGE_RE.finditer(text):
+        cleaned = _clean(match.group(1))
+        if cleaned.strip():
+            parts.append(cleaned)
+    return " ".join(parts)
+
+
 def prose_text(text: str) -> str:
     """Return the prose a learner reads, without cards, references, or markup."""
     return _clean(split_parts(text)[0])
@@ -175,6 +197,21 @@ def prose_text(text: str) -> str:
 def card_text(text: str) -> str:
     """Return the card text a learner is quizzed with, without markup."""
     return _clean(split_parts(text)[1])
+
+
+def alt_text(text: str) -> str:
+    """Return the alt text of figures in the note's prose.
+
+    Alt text is measured apart from the prose it sits in, so a figure whose
+    description is unreadable is reported against the figure rather than
+    against the paragraph around it.
+    """
+    return _alt_text(split_parts(text)[0])
+
+
+def card_alt_text(text: str) -> str:
+    """Return the alt text of figures shown inside a card."""
+    return _alt_text(split_parts(text)[1])
 
 
 def split_sentences(prose: str) -> list[str]:

@@ -2,9 +2,9 @@
 
 Seven textstat scores are computed for each topic note and compared against a single density limit. Only one direction is a defect: a value past its limit means the text is denser than a reader at this level can take. Prose written plainly is not a problem, so there is no floor. One formula past its limit is usually one long sentence or noun phrase; three or more mean the note is hard on every count, which is why the warning and the error are separate rules.
 
-Prose and cards are measured apart, because they are read differently. A paragraph is read for sense, so its cards and its references are removed first. A card is read as a prompt and an answer, so only the card block is measured, and a note with too few cards to score says nothing.
+Prose, cards, and the alt text of the figures in each are measured apart, because they are read differently. A paragraph is read for sense, so its cards and its references are removed first. A card is read as a prompt and an answer, so only the card block is measured, and a note with too few cards to score says nothing. Alt text is what a screen reader speaks in place of a picture, so it is scored wherever it sits and reported against the figure rather than against the paragraph around it.
 
-Maths, code, headings, image lines, and link targets carry no reading difficulty and are removed before counting. textstat computes the seven scores from what remains. Terms another note teaches are masked before Gunning Fog and Dale-Chall count difficult words. A term no other note teaches scores like any other word. The scores describe the shape of the text, not whether a reader understands it: they are a target to write toward and never a number to game by padding or shredding a sentence.
+Maths, code, headings, image lines, and link targets carry no reading difficulty and are removed before counting. textstat computes the seven scores from what remains. Terms another note teaches are masked before six of the seven formulas count difficult words, Gunning Fog and Dale-Chall among them. A term no other note teaches scores like any other word. The scores describe the shape of the text, not whether a reader understands it: they are a target to write toward and never a number to game by padding or shredding a sentence.
 """
 
 from collections.abc import Sequence
@@ -17,6 +17,8 @@ from .readability_extract import (
 )
 from .readability_score import (
     ReadabilityScores,
+    alt_text_scores,
+    card_alt_text_scores,
     card_scores,
     measure,
     score_text,
@@ -30,6 +32,12 @@ __all__ = (
     "RULE_REGISTRY",
     "Band",
     "ReadabilityScores",
+    "alt_text_error",
+    "alt_text_scores",
+    "alt_text_warning",
+    "card_alt_text_error",
+    "card_alt_text_scores",
+    "card_alt_text_warning",
     "card_readability_error",
     "card_readability_warning",
     "card_scores",
@@ -137,7 +145,21 @@ def _message(
         f"{violation.limit:g})"
         for violation in failed
     )
-    if cards:
+    if rule_id.startswith("card_alt_text"):
+        subject = f"the alt text inside the card block fails {len(failed)} of 7"
+        advice = (
+            "Rewrite the alt text as what the figure shows, in the words a "
+            "learner hears in place of it: one short clause, no label that "
+            "merely repeats the figure's name."
+        )
+    elif rule_id.startswith("alt_text"):
+        subject = f"the alt text of the prose figures fails {len(failed)} of 7"
+        advice = (
+            "Rewrite the alt text as what the figure shows, in the words a "
+            "learner hears in place of it: one short clause, no label that "
+            "merely repeats the figure's name."
+        )
+    elif cards:
         subject = f"the card block fails {len(failed)} of 7 readability metrics"
         advice = (
             "Split a prompt that asks two things, and cut the answer to the "
@@ -157,48 +179,85 @@ def _message(
 
 
 def _scores_for(
-    ctx: ValidationContext, cards: bool = False
+    ctx: ValidationContext, part: str = "prose"
 ) -> ReadabilityScores | None:
     """Return the scores for a topic note, or ``None`` for anything else."""
     if not is_topic_note(ctx):
         return None
-    scorer = card_scores if cards else score_text
+    scorer = _SCORERS[part]
     return scorer(ctx.text, course_dir(ctx.path.parts), str(ctx.path))
 
 
-def _report(
-    ctx: ValidationContext, rule_id: str, cards: bool
-) -> list[ValidationMessage]:
+"""The score function that measures each part of a note."""
+_SCORERS = {
+    "prose": score_text,
+    "cards": card_scores,
+    "alt text": alt_text_scores,
+    "card alt text": card_alt_text_scores,
+}
+
+
+"""The rule-id prefix each part reports under."""
+_PREFIXES: dict[str, str] = {
+    "prose": "readability",
+    "cards": "card_readability",
+    "alt text": "alt_text_readability",
+    "card alt text": "card_alt_text_readability",
+}
+
+
+def _report(ctx: ValidationContext, rule_id: str, part: str) -> list[ValidationMessage]:
     """Report *ctx* when *rule_id* is the level its scores reach."""
-    scores = _scores_for(ctx, cards)
-    if (
-        scores is None
-        or violation_rule_id(scores, "readability" if not cards else "card_readability")
-        != rule_id
-    ):
+    scores = _scores_for(ctx, part)
+    prefix = _PREFIXES[part]
+    if scores is None or violation_rule_id(scores, prefix) != rule_id:
         return []
-    return [_message(rule_id, _violations(scores), cards)]
+    return [_message(rule_id, _violations(scores), part == "cards")]
 
 
 @RULE_REGISTRY.register()
 def readability_warning(ctx: ValidationContext) -> list[ValidationMessage]:
     """Warn when one or two prose metrics sit past their limit."""
-    return _report(ctx, "readability_warning", False)
+    return _report(ctx, "readability_warning", "prose")
 
 
 @RULE_REGISTRY.register()
 def readability_error(ctx: ValidationContext) -> list[ValidationMessage]:
     """Error when three or more prose metrics sit past their limit."""
-    return _report(ctx, "readability_error", False)
+    return _report(ctx, "readability_error", "prose")
 
 
 @RULE_REGISTRY.register()
 def card_readability_warning(ctx: ValidationContext) -> list[ValidationMessage]:
     """Warn when one or two card metrics sit past their limit."""
-    return _report(ctx, "card_readability_warning", True)
+    return _report(ctx, "card_readability_warning", "cards")
 
 
 @RULE_REGISTRY.register()
 def card_readability_error(ctx: ValidationContext) -> list[ValidationMessage]:
     """Error when three or more card metrics sit past their limit."""
-    return _report(ctx, "card_readability_error", True)
+    return _report(ctx, "card_readability_error", "cards")
+
+
+@RULE_REGISTRY.register()
+def alt_text_warning(ctx: ValidationContext) -> list[ValidationMessage]:
+    """Warn when one or two prose-figure alt-text metrics sit past their limit."""
+    return _report(ctx, "alt_text_readability_warning", "alt text")
+
+
+@RULE_REGISTRY.register()
+def alt_text_error(ctx: ValidationContext) -> list[ValidationMessage]:
+    """Error when three or more prose-figure alt-text metrics sit past their limit."""
+    return _report(ctx, "alt_text_readability_error", "alt text")
+
+
+@RULE_REGISTRY.register()
+def card_alt_text_warning(ctx: ValidationContext) -> list[ValidationMessage]:
+    """Warn when one or two in-card alt-text metrics sit past their limit."""
+    return _report(ctx, "card_alt_text_readability_warning", "card alt text")
+
+
+@RULE_REGISTRY.register()
+def card_alt_text_error(ctx: ValidationContext) -> list[ValidationMessage]:
+    """Error when three or more in-card alt-text metrics sit past their limit."""
+    return _report(ctx, "card_alt_text_readability_error", "card alt text")

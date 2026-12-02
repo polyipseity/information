@@ -13,6 +13,12 @@ from main_mods.readability import (
     BANDS,
     RULE_REGISTRY,
     ReadabilityScores,
+    alt_text_error,
+    alt_text_scores,
+    alt_text_warning,
+    card_alt_text_error,
+    card_alt_text_scores,
+    card_alt_text_warning,
     card_readability_error,
     card_readability_warning,
     card_scores,
@@ -272,6 +278,10 @@ def test_rules_are_registered_under_their_own_names():
         "readability_error",
         "card_readability_warning",
         "card_readability_error",
+        "alt_text_warning",
+        "alt_text_error",
+        "card_alt_text_warning",
+        "card_alt_text_error",
     }
     assert set(BANDS) == {
         "flesch",
@@ -307,6 +317,129 @@ def test_a_term_another_note_teaches_counts_as_familiar(tmp_path):
     )
     assert shared is not None
     assert shared.fog == pytest.approx(12.19, abs=0.01)
+
+
+def test_smog_reads_the_masked_copy(tmp_path):
+    """A polysyllable the course teaches must not raise SMOG.
+
+    SMOG weighs every word of three syllables or more, so a taught term such
+    as ``intermodulation`` would otherwise count against a note that is
+    entitled to use it.  The mask renames it, so SMOG falls with Fog.
+    """
+    (tmp_path / "other.md").write_text("## intermodulation\n", encoding="utf-8")
+    shared = score_text(
+        "## unrelated\n" + VOCABULARY_NOTE,
+        str(tmp_path),
+        str(tmp_path / "note.md"),
+    )
+    assert shared is not None
+    assert shared.smog is not None
+    raw = textstat.smog_index(VOCABULARY_NOTE)
+    assert shared.smog < raw
+
+
+def test_smog_still_counts_an_untaught_polysyllable(tmp_path):
+    """A hard word no note teaches is still hard to SMOG."""
+    (tmp_path / "other.md").write_text("## intermodulation\n", encoding="utf-8")
+    untaught = score_text(
+        "## unrelated\n" + HEAVY,
+        str(tmp_path),
+        str(tmp_path / "note.md"),
+    )
+    assert untaught is not None
+    assert untaught.smog is not None
+    assert untaught.smog > 13.0
+
+
+def test_masking_never_raises_a_letter_or_syllable_metric(tmp_path):
+    """The mask must not inflate the metrics that weigh letters or syllables.
+
+    It renames a taught term to ``thing``, which is longer than most function
+    words, so applying it to a letter-based metric would raise that metric and
+    report a text nobody wrote.  Only the three difficult-word metrics read it.
+    """
+    (tmp_path / "other.md").write_text("## intermodulation\n", encoding="utf-8")
+    masked_scores = score_text(
+        "## unrelated\n" + VOCABULARY_NOTE,
+        str(tmp_path),
+        str(tmp_path / "note.md"),
+    )
+    assert masked_scores is not None
+    raw = measure(VOCABULARY_NOTE, frozenset())
+    assert masked_scores.letters == raw.letters
+    assert masked_scores.syllables == raw.syllables
+    assert masked_scores.words == raw.words
+    assert masked_scores.sentences == raw.sentences
+    assert masked_scores.flesch == raw.flesch
+    assert masked_scores.grade == raw.grade
+    assert masked_scores.coleman_liau == raw.coleman_liau
+    assert masked_scores.ari == raw.ari
+    assert masked_scores.fog < raw.fog
+    assert masked_scores.smog < raw.smog
+
+
+def test_flesch_reads_the_unmasked_copy(tmp_path):
+    """Flesch weighs syllables, not vocabulary, so the mask leaves it alone."""
+    (tmp_path / "other.md").write_text("## intermodulation\n", encoding="utf-8")
+    shared = score_text(
+        "## unrelated\n" + VOCABULARY_NOTE,
+        str(tmp_path),
+        str(tmp_path / "note.md"),
+    )
+    assert shared is not None
+    assert shared.flesch == pytest.approx(
+        textstat.flesch_reading_ease(VOCABULARY_NOTE), abs=0.01
+    )
+
+
+"""A figure whose alt text is dense enough to score on its own."""
+HEAVY_ALT = (
+    "Electromagnetic characterization demonstrates considerable "
+    "intermodulation variability. "
+) * 20
+
+
+def test_alt_text_is_measured_apart_from_the_prose():
+    """A dense figure description fails the alt rule, not the prose rule."""
+    prose = (
+        "## section\nThe student reads a book about a simple circuit and a "
+        "small lamp today. " * 10
+    )
+    text = prose + f"\n![{HEAVY_ALT}](figure.png)\n"
+    ctx = make_ctx(text)
+    assert readability_warning(ctx) == []
+    assert readability_error(ctx) == []
+    assert len(alt_text_error(ctx)) == 1
+    assert alt_text_warning(ctx) == []
+
+
+def test_alt_text_inside_a_card_is_charged_to_the_card_alt_rule():
+    """Alt text in a card is the card's problem, not the prose's."""
+    cards = "".join(
+        "- what does the diagram show ::@:: a plain answer. "
+        f"<p> ![{HEAVY_ALT}](figure.png)\n"
+        for _ in range(4)
+    )
+    text = (
+        "## section\nA short and plain sentence of prose.\n\n---\n\n"
+        "Flashcards for this section are as follows:\n" + cards
+    )
+    ctx = make_ctx(text)
+    assert len(card_alt_text_error(ctx)) == 1
+    assert alt_text_warning(ctx) == []
+    assert alt_text_error(ctx) == []
+
+
+def test_a_note_with_no_image_has_no_alt_score():
+    """No image means nothing to score, so the alt rules stay silent."""
+    text = "## section\n" + HEAVY
+    assert alt_text_scores(text, "/tmp/no-such-course", "/tmp/x/note.md") is None
+    assert card_alt_text_scores(text, "/tmp/no-such-course", "/tmp/x/note.md") is None
+    ctx = make_ctx(text)
+    assert alt_text_warning(ctx) == []
+    assert alt_text_error(ctx) == []
+    assert card_alt_text_warning(ctx) == []
+    assert card_alt_text_error(ctx) == []
 
 
 def test_every_abbreviation_survives_a_sentence_split():
