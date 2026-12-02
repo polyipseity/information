@@ -14,13 +14,14 @@ import anyio
 import pytest
 from aiohttp import ClientSession
 from anyio import Path
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 from yarl import URL
 
 from scripts.convert_wiki import api as _mod
 from scripts.convert_wiki import config
 from scripts.convert_wiki.config import _CACHE_TTL
 from scripts.convert_wiki.types import _RedirectInfo, _RedirectStatus
+from scripts.convert_wiki.utils import _data_mw_payload
 
 """Directory of snapshot input and expected files."""
 _SNAPSHOT_DIR = PathlibPath(__file__).resolve(strict=True).parent / "snapshots"
@@ -627,6 +628,26 @@ class TestResolveRedirectsWithRealResponses:
         assert call_index == total_calls
 
 
+def _parsoid_snapshot_names() -> list[str]:
+    """Return snapshot names whose input is Parsoid HTML."""
+    return sorted(
+        path.name[: -len(".input.html")]
+        for path in _SNAPSHOT_DIR.glob("* (Parsoid).input.html")
+    )
+
+
+def _math_has_recoverable_tex_source(math: Tag) -> bool:
+    """Mirror pipeline recoverability for math TeX source."""
+    if str(math.get("alttext", "")).strip():
+        return True
+    payload = _data_mw_payload(math, "math")
+    extsrc = payload.body.get("extsrc") if payload is not None else None
+    if isinstance(extsrc, str) and extsrc.strip():
+        return True
+    annotation = math.find("annotation", attrs={"encoding": "application/x-tex"})
+    return isinstance(annotation, Tag) and bool(annotation.get_text().strip())
+
+
 class TestSnapshotAuxFixtures:
     """Integrity checks for the snapshot aux fixtures.
 
@@ -652,6 +673,30 @@ class TestSnapshotAuxFixtures:
 
         per_request = config._API_MAX_TITLES_PER_REQUEST  # noqa: SLF001
         assert len(aux["api_responses"]) == -(-len(titles) // per_request)
+
+    @pytest.mark.parametrize("name", _parsoid_snapshot_names())
+    def test_parsoid_math_has_recoverable_tex_source(self, name: str) -> None:
+        """Parsoid snapshot math must carry TeX source the pipeline can lift.
+
+        Wrong-form Parsoid captures can contain pure MathML with no alttext,
+        data-mw extsrc, or TeX annotation. The converter then falls back to
+        Unicode/text. Re-capture canonical Parsoid HTML with TeX source.
+        """
+        html = BeautifulSoup(
+            (_SNAPSHOT_DIR / f"{name}.input.html").read_text(encoding="UTF-8"),
+            "html.parser",
+        )
+        bad = [
+            str(math)[:200]
+            for math in html.find_all("math")
+            if not _math_has_recoverable_tex_source(math)
+        ]
+        assert not bad, (
+            f"{name}: {len(bad)} <math> element(s) lack recoverable TeX source "
+            "(alttext, data-mw.body.extsrc, or application/x-tex annotation). "
+            "Re-capture canonical Parsoid HTML with TeX source. "
+            f"Sample: {bad[0]}"
+        )
 
 
 class TestFetchRedirectStatus:
