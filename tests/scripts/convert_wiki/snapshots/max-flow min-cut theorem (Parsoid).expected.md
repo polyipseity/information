@@ -1,3 +1,5 @@
+# max-flow min-cut theorem
+
 Equivalence of optimization problems
 
 In [computer science](computer%20science.md) and [optimization theory](optimization%20(mathematics).md), the __max-flow min-cut theorem__ states that in a [flow network](flow%20network.md), the maximum amount of flow passing from the [_source_](glossary%20of%20graph%20theory.md#direction) to the [_sink_](glossary%20of%20graph%20theory.md#direction) is equal to the total weight of the edges in a [minimum cut](minimum%20cut.md), i.e., the smallest total weight of the edges which if removed would disconnect the source from the sink.
@@ -5,26 +7,6 @@ In [computer science](computer%20science.md) and [optimization theory](optimizat
 For example, imagine a network of pipes carrying water from a reservoir \(the source\) to a city \(the sink\). Each pipe has a capacity representing the maximum amount of water that can flow through it per unit of time. The max-flow min-cut theorem tells us that the maximum amount of water that can reach the city is limited by the smallest total capacity of any set of pipes that, if cut, would completely isolate the reservoir from the city. This smallest total capacity is the min-cut. So, if there's a bottleneck in the pipe network, represented by a small min-cut, that bottleneck will determine the overall maximum flow of water to the city.
 
 This is a special case of the [duality theorem](dual%20problem.md#dual%20problem) for [linear programs](linear%20program.md) and can be used to derive [Menger's theorem](Menger's%20theorem.md) and the [Kőnig–Egerváry theorem](Kőnig's%20theorem%20(graph%20theory).md).<sup>[\[1\]](#^ref-1)</sup>
-
-## contents
-
-- [1 Definitions and statement](#definitions%20and%20statement)
-    - [1.1 Network](#network)
-    - [1.2 Flows](#flows)
-    - [1.3 Cuts](#cuts)
-    - [1.4 Main theorem](#main%20theorem)
-- [2 Example](#example)
-- [3 Linear program formulation](#linear%20program%20formulation)
-- [4 Application](#application)
-    - [4.1 Cederbaum's maximum flow theorem](#Cederbaum's%20maximum%20flow%20theorem)
-    - [4.2 Generalized max-flow min-cut theorem](#generalized%20max-flow%20min-cut%20theorem)
-    - [4.3 Menger's theorem](#Menger's%20theorem)
-    - [4.4 Project selection problem](#project%20selection%20problem)
-    - [4.5 Image segmentation problem](#image%20segmentation%20problem)
-- [5 History](#history)
-- [6 Proof](#proof)
-- [7 See also](#see%20also)
-- [8 References](#references)
 
 ## definitions and statement
 
@@ -36,41 +18,41 @@ A __network__ consists of
 
 - a finite [directed graph](directed%20graph.md) _G_ = \(_V_, _E_\), where _V_ denotes the [finite set](finite%20set.md) of vertices and _E_ ⊆ _V_<!-- markdown separator -->×<!-- markdown separator -->_V_ is the set of directed edges;
 - a __source__ _s_ ∈ _V_ and a __sink__ _t_ ∈ _V_;
-- a __capacity__ function, which is a mapping c:E→ℝ+ denoted by _c<sub>uv</sub>_ or _c_\(_u_, _v_\) for \(_u_,_v_\) ∈ _E_. It represents the maximum amount of flow that can pass through an edge.
+- a __capacity__ function, which is a mapping $c:E\to\R^+$ denoted by _c<sub>uv</sub>_ or _c_\(_u_, _v_\) for \(_u_,_v_\) ∈ _E_. It represents the maximum amount of flow that can pass through an edge.
 
 ### flows
 
-A __flow__ through a network is a mapping f:E→ℝ+ denoted by fuv or f(u,v), subject to the following two constraints:
+A __flow__ through a network is a mapping $f:E\to\R^+$ denoted by $f_{uv}$ or $f(u, v)$, subject to the following two constraints:
 
-1. __Capacity Constraint__: For every edge (u,v)∈E, fuv≤cuv.
-2. __Conservation of Flows__: For each vertex v apart from s and t \(i.e. the source and sink, respectively\), the following equality holds:
-∑{u:(u,v)∈E}fuv=∑{w:(v,w)∈E}fvw.
+1. __Capacity Constraint__: For every edge $(u, v) \in E$, $f_{uv} \le c_{uv}$.
+2. __Conservation of Flows__: For each vertex $v$ apart from $s$ and $t$ \(i.e. the source and sink, respectively\), the following equality holds:
+$\sum\nolimits_{\{ u : (u,v)\in E\} } f_{uv} = \sum\nolimits_{\{w : (v,w)\in E\} } f_{vw}$.
 
 A flow can be visualized as a physical flow of a fluid through the network, following the direction of each edge. The capacity constraint then says that the volume flowing through each edge per unit time is less than or equal to the maximum capacity of the edge, and the conservation constraint says that the amount that flows into each vertex equals the amount flowing out of each vertex, apart from the source and sink vertices.
 
 The __value__ of a flow is defined by
 
-|f|=∑{v:(s,v)∈E}fsv=∑{v:(v,t)∈E}fvt,
+$$|f| = \sum\nolimits_{\{v : (s,v)\in E\} } f_{sv}=\sum\nolimits_{\{v : (v,t)\in E\} } f_{vt},$$
 
-where as above s is the source and t is the sink of the network. In the fluid analogy, it represents the amount of fluid entering the network at the source. Because of the conservation axiom for flows, this is the same as the amount of flow leaving the network at the sink.
+where as above $s$ is the source and $t$ is the sink of the network. In the fluid analogy, it represents the amount of fluid entering the network at the source. Because of the conservation axiom for flows, this is the same as the amount of flow leaving the network at the sink.
 
 The maximum flow problem asks for the largest flow on a given network.
 
-__[Maximum Flow Problem.](maximum%20flow%20problem.md)__ Maximize |f|, that is, to route as much flow as possible from s to t.
+__[Maximum Flow Problem.](maximum%20flow%20problem.md)__ Maximize $|f|$, that is, to route as much flow as possible from $s$ to $t$.
 
 ### cuts
 
-The other half of the max-flow min-cut theorem refers to a different aspect of a network: the collection of cuts. An __s-t cut__ _C_ = \(_S_, _T_\) is a partition of _V_ such that _s_ ∈ _S_ and _t_ ∈ _T_. That is, an _s_-_t_ cut is a division of the vertices of the network into two parts, with the source in one part and the sink in the other. The __cut-set__ XC of a cut _C_ is the set of edges that connect the source part of the cut to the sink part:
+The other half of the max-flow min-cut theorem refers to a different aspect of a network: the collection of cuts. An __s-t cut__ _C_ = \(_S_, _T_\) is a partition of _V_ such that _s_ ∈ _S_ and _t_ ∈ _T_. That is, an _s_-_t_ cut is a division of the vertices of the network into two parts, with the source in one part and the sink in the other. The __cut-set__ $X_C$ of a cut _C_ is the set of edges that connect the source part of the cut to the sink part:
 
-XC:={(u,v)∈E : u∈S,v∈T}=(S×T)∩E.
+$$X_C := \{ (u, v) \in E \ : \ u \in S, v \in T \} = (S\times T) \cap E.$$
 
 Thus, if all the edges in the cut-set of _C_ are removed, then no positive flow is possible, because there is no path in the resulting graph from the source to the sink.
 
 The __capacity__ of an _s-t cut_ is the sum of the capacities of the edges in its cut-set,
 
-c(S,T)=∑(u,v)∈XCcuv=∑(i,j)∈Ecijdij,
+$$c(S,T) = \sum\nolimits_{(u,v) \in X_C} c_{uv} = \sum\nolimits_{(i,j) \in E } c_{ij}d_{ij},$$
 
-where dij=1 if i∈S and j∈T, 0 otherwise.
+where $d_{ij} = 1$ if $i \in S$ and $j \in T$, $0$ otherwise.
 
 There are typically many cuts in a graph, but cuts with smaller weights are often more difficult to find.
 
@@ -100,26 +82,26 @@ Note that the flow through each of the two arrows that connect _S_ to _T_ is at 
 
 The max-flow problem and min-cut problem can be formulated as two [primal-dual](dual%20linear%20program.md) [linear programs](linear%20programming.md).<sup>[\[2\]](#^ref-2)</sup>
 
-|                      | Max-flow \(Primal\)                                                                                               | Min-cut \(Dual\)                                                                                                        |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| __variables__        | _\[two variables per edge, one in each direction\]_                                                               | _\[a variable per edge\]__\[a variable per non-terminal node\]_                                                         |
-| __objective__        | maximize ∑v:(s,v)∈Efsv_\[max total flow from source\]_                                                            | minimize ∑(u,v)∈Ecuvduv_\[min total capacity of edges in cut\]_                                                         |
-| __constraints__      | subject tofuv≤cuv∀(u,v)∈E∑ufuv−∑wfvw=0v∈V∖{s,t}_\[a constraint per edge and a constraint per non-terminal node\]_ | subject toduv−zu+zv≥0∀(u,v)∈E,u≠s,v≠tdsv+zv≥1∀(s,v)∈E,v≠tdut−zu≥0∀(u,t)∈E,u≠sdst≥1if (s,t)∈E_\[a constraint per edge\]_ |
-| __sign constraints__ | fuv≥0∀(u,v)∈E                                                                                                     | duv≥0∀(u,v)∈Ezv∈ℝ∀v∈V∖{s,t}                                                                                             |
+|                      | Max-flow \(Primal\)                                                                                                                                                                                                                 | Min-cut \(Dual\)                                                                                                                                                                                                                                                                                                |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| __variables__        | _\[two variables per edge, one in each direction\]_                                                                                                                                                                                 | _\[a variable per edge\]__\[a variable per non-terminal node\]_                                                                                                                                                                                                                                                 |
+| __objective__        | maximize $\sum\nolimits_{v: (s,v)\in E} f_{sv}$ _\[max total flow from source\]_                                                                                                                                                    | minimize $\sum\nolimits_{(u,v) \in E } c_{uv}d_{uv}$ _\[min total capacity of edges in cut\]_                                                                                                                                                                                                                   |
+| __constraints__      | subject to $$\begin{aligned} f_{uv} & \leq c_{uv} && \forall (u, v) \in E \\ \sum_{u} f_{uv} - \sum_{w} f_{vw} & = 0 && v \in V\setminus \{s,t\} \end{aligned}$$ _\[a constraint per edge and a constraint per non-terminal node\]_ | subject to $$\begin{aligned} d_{uv} - z_u + z_v & \geq 0 && \forall (u, v) \in E, u\neq s, v\neq t \\ d_{sv} + z_v & \geq 1 && \forall (s, v) \in E, v\neq t \\ d_{ut} - z_u & \geq 0 && \forall (u, t) \in E,u\neq s \\ d_{st} & \geq 1 && \text{if } (s, t) \in E \end{aligned}$$ _\[a constraint per edge\]_ |
+| __sign constraints__ | $$\begin{aligned} f_{uv} & \geq 0 && \forall (u, v) \in E\\ \end{aligned}$$                                                                                                                                                         | $$\begin{aligned} d_{uv} & \geq 0 && \forall (u, v) \in E \\ z_v & \in \R && \forall v \in V\setminus \{s,t\} \end{aligned}$$                                                                                                                                                                                   |
 
 The max-flow LP is straightforward. The dual LP is obtained using the algorithm described in [dual linear program](dual%20linear%20program.md): the variables and sign constraints of the dual correspond to the constraints of the primal, and the constraints of the dual correspond to the variables and sign constraints of the primal. The resulting LP requires some explanation. The interpretation of the variables in the min-cut LP is:
 
-duv={1,if u∈S and v∈T (the edge uv is in the cut) 0,otherwise
+$$d_{uv} = \begin{cases} 1, & \text{if }u \in S \text{ and } v \in T \text{ (the edge } uv \text{ is in the cut) } \\ 0, & \text{otherwise} \end{cases}$$
 
-zv={1,if v∈S0,otherwise
+$$z_{v} = \begin{cases} 1, & \text{if } v \in S \\ 0, & \text{otherwise} \end{cases}$$
 
 The minimization objective sums the capacity over all the edges that are contained in the cut.
 
 The constraints guarantee that the variables indeed represent a legal cut:<sup>[\[3\]](#^ref-3)</sup>
 
-- The constraints duv−zu+zv≥0 \(equivalent to duv≥zu−zv\) guarantee that, for non-terminal nodes _u,v_, if _u_ is in _S_ and _v_ is in _T_, then the edge \(_u_,_v_\) is counted in the cut \(duv≥1\).
-- The constraints dsv+zv≥1 \(equivalent to dsv≥1−zv\) guarantee that, if _v_ is in _T_, then the edge _\(s,v\)_ is counted in the cut \(since _s_ is by definition in _S_\).
-- The constraints dut−zu≥0 \(equivalent to dut≥zu\) guarantee that, if _u_ is in _S_, then the edge _\(u,t\)_ is counted in the cut \(since _t_ is by definition in _T_\).
+- The constraints $d_{uv} - z_u + z_v \geq 0$ \(equivalent to $d_{uv} \geq z_u - z_v$\) guarantee that, for non-terminal nodes _u,v_, if _u_ is in _S_ and _v_ is in _T_, then the edge \(_u_,_v_\) is counted in the cut \($d_{uv} \geq 1$\).
+- The constraints $d_{sv} + z_v \geq 1$ \(equivalent to $d_{sv} \geq 1 - z_v$\) guarantee that, if _v_ is in _T_, then the edge _\(s,v\)_ is counted in the cut \(since _s_ is by definition in _S_\).
+- The constraints $d_{ut} - z_u \geq 0$ \(equivalent to $d_{ut} \geq z_u$\) guarantee that, if _u_ is in _S_, then the edge _\(u,t\)_ is counted in the cut \(since _t_ is by definition in _T_\).
 
 Note that, since this is a minimization problem, we do not have to guarantee that an edge is _not_ in the cut - we only have to guarantee that each edge that should be in the cut, is summed in the objective function.
 
@@ -131,15 +113,15 @@ The equality in the __max-flow min-cut theorem__ follows from the [strong dualit
 
 - See also: [Cederbaum's maximum flow theorem](Cederbaum's%20maximum%20flow%20theorem.md)
 
-The maximum flow problem can be formulated as the maximization of the electrical current through a network composed of nonlinear resistive elements.<sup>[\[4\]](#^ref-4)</sup> In this formulation, the limit of the current _I_<sub>in</sub> between the input terminals of the [electrical network](electrical%20network.md) as the input voltage _V_<sub>in</sub> approaches ∞, is equal to the weight of the minimum-weight cut set.
+The maximum flow problem can be formulated as the maximization of the electrical current through a network composed of nonlinear resistive elements.<sup>[\[4\]](#^ref-4)</sup> In this formulation, the limit of the current _I_<sub>in</sub> between the input terminals of the [electrical network](electrical%20network.md) as the input voltage _V_<sub>in</sub> approaches $\infty$, is equal to the weight of the minimum-weight cut set.
 
-limVin→∞(Iin)=minXC∑(u,v)∈XCcuv
+$$\lim_{V_{\text{in} } \to \infty} (I_{in})= \min_{X_C}\sum_{(u,v) \in X_C}c_{uv}$$
 
 ### generalized max-flow min-cut theorem
 
-In addition to edge capacity, consider there is capacity at each vertex, that is, a mapping c:V→ℝ+ denoted by _c_\(_v_\), such that the flow _f_ has to satisfy not only the capacity constraint and the conservation of flows, but also the vertex capacity constraint
+In addition to edge capacity, consider there is capacity at each vertex, that is, a mapping $c:V\to\R^+$ denoted by _c_\(_v_\), such that the flow _f_ has to satisfy not only the capacity constraint and the conservation of flows, but also the vertex capacity constraint
 
-∀v∈V∖{s,t}:∑{u∈V∣(u,v)∈E}fuv≤c(v).
+$$\forall v \in V \setminus \{s,t\} : \qquad \sum\nolimits_{\{u\in V\mid (u,v)\in E\} } f_{uv} \le c(v).$$
 
 In other words, the amount of _flow_ passing through a vertex cannot exceed its capacity. Define an _s-t cut_ to be the set of vertices and edges such that for any path from _s_ to _t_, the path contains a member of the cut. In this case, the _capacity of the cut_ is the sum of the capacity of each edge and vertex in it.
 
@@ -163,11 +145,11 @@ In the project selection problem, there are _n_ projects and _m_ machines. Each 
 
 To solve the problem, let _P_ be the set of projects _not_ selected and _Q_ be the set of machines purchased, then the problem can be formulated as,
 
-max⁡{g}=∑ir(pi)−∑pi∈Pr(pi)−∑qj∈Qc(qj).
+$$\max \{g\} = \sum_{i} r(p_i) - \sum_{p_i \in P} r(p_i) - \sum_{q_j \in Q} c(q_j).$$
 
 Since the first term does not depend on the choice of _P_ and _Q_, this maximization problem can be formulated as a minimization problem instead, that is,
 
-min⁡{g′}=∑pi∈Pr(pi)+∑qj∈Qc(qj).
+$$\min \{g'\} = \sum_{p_i \in P} r(p_i) + \sum_{q_j \in Q} c(q_j).$$
 
 The above minimization problem can then be formulated as a minimum-cut problem by constructing a network, where the source is connected to the projects with capacity _r_\(_p<sub>i</sub>_\), and the sink is connected by the machines with capacity _c_\(_q<sub>j</sub>_\). An edge \(_p<sub>i</sub>_, _q<sub>j</sub>_\) with _infinite_ capacity is added if project _p<sub>i</sub>_ requires machine _q<sub>j</sub>_. The s-t cut-set represents the projects and machines in _P_ and _Q_ respectively. By the max-flow min-cut theorem, one can solve the problem as a [maximum flow problem](maximum%20flow%20problem.md).
 
@@ -195,11 +177,11 @@ In the [image segmentation](image%20segmentation.md) problem, there are _n_ pixe
 
 Let _P_ be the set of pixels assigned to foreground and _Q_ be the set of points assigned to background, then the problem can be formulated as,
 
-max⁡{g}=∑i∈Pfi+∑i∈Qbi−∑i∈P,j∈Q∨j∈P,i∈Qpij.
+$$\max \{g\} = \sum_{i \in P} f_i + \sum_{i \in Q} b_i - \sum_{i \in P,j \in Q \lor j \in P,i \in Q } p_{ij}.$$
 
 This maximization problem can be formulated as a minimization problem instead, that is,
 
-min⁡{g′}=∑i∈P,j∈Q∨j∈P,i∈Qpij.
+$$\min \{g'\} = \sum_{i \in P,j \in Q \lor j \in P,i \in Q } p_{ij}.$$
 
 The above minimization problem can be formulated as a minimum-cut problem by constructing a network where the source \(orange node\) is connected to all the pixels with capacity _f<sub>i</sub>_, and the sink \(purple node\) is connected by all the pixels with capacity _b<sub>i</sub>_. Two edges \(_i, j_\) and \(_j, i_\) with _p<sub>ij</sub>_ capacity are added between two adjacent pixels. The s-t cut-set then represents the pixels assigned to the foreground in _P_ and pixels assigned to background in _Q_.
 
@@ -218,16 +200,16 @@ Consider the flow _f_ computed for _G_ by [Ford–Fulkerson algorithm](Ford–Fu
 1. _A_: the set of vertices reachable from _s_ in _G<sub>f</sub>_
 2. _A<sup>c</sup>_: the set of remaining vertices i.e. _V − A_
 
-__Claim.__ value\( _f_ \) = _c_\(_A_, _A<sup>c</sup>_\), where the __capacity__ of an _s-t cut_ is defined by <p> &nbsp;&nbsp;&nbsp;&nbsp; c(S,T)=∑(u,v)∈S×Tcuv. <p> Now, we know, value(f)=fout(A)−fin(A) for any subset of vertices, _A_. Therefore, for value\( _f_ \) = _c_\(_A_, _A<sup>c</sup>_\) we need:
+__Claim.__ value\( _f_ \) = _c_\(_A_, _A<sup>c</sup>_\), where the __capacity__ of an _s-t cut_ is defined by <p> &nbsp;&nbsp;&nbsp;&nbsp; $$c(S,T) = \sum\nolimits_{(u,v) \in S \times T} c_{uv}\,.$$ <p> Now, we know, $value(f) = f_{out}(A) - f_{in}(A)$ for any subset of vertices, _A_. Therefore, for value\( _f_ \) = _c_\(_A_, _A<sup>c</sup>_\) we need:
 
 - All _outgoing edges_ from the cut must be __fully saturated__.
 - All _incoming edges_ to the cut must have __zero flow__.
 
 To prove the above claim we consider two cases:
 
-- In _G_, there exists an _outgoing edge_ (x,y),x∈A,y∈Ac such that it is not saturated, i.e.,  _f_ \(_x_, _y_\) \< _c<sub>xy</sub>_. This implies, that there exists a __forward edge__ from _x_ to _y_ in _G<sub>f</sub>_, therefore there exists a path from _s_ to _y_ in _G<sub>f</sub>_, which is a contradiction. Hence, any outgoing edge \(_x_, _y_\) is fully saturated.
+- In _G_, there exists an _outgoing edge_ $(x,y), x \in A, y \in A^c$ such that it is not saturated, i.e.,  _f_ \(_x_, _y_\) \< _c<sub>xy</sub>_. This implies, that there exists a __forward edge__ from _x_ to _y_ in _G<sub>f</sub>_, therefore there exists a path from _s_ to _y_ in _G<sub>f</sub>_, which is a contradiction. Hence, any outgoing edge \(_x_, _y_\) is fully saturated.
 
-- In _G_, there exists an _incoming edge_ (y,x),x∈A,y∈Ac such that it carries some non-zero flow, i.e.,  _f_ \(_y_, _x_\) \> 0. This implies, that there exists a __backward edge__ from _x_ to _y_ in _G<sub>f</sub>_, therefore there exists a path from _s_ to _y_ in _G<sub>f</sub>_, which is again a contradiction. Hence, any incoming edge \(_y_, _x_\) must have zero flow.
+- In _G_, there exists an _incoming edge_ $(y,x), x \in A, y \in A^c$ such that it carries some non-zero flow, i.e.,  _f_ \(_y_, _x_\) \> 0. This implies, that there exists a __backward edge__ from _x_ to _y_ in _G<sub>f</sub>_, therefore there exists a path from _s_ to _y_ in _G<sub>f</sub>_, which is again a contradiction. Hence, any incoming edge \(_y_, _x_\) must have zero flow.
 
 Both of the above statements prove that the capacity of cut obtained in the above described manner is equal to the flow obtained in the network. Also, the flow was obtained by [Ford-Fulkerson algorithm](Ford-Fulkerson%20algorithm.md), so it is the [max-flow](max-flow.md) of the network as well.
 

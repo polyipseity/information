@@ -1,77 +1,43 @@
 {
   "api_titles": [
-    "Dual problem",
-    "Maximum flow problem",
-    "L. R. Ford Jr.",
-    "Min-cut",
-    "Flow network",
-    "Edit section's source code: Main theorem",
-    "Optimization (mathematics)",
-    "D. R. Fulkerson",
-    "Edit section: Proof",
-    "Doi (identifier)",
-    "Edit section's source code: Menger's theorem",
-    "Edit section: Image segmentation problem",
-    "Computer science",
-    "Image segmentation",
-    "Edit section: Flows",
-    "Directed graph",
-    "Edit section's source code: Project selection problem",
-    "Edit section's source code: References",
-    "Finite set",
-    "Edit section: Project selection problem",
-    "Ford-Fulkerson algorithm",
-    "Ford–Fulkerson algorithm",
-    "Glossary of graph theory",
-    "Approximate max-flow min-cut theorem",
-    "GNRS conjecture",
-    "Christos H. Papadimitriou",
-    "Edit section's source code: History",
-    "Edit section: Cuts",
-    "Cederbaum's maximum flow theorem",
-    "Edit section: Generalized max-flow min-cut theorem",
-    "Canadian Journal of Mathematics",
-    "Kőnig's theorem (graph theory)",
-    "Dual linear program",
-    "Edit section: Linear program formulation",
-    "Edit section's source code: Application",
-    "Max-flow",
-    "Edit section: See also",
-    "Edit section's source code: Definitions and statement",
-    "Vijay Vazirani",
-    "Linear programming",
-    "Edit section's source code: Flows",
-    "Edit section's source code: Proof",
-    "Kenneth Steiglitz",
-    "Edit section's source code: Linear program formulation",
-    "Eugene Lawler",
-    "Minimum cut",
-    "Electrical network",
-    "Edit section's source code: Generalized max-flow min-cut theorem",
-    "George Dantzig",
-    "Edit section's source code: Network",
     "Edmonds–Karp algorithm",
-    "Maximum flow",
-    "Edit section: Application",
-    "Edit section: Definitions and statement",
-    "Edit section: Cederbaum's maximum flow theorem",
-    "Edit section: References",
-    "MR (identifier)",
-    "Edit section: History",
-    "Edit section's source code: Cuts",
-    "Edit section: Menger's theorem",
-    "ISBN (identifier)",
-    "Linear program",
-    "Menger's Theorem",
-    "Edit section's source code: Image segmentation problem",
-    "Edit section's source code: Cederbaum's maximum flow theorem",
-    "Menger's theorem",
-    "Edit section's source code: Example",
+    "Minimum cut",
+    "Dual linear program",
+    "Cederbaum's maximum flow theorem",
     "Princeton University Press",
-    "Edit section's source code: See also",
-    "Edit section: Network",
-    "Edit section: Main theorem",
-    "Edit section: Example"
+    "Approximate max-flow min-cut theorem",
+    "Linear program",
+    "Glossary of graph theory",
+    "George Dantzig",
+    "Optimization (mathematics)",
+    "Canadian Journal of Mathematics",
+    "Vijay Vazirani",
+    "L. R. Ford Jr.",
+    "Electrical network",
+    "Ford–Fulkerson algorithm",
+    "MR (identifier)",
+    "Menger's theorem",
+    "Computer science",
+    "Maximum flow",
+    "Dual problem",
+    "Linear programming",
+    "Ford-Fulkerson algorithm",
+    "Eugene Lawler",
+    "Finite set",
+    "Flow network",
+    "Min-cut",
+    "Kenneth Steiglitz",
+    "Max-flow",
+    "Christos H. Papadimitriou",
+    "Menger's Theorem",
+    "Directed graph",
+    "ISBN (identifier)",
+    "Image segmentation",
+    "Doi (identifier)",
+    "Kőnig's theorem (graph theory)",
+    "GNRS conjecture",
+    "Maximum flow problem",
+    "D. R. Fulkerson"
   ],
   "api_responses": [
     {
@@ -79,8 +45,20 @@
       "query": {
         "redirects": [
           {
+            "from": "Linear program",
+            "to": "Linear programming"
+          },
+          {
+            "from": "Menger's Theorem",
+            "to": "Menger's theorem"
+          },
+          {
             "from": "Christos H. Papadimitriou",
             "to": "Christos Papadimitriou"
+          },
+          {
+            "from": "Maximum flow",
+            "to": "Maximum flow problem"
           },
           {
             "from": "Max-flow",
@@ -104,111 +82,19 @@
             "tofragment": "Dual problem"
           },
           {
+            "from": "ISBN (identifier)",
+            "to": "ISBN"
+          },
+          {
             "from": "Doi (identifier)",
             "to": "Digital object identifier"
+          },
+          {
+            "from": "MR (identifier)",
+            "to": "Mathematical Reviews"
           }
         ],
         "pages": [
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Network",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Generalized max-flow min-cut theorem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Linear program formulation",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Proof",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Flows",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Definitions and statement",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: See also",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Application",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Linear program formulation",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Generalized max-flow min-cut theorem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Cuts",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: History",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Project selection problem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: References",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Project selection problem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Flows",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Image segmentation problem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Menger's theorem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Proof",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Main theorem",
-            "missing": true
-          },
           {
             "pageid": 5323,
             "ns": 0,
@@ -230,6 +116,11 @@
             "title": "George Dantzig"
           },
           {
+            "pageid": 14919,
+            "ns": 0,
+            "title": "ISBN"
+          },
+          {
             "pageid": 43730,
             "ns": 0,
             "title": "Linear programming"
@@ -243,6 +134,11 @@
             "pageid": 53777,
             "ns": 0,
             "title": "Ford–Fulkerson algorithm"
+          },
+          {
+            "pageid": 239230,
+            "ns": 0,
+            "title": "Edmonds–Karp algorithm"
           },
           {
             "pageid": 239238,
@@ -273,6 +169,21 @@
             "pageid": 645676,
             "ns": 0,
             "title": "Flow network"
+          },
+          {
+            "pageid": 1155738,
+            "ns": 0,
+            "title": "Menger's theorem"
+          },
+          {
+            "pageid": 1251967,
+            "ns": 0,
+            "title": "Princeton University Press"
+          },
+          {
+            "pageid": 1485646,
+            "ns": 0,
+            "title": "Mathematical Reviews"
           },
           {
             "pageid": 3007036,
@@ -346,145 +257,23 @@
           }
         ]
       }
-    },
-    {
-      "batchcomplete": true,
-      "query": {
-        "redirects": [
-          {
-            "from": "Linear program",
-            "to": "Linear programming"
-          },
-          {
-            "from": "Menger's Theorem",
-            "to": "Menger's theorem"
-          },
-          {
-            "from": "Maximum flow",
-            "to": "Maximum flow problem"
-          },
-          {
-            "from": "ISBN (identifier)",
-            "to": "ISBN"
-          },
-          {
-            "from": "MR (identifier)",
-            "to": "Mathematical Reviews"
-          }
-        ],
-        "pages": [
-          {
-            "ns": 0,
-            "title": "Edit section: Example",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Main theorem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Network",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: See also",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Example",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Cederbaum's maximum flow theorem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Image segmentation problem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Menger's theorem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section's source code: Cuts",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: History",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: References",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Cederbaum's maximum flow theorem",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Definitions and statement",
-            "missing": true
-          },
-          {
-            "ns": 0,
-            "title": "Edit section: Application",
-            "missing": true
-          },
-          {
-            "pageid": 14919,
-            "ns": 0,
-            "title": "ISBN"
-          },
-          {
-            "pageid": 43730,
-            "ns": 0,
-            "title": "Linear programming"
-          },
-          {
-            "pageid": 239230,
-            "ns": 0,
-            "title": "Edmonds–Karp algorithm"
-          },
-          {
-            "pageid": 403165,
-            "ns": 0,
-            "title": "Maximum flow problem"
-          },
-          {
-            "pageid": 1155738,
-            "ns": 0,
-            "title": "Menger's theorem"
-          },
-          {
-            "pageid": 1251967,
-            "ns": 0,
-            "title": "Princeton University Press"
-          },
-          {
-            "pageid": 1485646,
-            "ns": 0,
-            "title": "Mathematical Reviews"
-          }
-        ]
-      }
     }
   ],
   "redirect_cache": {
+    "Linear program": {
+      "to": "Linear programming",
+      "tofragment": ""
+    },
+    "Menger's Theorem": {
+      "to": "Menger's theorem",
+      "tofragment": ""
+    },
     "Christos H. Papadimitriou": {
       "to": "Christos Papadimitriou",
+      "tofragment": ""
+    },
+    "Maximum flow": {
+      "to": "Maximum flow problem",
       "tofragment": ""
     },
     "Max-flow": {
@@ -507,196 +296,12 @@
       "to": "Duality (optimization)",
       "tofragment": "Dual problem"
     },
-    "Doi (identifier)": {
-      "to": "Digital object identifier",
-      "tofragment": ""
-    },
-    "Maximum flow problem": {
-      "to": "Maximum flow problem",
-      "tofragment": ""
-    },
-    "L. R. Ford Jr.": {
-      "to": "L. R. Ford Jr.",
-      "tofragment": ""
-    },
-    "Flow network": {
-      "to": "Flow network",
-      "tofragment": ""
-    },
-    "Edit section's source code: Main theorem": {
-      "to": "Edit section's source code: Main theorem",
-      "tofragment": ""
-    },
-    "D. R. Fulkerson": {
-      "to": "D. R. Fulkerson",
-      "tofragment": ""
-    },
-    "Edit section: Proof": {
-      "to": "Edit section: Proof",
-      "tofragment": ""
-    },
-    "Edit section's source code: Menger's theorem": {
-      "to": "Edit section's source code: Menger's theorem",
-      "tofragment": ""
-    },
-    "Edit section: Image segmentation problem": {
-      "to": "Edit section: Image segmentation problem",
-      "tofragment": ""
-    },
-    "Computer science": {
-      "to": "Computer science",
-      "tofragment": ""
-    },
-    "Image segmentation": {
-      "to": "Image segmentation",
-      "tofragment": ""
-    },
-    "Edit section: Flows": {
-      "to": "Edit section: Flows",
-      "tofragment": ""
-    },
-    "Directed graph": {
-      "to": "Directed graph",
-      "tofragment": ""
-    },
-    "Edit section's source code: Project selection problem": {
-      "to": "Edit section's source code: Project selection problem",
-      "tofragment": ""
-    },
-    "Edit section's source code: References": {
-      "to": "Edit section's source code: References",
-      "tofragment": ""
-    },
-    "Finite set": {
-      "to": "Finite set",
-      "tofragment": ""
-    },
-    "Edit section: Project selection problem": {
-      "to": "Edit section: Project selection problem",
-      "tofragment": ""
-    },
-    "Ford–Fulkerson algorithm": {
-      "to": "Ford–Fulkerson algorithm",
-      "tofragment": ""
-    },
-    "Glossary of graph theory": {
-      "to": "Glossary of graph theory",
-      "tofragment": ""
-    },
-    "Approximate max-flow min-cut theorem": {
-      "to": "Approximate max-flow min-cut theorem",
-      "tofragment": ""
-    },
-    "GNRS conjecture": {
-      "to": "GNRS conjecture",
-      "tofragment": ""
-    },
-    "Edit section's source code: History": {
-      "to": "Edit section's source code: History",
-      "tofragment": ""
-    },
-    "Edit section: Cuts": {
-      "to": "Edit section: Cuts",
-      "tofragment": ""
-    },
-    "Cederbaum's maximum flow theorem": {
-      "to": "Cederbaum's maximum flow theorem",
-      "tofragment": ""
-    },
-    "Edit section: Generalized max-flow min-cut theorem": {
-      "to": "Edit section: Generalized max-flow min-cut theorem",
-      "tofragment": ""
-    },
-    "Canadian Journal of Mathematics": {
-      "to": "Canadian Journal of Mathematics",
-      "tofragment": ""
-    },
-    "Kőnig's theorem (graph theory)": {
-      "to": "Kőnig's theorem (graph theory)",
-      "tofragment": ""
-    },
-    "Dual linear program": {
-      "to": "Dual linear program",
-      "tofragment": ""
-    },
-    "Edit section: Linear program formulation": {
-      "to": "Edit section: Linear program formulation",
-      "tofragment": ""
-    },
-    "Edit section's source code: Application": {
-      "to": "Edit section's source code: Application",
-      "tofragment": ""
-    },
-    "Edit section: See also": {
-      "to": "Edit section: See also",
-      "tofragment": ""
-    },
-    "Edit section's source code: Definitions and statement": {
-      "to": "Edit section's source code: Definitions and statement",
-      "tofragment": ""
-    },
-    "Vijay Vazirani": {
-      "to": "Vijay Vazirani",
-      "tofragment": ""
-    },
-    "Linear programming": {
-      "to": "Linear programming",
-      "tofragment": ""
-    },
-    "Edit section's source code: Flows": {
-      "to": "Edit section's source code: Flows",
-      "tofragment": ""
-    },
-    "Edit section's source code: Proof": {
-      "to": "Edit section's source code: Proof",
-      "tofragment": ""
-    },
-    "Kenneth Steiglitz": {
-      "to": "Kenneth Steiglitz",
-      "tofragment": ""
-    },
-    "Edit section's source code: Linear program formulation": {
-      "to": "Edit section's source code: Linear program formulation",
-      "tofragment": ""
-    },
-    "Eugene Lawler": {
-      "to": "Eugene Lawler",
-      "tofragment": ""
-    },
-    "Minimum cut": {
-      "to": "Minimum cut",
-      "tofragment": ""
-    },
-    "Electrical network": {
-      "to": "Electrical network",
-      "tofragment": ""
-    },
-    "Edit section's source code: Generalized max-flow min-cut theorem": {
-      "to": "Edit section's source code: Generalized max-flow min-cut theorem",
-      "tofragment": ""
-    },
-    "George Dantzig": {
-      "to": "George Dantzig",
-      "tofragment": ""
-    },
-    "Edit section's source code: Network": {
-      "to": "Edit section's source code: Network",
-      "tofragment": ""
-    },
-    "Linear program": {
-      "to": "Linear programming",
-      "tofragment": ""
-    },
-    "Menger's Theorem": {
-      "to": "Menger's theorem",
-      "tofragment": ""
-    },
-    "Maximum flow": {
-      "to": "Maximum flow problem",
-      "tofragment": ""
-    },
     "ISBN (identifier)": {
       "to": "ISBN",
+      "tofragment": ""
+    },
+    "Doi (identifier)": {
+      "to": "Digital object identifier",
       "tofragment": ""
     },
     "MR (identifier)": {
@@ -707,68 +312,104 @@
       "to": "Edmonds–Karp algorithm",
       "tofragment": ""
     },
-    "Edit section: Application": {
-      "to": "Edit section: Application",
+    "Minimum cut": {
+      "to": "Minimum cut",
       "tofragment": ""
     },
-    "Edit section: Definitions and statement": {
-      "to": "Edit section: Definitions and statement",
+    "Dual linear program": {
+      "to": "Dual linear program",
       "tofragment": ""
     },
-    "Edit section: Cederbaum's maximum flow theorem": {
-      "to": "Edit section: Cederbaum's maximum flow theorem",
-      "tofragment": ""
-    },
-    "Edit section: References": {
-      "to": "Edit section: References",
-      "tofragment": ""
-    },
-    "Edit section: History": {
-      "to": "Edit section: History",
-      "tofragment": ""
-    },
-    "Edit section's source code: Cuts": {
-      "to": "Edit section's source code: Cuts",
-      "tofragment": ""
-    },
-    "Edit section: Menger's theorem": {
-      "to": "Edit section: Menger's theorem",
-      "tofragment": ""
-    },
-    "Edit section's source code: Image segmentation problem": {
-      "to": "Edit section's source code: Image segmentation problem",
-      "tofragment": ""
-    },
-    "Edit section's source code: Cederbaum's maximum flow theorem": {
-      "to": "Edit section's source code: Cederbaum's maximum flow theorem",
-      "tofragment": ""
-    },
-    "Menger's theorem": {
-      "to": "Menger's theorem",
-      "tofragment": ""
-    },
-    "Edit section's source code: Example": {
-      "to": "Edit section's source code: Example",
+    "Cederbaum's maximum flow theorem": {
+      "to": "Cederbaum's maximum flow theorem",
       "tofragment": ""
     },
     "Princeton University Press": {
       "to": "Princeton University Press",
       "tofragment": ""
     },
-    "Edit section's source code: See also": {
-      "to": "Edit section's source code: See also",
+    "Approximate max-flow min-cut theorem": {
+      "to": "Approximate max-flow min-cut theorem",
       "tofragment": ""
     },
-    "Edit section: Network": {
-      "to": "Edit section: Network",
+    "Glossary of graph theory": {
+      "to": "Glossary of graph theory",
       "tofragment": ""
     },
-    "Edit section: Main theorem": {
-      "to": "Edit section: Main theorem",
+    "George Dantzig": {
+      "to": "George Dantzig",
       "tofragment": ""
     },
-    "Edit section: Example": {
-      "to": "Edit section: Example",
+    "Canadian Journal of Mathematics": {
+      "to": "Canadian Journal of Mathematics",
+      "tofragment": ""
+    },
+    "Vijay Vazirani": {
+      "to": "Vijay Vazirani",
+      "tofragment": ""
+    },
+    "L. R. Ford Jr.": {
+      "to": "L. R. Ford Jr.",
+      "tofragment": ""
+    },
+    "Electrical network": {
+      "to": "Electrical network",
+      "tofragment": ""
+    },
+    "Ford–Fulkerson algorithm": {
+      "to": "Ford–Fulkerson algorithm",
+      "tofragment": ""
+    },
+    "Menger's theorem": {
+      "to": "Menger's theorem",
+      "tofragment": ""
+    },
+    "Computer science": {
+      "to": "Computer science",
+      "tofragment": ""
+    },
+    "Linear programming": {
+      "to": "Linear programming",
+      "tofragment": ""
+    },
+    "Eugene Lawler": {
+      "to": "Eugene Lawler",
+      "tofragment": ""
+    },
+    "Finite set": {
+      "to": "Finite set",
+      "tofragment": ""
+    },
+    "Flow network": {
+      "to": "Flow network",
+      "tofragment": ""
+    },
+    "Kenneth Steiglitz": {
+      "to": "Kenneth Steiglitz",
+      "tofragment": ""
+    },
+    "Directed graph": {
+      "to": "Directed graph",
+      "tofragment": ""
+    },
+    "Image segmentation": {
+      "to": "Image segmentation",
+      "tofragment": ""
+    },
+    "Kőnig's theorem (graph theory)": {
+      "to": "Kőnig's theorem (graph theory)",
+      "tofragment": ""
+    },
+    "GNRS conjecture": {
+      "to": "GNRS conjecture",
+      "tofragment": ""
+    },
+    "Maximum flow problem": {
+      "to": "Maximum flow problem",
+      "tofragment": ""
+    },
+    "D. R. Fulkerson": {
+      "to": "D. R. Fulkerson",
       "tofragment": ""
     }
   },
