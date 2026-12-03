@@ -101,6 +101,10 @@ from schemdraw import Drawing
 # be dropped the way the plain-matplotlib generators drop it; it is pinned
 # instead, leaving these files with a SOURCE_DATE_EPOCH stamp they would not
 # otherwise carry. Changing the salt rewrites every SVG this script produces.
+#
+# Neither setting removes the version stamp, which lives in the metadata block
+# and rewrites every drawing whenever the library is upgraded; see
+# _drop_svg_metadata below.
 environ.setdefault("SOURCE_DATE_EPOCH", "0")
 matplotlib.rcParams["svg.hashsalt"] = "information.academia-ingest"
 
@@ -1062,7 +1066,9 @@ def generate_integrator(output: Path) -> None:
         d += elm.Line().at(node_a).to(op.in1)
         node = _feedback_rail(d, op, node_a)
         lead = _capacitor_branch(d, node_a[0], node[0], RAIL_Y, "$C_1$")
-        d += elm.CurrentLabel(top=True).at(lead.end).label("$I$")
+        # the arrow rides the input wire: hung off the lead's end point it
+        # starts at the plates and is drawn across them
+        d += elm.CurrentLabelInline(direction="in").at(lead).label("$I$")
         d += elm.Line().at((node[0], RAIL_Y)).to(node)
         d += elm.Dot().at((node_a[0], RAIL_Y))
         d += elm.Dot().at((node[0], RAIL_Y))
@@ -1088,7 +1094,9 @@ def generate_differentiator(output: Path) -> None:
     with drawing_context() as d:
         op, source, node_a = _inverting_skeleton(d)
         lead = _capacitor_branch(d, source.end[0], node_a[0], node_a[1], "$C_1$", 1.35)
-        d += elm.CurrentLabel(top=True).at(lead.end).label("$I$")
+        # the arrow rides the input wire: hung off the lead's end point it
+        # starts at the plates and is drawn across them
+        d += elm.CurrentLabelInline(direction="in").at(lead).label("$I$")
         d += elm.Dot().at(node_a)
         d += elm.Label().at((node_a[0] - 0.55, node_a[1] + 0.7)).label("$V_-$")
         d += elm.Line().at(node_a).to(op.in1)
@@ -1096,7 +1104,7 @@ def generate_differentiator(output: Path) -> None:
         r = elm.Resistor().at((node_a[0], RAIL_Y)).to((node[0], RAIL_Y))
         d += r
         d += elm.Label().at(((node_a[0] + node[0]) / 2, RAIL_Y + 1.35)).label("$R$")
-        d += elm.CurrentLabel(top=True).at(r).label("$I$")
+        d += elm.CurrentLabelInline(direction="in").at(r).label("$I$")
         d += elm.Line().at((node[0], RAIL_Y)).to(node)
         d += (
             elm.Label().at((node_a[0] - 1.6, node_a[1] - 1.95)).label("virtual\nground")
@@ -1368,18 +1376,23 @@ def generate_instrumentation_amplifier(output: Path) -> None:
 def generate_instrumentation_amplifier_single_ended(output: Path) -> None:
     """Instrumentation amplifier reshaped for a ground-referenced output.
 
-    The course's single-ended version: the string becomes ``R2``, ``R1``,
-    ``R1``, ``R2`` running from the top output down to ground, ``RG`` hangs
-    to the right from the ``V2`` tap to the bottom output, and the lower
-    ``R2`` returns that output node to ground. Each op-amp terminal reaches
-    the string through its own corridor, so no wire crosses another.
+    The top amplifier feeds back through ``R2`` to the top tap, and the bottom
+    amplifier's output drives the midpoint between the two ``R1`` while its
+    inverting terminal sits on the bottom node. ``RG`` joins the two taps,
+    exactly as the gain resistor does in the differential version, and the
+    bottom ``R2`` grounds the bottom node, which is what makes ``V_o``
+    proportional to the difference alone.
+
+    Reading down the string from ``V_o``: ``R2``, ``R1``, ``R1``, ``R2``, with
+    the top tap at ``V_2``, the midpoint at the bottom amplifier's output, and
+    the bottom node at ``V_1``.
     """
     with drawing_context() as d:
         top = (
             elm.Opamp()
             .right()
             .flip()
-            .at((0.0, 4.6))
+            .at((2.6, 7.2))
             .anchor("center")
             .label(r"$\infty$", loc="center")
         )
@@ -1387,83 +1400,78 @@ def generate_instrumentation_amplifier_single_ended(output: Path) -> None:
         bottom = (
             elm.Opamp()
             .right()
-            .at((0.0, -3.6))
+            .flip()
+            .at((2.6, 3.8))
             .anchor("center")
             .label(r"$\infty$", loc="center")
         )
         d += bottom
-        # the two inputs, at the non-inverting terminals as before
+        # both signals enter a non-inverting terminal, which flip() puts on
+        # top, so each triangle reads the same way
         d += elm.Line().at(top.in2).left().length(2.4)
-        d += elm.Label().at((top.in2[0] - 2.6, top.in2[1] - 0.7)).label("$V_2$")
+        d += elm.Label().at((top.in2[0] - 3.1, top.in2[1])).label("$V_2$")
         d += elm.Line().at(bottom.in2).left().length(2.4)
-        d += elm.Label().at((bottom.in2[0] - 2.6, bottom.in2[1] - 0.7)).label("$V_1$")
-
-        xs = top.out[0] + 3.0
-        node_vo = (xs, top.out[1])
-        tap_v2 = (xs, node_vo[1] - 1.9)
-        tap_v1 = (xs, tap_v2[1] - 2.3)
-        node_c = (xs, tap_v1[1] - 2.3)
-
-        # top output out to the Vo node, then R2 down to the V2 tap
-        d += elm.Line().at(top.out).to(node_vo)
-        d += elm.Dot().at(node_vo)
-        d += elm.Label().at((xs + 0.9, node_vo[1] + 0.55)).label("$V_o$")
-        d += elm.Resistor().at(node_vo).to(tap_v2)
-        d += elm.Label().at((xs + 0.6, (node_vo[1] + tap_v2[1]) / 2)).label("$R_2$")
-        d += elm.Dot().at(tap_v2)
-        d += elm.Label().at((xs - 0.95, tap_v2[1] + 0.45)).label("$V_2$")
-
-        # R1 from the V2 tap to the V1 tap, R1 on to the bottom output node
-        res_ia = elm.Resistor().at(tap_v2).to(tap_v1)
-        d += elm.Label().at((xs + 0.6, (tap_v2[1] + tap_v1[1]) / 2)).label("$R_1$")
-        arrow_a_top = (xs - 0.5, tap_v2[1] - 0.25)
-        arrow_a_tip = (xs - 0.5, tap_v2[1] - 1.05)
-        d += elm.Arrow().at(arrow_a_top).to(arrow_a_tip)
-        d += elm.Label().at((xs - 1.15, (tap_v2[1] + tap_v1[1]) / 2)).label("$I_a$")
-        d += res_ia
-        d += elm.Dot().at(tap_v1)
-        d += elm.Label().at((xs - 0.95, tap_v1[1] + 0.45)).label("$V_1$")
-        res_ib = elm.Resistor().at(tap_v1).to(node_c)
-        d += elm.Label().at((xs + 0.6, (tap_v1[1] + node_c[1]) / 2)).label("$R_1$")
-        arrow_b_top = (xs - 0.5, tap_v1[1] - 0.25)
-        arrow_b_tip = (xs - 0.5, tap_v1[1] - 1.05)
-        d += elm.Arrow().at(arrow_b_top).to(arrow_b_tip)
-        d += elm.Label().at((xs - 1.15, (tap_v1[1] + node_c[1]) / 2)).label("$I_b$")
-        d += res_ib
-        d += elm.Dot().at(node_c)
-
-        # lower R2 and its ground, straight down from the bottom output node
-        foot = (xs, node_c[1] - 1.9)
-        d += elm.Resistor().at(node_c).to(foot)
-        d += elm.Label().at((xs + 0.6, (node_c[1] + foot[1]) / 2)).label("$R_2$")
-        d += elm.Ground().at(foot)
-
-        # top inverting input: out to the left of the op-amp, then up and in
-        x_top_lane = top.in1[0] - 1.2
-        d += elm.Line().at(tap_v2).to((x_top_lane, tap_v2[1]))
-        d += elm.Line().at((x_top_lane, tap_v2[1])).to((x_top_lane, top.in1[1]))
-        d += elm.Line().at((x_top_lane, top.in1[1])).to(top.in1)
-
-        # bottom inverting input: its own lane, clear of the output wire
-        x_bot_lane = bottom.in1[0] - 1.5
-        d += elm.Line().at(tap_v1).to((x_bot_lane, tap_v1[1]))
-        d += elm.Line().at((x_bot_lane, tap_v1[1])).to((x_bot_lane, bottom.in1[1]))
-        d += elm.Line().at((x_bot_lane, bottom.in1[1])).to(bottom.in1)
-
-        # bottom output: left at the node's height, then down into the output
-        d += elm.Line().at(node_c).to((bottom.out[0], node_c[1]))
-        d += elm.Line().at((bottom.out[0], node_c[1])).to(bottom.out)
-
-        # RG on the far right, from the V2 tap to the bottom output node
-        rg_x = xs + 2.4
-        d += elm.Line().at(tap_v2).to((rg_x, tap_v2[1]))
+        d += elm.Label().at((bottom.in2[0] - 3.1, bottom.in2[1])).label("$V_1$")
+        out_top = (top.out[0] + 2.4, top.out[1])
+        node_b = (out_top[0], bottom.out[1])
+        node_a = (out_top[0], out_top[1] - 2.0)
+        node_c = (out_top[0], node_b[1] - 1.4)
+        d += elm.Line().at(top.out).to(out_top)
+        d += elm.Dot().at(out_top)
+        d += elm.Label().at((out_top[0] + 0.75, out_top[1] + 0.4)).label("$V_o$")
+        # the inverting terminals reach their taps down the outside, below the
+        # top triangle and under the bottom one
+        for amp, tap in ((top, node_a), (bottom, node_c)):
+            elbow = (amp.in1[0] - 0.8, amp.in1[1])
+            d += elm.Line().at(amp.in1).to(elbow)
+            d += elm.Line().at(elbow).to((elbow[0], tap[1]))
+            d += elm.Line().at((elbow[0], tap[1])).to(tap)
+        r2_top = elm.Resistor().at(out_top).to(node_a)
+        d += r2_top
         d += (
-            elm.Resistor()
-            .at((rg_x, tap_v2[1]))
-            .to((rg_x, node_c[1]))
-            .label("$R_G$", loc="right")
+            elm.Label()
+            .at((out_top[0] + 0.7, (out_top[1] + node_a[1]) / 2))
+            .label("$R_2$")
         )
-        d += elm.Line().at((rg_x, node_c[1])).to(node_c)
+        d += elm.Dot().at(node_a)
+        d += elm.Label().at((node_a[0] - 1.15, node_a[1] + 0.45)).label("$V_2$")
+        r1_top = elm.Resistor().at(node_a).to(node_b)
+        d += r1_top
+        d += (
+            elm.Label()
+            .at((node_a[0] + 0.7, (node_a[1] + node_b[1]) / 2))
+            .label("$R_1$")
+        )
+        d += elm.Dot().at(node_b)
+        r1_bottom = elm.Resistor().at(node_b).to(node_c)
+        d += r1_bottom
+        d += (
+            elm.Label()
+            .at((node_b[0] + 0.7, (node_b[1] + node_c[1]) / 2))
+            .label("$R_1$")
+        )
+        # the bottom output drives the midpoint of the pair, not the bottom
+        # node: it is the current the two R1 carry that it supplies
+        d += elm.Line().at(bottom.out).to(node_b)
+        d += elm.Dot().at(node_c)
+        d += elm.Label().at((node_c[0] - 1.15, node_c[1] + 0.45)).label("$V_1$")
+        r2_bottom = elm.Resistor().at(node_c).to((node_c[0], node_c[1] - 1.8))
+        d += r2_bottom
+        d += elm.Label().at((node_c[0] + 0.7, node_c[1] - 0.9)).label("$R_2$")
+        d += elm.Ground().at(r2_bottom.end)
+        # the gain resistor joins the two taps, the same role R plays in the
+        # differential version; drawn to the right so nothing crosses
+        shoulder_top = (node_a[0] + 2.6, node_a[1])
+        shoulder_bottom = (shoulder_top[0], node_c[1])
+        d += elm.Line().at(node_a).to(shoulder_top)
+        r_g = elm.Resistor().at(shoulder_top).to(shoulder_bottom)
+        d += r_g
+        d += (
+            elm.Label()
+            .at((shoulder_top[0] + 0.65, (node_a[1] + node_c[1]) / 2))
+            .label("$R_G$")
+        )
+        d += elm.Line().at(shoulder_bottom).to(node_c)
         d.save(fspath(output))
 
 
@@ -1530,6 +1538,73 @@ def generate_negative_impedance_converter(output: Path) -> None:
             .to((op.in1[0] - 1.05, op.in1[1]))
         )
         d += elm.Line().at((op.in1[0] - 1.05, op.in1[1])).to(op.in1)
+        d.save(fspath(output))
+
+
+def generate_negative_impedance_converter_source_loop(output: Path) -> None:
+    """Source resistance in series with the converter's negative resistance.
+
+    The converter is replaced by the single element it presents at its port,
+    ``-R_mag``, drawn as an ordinary resistor so the loop reads as three
+    elements in a ring. ``R_s`` stands between the source and that element,
+    and the grounded return rail grounds the far end of ``-R_mag``, so the
+    loop current ``I`` is the one the three cases of ``V_s = I(R_s - R_mag)``
+    describe.
+    """
+    with drawing_context() as d:
+        source = (
+            elm.SourceV().up().at((0.0, 0.0)).length(2.4).label("$V_s$", loc="bottom")
+        )
+        d += source
+        d += elm.Ground().at(source.start)
+        d += elm.Line().at(source.end).to((1.0, 2.4))
+        r_s = elm.Resistor().at((1.0, 2.4)).to((3.2, 2.4))
+        d += r_s
+        d += elm.Label().at((2.1, 3.0)).label("$R_s$")
+        d += elm.CurrentLabelInline(direction="in").at(r_s).label("$I$")
+        d += elm.Line().at(r_s.end).to((4.6, 2.4))
+        r_neg = elm.Resistor().at((4.6, 2.4)).to((4.6, 0.0))
+        d += r_neg
+        # the label sits inside the loop, level with the middle of the
+        # resistor: written to the right of it, the text is wider than the
+        # margin the drawing keeps outside its rightmost element
+        d += elm.Label().at((3.4, 1.35)).label("$-R_{\\text{mag}}$")
+        d += elm.Line().at(r_neg.end).to((0.0, 0.0))
+        d.save(fspath(output))
+
+
+def generate_negative_impedance_converter_load_in_parallel(output: Path) -> None:
+    """The converter's negative resistance with its load in parallel.
+
+    Replacing the converter by the ``-R`` it presents puts the load across the
+    same two nodes as the negative resistance: ``R`` arrives from the source,
+    and both ``-R`` and ``R_L`` drop from that node to the grounded rail. The
+    load current ``I_L`` therefore bypasses the negative resistance, and the
+    grounded rail grounds the far end of ``-R`` as well as the load.
+    """
+    with drawing_context() as d:
+        source = (
+            elm.SourceV().up().at((0.0, 0.0)).length(2.6).label("$V_s$", loc="bottom")
+        )
+        d += source
+        d += elm.Ground().at(source.start)
+        d += elm.Line().at(source.end).to((0.9, 2.6))
+        feeding = elm.Resistor().at((0.9, 2.6)).to((2.7, 2.6)).label("$R$", loc="top")
+        d += feeding
+        d += elm.Line().at(feeding.end).to((4.2, 2.6))
+        d += elm.Dot().at((3.0, 2.6))
+        d += elm.Label().at((2.9, 3.15)).label("$V_1$")
+        load = elm.Resistor().at((3.0, 2.6)).to((3.0, 0.6))
+        d += load
+        d += elm.Label().at((2.35, 1.5)).label("$R_L$")
+        d += elm.CurrentLabel(top=True).at(load).label("$I_L$")
+        d += elm.Line().at(load.end).to((3.0, 0.0))
+        d += elm.Dot().at((3.0, 0.0))
+        r_neg = elm.Resistor().at((4.2, 2.6)).to((4.2, 0.6))
+        d += r_neg
+        d += elm.Label().at((4.95, 1.5)).label("$-R$")
+        d += elm.Line().at(r_neg.end).to((4.2, 0.0))
+        d += elm.Line().at((4.2, 0.0)).to((0.0, 0.0))
         d.save(fspath(output))
 
 
@@ -1759,11 +1834,17 @@ def generate_inverting_parallel_feedback(output: Path) -> None:
 
 
 def generate_difference_amplifier_iin_mesh(output: Path) -> None:
-    """Difference amplifier with the input mesh I_in = (V2 - V1) / (2 R1).
+    """Difference amplifier driven by one floating source, with the input mesh drawn.
 
-    The course draws the same four-resistor circuit with a mesh arrow through
-    the two matched input resistors: no current enters the op-amp inputs, so
-    the pair behaves as 2 R1 in series across the source difference.
+    The course puts a single source ``V_2 - V_1`` between the two input
+    resistors, and only then is the loop real: the amplifier forces its two
+    input terminals to the same potential, so the two ``R_1`` form a series
+    path across that source, and KVL around the loop gives
+    ``I_in = (V_2 - V_1) / (2 R_1)``. Both ``R_1`` carry that one current, in
+    opposite directions, as the two arrows show.
+
+    Two separately grounded sources would not do: with the common mode fixed
+    the two ``R_1`` currents differ, and no single mesh exists.
     """
 
     with drawing_context() as d:
@@ -1775,51 +1856,71 @@ def generate_difference_amplifier_iin_mesh(output: Path) -> None:
             .label(r"$\infty$", loc="center")
         )
         d += op
-        source_1 = (
-            elm.SourceV().up().at((-8.6, -3.1)).length(4.0).label("$V_1$", loc="bottom")
-        )
-        d += source_1
-        d += elm.Ground().at(source_1.start)
-        node_a = (-3.4, 1.2)
-        d += elm.Resistor().at(source_1.end).to((-3.4, 0.9)).label("$R_1$", loc="top")
-        d += elm.Line().at((-3.4, 0.9)).to(node_a)
+        node_a = (-2.6, 1.2)
+        node_b = (-2.6, -1.2)
+        # the source floats between the two input resistors, as the course
+        # draws it; grounding either end would fix the common mode and kill
+        # the single mesh
+        source = elm.SourceV().up().at((-7.6, -1.2)).length(2.4)
+        d += source
+        # written left of the symbol: beside it the text sits under the mesh
+        # arrow and the two labels overlap
+        d += elm.Label().at((-8.9, 0.0)).label("$V_2 - V_1$")
+        d += elm.Line().at(source.end).to((-7.6, 1.2))
+        top_r1 = elm.Resistor().at((-6.6, 1.2)).to((-4.6, 1.2))
+        d += top_r1
+        d += elm.Label().at((-5.6, 1.75)).label("$R_1$")
+        d += elm.CurrentLabelInline(direction="in").at(top_r1).label("$I_{in}$")
+        d += elm.Line().at(top_r1.start).to((-7.6, 1.2))
+        d += elm.Line().at(top_r1.end).to(node_a)
+        bottom_r1 = elm.Resistor().at((-4.6, -1.2)).to((-6.6, -1.2))
+        d += bottom_r1
+        d += elm.Label().at((-5.6, -1.8)).label("$R_1$")
+        d += elm.CurrentLabelInline(direction="in").at(bottom_r1).label("$I_{in}$")
+        d += elm.Line().at(bottom_r1.start).to(node_b)
+        d += elm.Line().at(bottom_r1.end).to((-7.6, -1.2))
         d += elm.Dot().at(node_a)
+        d += elm.Dot().at(node_b)
         d += elm.Line().at(node_a).to((-1.4, 1.2))
         d += elm.Line().at((-1.4, 1.2)).to((-1.4, op.in1[1]))
         d += elm.Line().at((-1.4, op.in1[1])).to(op.in1)
-        source_2 = (
-            elm.SourceV().up().at((-6.8, -3.1)).length(2.0).label("$V_2$", loc="bottom")
-        )
-        d += source_2
-        d += elm.Ground().at(source_2.start)
-        node_b = (-3.4, -1.2)
-        d += elm.Resistor().at(source_2.end).to((-3.4, -1.1)).label("$R_1$", loc="top")
-        d += elm.Line().at((-3.4, -1.1)).to(node_b)
-        d += elm.Dot().at(node_b)
         d += elm.Line().at(node_b).to((-1.4, -1.2))
         d += elm.Line().at((-1.4, -1.2)).to((-1.4, op.in2[1]))
         d += elm.Line().at((-1.4, op.in2[1])).to(op.in2)
-        d += elm.Resistor().at(node_b).to((-3.4, -2.6))
-        d += elm.Label().at((-2.8, -1.9)).label("$R_2$")
-        d += elm.Ground().at((-3.4, -2.6))
+        d += elm.Resistor().at(node_b).to((-2.6, -2.6))
+        d += elm.Label().at((-2.0, -1.9)).label("$R_2$")
+        d += elm.Ground().at((-2.6, -2.6))
         node = (op.out[0] + 2.6, 0.0)
         d += elm.Line().at(op.out).to(node)
         d += elm.Dot().at(node)
         d += elm.Label().at((node[0] + 1.0, 0.0)).label("$V_{out}$")
-        d += elm.Line().at(node_a).to((node_a[0], 2.4))
-        d += elm.Resistor().at((node_a[0], 2.4)).to((node[0], 2.4))
-        d += elm.Label().at(((node_a[0] + node[0]) / 2, 2.85)).label("$R_2$")
-        d += elm.Line().at((node[0], 2.4)).to(node)
-        # the mesh: one loop arrow inside the input loop, as the course
-        # draws it, instead of a dashed box that only outlined the region
-        # without saying what circulated in it
+        d += elm.Line().at(node_a).to(node_a)
+        d += elm.Line().at(node_a).to((-2.6, 2.6))
+        d += elm.Resistor().at((-2.6, 2.6)).to((node[0], 2.6))
+        d += elm.Label().at(((-2.6 + node[0]) / 2, 3.05)).label("$R_2$")
+        d += elm.Line().at((node[0], 2.6)).to(node)
+        # the loop closes through the two op-amp input terminals, which the
+        # amplifier holds at one potential: no current passes there, but the
+        # KVL mesh runs through it, so the closure is marked
         d += (
-            elm.LoopArrow(direction="ccw", width=1.0, height=1.0)
-            .at((-6.0, -0.1))
-            .label("$I_{in}$")
+            elm.Line()
+            .at((-1.7, op.in1[1]))
+            .to((-1.7, op.in2[1]))
+            .linestyle(":")
             .color(_ANNOT)
         )
-        d += elm.Label().at((-5.0, -4.15)).label(r"$I_{in}=\frac{V_2-V_1}{2R_1}$")
+        d += (
+            elm.Label()
+            .at((-1.2, (op.in1[1] + op.in2[1]) / 2))
+            .label("virtual\nshort", fontsize=9)
+        )
+        # no label of its own: the two arrows on the resistors already name
+        # the current, and a third would sit on the source's label
+        d += (
+            elm.LoopArrow(direction="cw", width=1.9, height=1.15)
+            .at((-5.3, 0.0))
+            .color(_ANNOT)
+        )
         d.save(fspath(output))
 
 
@@ -1888,11 +1989,8 @@ def _generate_current_source_design(
             d += elm.Line().at(corner_a).to(corner_b)
         d += elm.Label().at((2.1, -2.5)).label(r"$1\,\mathrm{k}\Omega$")
         d += elm.Line().at(op.out).to((0.8, -1.7))
-        # the load's far terminal leaves the edge midpoint and steps out
-        # before rising, instead of springing off the box corner
-        d += elm.Line().at((3.4, -1.7)).to((4.0, -1.7))
-        d += elm.Line().at((4.0, -1.7)).to((4.0, 0.0))
-        d += elm.Line().at((4.0, 0.0)).to(node_v1)
+        d += elm.Line().at((3.4, -1.25)).to((3.4, 0.0))
+        d += elm.Line().at((3.4, 0.0)).to(node_v1)
         # the shunt resistor back to ground
         d += elm.Resistor().at(node_v1).to((4.4, -3.0))
         d += elm.Label().at((5.35, -1.5)).label(shunt)
@@ -2393,10 +2491,57 @@ def generate_rms_waveform(output: Path) -> None:
         d.save(fspath(output))
 
 
+def generate_superposition_power_two_meshes(output: Path) -> None:
+    """A voltage source across one resistor, a current source in series with
+    another, the two meshes spanning the same pair of rails.
+
+    Killing either source leaves the other mesh looking after one resistor
+    alone, which is what makes the powers of the two sources look additive.
+    """
+
+    with drawing_context() as d:
+        d += elm.Line().right()
+        d += elm.Line().up()
+        d += elm.Resistor().up().label(r"$4\ \Omega$")
+        d += elm.Line().right()
+        d += elm.Resistor().down().label(r"$2\ \Omega$")
+        d += elm.SourceI().down().label(r"$3\text{ A}$")
+        d += elm.Line().left()
+        d += elm.Line().left()
+        d += elm.Line().up()
+        d += elm.SourceV().up().label(r"$12\text{ V}$")
+        d += elm.Line().right()
+        d += elm.Ground().at((3.0, 0.0))
+        d.save(fspath(output))
+
+
+def _drop_svg_metadata(path: Path) -> None:
+    """Remove the RDF block that stamps the library version into the file.
+
+    matplotlib writes ``Matplotlib vX.Y.Z`` into ``<dc:title>``, so upgrading it
+    rewrites every drawing even when none of them changed. Nothing else in the
+    block is used here.
+    """
+    with open(path, "rb") as handle:
+        data = handle.read()
+    start = data.find(b"<metadata>")
+    end = data.find(b"</metadata>")
+    if start < 0 or end < 0:
+        return
+    end += len(b"</metadata>")
+    if data[end : end + 1] == b"\n":
+        end += 1
+    while start > 0 and data[start - 1 : start] in (b" ", b"\t"):
+        start -= 1
+    with open(path, "wb") as handle:
+        handle.write(data[:start] + data[end:])
+
+
 def _run_generator(args: tuple[Callable[[Path], None], Path]) -> None:
     """Run a single generator (func, path) for multiprocessing Pool."""
     func, path = args
     func(path)
+    _drop_svg_metadata(path)
 
 
 async def main() -> None:
@@ -2488,6 +2633,14 @@ async def main() -> None:
             outdir_path / "negative_impedance_converter.svg",
         ),
         (
+            generate_negative_impedance_converter_source_loop,
+            outdir_path / "negative_impedance_converter_source_loop.svg",
+        ),
+        (
+            generate_negative_impedance_converter_load_in_parallel,
+            outdir_path / "negative_impedance_converter_load_in_parallel.svg",
+        ),
+        (
             generate_voltage_to_current_converter,
             outdir_path / "voltage_to_current_converter.svg",
         ),
@@ -2541,6 +2694,10 @@ async def main() -> None:
         (generate_impedance_diagram, outdir_path / "impedance_diagram.svg"),
         (generate_rms_waveform, outdir_path / "rms_waveform.svg"),
         (generate_admittance_diagram, outdir_path / "admittance_diagram.svg"),
+        (
+            generate_superposition_power_two_meshes,
+            outdir_path / "superposition_power_two_meshes.svg",
+        ),
     ]
 
     with Pool(processes=_MAX_POOL_WORKERS) as pool:

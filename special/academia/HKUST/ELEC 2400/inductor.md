@@ -28,7 +28,9 @@ Flashcards for this section are as follows:
 - flux linkage: how does the magnetic flux linkage of an inductor relate to the current through it, and in what units is the constant measured? ::@:: $\phi(t) = L\,i_\ell(t)$, with $L$ the inductance measured in henrys (H). <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - the circuit symbol: how is an inductor drawn on a circuit diagram? ::@:: A run of arcs (a coil), with the usual $+$ and $-$ marks and current arrow chosen as reference directions for the analysis. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## voltage and current
+## voltage, energy and inductance
+
+### voltage and current
 
 The voltage across an inductor tracks how fast its current changes, $v_\ell(t) = L\,di_\ell(t)/dt$. Read the other way, $i_\ell(t) = i_\ell(0) + \frac{1}{L}\int_0^t v_\ell(\tau)\,d\tau$.
 
@@ -48,7 +50,7 @@ Flashcards for this section are as follows:
 - voltage and current / ramp example: a $2\text{ H}$ inductor carries $i_\ell(t) = 2t\text{ A}$; what voltage develops across it, and what flux linkage does it hold? ::@:: $v_\ell(t) = L\,di_\ell/dt = 2\times2 = 4\text{ V}$, and $\phi(t) = L\,i_\ell(t) = 4t\text{ Wb}$.
 - voltage and current / continuity: can the current through an inductor jump discontinuously? ::@:: No: a jump would need $di_\ell/dt$, and hence the voltage, to be infinite. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## stored energy
+### stored energy
 
 Establishing the current takes work against the voltage the inductor develops, and that work is held as energy in the magnetic field. The power flowing in is $p = v_\ell i_\ell = L i_\ell\frac{di_\ell}{dt}$, the derivative of $\frac{1}{2}Li_\ell^2$. Integrating that power while the current climbs from zero to $I$ adds up the work, $E_\ell = \int_0^I Li\,di = \frac{1}{2}LI^2$, and $\frac{1}{2}\phi I = \frac{\phi^2}{2L}$ restates the result in terms of the flux linkage.
 
@@ -60,7 +62,7 @@ Flashcards for this section are as follows:
 - stored energy / the derivation: starting from the power into an inductor, how is $E_\ell = \frac{1}{2}LI^2$ derived? ::@:: $p = v_\ell i_\ell = L i_\ell\frac{di_\ell}{dt} = \frac{d}{dt}\left(\frac{1}{2}Li_\ell^2\right)$, so integrating from zero current to $I$ gives $E_\ell = \int_0^I Li\,di = \frac{1}{2}LI^2$.
 - stored energy / ramping example: an inductor of $L = 2\text{ H}$ carries $i_\ell(t) = 2t\text{ A}$; what energy does it store at time $t$? ::@:: $E_\ell(t) = \frac{1}{2}Li_\ell(t)^2 = \frac{1}{2}\times2\times(2t)^2 = 4t^2\text{ J}$.
 
-## inductance of a coil
+### inductance of a coil
 
 A long coil wound densely on a core of permeability $\mu$ has $L = \mu N^2A/l$. The inductance grows with the square of the number of turns $N$ and with the cross-sectional area $A$ of the coil, and it shrinks with the length $l$ of the winding. The permeability of free space is $\mu_0 = 4\pi\times10^{-7}\text{ H/m}$, and a ferromagnetic core raises $\mu$ far above it.
 

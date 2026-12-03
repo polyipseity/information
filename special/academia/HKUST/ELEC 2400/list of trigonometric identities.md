@@ -22,7 +22,9 @@ Flashcards for this section are as follows:
 
 - why these identities: which four moves does sinusoidal analysis need? ::@:: Adding two angles, multiplying two sinusoids, squaring one sinusoid, and adding two sinusoids at one frequency.
 
-## angles added and subtracted
+## two angles
+
+### angles added and subtracted
 
 The sum formulas expand an angle that is itself a sum: $\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$ and $\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$. Only the cosine flips the sign of its second term, which follows from its derivative being minus the sine.
 
@@ -38,7 +40,9 @@ Flashcards for this section are as follows:
 - angles added and subtracted / cosine to sine: how is a cosine written as a sine? ::@:: $\cos\theta = \sin\left(\theta + \pi/2\right)$, a quarter cycle ahead of the sine. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - angles added and subtracted / the derivative: how does the derivative of $V_p\cos\omega t$ come back as a cosine? ::@:: $-\omega V_p\sin\omega t = \omega V_p\cos\left(\omega t + \pi/2\right)$, using $\sin x = \cos\left(x - \pi/2\right)$.
 
-## products of sinusoids
+## products and squares
+
+### products of sinusoids
 
 A product of two sinusoids splits into a constant and a term at twice the frequency. Three pairings matter here: $\cos A\cos B = \frac{1}{2}\left[\cos(A - B) + \cos(A + B)\right]$, $\sin A\sin B = \frac{1}{2}\left[\cos(A - B) - \cos(A + B)\right]$, and $\sin A\cos B = \frac{1}{2}\left[\sin(A + B) + \sin(A - B)\right]$.
 
@@ -53,7 +57,7 @@ Flashcards for this section are as follows:
 - products of sinusoids / sine times cosine: how does $\sin A\cos B$ expand? ::@:: $\sin A\cos B = \frac{1}{2}\left[\sin(A + B) + \sin(A - B)\right]$, a pair of sines rather than cosines.
 - products of sinusoids / the power use: which product gives the average power, and what does it leave? ::@:: $\cos A\cos B$: a voltage and a current a phase $\phi$ apart leave the constant $\frac{1}{2}V_pI_p\cos\phi$ plus a ripple at $2\omega$ that averages to zero. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## squares and double angles
+### squares and double angles
 
 Squaring a sinusoid is the product case with $A = B$: $\cos^2\theta = \frac{1 + \cos 2\theta}{2}$ and $\sin^2\theta = \frac{1 - \cos 2\theta}{2}$, which are the double-angle formulas read backwards. Over a cycle the $\cos2\theta$ term averages away, so either square has mean one half. That half is why the root-mean-square value of a sinusoid is its peak divided by $\sqrt{2}$ ([AC power](AC%20power.md)).
 
@@ -79,7 +83,7 @@ Flashcards for this section are as follows:
 - sums of sinusoids / two sines: how does $\sin A + \sin B$ collapse? ::@:: $\sin A + \sin B = 2\sin\frac{A + B}{2}\cos\frac{A - B}{2}$.
 - sums of sinusoids / cosine plus sine: how does $a\cos\theta + b\sin\theta$ collapse, and what are the two quantities? ::@:: Into $\sqrt{a^2 + b^2}\cos\left(\theta - \phi\right)$ with $\phi = \tan^{-1}\left(b/a\right)$ in the quadrant of $(a, b)$: the magnitude and the phase of the sum phasor.
 
-## quarter and half turns
+### quarter and half turns
 
 Phasor arithmetic performs two rotations of its own, and both are worth knowing by heart. A quarter turn sends $\cos\theta$ to $-\sin\theta$ and $\sin\theta$ to $\cos\theta$, that is $\cos\left(\theta + \pi/2\right) = -\sin\theta$ and $\sin\left(\theta + \pi/2\right) = \cos\theta$. A half turn negates both, $\cos\left(\theta + \pi\right) = -\cos\theta$ and $\sin\left(\theta + \pi\right) = -\sin\theta$.
 

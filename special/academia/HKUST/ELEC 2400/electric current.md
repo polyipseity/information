@@ -23,7 +23,9 @@ Flashcards for this section are as follows:
 
 - what a reported current value is relative to ::@:: A reported current is meaningful only together with its reference direction and the sign of its charge carriers.
 
-## current as a rate of charge flow
+## current as charge in motion
+
+### current as a rate of charge flow
 
 Current is the rate of change of charge, and its unit is the ampere (A), $1\text{ A} = 1\text{ C/s}$, named after André-Marie Ampère (1775-1836).
 
@@ -37,7 +39,7 @@ Flashcards for this section are as follows:
 - current as a rate of charge flow / charge carried by $N = 5\times10^{18}$ electrons of charge $q = -1.6\times10^{-19}\text{ C}$ ::@:: Carriers crossing a wire cross-section at a uniform rate carry the charge $\Delta Q = Nq$; here $\Delta Q = 5\times10^{18}\times(-1.6\times10^{-19}\text{ C}) = -0.8\text{ C}$.
 - current as a rate of charge flow / why $1\text{ A} = 1\text{ C/s}$ ::@:: Charge and time are the measured quantities, and current is the quotient $\Delta Q/\Delta t$, whose unit is the coulomb per second.
 
-## direction of current
+### direction of current
 
 The direction of a current is the direction in which positive charges flow, and the circuit diagram must show it. Conduction in a wire is mostly by electrons, yet picturing positive charges moving the opposite way speeds up reasoning about signs.
 
@@ -57,7 +59,9 @@ Flashcards for this section are as follows:
 - direction of current / a load that is itself a source: the $1\ \Omega$ resistor is replaced by a battery charger; which way does the current at the top of the $10\text{ V}$ source run? ::@:: Into its $+$ terminal, the opposite way, so the source is being charged.
 - direction of current / an unspecified load: a $10\text{ V}$ source drives a load that has not been stated; which way does the current leave it? ::@:: It cannot be determined: the direction follows from the load, and the load is unknown.
 
-## average, instantaneous, and constant current
+## describing a current
+
+### average, instantaneous, and constant current
 
 A current that does not change has a single value, so the charge that passes in a given interval follows from $I = \Delta Q/\Delta t$. Such a current equals its own time average.
 
@@ -72,7 +76,7 @@ Flashcards for this section are as follows:
 - average, instantaneous, and constant current / average current of $i(t)$ over $0$ to $T$ ::@:: $I = \frac{1}{T}\int_0^T i(t)\,dt$.
 - average, instantaneous, and constant current / instantaneous current for the charge $q(t) = 5t$ in coulombs with $t$ in seconds ::@:: $i(t) = \frac{dq(t)}{dt} = \frac{d}{dt}(5t) = 5\text{ A}$.
 
-## charge capacity units
+### charge capacity units
 
 Hybrid units are sometimes used instead of Système International d'Unités (SI) units. The electron-volt, the ampere-hour, and the kilowatt-hour are examples. The ampere-hour is a unit of charge: $1\text{ Ah}$ is a current of $1\text{ A}$ for $1$ hour, which is $1\text{ C/s}\times3600\text{ s} = 3600\text{ C}$, and $1\text{ Ah} = 1000\text{ mAh}$.
 

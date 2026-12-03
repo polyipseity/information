@@ -109,7 +109,9 @@ Flashcards for this section are as follows:
 - operational amplifier terminals: an operational amplifier has supplies $V_{dd} = 5\text{ V}$ and $V_{ss} = 0\text{ V}$; name its three signal terminals. ::@:: The inverting input $V_-$, the non-inverting input $V_+$, and the output $V_{out}$.
 - metal-oxide-semiconductor (MOS) transistor: how many terminals does a MOS transistor have, and what are they? ::@:: Four terminals: the gate (G), the body (B), the source (S), and the drain (D).
 
-## reference direction
+## reference direction and the sign of power
+
+### reference direction
 
 A two-terminal, or one-port, circuit element is characterized by one current and one voltage. The pair marked on the diagram is the reference direction. The current enters from the positive terminal, chosen arbitrarily, and exits from the negative terminal. The voltage is measured across that same pair of positive and negative terminals. The relation between the current and the voltage is the I-V characteristic of the element.
 
@@ -123,7 +125,7 @@ Flashcards for this section are as follows:
 - I-V characteristic: a one-port element has one current and one voltage under its reference direction; what is the relation between them called? ::@:: The I-V characteristic, or I-V relation, of the element.
 - why the marking is essential: why must the reference direction be drawn on the diagram? ::@:: Because every relation is written as though the current ran from the marked positive terminal to the marked negative one, and the marks fix the sign of the reported values for a given physical flow.
 
-## passive and active elements
+### passive and active elements
 
 Passive elements only consume or store electrical energy, while active elements generate it. Read along the reference direction, that becomes a test on average power: a passive element has a non-negative average power $P_{\text{ave}} = (VI)_{\text{ave}} \ge 0$ and an active element has a negative average power $P_{\text{ave}} < 0$. Resistors, capacitors, inductors, transformers, and diodes are passive. Batteries, voltage and current sources, transistors, and op amps are active.
 

@@ -23,7 +23,9 @@ Flashcards for this section are as follows:
 
 - mesh analysis: what is taken as the unknown, and what law is written for each mesh? ::@:: Mesh analysis takes one circulating current per mesh as the unknown and writes one voltage law equation per mesh, giving $b - n + 1$ equations for a planar circuit of $b$ branches and $n$ nodes. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## planar circuits
+## planar circuits and mesh analysis
+
+### planar circuits
 
 Mesh analysis applies when a circuit of $n$ nodes and $b$ branches can be laid out on a plane with no crossing of branches, that is, when it is a planar graph. There are then $b - (n - 1)$ independent voltage law equations related to loop or mesh currents.
 
@@ -38,7 +40,9 @@ Flashcards for this section are as follows:
 - independent equations: a planar circuit has $b$ branches and $n$ nodes; how many independent voltage law equations exist? ::@:: $b - (n - 1)$, one fewer than the number of branches less the independent nodes.
 - loops against meshes: in applying the method, must every chosen loop be a mesh? ::@:: No: loops and meshes are treated the same way, and a loop other than a mesh may be chosen when that is more convenient.
 
-## procedure
+## carrying it out
+
+### procedure
 
 Assign loops or meshes with their loop or mesh currents. An element $R_i$ in only one loop, carrying $I_j$, drops $I_j R_i$; one in two loops, carrying $I_j$ and $I_k$, drops $(I_j \pm I_k) R_i$, the sign following the directions of the two currents.
 
@@ -57,7 +61,7 @@ Flashcards for this section are as follows:
 - two-mesh result: the two meshes of the worked circuit give $12\text{ k} I_1 - 6\text{ k} I_2 = 12$ and $6\text{ k} I_1 - 9\text{ k} I_2 = 3$; find $I_1$ and $I_2$. ::@:: Eliminating $I_1$ gives $I_2 = 0.5\text{ mA}$ and back-substitution gives $I_1 = 1.25\text{ mA}$.
 - reading a circuit line: in the notation `(X) — [elements] — (Y)`, what do the parentheses, the brackets, the dash, and `∥` mean? ::@:: `(X)` names a node, with `(GND)` the zero-volt ground node; `[...]` holds one element with its value and marks spelled out; `—` is a wire joining consecutive items; and `A ∥ B` puts A and B in parallel between the same pair of nodes.
 
-## shared elements
+### shared elements
 
 A branch shared by two meshes carries the difference of the mesh currents, $I_o = I_1 - I_2$ when both are taken in the same sense through it, and its voltage drop is $(I_j \pm I_k)R_i$.
 
@@ -72,7 +76,7 @@ Flashcards for this section are as follows:
 - mesh against branch current: is a mesh current always the current in some branch? ::@:: No: it equals the branch current only where the branch lies in that mesh alone.
 - worked shared branch: the worked two-mesh circuit has $I_1 = 1.25\text{ mA}$ and $I_2 = 0.5\text{ mA}$ through a shared $6\text{ k}\Omega$ resistor; what is $I_o$? ::@:: $I_o = I_1 - I_2 = 0.75\text{ mA}$.
 
-## supermesh
+### supermesh
 
 A current source shared by two meshes blocks the voltage law, since the voltage across it is not known from the mesh currents. The remedy is a superloop or supermesh spanning both meshes, with the voltage law taken round the combined outline while the current source supplies the relation between the two mesh currents.
 

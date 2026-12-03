@@ -22,7 +22,9 @@ Flashcards for this section are as follows:
 
 - the equation: with the output across the capacitor of an RC circuit driven by $V_s\cos\omega t$, what differential equation does $v_o$ satisfy? ::@:: $RC\,dv_o/dt + v_o = V_s\cos\omega t$, from Kirchhoff's voltage law with $i = C\,dv_o/dt$.
 
-## solving the equation
+## solving the circuit
+
+### solving the equation
 
 A first-order linear equation needs two pieces: every solution of the homogeneous equation $\frac{dv_C}{dt} + \frac{v_C}{\tau} = 0$, and one particular solution that matches the drive. The homogeneous part describes the circuit with the drive removed, and separating the variables solves it. From $\frac{dv_C}{dt} = -\frac{v_C}{\tau}$ comes $\frac{dv_C}{v_C} = -\frac{dt}{\tau}$, then $\ln v_C = -t/\tau + \text{constant}$, so $v_C(t) = Ke^{-t/\tau}$. The constant $K$ stays free until the starting state fixes it.
 
@@ -38,7 +40,7 @@ Flashcards for this section are as follows:
 - solving the equation / the guess: what does substituting the guess $v_C = A\cos\omega t + B\sin\omega t$ into $\tau\,dv_C/dt + v_C = V_s\cos\omega t$ produce? ::@:: The pair $A + \omega\tau B = V_s$ and $B - \omega\tau A = 0$, so $A = V_s/(1 + \omega^2\tau^2)$ and $B = V_s\omega\tau/(1 + \omega^2\tau^2)$.
 - solving the equation / the phasor check: what is $\frac{\mathbf{V}_C}{\mathbf{V}_s}$ from the impedance divider, and how does it compare with matching coefficients? ::@:: $\frac{1}{1 + j\omega\tau}$, magnitude $1/\sqrt{1 + \omega^2\tau^2}$ and angle $-\tan^{-1}(\omega\tau)$: the same results, without the algebra.
 
-## complete response
+### complete response
 
 The general solution is the sum of the two, $v_C(t) = Ke^{-t/\tau} + \frac{V_s}{\sqrt{1 + \omega^2\tau^2}}\cos(\omega t - \theta)$, and the initial voltage fixes $K$. At $t = 0$ this gives $v_C(0) = K + \frac{V_s\cos\theta}{\sqrt{1 + \omega^2\tau^2}}$. Since $\cos\theta = 1/\sqrt{1 + \omega^2\tau^2}$, the second term is $\frac{V_s}{1 + \omega^2\tau^2}$, leaving $K = V_0 - \frac{V_s}{1 + \omega^2\tau^2}$ when the capacitor starts at $v_C(0) = V_0$.
 
@@ -57,7 +59,7 @@ Flashcards for this section are as follows:
 - complete response / the steady-state part: what amplitude and phase does the steady-state response of the RC circuit carry? ::@:: The amplitude $V_s/\sqrt{1 + \omega^2\tau^2}$, smaller than the source, and the phase lag $\theta = \tan^{-1}(\omega\tau)$, both set by the circuit and the driving frequency alone. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - complete response / what phasors deliver: which part of the RC response does phasor analysis compute? ::@:: The steady-state sinusoid alone, through $\frac{\mathbf{V}_o}{\mathbf{V}_s} = \frac{1}{1 + j\omega CR}$; the decaying transient lies outside the phasor picture. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## time constant
+### time constant
 
 $\tau = RC$ sets the pace. Its units come out as seconds: $\Omega\cdot\text{F} = \frac{\text{V}}{\text{A}}\cdot\frac{\text{C}}{\text{V}} = \frac{\text{C}}{\text{A}} = \text{s}$. In $Ke^{-t/\tau}$ one time constant leaves $e^{-1} = 0.368$ of the starting gap, five leave $e^{-5} = 0.0067$, and beyond that the transient is spent.
 
@@ -70,7 +72,9 @@ Flashcards for this section are as follows:
 - the time constant / one constant: what fraction of the starting gap is left after one time constant? ::@:: $e^{-1} = 0.368$, so 63.2% of the gap has closed. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - the time constant / five constants: what fraction of the starting gap is left after five time constants? ::@:: $e^{-5} = 0.0067$, under 1%, which is why five time constants count as settled. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## step response
+## response to a step and to a frequency
+
+### step response
 
 A constant source shows the time constant most plainly. With $v_s = V_s$ the particular solution is the constant $V_s$, since its derivative vanishes. So $v_C(t) = V_s + (V_0 - V_s)e^{-t/\tau}$, or with both endpoints written out, $v_C(t) = v_C(\infty) + [v_C(0) - v_C(\infty)]\,e^{-t/\tau}$.
 
@@ -87,7 +91,7 @@ Flashcards for this section are as follows:
 - step response / discharging: the source is removed from a capacitor charged to $V_0$; what is $v_C(t)$? ::@:: $v_C(t) = V_0e^{-t/\tau}$, the charge draining through the resistor with the same time constant.
 - step response / the tangent: where does the tangent drawn to $v_C(t)$ at $t = 0$ meet the final value? ::@:: At $t = \tau$: the curve leaves at the rate $[v_C(\infty) - v_C(0)]/\tau$, so a straight line at that pace arrives after one time constant.
 
-## frequency response
+### frequency response
 
 $\frac{\mathbf{V}_C}{\mathbf{V}_s} = \frac{1}{1 + j\omega\tau}$ has magnitude $1/\sqrt{1 + \omega^2\tau^2}$ and phase $-\tan^{-1}(\omega\tau)$. The magnitude starts at 1 and falls as the frequency rises; the phase runs from $0$ towards $-90^\circ$. At $\omega = 1/\tau$ the magnitude is $1/\sqrt{2}$, the $-3\text{ dB}$ point, and the phase is $-45^\circ$. Above that the magnitude falls as $1/(\omega\tau)$, or $-20\text{ dB}$ per decade. Low frequencies pass and high ones do not: a low-pass filter with its corner at $\omega = 1/\tau$, the same constant that set the transient ([sine wave](sine%20wave.md)).
 

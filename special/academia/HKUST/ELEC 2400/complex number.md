@@ -14,9 +14,9 @@ tags:
 
 # complex number
 
-A complex number pairs two real numbers into one quantity, $z = a + jb$, with $a$ the real part and $b$ the imaginary part. The unit $j$ satisfies $j^2 = -1$; electrical engineering writes $j$ rather than $i$ so the symbol stays free for the current. Any polynomial that lacks real roots still has complex ones: $x^2 + x + 1 = 0$ has no real solution, while $x = -\frac{1}{2} \pm j\frac{\sqrt{3}}{2}$ solves it.
+A complex number joins a real part $a$ and an imaginary part $b$ into one value, $z = a + jb$. The letter $j$ squares to $-1$; electrical engineers write $j$ instead of $i$ so $i$ stays free for the current. A polynomial with no real roots still has complex ones: $x^2 + x + 1 = 0$ has no real root, but $x = -\frac{1}{2} \pm j\frac{\sqrt{3}}{2}$ works.
 
-Plotted as the point $(a, b)$ on a plane whose horizontal axis is the real part and whose vertical axis the imaginary part, the number gains a geometry that its arithmetic obeys.
+On a plane, the number is the point $(a, b)$: the real part runs left and right, the imaginary part up and down. The arithmetic of complex numbers follows that geometry.
 
 ---
 
@@ -34,13 +34,13 @@ Flashcards for this section are as follows:
 
 ## addition, subtraction, and multiplication
 
-Addition and subtraction run component by component: $(a + jb) + (c + jd) = (a + c) + j(b + d)$. With $z_1 = -3 + j7$ and $z_2 = -j12$, the sum is $-3 - j5$ and the difference $z_1 - z_2 = -3 + j19$.
+Addition and subtraction work part by part: $(a + jb) + (c + jd) = (a + c) + j(b + d)$. With $z_1 = -3 + j7$ and $z_2 = -j12$, the sum is $-3 - j5$ and the difference $z_1 - z_2 = -3 + j19$.
 
-Multiplication expands like any binomial product, then $j^2$ collapses to $-1$: $( -3 + j7)(8 + j4) = -24 - j12 + j56 - 28 = -52 + j44$.
+Multiplication expands like any binomial product, and $j^2$ turns into $-1$: $( -3 + j7)(8 + j4) = -24 - j12 + j56 - 28 = -52 + j44$.
 
-The conjugate of $z = a + jb$ is $z^* = a - jb$, reflecting the number across the real axis. A number multiplied by its conjugate comes out real, $zz^* = a^2 + b^2$, and the modulus is its square root, $|z| = \sqrt{a^2 + b^2}$.
+The conjugate $z^* = a - jb$ mirrors $z = a + jb$ across the real axis. A number times its conjugate is real, $zz^* = a^2 + b^2$, and the modulus $|z| = \sqrt{a^2 + b^2}$ is the square root of that.
 
-Division clears the imaginary part of the denominator by multiplying numerator and denominator by the denominator's conjugate: $\frac{-3 + j7}{8 + j4} = \frac{(-3 + j7)(8 - j4)}{8^2 + 4^2} = 0.05 + j0.85$.
+Division makes the denominator real by multiplying top and bottom by the conjugate of the denominator: $\frac{-3 + j7}{8 + j4} = \frac{(-3 + j7)(8 - j4)}{8^2 + 4^2} = 0.05 + j0.85$.
 
 ---
 
@@ -59,13 +59,13 @@ Flashcards for this section are as follows:
 
 ## polar form
 
-The same number is written by its distance $r = |z| = \sqrt{a^2 + b^2}$ from the origin and its angle $\theta$ from the real axis, $z = re^{j\theta} = r\angle\theta$, where the exponential form follows from Euler's formula ([Euler's formula](Euler%27s%20formula.md)). The angle is read from the coordinates, $\theta = \tan^{-1}(b/a)$, but the quadrant of $(a, b)$ decides the answer: $-4 - j3$ lies in the third quadrant, so its angle is $\tan^{-1}(3/4) + 180^\circ = 216.87^\circ$, not $36.87^\circ$.
+The same number is written by its distance $r = |z| = \sqrt{a^2 + b^2}$ from the origin and by its angle $\theta$ from the real axis, $z = re^{j\theta} = r\angle\theta$. That exponential form comes from Euler's formula ([Euler's formula](Euler%27s%20formula.md)). The angle comes from the coordinates, $\theta = \tan^{-1}(b/a)$, but the quadrant of $(a, b)$ decides the answer. The point $-4 - j3$ is in the third quadrant, so its angle is $\tan^{-1}(3/4) + 180^\circ = 216.87^\circ$, not $36.87^\circ$.
 
-Polar form simplifies products and quotients: magnitudes multiply and angles add, $z_1z_2 = r_1r_2\angle(\theta_1 + \theta_2)$, and magnitudes divide and angles subtract, $z_1/z_2 = (r_1/r_2)\angle(\theta_1 - \theta_2)$.
+Polar form makes products and quotients easy: the distances multiply and the angles add, $z_1z_2 = r_1r_2\angle(\theta_1 + \theta_2)$, and the distances divide and the angles subtract, $z_1/z_2 = (r_1/r_2)\angle(\theta_1 - \theta_2)$.
 
-For $z_1 = 2 + j6 = 6.325\angle71.57^\circ$ and $z_2 = -4 - j3 = 5\angle216.87^\circ$, the product is $z_1z_2 = 31.63\angle288.4^\circ$, which $31.6\angle{-71.6^\circ}$ restates within $\pm180^\circ$ and $9.98 - j30.0$ restates in rectangular form. The quotient is $z_1/z_2 = 1.265\angle{-145.3^\circ} = -1.04 - j0.72$.
+For $z_1 = 2 + j6 = 6.325\angle71.57^\circ$ and $z_2 = -4 - j3 = 5\angle216.87^\circ$, the product is $z_1z_2 = 31.63\angle288.4^\circ$. The same product is $31.6\angle{-71.6^\circ}$, with the angle inside $\pm180^\circ$, and $9.98 - j30.0$ in rectangular form. The quotient is $z_1/z_2 = 1.265\angle{-145.3^\circ} = -1.04 - j0.72$.
 
-Angles may be written in degrees or radians, whichever the problem states, and final results are quoted to three significant figures.
+Angles may be in degrees or radians, whichever the question uses, and final answers keep three significant figures.
 
 ![complex plane: the number z equals a plus j b plotted from the origin, with its real part a along the real axis, its imaginary part j b along the imaginary axis, its magnitude r as the hypotenuse, and its argument theta measured from the positive real axis](attachments/complex_plane.svg)
 

@@ -23,7 +23,9 @@ Flashcards for this section are as follows:
 - what admittance is: how is the admittance of a two-terminal element defined, and in what unit is it measured? ::@:: $Y = \frac{\mathbf{I}}{\mathbf{V}} = \frac{1}{Z}$, the ratio of the current phasor to the voltage phasor; it is the reciprocal of the impedance, measured in siemens (S). <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - the angle: how does an admittance's angle compare with the impedance's angle? ::@:: It is the negative of the impedance's angle: the admittance measures how far the current leads the voltage, and the impedance how far the voltage leads the current.
 
-## admittance of the basic elements
+## admittance of one element
+
+### admittance of the basic elements
 
 A resistor has $Y_R = 1/R = G$, a conductance that no frequency touches. The storage elements invert their impedances, so $j\omega$ swaps between numerator and denominator: the capacitor has $Y_C = j\omega C$, and the inductor $Y_L = \frac{1}{j\omega L} = -j\frac{1}{\omega L}$.
 
@@ -38,7 +40,7 @@ Flashcards for this section are as follows:
 - admittance of the basic elements / the inductor: what is the admittance of an inductance $L$ at angular frequency $\omega$? ::@:: $Y_L = \frac{1}{j\omega L} = -j\frac{1}{\omega L}$, which shrinks in magnitude as the frequency rises.
 - admittance of the basic elements / the frequency trends: how do the two storage elements behave as admittances at the extremes of frequency? ::@:: The capacitor conducts better as the frequency rises and the inductor better as it falls, the opposite of how their impedances move.
 
-## conductance and susceptance
+### conductance and susceptance
 
 The admittance splits into a real and an imaginary part, $Y = G + jB$, where $G$ is the conductance and $B$ the susceptance, both in siemens. A capacitor carries a positive susceptance, $B_C = \omega C$, and an inductor a negative one, $B_L = -\frac{1}{\omega L}$.
 
@@ -55,7 +57,9 @@ Flashcards for this section are as follows:
 - the admittance diagram: how are the conductance, the susceptance, and the admittance arranged? <p> ![admittance diagram: the conductance G along the positive real axis, the susceptance of an inductor drawn downward from its tip, and the admittance Y as the resultant vector at the negative angle minus theta](attachments/admittance_diagram.svg) ::@:: $G$ lies along the positive real axis, the susceptance of an inductor points downward from its tip, and $Y = G + jB$ is the resultant at the angle $-\theta$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - draw the admittance of an inductive element: which way does the susceptance point, and at what angle does the resultant sit? ::@:: Downward from the tip of $G$, since $B$ is negative, with the resultant below the real axis at the angle $-\theta$. <p> ![admittance diagram: the conductance G along the positive real axis, the susceptance of an inductor drawn downward from its tip, and the admittance Y as the resultant vector at the negative angle minus theta](attachments/admittance_diagram.svg) <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## combining admittances
+## admittance of a network
+
+### combining admittances
 
 Admittances in parallel add, $Y_\text{eq} = Y_1 + Y_2 + \dots$, because the elements share one voltage and their currents add. Series connections invert the rule, $\frac{1}{Y_\text{eq}} = \frac{1}{Y_1} + \frac{1}{Y_2} + \dots$, and the current divider reads $\mathbf{I}_1 = \frac{Y_1}{Y_1 + Y_2}\mathbf{I}_s$ for a pair splitting a source current.
 
@@ -70,7 +74,7 @@ Flashcards for this section are as follows:
 - combining admittances / the divider: two admittances $Y_1$ and $Y_2$ share a source current $\mathbf{I}_s$; what current does $Y_1$ take? ::@:: $\mathbf{I}_1 = \frac{Y_1}{Y_1 + Y_2}\mathbf{I}_s$, the admittance-weighted share of the source current.
 - combining admittances / why they are used: what makes admittances convenient in a parallel network? ::@:: The parallel combination is a plain sum, with no reciprocal of a sum to take, so node equations come out shorter.
 
-## relating admittance to impedance
+### relating admittance to impedance
 
 Neither part is the reciprocal of the matching impedance part. Multiplying $Y = \frac{1}{R + jX}$ above and below by the conjugate expands it into $G = \frac{R}{R^2 + X^2}$ and $B = -\frac{X}{R^2 + X^2}$, both scaled by $|Z|^2 = R^2 + X^2$.
 

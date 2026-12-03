@@ -43,7 +43,9 @@ Flashcards for this section are as follows:
 - the two properties: which two properties of $f$ together make a circuit linear? ::@:: Homogeneity and superposition, combining into $f(a x_1 + b x_2) = a f(x_1) + b f(x_2)$.
 - non-linear element: which familiar element fails homogeneity and superposition, and why? ::@:: The diode, whose current is not a straight-line function of its voltage, so neither property holds in a circuit containing one.
 
-## applying superposition
+## sources one at a time
+
+### applying superposition
 
 Each independent source is taken alone, with every other one set to zero: a voltage source becomes a short, because $V_{si} = 0\text{ V}$, and a current source becomes an open, because $I_{sj} = 0\text{ A}$.
 
@@ -68,7 +70,7 @@ Flashcards for this section are as follows:
 - worked superposition with a current source: the circuit is `[6 V source, + up] — [2 Ω carrying I₁] — (Va) — [2 Ω] — (GND)` and `(Va) — [2 A source, up] — (X) — [2 Ω ∥ 4 V source] — (GND)`; the $6\text{ V}$ source alone gives $I_1 = \frac{6\text{ V}}{2\ \Omega + 2\ \Omega}$ and the $2\text{ A}$ source alone gives $I_1 = \frac{2\ \Omega}{2\ \Omega + 2\ \Omega} \times 2\text{ A}$; find the total $I_1$. ::@:: $I_1 = 1.5\text{ A} + 1\text{ A} = 2.5\text{ A}$.
 - reading a circuit line: in the notation `(X) — [elements] — (Y)`, what do the parentheses, the brackets, the dash, and `∥` mean? ::@:: `(X)` names a node, with `(GND)` the zero-volt ground node; `[...]` holds one element with its value and marks spelled out; `—` is a wire joining consecutive items; and `A ∥ B` puts A and B in parallel between the same pair of nodes.
 
-## combining contributions
+### combining contributions
 
 The single-source responses are added with their signs, so a source that opposes the others contributes a negative term. When only a partial analysis has been done, one analysis of the whole circuit is a cheap check on the signs.
 
@@ -83,11 +85,23 @@ Flashcards for this section are as follows:
 - two-source check: in a circuit of a $36\text{ V}$ source and a $6\text{ A}$ source, the voltage source alone gives $V_o = 8\text{ V}$ and the current source alone gives $V_o = -4\text{ V}$; what is the total $V_o$? ::@:: $V_o = 8\text{ V} + (-4\text{ V}) = 4\text{ V}$, which agrees with nodal analysis of the whole circuit.
 - checking the sum: how may a superposition result be checked cheaply? ::@:: By analyzing the whole circuit once by another method, such as nodal analysis, and comparing the outputs.
 
-## power is not linear
+### power is not linear
 
 Power is quadratic in voltage and current, $P \propto V^2$ and $P \propto I^2$, so it is not linear and superposition does not reach it. Power comes from the total voltage and current, never from adding the powers each source would produce alone.
 
 A resistor of $3\ \Omega$ shows the failure. A source of $8\text{ V}$ drives $I_o = 2\text{ A}$ through it and dissipates $P = 2^2 \times 3 = 12\text{ W}$; $16\text{ V}$ drives $I_o = 4\text{ A}$ and dissipates $P = 4^2 \times 3 = 48\text{ W}$. Doubling the source doubles the current and multiplies the power by four.
+
+Two meshes make the failure visible, because killing either source removes one resistor from the picture. A $12\text{ V}$ source and a $4\ \Omega$ resistor stand in parallel between two rails. The second mesh hangs a $2\ \Omega$ resistor and a $3\text{ A}$ current source across the same pair.
+
+![superposition power two meshes: a voltage source across one resistor, and a resistor in series with a current source across the same two rails](attachments/superposition_power_two_meshes.svg)
+
+Each source taken alone leaves one resistor out of the picture. With the current source killed its branch is an open circuit, so the $2\ \Omega$ resistor carries nothing. The $12\text{ V}$ source then drives $3\text{ A}$ through the $4\ \Omega$ resistor and delivers $36\text{ W}$. With the voltage source killed its place is a short, which shorts the $4\ \Omega$ resistor out. The current source then pushes $3\text{ A}$ through the $2\ \Omega$ resistor and delivers $18\text{ W}$. Each source looks like it powers one resistor and leaves the other alone.
+
+Voltage and current still superpose. The current source's $3\text{ A}$ has to return through the voltage source, so that source carries $3\text{ A} + 3\text{ A} = 6\text{ A}$. The current source's own terminal voltage is $12\text{ V}$ in the first run against $-6\text{ V}$ in the second, leaving $6\text{ V}$.
+
+Power does not follow. The $12\text{ V}$ source delivers $12 \times 6 = 72\text{ W}$, twice its own run. The current source sits at $6\text{ V}$ with its current entering the higher terminal, so it absorbs $6 \times 3 = 18\text{ W}$ where alone it delivered as much. The $4\ \Omega$ resistor still takes $36\text{ W}$ and the $2\ \Omega$ resistor $18\text{ W}$. Their two runs add to the exact total of $54\text{ W}$, which is what makes the reading look safe. Only the sources give it away, $72 - 18 = 54\text{ W}$.
+
+An element's power therefore comes from its place in the whole circuit, not from the run in which its own source acted. A resistor fed by one source alone happens to add harmlessly; a source whose voltage or current the other source sets does not.
 
 ---
 
@@ -97,6 +111,8 @@ Flashcards for this section are as follows:
 - why power fails: why may the powers produced by two sources not be added? ::@:: Power is a square function of voltage and current, so it is not linear in the excitation and does not obey superposition.
 - scaling of power: a resistor of $3\ \Omega$ carries $I_o = 2\text{ A}$ under $8\text{ V}$ and $I_o = 4\text{ A}$ under $16\text{ V}$; what power does it dissipate and how does it scale? ::@:: $P = 2^2 \times 3 = 12\text{ W}$ and $P = 4^2 \times 3 = 48\text{ W}$: doubling the source quadruples the power.
 - finding total power: how is the power in a multi-source circuit obtained? ::@:: From the total voltage and current of the complete circuit, since the separate contributions cannot be added as powers.
+- a $12\text{ V}$ source and a $4\ \Omega$ resistor stand in parallel between two rails, and a $2\ \Omega$ resistor in series with a $3\text{ A}$ current source hangs across the same rails; what does each source do with both running? ::@:: The $12\text{ V}$ source delivers $12 \times 6 = 72\text{ W}$, because the current source's $3\text{ A}$ returns through it, and the current source absorbs $6 \times 3 = 18\text{ W}$.
+- in that two-mesh circuit the $4\ \Omega$ resistor always takes $36\text{ W}$ and the $2\ \Omega$ resistor $18\text{ W}$; why do the sources' powers still not add? ::@:: Because the current source's $3\text{ A}$ returns through the voltage source, which therefore carries $6\text{ A}$ instead of its own $3\text{ A}$, and the current source's terminal voltage rises to $6\text{ V}$.
 
 ## in the phasor domain
 

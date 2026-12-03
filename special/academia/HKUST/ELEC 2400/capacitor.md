@@ -31,7 +31,9 @@ Flashcards for this section are as follows:
 - the defining relation: how are the stored charge and the terminal voltage of a capacitor related? ::@:: The charge is proportional to the voltage, $Q = CV$, with $C$ the capacitance in farads, and $1\text{ F} = 1\text{ C}/\text{V}$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - the circuit symbol: how is a capacitor drawn on a circuit diagram? ::@:: Two parallel lines of equal length with a lead from each, plus the usual $+$ and $-$ marks and current arrow chosen as reference directions for the analysis. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## capacitance
+## capacitance, charge and energy
+
+### capacitance
 
 The capacitance of a parallel-plate capacitor follows from its geometry, $C = \varepsilon A/d$, with $\varepsilon = k\varepsilon_0$. $\varepsilon_0 = 8.854\times10^{-12}\text{ F/m}$ is the permittivity of free space, and $k$ is the dielectric constant (relative permittivity) of the insulator between the plates. The plate area is $A$ and the separation $d$.
 
@@ -50,7 +52,7 @@ Flashcards for this section are as follows:
 - capacitance / changing the geometry: the plate area of a parallel-plate capacitor doubles while its plate separation stays fixed; what happens to $C$? ::@:: The capacitance doubles, since $C = \varepsilon A/d$ grows in proportion to $A$.
 - capacitance / mica example: a mica capacitor has $k = 5$, plate area $0.5\text{ cm}\times0.5\text{ cm}$, and plate separation $100\ \mu\text{m}$; what capacitance does it have? ::@:: $C = 5\times8.854\times10^{-12}\times0.005\times0.005/(100\times10^{-6})\approx11\text{ pF}$.
 
-## voltage, charge, and current
+### voltage, charge, and current
 
 The terminal voltage fixes the charge, $v_c(t) = q(t)/C$. Differentiating that gives the current, $i_c(t) = C\,dv_c(t)/dt$. Read the other way, $v_c(t) = v_c(0) + \frac{1}{C}\int_0^t i_c(\tau)\,d\tau$.
 
@@ -70,7 +72,7 @@ Flashcards for this section are as follows:
 - voltage, charge, and current / ramp example: a $2\text{ F}$ capacitor carries $v_c(t) = 2t\text{ V}$; what current does it draw? ::@:: $i(t) = C\,dv_c/dt = 2\times2 = 4\text{ A}$, constant for as long as the ramp lasts.
 - voltage, charge, and current / continuity: can the voltage across a capacitor jump discontinuously? ::@:: No: a jump would need $dv_c/dt$ to be infinite, and the current with it. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## stored energy
+### stored energy
 
 Charging a capacitor takes work, and that work stays in the electric field between the plates. The source pushes charge onto the plates against the voltage already there, so the power flowing in is $p = v_c i_c = C v_c\frac{dv_c}{dt}$, the derivative of $\frac{1}{2}Cv_c^2$. Integrating that power while the voltage climbs from zero to $V$ gives the work, $E_c = \int_0^V Cv\,dv = \frac{1}{2}CV^2$. Written with the stored charge in place of the voltage, the same energy is $\frac{1}{2}QV$ or $\frac{Q^2}{2C}$.
 

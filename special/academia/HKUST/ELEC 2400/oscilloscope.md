@@ -13,49 +13,49 @@ tags:
 
 # oscilloscope
 
-An oscilloscope displays voltage against time. Voltage is the only quantity it reads directly, so any other quantity must first become a voltage before the instrument can show it. Each channel probes its own node, the waveforms appear against one shared time axis, and the display keeps its accuracy far above the frequencies a digital multimeter (DMM) can follow.
+An oscilloscope shows voltage against time. It reads voltage and nothing else, so any other quantity must first become a voltage before the display can show it. Each channel has its own node, the waveforms share one time axis, and the display does not lose accuracy far above the frequencies a digital multimeter (DMM) can follow.
 
 ---
 
 Flashcards for this section are as follows:
 
-- what the display shows: which quantity does an oscilloscope display, and against what? ::@:: Voltage against time.
-- voltage-only instrument: any other quantity is to appear on an oscilloscope display; what must happen first? ::@:: It must become a voltage, because voltage is the only quantity the oscilloscope reads directly.
-- shared axis: several channels probe their own nodes on one oscilloscope display; what do their waveforms share? ::@:: One time axis, against which every channel's waveform appears.
+- what the display shows: what does an oscilloscope show, and against what? ::@:: Voltage against time.
+- voltage only: what must happen to any other quantity before an oscilloscope can show it? ::@:: It must become a voltage, because the oscilloscope reads voltage and nothing else.
+- shared axis: several channels probe their own nodes on one display; what do their waveforms share? ::@:: One time axis for every channel's waveform.
 
 ## probes
 
-Each channel reaches its node through a probe. A ×10 probe divides the signal by ten before the input, and the matching ×10 setting on the oscilloscope restores the displayed scale; the same probe raises the oscilloscope's input resistance tenfold, so the channel loads the circuit less than a direct ×1 probe does.
+Each channel reaches its node through a probe. A ×10 probe divides the signal by ten before the input, and the same ×10 setting on the oscilloscope puts the reading back to its true value. The probe also multiplies the input resistance by ten, so the channel loads the circuit less than a ×1 probe does.
 
 ---
 
 Flashcards for this section are as follows:
 
-- probe pair: a channel probes a node through a ×10 probe with the oscilloscope's ×10 setting engaged; what does the pair do to the signal? ::@:: The probe divides the signal by ten before the input and the matching setting restores the displayed scale.
-- loading through a probe: how does a ×10 probe change the input resistance a channel brings to its node? ::@:: It raises the oscilloscope's input resistance tenfold above the ×1-probe value, so the channel draws less current from the node.
-- direct probe: which channel loads its node more, one behind a ×1 probe or one behind a ×10 probe with the matching oscilloscope setting? ::@:: The ×1-probe channel, whose input resistance is a tenth of the ×10 probe's.
+- probe pair: a channel probes a node through a ×10 probe, with the ×10 setting on the oscilloscope; what does the pair do to the signal? ::@:: The probe divides the signal by ten, and the setting multiplies that by ten again.
+- loading through a probe: how does a ×10 probe change the input resistance a channel brings to its node? ::@:: It multiplies that resistance by ten, so the channel pulls less current from the node.
+- direct probe: which channel loads its node more, one behind a ×1 probe or one behind a ×10 probe with the same oscilloscope setting? ::@:: The ×1-probe channel, whose input resistance is one part in ten of the ×10 probe's.
 
 ## X-Y display
 
-An X-Y display drops the shared time axis and lets two channels position one dot: channel A's voltage sets the horizontal coordinate and channel B's voltage the vertical one. Two sinusoids of equal frequency separated by a phase offset trace an ellipse as the dot travels.
+In an X-Y display, two channels place one dot: channel A's voltage is the horizontal coordinate and channel B's voltage the vertical one. Two sinusoids of equal frequency, a phase offset apart, trace an ellipse as the dot moves.
 
-Two distances off that ellipse give the offset directly: $a$, where the ellipse crosses the vertical axis, and $b$, its greatest height above the horizontal axis, with $\sin\theta = a/b$.
+Two readings off that ellipse give the offset: $a$, where the ellipse and the vertical axis meet, and $b$, the top of the ellipse above the horizontal axis, with $\sin\theta = a/b$.
 
 ---
 
 Flashcards for this section are as follows:
 
-- coordinate assignment: which channel sets which coordinate of the dot in an X-Y display? ::@:: Channel A's voltage sets the horizontal coordinate and channel B's voltage the vertical coordinate.
-- trace shape: two sinusoids of equal frequency separated by a phase offset drive an X-Y display; what shape does the dot trace? ::@:: An ellipse, drawn dot by dot as each sample arrives.
-- phase from the ellipse: an X-Y display traces an ellipse that crosses the vertical axis at height $a$ and reaches its greatest height $b$ above the horizontal axis; what is the phase offset? ::@:: $\sin\theta = a/b$, so the offset is the arcsine of that ratio.
+- coordinates: in an X-Y display, which channel places the dot on which coordinate? ::@:: Channel A's voltage is the horizontal coordinate and channel B's voltage the vertical one.
+- trace shape: two sinusoids of equal frequency, a phase offset apart, drive an X-Y display; what shape does the dot trace? ::@:: An ellipse, drawn one point at a time.
+- phase from the ellipse: an X-Y display traces an ellipse that meets the vertical axis at height $a$ and whose top is $b$ above the horizontal axis; what is the phase offset? ::@:: $\sin\theta = a/b$, so the offset is the arcsine of that ratio.
 
 ## math mode
 
-Math mode combines the channels sample by sample. Adding a steady level to a periodic waveform lifts it by that much without stretching it in time, so the repetition rate survives the sum unchanged.
+Math mode combines the channels point by point. A constant level added to a periodic waveform moves it up by that amount and does not stretch it in time, so its rate does not change.
 
 ---
 
 Flashcards for this section are as follows:
 
-- adding a constant: channel A carries a periodic waveform and channel B a steady level; what does the A + B display show? ::@:: The same waveform lifted by the steady level, repeating at its unchanged rate.
-- period under a sum: a constant offset is added to a periodic waveform sample by sample; what happens to its period? ::@:: Nothing: the offset moves the waveform up without changing the period.
+- adding a constant: channel A carries a periodic waveform and channel B a flat level; what does the A + B trace show? ::@:: The same waveform, moved up by that level and still repeating at the same rate.
+- period under a sum: a constant offset is added to a periodic waveform point by point; what does it do to the period? ::@:: Nothing: it moves the waveform up and the period does not change.

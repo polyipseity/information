@@ -27,7 +27,9 @@ Flashcards for this section are as follows:
 - the two laws: what does Kirchhoff's current law constrain, and what does the voltage law constrain? ::@:: Kirchhoff's circuit laws are the two instantaneous equalities of the lumped-element model: the current law constrains the currents at a node and the voltage law constrains the voltages round a loop.
 - namesake ::@:: Gustav Robert Kirchhoff, who lived from 1824 to 1887.
 
-## Kirchhoff's current law
+## current law and voltage law
+
+### Kirchhoff's current law
 
 Kirchhoff's current law states that at any instant the algebraic sum of the currents entering a node is zero, $\sum i = 0$, a current leaving the node counting with the opposite sign. It reads more conveniently as current in equals current out, $\sum I_{\text{in}} = \sum I_{\text{out}}$.
 
@@ -57,7 +59,7 @@ Flashcards for this section are as follows:
 - all arrows drawn inward: four branch currents $i_1$ to $i_4$ all have their arrows drawn into the node, with values $3\text{ A}$, $2\text{ A}$, $-4\text{ A}$, and $-1\text{ A}$; what does the law give? ::@:: $i_1 + i_2 + i_3 + i_4 = 0$, satisfied as $(+3) + (+2) + (-4) + (-1) = 0$ and as $(-3) + (-2) + (+4) + (+1) = 0$.
 - why some values must be negative: four branch currents all have their arrows drawn into one node; why must some of the values come out negative? ::@:: Currents that all run inward can sum to zero only if some of them in fact run outward, against their arrows.
 
-## Kirchhoff's voltage law
+### Kirchhoff's voltage law
 
 Kirchhoff's voltage law states that at any instant the algebraic sum of the branch voltages around a loop is zero, $\sum v_i = 0$, a voltage rise counting positive and a drop negative.
 
@@ -107,7 +109,9 @@ Flashcards for this section are as follows:
 - the first reading: a $24\text{ V}$ source, a $6\ \Omega$, and a $2\ \Omega$ in one loop carry $I_1$ through the $6\ \Omega$ and down through the $2\ \Omega$; what does the loop equation give? ::@:: $V_1 + V_2 + V_3 = 0$, that is $+(24 - 0) + (-I_1)(6) + (-I_1)(2) = 0$, so $24 = 8I_1$ and $I_1 = 3\text{ A}$.
 - the reversed reading: a $24\text{ V}$ source, a $6\ \Omega$ resistor, and a $2\ \Omega$ resistor form one loop carrying $I_1$ down through both resistors, and the marks on the source and on the $6\ \Omega$ are reversed; what does the equation give? ::@:: $(-V_1) + (-V_2) + V_3 = 0$, that is $+[-(0 - 24)] + [-(I_1)(6)] + (-I_1)(2) = 0$, giving the same $I_1 = 3\text{ A}$.
 
-## ground reference
+## ground
+
+### ground reference
 
 The voltage law follows from conservation of energy, with voltage the energy per unit charge, $V = E/q$: a gain in energy between two points is a voltage rise and a loss a drop.
 
@@ -125,7 +129,7 @@ Flashcards for this section are as follows:
 - path sum: a node is reached from ground through branches bearing $+3\text{ V}$, $+2\text{ V}$, and $-4\text{ V}$, and by another route through $+5\text{ V}$, $-10\text{ V}$, and $+6\text{ V}$; what is the node voltage? ::@:: $+3\text{ V} + 2\text{ V} - 4\text{ V} = 1\text{ V}$, and the other route gives $+5\text{ V} - 10\text{ V} + 6\text{ V} = 1\text{ V}$ as well.
 - ground symbol: how is a ground node drawn, and must it be connected to earth? ::@:: As stacked horizontal strokes at the node; it is usually only a node designation, not a physical earth connection.
 
-## external ground and supply connections
+### external ground and supply connections
 
 A circuit connected to the outside only through a single ground connection carries no current there, $I_{GND} = 0$, since the ground is a dead end with no return path.
 

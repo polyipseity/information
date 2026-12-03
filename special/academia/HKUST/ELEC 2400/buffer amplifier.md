@@ -14,19 +14,23 @@ tags:
 
 # buffer amplifier
 
-A buffer amplifier copies a voltage from one circuit to the next without letting either side load the other. Its gain is one, so the voltage that leaves equals the voltage that arrives.
+A buffer amplifier copies a voltage from one circuit to the next at gain one, without letting either side load the other.
 
 ---
 
 Flashcards for this section are as follows:
 
-- what does a buffer amplifier change as a signal passes through it, and what does it leave alone? ::@:: It changes the impedance each side sees, because its input draws no current and its output holds the voltage under load; the voltage itself passes through at gain one.
+- what does a buffer amplifier change about a signal, and what does it leave alone? ::@:: It changes the resistance each side sees, because its input draws no current and its output holds the voltage under load; the voltage itself passes through at gain one.
 
 ## unity-gain buffer
 
-The output is wired straight back to the inverting input, and the signal drives the non-inverting input, so the ideal rules fix the gain at 1. The output is tied to $V_-$, so $V_{\text{out}} = V_-$, while the source sets $V_+ = V_{\text{in}}$; the rule $V_+ \approx V_-$ then gives $V_{\text{out}} = V_{\text{in}}$.
+The source drives the non-inverting terminal, and a wire returns the output to the inverting terminal. No resistor or divider sits in that loop.
 
-The circuit needs no resistors. The output is already wired back to the inverting input, so the virtual short has nothing left to choose. Whatever voltage the source puts at the non-inverting terminal turns up at the output. The stage passes that signal through unchanged, and the source sees the operational amplifier's very high input resistance $R_i$ while the load sees its very low output resistance $R_o$; that isolation is what a buffer is there for. What it costs is design freedom, since the gain is 1 and no divider sits there to change it.
+The zero-input-current rule keeps the inverting terminal drawing nothing. The virtual short pulls both terminals to one potential. The wire ties the inverting terminal to the output, so $V_- = V_{\text{out}}$ and $V_+ = V_{\text{in}}$. The virtual short then makes $V_{\text{out}} = V_{\text{in}}$.
+
+In every other amplifier a divider decides what share of the output returns, and that share sets the gain. Here the whole output returns, so the gain is 1 and no resistor can move it.
+
+The stage buys impedance. The source drives the operational amplifier's very high input resistance, so it supplies no current. The load hangs on the output, which holds its voltage with very low output resistance. The gain fixed at 1 is the cost: the stage copies a voltage but never scales one.
 
 ![unity-gain buffer: the source drives the non-inverting input directly and the output is wired back to the inverting input, so no feedback divider is needed](attachments/buffer_amplifier.svg)
 
@@ -34,22 +38,25 @@ The circuit needs no resistors. The output is already wired back to the invertin
 
 Flashcards for this section are in the following format:
 
-- the unity-gain buffer: what does the drawing connect to the inverting input? ::@:: The output itself, wired straight back, so the feedback factor is one and the output follows the input.
-- sketch a unity-gain buffer driven by a source: where does the source attach, and what returns to the inverting input? ::@:: The source attaches to the non-inverting input, and the output returns directly to the inverting input with no divider. <p> ![unity-gain buffer: the source drives the non-inverting input directly and the output is wired back to the inverting input, so no feedback divider is needed](attachments/buffer_amplifier.svg)
-- why does a unity-gain buffer need no resistors to hold $V_{\text{out}} = V_{\text{in}}$, and what does that cost? ::@:: The output $V_{\text{out}}$ is already tied to the inverting input, so the virtual short leaves nothing to choose and it follows $V_{\text{in}}$ by itself; the cost is a gain fixed at 1 with no divider to change it.
-- in a unity-gain buffer, what is the virtual short comparing $V_{\text{out}}$ with? ::@:: Its own output: $V_-$ is $V_{\text{out}}$, so the loop settles only where $V_{\text{in}}$ sits.
-- unity-gain buffer: how is a unity-gain buffer built from an operational amplifier, and what gain does the ideal analysis give? ::@:: The output is fed back directly to the inverting input while the signal drives the non-inverting input; since $V_{\text{out}} = V_-$ and $V_+ = V_{\text{in}}$, the rule $V_+ \approx V_-$ gives $V_{\text{out}} = V_{\text{in}}$, a gain of 1. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- what the buffer presents: what does a unity-gain buffer do to the signal, and what resistances does it present at its input and output? ::@:: It passes the signal from input to output unchanged with gain 1, presenting the operational amplifier's input resistance $R_i$ at its input and its output resistance $R_o$ at its output. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- the unity-gain buffer: the source drives the non-inverting terminal of an operational amplifier at $V_+\! =\! V_{\text{in}}$ and a wire returns the output to the inverting terminal, so $V_\text{out}$ makes $V_-\! =\! V_{\text{out}}$; what does the virtual short then give, and what sets the gain? ::@:: $V_{\text{out}} = V_{\text{in}}$; the whole output returns, so the gain is 1 and no resistor can move it.
+- a unity-gain buffer has no resistor in its feedback loop; why does it still need no divider to hold $V_{\text{out}} = V_{\text{in}}$, and what does that cost? ::@:: The output is already tied to the inverting terminal, so the virtual short leaves nothing to choose; the cost is a gain fixed at 1, with no divider to change it.
+- a unity-gain buffer's inverting terminal is wired to the output; what is the virtual short comparing $V_{\text{out}}$ with, and where does the loop settle? ::@:: It compares $V_{\text{out}}$ with itself, so the loop settles only where $V_{\text{out}}$ meets the voltage the source puts at the non-inverting terminal.
+- a unity-gain buffer built from an operational amplifier: what resistances does it present to the source and to the load, and what does it do to the signal between them? ::@:: The source sees the chip's very high input resistance and supplies no current, the load sees its very low output resistance, and the signal passes through at gain 1.
+- a unity-gain buffer: where does the source attach, and what returns to the inverting terminal? ::@:: The source attaches to the non-inverting terminal, and the output returns directly to the inverting terminal with no divider. <p> ![unity-gain buffer: the source drives the non-inverting input directly and the output is wired back to the inverting input, so no feedback divider is needed](attachments/buffer_amplifier.svg)
 
 ## unity-gain buffer driving a resistive load
 
-A wire between input and output would carry the same voltage, but a unity-gain buffer can also drive a resistive load. A divider of two $1\text{ k}\Omega$ resistors off $2\text{ V}$ sits at $1\text{ V}$ with nothing attached. Connect a $100\ \Omega$ load straight to its tap and $V_o$ moves away from $1\text{ V}$, because the divider cannot drive the resistor. The same load behind a unity-gain buffer leaves $V_o = 1\text{ V}$.
+A divider of two $1\text{ k}\Omega$ resistors off a $2\text{ V}$ source sits at $1\text{ V}$ with nothing attached. A wire would carry that $1\text{ V}$ onward, but a wire is not a buffer.
 
-No current enters the buffer, $I = 0\text{ A}$, so the tap stays undisturbed, and the operational amplifier's internal controlled voltage source supplies the load current.
+Connect a $100\ \Omega$ load straight to the divider's tap and $V_o$ moves away from $1\text{ V}$. The load sits in parallel with the lower $1\text{ k}\Omega$ resistor, so the pair is $91\ \Omega$, the divider ratio changes, and the tap falls.
+
+Put the same load behind a unity-gain buffer and $V_o$ stays at $1\text{ V}$. No current enters the buffer, so the divider is undisturbed and its tap holds. The load current comes from the operational amplifier's internal controlled voltage source, which draws its energy from the supply rails rather than from the divider.
+
+The buffer separates what a circuit can measure from what it can supply. The divider still has to be stiff enough to hold its own tap, and the amplifier still has to source the load current, but neither constraint reaches the other side.
 
 ---
 
 Flashcards for this section are in the following format:
 
-- divider under load: a divider of two $1\text{ k}\Omega$ resistors off $2\text{ V}$ sits at $1\text{ V}$ unloaded; what happens to its tap when a $100\ \Omega$ load connects straight to it, and what does a unity-gain buffer built from an operational amplifier give under the same load? ::@:: Straight to the tap the divider cannot drive the resistor and $V_o$ moves away from $1\text{ V}$; behind a unity-gain buffer the load leaves $V_o = 1\text{ V}$.
-- why the buffer holds: why can a unity-gain buffer hold $V_o$ at its input voltage under a $100\ \Omega$ load while a plain wire from the loaded tap cannot? ::@:: No current enters the buffer, $I = 0\text{ A}$, so its input leaves the upstream circuit undisturbed while the operational amplifier's internal controlled voltage source delivers the load current; a wire leaves the load to pull the tap down.
+- a divider of two $1\text{ k}\Omega$ resistors off $2\text{ V}$ sits at $1\text{ V}$ unloaded; what does its tap do when a $100\ \Omega$ load connects straight to it, and what does a unity-gain buffer give under the same load? ::@:: Straight to the tap the load sits in parallel with the lower $1\text{ k}\Omega$ resistor, the ratio changes, and $V_o$ falls away from $1\text{ V}$; behind a unity-gain buffer the load leaves $V_o = 1\text{ V}$.
+- a unity-gain buffer holds its output at $1\text{ V}$ under a $100\ \Omega$ load while a wire from the loaded tap cannot; where does the load current come from in each case? ::@:: The buffer draws no current at its input, so the divider stays undisturbed and the chip's own controlled voltage source supplies the load from its supply rails; a wire leaves the load to pull the tap down.

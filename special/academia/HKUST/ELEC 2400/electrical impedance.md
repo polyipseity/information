@@ -24,7 +24,9 @@ Flashcards for this section are as follows:
 - what impedance is: how is the impedance of a two-terminal element defined, and what does it extend? ::@:: $Z = \mathbf{V}/\mathbf{I}$, the ratio of the voltage phasor to the current phasor; it extends resistance from direct current (DC) to alternating current (AC) by adding a phase. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - admittance: what is the admittance of an element, and in what units is it measured? ::@:: $Y = 1/Z$, the reciprocal of the impedance, measured in siemens (S). <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## impedance of the basic elements
+## impedance of one element
+
+### impedance of the basic elements
 
 A resistor keeps the same impedance at every frequency, $Z_R = R$. The storage elements acquire a factor of $j\omega$, because differentiation becomes multiplication by $j\omega$. The capacitor relation $i_C = C\,dv_C/dt$ turns into $\mathbf{I}_C = j\omega C\,\mathbf{V}_C$, so $Z_C = \frac{1}{j\omega C} = -j\frac{1}{\omega C}$ and $Y_C = j\omega C$; the inductor relation $v_\ell = L\,di_\ell/dt$ turns into $\mathbf{V}_\ell = j\omega L\,\mathbf{I}_\ell$, so $Z_L = j\omega L$ and $Y_L = \frac{1}{j\omega L} = -j\frac{1}{\omega L}$.
 
@@ -40,11 +42,11 @@ Flashcards for this section are as follows:
 - impedance of the basic elements / where the $j\omega$ comes from: why do the storage elements acquire a factor of $j\omega$ while the resistor does not? ::@:: Their defining relations differentiate or integrate, and $\frac{d}{dt}$ becomes multiplication by $j\omega$ on a sinusoid; the resistor's Ohm's law involves no time derivative.
 - impedance of the basic elements / frequency trends: how do $|Z_C|$ and $|Z_L|$ move as the frequency rises? ::@:: $|Z_C| = 1/(\omega C)$ falls and $|Z_L| = \omega L$ rises, so a capacitor tends to a short and an inductor to an open at high frequency.
 
-## resistance and reactance
+### resistance and reactance
 
 Split into real and imaginary parts, the impedance reads $Z = R + jX$, where $R$ is the resistance and $X$ the reactance. Every element in the phasor circuit takes this form, and the admittance of the same element splits as $Y = G + jB$, a conductance and a susceptance ([admittance](admittance.md)).
 
-The reactance identifies the element and its phase at once. A capacitor has $X_C = -1/(\omega C)$, negative at every frequency, and an inductor $X_L = +\omega L$, positive at every frequency. A positive reactance makes the voltage lead the current; a negative one makes it lag.
+The reactance identifies the element and its phase at once. The whole sign sits on $X$, so an inductor has $X_L = +\omega L$, positive at every frequency, and a capacitor has $X_C = -1/(\omega C)$, negative at every frequency. Positive is inductive and negative is capacitive, one convention for both elements, so the sign of $X$ alone names the element. A positive reactance makes the voltage lead the current; a negative one makes it lag.
 
 ![impedance diagram: the resistance R along the positive real axis, the inductive reactance j X L drawn upward from its tip, and the impedance Z as the resultant vector at the angle theta](attachments/impedance_diagram.svg)
 
@@ -53,10 +55,10 @@ The reactance identifies the element and its phase at once. A capacitor has $X_C
 Flashcards for this section are as follows:
 
 - resistance and reactance / the two parts: how is an impedance split, and what does each part name? ::@:: $Z = R + jX$, with $R$ the resistance, the real part, and $X$ the reactance, the imaginary part; the admittance of the same element splits as $Y = G + jB$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- resistance and reactance / signs: what reactance does a capacitor carry, what reactance does an inductor carry, and what does the sign tell? ::@:: $X_C = -1/(\omega C)$ is negative and $X_L = +\omega L$ positive at every frequency; a positive reactance means the voltage leads the current, a negative one that it lags. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- resistance and reactance / signs: in $Z = R + jX$, with $R$ the resistance and $X$ the reactance, what sign do the inductive reactance $X_L$ and the capacitive reactance $X_C$ each carry, and what does the sign tell? ::@:: $X_L = +\omega L$ is positive and $X_C = -1/(\omega C)$ is negative at every frequency, one convention for both elements, so the sign alone names the element: a positive reactance means the voltage leads the current, a negative one that it lags.
 - resistance and reactance / purely imaginary: a capacitor's impedance has no real part; what does that say about the phase between its voltage and current? ::@:: The two sit exactly a quarter cycle apart, the current leading the voltage by $90^\circ$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-## magnitude and phase
+### magnitude and phase
 
 The magnitude of an impedance follows from its parts, $|Z| = \sqrt{R^2 + X^2}$, and its phase is the angle of the complex number, $\tan^{-1}(X/R)$ taken in its quadrant. The magnitude sets how large the current phasor is for a given voltage phasor, and the phase is the angle by which the voltage leads the current.
 
@@ -67,7 +69,9 @@ Flashcards for this section are as follows:
 - magnitude and phase / magnitude: how is the magnitude $|Z|$ of an impedance $Z = R + jX$ computed? ::@:: $|Z| = \sqrt{R^2 + X^2}$, the distance from the origin to the point $(R, X)$ in the $z$-plane.
 - magnitude and phase / phase: what phase angle does the impedance $Z = R + jX$ carry? ::@:: The angle of the complex number, $\tan^{-1}(X/R)$ chosen in the quadrant of the point $(R, X)$; it is the angle by which the voltage leads the current.
 
-## combining impedances and dividers
+## impedance of a network
+
+### combining impedances and dividers
 
 Impedances combine by the series and parallel rules, with complex arithmetic in place of real arithmetic: impedances in series add, $Z_\text{eq} = Z_1 + Z_2 + \dots$, and impedances in parallel invert and add, $\frac{1}{Z_\text{eq}} = \frac{1}{Z_1} + \frac{1}{Z_2} + \dots$, with the shorthand $Z_1\|Z_2 = \frac{Z_1Z_2}{Z_1 + Z_2}$.
 
@@ -84,7 +88,7 @@ Flashcards for this section are as follows:
 - combining impedances and dividers / RC divider ratio: what output-over-input ratio does a resistor $R$ in series with a capacitor $C$ give when the output is taken across the capacitor? ::@:: $\frac{\mathbf{V}_o}{\mathbf{V}_s} = \frac{1}{1 + j\omega CR}$, of magnitude $\frac{1}{\sqrt{1 + \omega^2C^2R^2}}$ and phase $-\tan^{-1}(\omega CR)$, so the output is smaller than the input and lags it.
 - combining impedances and dividers / RC divider example: with $R = 1\text{ k}\Omega$, $C = 1\ \mu\text{F}$, and $v_s(t) = 10\cos(2\pi\cdot1\text{k}t + 25^\circ)\text{ V}$, what is the output across the capacitor? ::@:: The ratio at $1\text{ kHz}$ is $\frac{1}{1 + j6.283} = 0.157\angle{-81^\circ}$, so the $10\angle{25^\circ}$-V source gives $1.57\angle{-56^\circ}\text{ V}$, that is $v_o(t) = 1.57\cos(2\pi\cdot1\text{k}t - 56^\circ)\text{ V}$: the $25^\circ$ source phase minus the $81^\circ$ lag.
 
-## analysis methods in the phasor domain
+### analysis methods in the phasor domain
 
 Every direct current (DC) method carries into the phasor domain unchanged. Nodal analysis, mesh analysis, superposition, source transformation, Thévenin and Norton equivalents, and dependent sources all operate on the phasor circuit with complex arithmetic, at the one frequency the circuit carries ([phasor](phasor.md)).
 

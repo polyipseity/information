@@ -44,7 +44,9 @@ Flashcards for this section are as follows:
 - redrawing a diagram: what two conditions must a redrawn circuit diagram preserve? ::@:: No existing connection is broken, and no new connection is made.
 - diagram labels: which quantities are written on a circuit diagram? ::@:: A label on each node, the branch voltage and branch current of each element, and the source voltage and source current of each source.
 
-## node
+## parts of a circuit
+
+### node
 
 A node is an electrical joint connecting the terminals of two or more circuit elements, and every point of a wire run that carries no element between two joints belongs to the same node.
 
@@ -58,7 +60,7 @@ Flashcards for this section are as follows:
 - terminals per node: how many element terminals meet at a node? ::@:: Two or more; a single terminal alone is not a joint.
 - wire inside a node: a wire segment lying between two joints carries no element; how does it bear on the node count? ::@:: It does not add a node: the whole wire run forms one node.
 
-## branch
+### branch
 
 A branch consists of the two nodes between which a circuit element is inserted. Each element therefore occupies exactly one branch, so branches and elements are equally many.
 
@@ -72,7 +74,9 @@ Flashcards for this section are as follows:
 - branches against elements: a circuit of nine elements; how many branches does it have? ::@:: Nine: each element sits between exactly two nodes, so the two counts agree.
 - quantities on a branch: which two quantities are associated with a branch, and how are they fixed? ::@:: The branch voltage across it and the branch current through it, both under reference directions chosen for the analysis.
 
-## path
+## routes through a circuit
+
+### path
 
 A path is a sequence of nodes from the starting node to the ending node. The nodes need not be distinct; the path is an ordered walk along branches.
 
@@ -85,7 +89,7 @@ Flashcards for this section are as follows:
 - path: what is a path in terms of its nodes? ::@:: A path is a sequence of nodes proceeding from the starting node to the ending node.
 - path and its nodes: must the nodes of a path all be different? ::@:: No: a path is an ordered walk, and only a loop imposes the no-repeat condition.
 
-## loop and mesh
+### loop and mesh
 
 A loop is a closed path whose starting node is also its ending node and which passes no intermediate node twice. A mesh is a loop containing no other loop.
 

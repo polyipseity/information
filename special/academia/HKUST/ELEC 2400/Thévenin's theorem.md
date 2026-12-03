@@ -95,7 +95,9 @@ Flashcards for this section are as follows:
 - why the parallel branch drops out: why may a resistor across an ideal voltage source be ignored? ::@:: The source fixes the voltage across the resistor regardless of its value, so the resistor cannot change any other branch voltage or current.
 - dual case: which resistor may be ignored when a network is being reduced for a Norton equivalent? ::@:: One in series with an ideal current source, since the source fixes the branch current whatever the resistance.
 
-## dependent sources
+## justification of the equivalence
+
+### dependent sources
 
 A dependent source stays operative when the independent ones are zeroed, so the dead network is not passive and series and parallel reduction no longer gives $R_{\text{eq}}$. Apply a test source instead. Put a test voltage $V_T$ on the terminal and measure the current $I_T$ entering it, or push a test current $I_T$ in and measure $V_T$, then take $R_{\text{eq}} = \frac{V_T}{I_T}$. Either $V_T = 1\text{ V}$ or $I_T = 1\text{ A}$ keeps the arithmetic simple.
 
@@ -112,7 +114,7 @@ Flashcards for this section are as follows:
 - short-circuit route: how is $R_{\text{eq}}$ found from an open-circuit and a short-circuit measurement? ::@:: Compute $V_{oc}$ with the terminals open and $I_{sc}$ with them shorted, then take $R_{\text{eq}} = \frac{V_{oc}}{I_{sc}}$.
 - worked resistance: a network with a dependent source has $V_{oc} = 22\text{ V}$ and $I_{sc} = 5.5\text{ A}$; what is $R_{\text{eq}}$? ::@:: $R_{\text{eq}} = \frac{22\text{ V}}{5.5\text{ A}} = 4\ \Omega$, which the $1\text{ A}$ test current confirms with $V_{ab} = 4\text{ V}$.
 
-## general proof
+### general proof
 
 Take a resistive linear network with $M$ independent voltage sources, $N$ independent current sources, and any number of dependent sources. Connect an external current source $I_{\text{ext}}$ to a chosen port.
 

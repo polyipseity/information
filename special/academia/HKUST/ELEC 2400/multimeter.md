@@ -14,7 +14,7 @@ tags:
 
 # multimeter
 
-A multimeter reads voltage, current, and resistance as single numbers. The digital multimeter (DMM) shows each reading on a numeric display, and every reading carries a bandwidth limit of its own.
+A multimeter reads voltage, current, and resistance as single numbers. The digital multimeter (DMM) shows each reading on a numeric display. Every reading has a bandwidth limit of its own.
 
 ---
 
@@ -25,7 +25,7 @@ Flashcards for this section are as follows:
 
 ## quantities from a voltage
 
-Every quantity a digital multimeter (DMM) reports passes through a voltage first. A voltage is scaled and digitised directly; a resistance is read by injecting a known constant current into the device and measuring the voltage across it; a current is read as the voltage across a small fixed internal resistance.
+Every quantity a DMM reports passes through a voltage first. A voltage is scaled and digitised directly. A resistance is read by sending a known constant current through the device and measuring the voltage across it. A current is read as the voltage across a small fixed internal resistance.
 
 ---
 
@@ -37,9 +37,9 @@ Flashcards for this section are as follows:
 
 ## alternating-current readings
 
-The alternating-current voltage mode (ACV) reports a root mean square (RMS) value. Meters differ in how they arrive at one: a true-RMS meter works from the signal's power, while a meter that scales the peak by a sine-fitted factor agrees with the true value only for sine waves.
+The alternating-current voltage mode (ACV) reports a root mean square (RMS) value. Meters differ in how they reach one. A true-RMS meter works from the signal's power. A meter that scales the peak by a sine-fitted factor agrees with the true value only for sine waves.
 
-The waveform therefore decides whether a reading can be trusted. A square wave, a triangle wave, and a sine wave of the same amplitude carry different root mean square (RMS) values, $V_m$, $V_m/\sqrt{3}$, and $V_m/\sqrt{2}$, so one meter reads three different numbers from three equally scaled waveforms.
+The waveform decides whether a reading can be trusted. A square wave, a triangle wave, and a sine wave at the same amplitude carry different RMS values, $V_m$, $V_m/\sqrt{3}$, and $V_m/\sqrt{2}$. A single meter reads three different numbers from the three equally scaled waveforms.
 
 ---
 
@@ -52,7 +52,7 @@ Flashcards for this section are as follows:
 
 ## bandwidth
 
-Readings hold their value only while the signal frequency stays well inside the meter's bandwidth. Around 10 kHz is a typical digital multimeter (DMM) figure: the reading stays flat below it, sags as the frequency climbs, and at the bandwidth itself stands at $0.707$ of its low-frequency value, the $1/\sqrt{2}$ factor an instrument specification quotes. Past that point the reading is attenuated rather than merely noisy, so a signal of a few hundred hertz and above is measured by an [oscilloscope](oscilloscope.md) instead.
+Readings hold their value only while the signal frequency stays well inside the meter's bandwidth. Around 10 kHz is a typical DMM figure. The reading stays flat below that and sags as the frequency climbs. At the bandwidth itself it stands at $0.707$ of its low-frequency value, the $1/\sqrt{2}$ factor quoted in an instrument specification. Past that point the reading is attenuated rather than merely noisy. A signal of a few hundred hertz and above is measured by an [oscilloscope](oscilloscope.md) instead.
 
 ---
 

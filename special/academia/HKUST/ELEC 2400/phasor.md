@@ -108,7 +108,10 @@ Flashcards for this section are as follows:
 - phasor analysis / fourth step: how does a phasor answer return to the time domain? ::@:: The phasor $V_s\angle\theta$ at angular frequency $\omega$ writes back as $v(t) = V_s\cos(\omega t + \theta)$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - phasor analysis / one frequency per circuit: why is a phasor equivalent circuit tied to a single frequency? ::@:: The impedances $1/j\omega C$ and $j\omega L$ carry $\omega$ inside them, so an equivalent built at one frequency does not hold at another. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-### Kirchhoff's laws in the phasor domain
+### circuit laws in the phasor domain
+
+<!-- check: ignore-next-line[header_deep_nesting]: these are one body of circuit analysis in the phasor domain -->
+#### Kirchhoff's laws in the phasor domain
 
 Kirchhoff's laws hold at every instant, and a phasor carries every instant at once. So the laws hold on the phasors themselves: the currents into a node sum to zero, $\sum\mathbf{I} = 0$, and the voltages around a loop sum to zero, $\sum\mathbf{V} = 0$, both as complex sums.
 
@@ -123,7 +126,8 @@ Flashcards for this section are as follows:
 - Kirchhoff's laws in the phasor domain / resonance: at which frequency do a series capacitor and inductor cancel, and what is left? ::@:: At $\omega = 1/\sqrt{LC}$, where their reactances are equal and opposite, so the storage voltages sum to zero and the impedance is the resistance alone. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - Kirchhoff's laws in the phasor domain / why the cancellation works: what makes an exact cancellation possible at one frequency? ::@:: The reactances are $j\omega L$ and $1/(j\omega C) = -j/(\omega C)$, opposite signs on the imaginary axis, so one frequency makes them equal in magnitude as well. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-### superposition in the phasor domain
+<!-- check: ignore-next-line[header_deep_nesting]: these are one body of circuit analysis in the phasor domain -->
+#### superposition in the phasor domain
 
 Independent sources are handled as before: kill every other source, solve the phasor circuit with the impedances in place, and add the phasor contributions with their signs. Dependent sources stay operative in each partial circuit ([superposition principle](superposition%20principle.md)).
 
@@ -137,7 +141,8 @@ Flashcards for this section are as follows:
 - superposition in the phasor domain / different frequencies: what must be done when two sources run at different frequencies? ::@:: Solve each frequency in its own phasor circuit and add the two waveforms in the time domain, because phasors at different frequencies share no common factor to add.
 - superposition in the phasor domain / the dependent sources: how are dependent sources treated in each partial phasor circuit? ::@:: They stay operative, with their controlling quantity recomputed for that circuit, exactly as in the resistive case.
 
-### equivalents of Thévenin and Norton in the phasor domain
+<!-- check: ignore-next-line[header_deep_nesting]: these are one body of circuit analysis in the phasor domain -->
+#### equivalents of Thévenin and Norton in the phasor domain
 
 The open-circuit voltage phasor plays the part of $V_{th}$, and the impedance seen looking into the port with every source deactivated plays the part of $R_{th}$. That pair $(\mathbf{V}_{th}, \mathbf{Z}_{th})$ replaces any linear one-port at the one frequency it was computed for. The Norton form is its dual, with the short-circuit current phasor $\mathbf{I}_N = \mathbf{V}_{th}/\mathbf{Z}_{th}$ in parallel with the same impedance ([Thévenin's theorem](Th%C3%A9venin%27s%20theorem.md), [Norton's theorem](Norton%27s%20theorem.md)).
 

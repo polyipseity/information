@@ -39,7 +39,9 @@ Flashcards for this section are as follows:
 - relation between forms: how are $V_{oc}$, $I_{sc}$, and $R_{\text{eq}}$ related? ::@:: $V_{oc} = I_{sc} R_{\text{eq}}$, the open-circuit voltage being the source current through the equivalent resistance alone.
 - direction of the source: what must be observed about the direction of $I_{sc}$ when drawing the equivalent? ::@:: Its sense must match the short-circuit current you computed. That way the resistor carries the rest, and the terminal current and voltage come out as they did in the original network.
 
-## computing the equivalent
+## finding the equivalent
+
+### computing the equivalent
 
 The load is set aside. Joining the terminals and solving for the current through the joint gives the short-circuit current. Zeroing every independent source, voltage sources shorted and current sources opened, and reducing the dead network gives $R_{\text{eq}}$.
 
@@ -59,7 +61,7 @@ Flashcards for this section are as follows:
 - reduction with unknown sources: a network holds an unknown $V_{s1}$ and an unknown $I_{s2}$, its shorted load draws $4\text{ A}$, and zeroing both sources leaves $4\ \Omega$ at the terminals; what current reaches a $4\ \Omega$ load? ::@:: Neither source value is needed: $I_{sc} = 4\text{ A}$ and $R_{\text{eq}} = 4\ \Omega$ give $I_R = 4\text{ A} \times \frac{4\ \Omega}{4\ \Omega + 4\ \Omega} = 2\text{ A}$.
 - reading a circuit line: in the notation `(X) — [elements] — (Y)`, what do the parentheses, the brackets, the dash, and `∥` mean? ::@:: `(X)` names a node, with `(GND)` the zero-volt ground node; `[...]` holds one element with its value and marks spelled out; `—` is a wire joining consecutive items; and `A ∥ B` puts A and B in parallel between the same pair of nodes.
 
-## series and parallel shortcuts
+### series and parallel shortcuts
 
 A resistor in series with an ideal current source can be neglected when other circuit variables are computed. The source fixes the branch current whatever the resistance, so the resistor changes nothing else in the network. A network of $8\text{ A}$ with $2\ \Omega$ in series is therefore equivalent to a bare $8\text{ A}$ source, with $I_{sc} = 8\text{ A}$ and $R_{\text{eq}} = \infty$.
 
