@@ -63,14 +63,28 @@ def _drop_svg_metadata(path: Path) -> None:
         handle.write(data[:start] + data[end:])
 
 
-def _finalize(path: Path) -> None:
-    """Drop the version stamp, strip trailing spaces, and end in one newline."""
-    _drop_svg_metadata(path)
-    text = path.read_text(encoding="utf-8")
-    lines = [line.rstrip(" \t\r") for line in text.split("\n")]
+def _normalise_text_output(svg: str) -> str:
+    """Strip trailing spaces and tabs from every line, then end the text in one newline.
+
+    The repository's hooks fix both at commit time, so a drawing that kept either
+    would show up modified the moment it was committed.
+    """
+    lines = [line.rstrip(" \t\r") for line in svg.split("\n")]
     while lines and not lines[-1]:
         lines.pop()
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return "\n".join(lines) + "\n"
+
+
+def _finalize(path: Path) -> None:
+    """Drop the version stamp and write the drawing back normalised."""
+    _drop_svg_metadata(path)
+    _normalise_text_output_file(path)
+
+
+def _normalise_text_output_file(path: Path) -> None:
+    path.write_text(
+        _normalise_text_output(path.read_text(encoding="utf-8")), encoding="utf-8"
+    )
 
 
 def generate_loading_effect_circuit(output: Path) -> None:

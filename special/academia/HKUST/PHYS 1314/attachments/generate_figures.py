@@ -25,27 +25,32 @@ from pandas import read_csv
 matplotlib.rcParams["svg.hashsalt"] = "information.academia-ingest"
 
 
-def _normalise_text_output(path: str) -> None:
-    """Strip trailing spaces and tabs from every line, then end the file in one newline.
+def _normalise_text_output(text: str) -> str:
+    """Strip trailing spaces and tabs from every line, then end the text in one newline.
 
     The repository's hooks fix both at commit time, so a drawing that kept either
     would show up modified the moment it was committed.
     """
-    with open(path, "rb") as handle:
-        data = handle.read()
-    lines = [line.rstrip(b" \t\r") for line in data.split(b"\n")]
+    lines = [line.rstrip(" \t\r") for line in text.split("\n")]
     while lines and not lines[-1]:
         lines.pop()
-    with open(path, "wb") as handle:
-        handle.write(b"\n".join(lines) + b"\n")
+    return "\n".join(lines) + "\n"
 
 
-def _drop_svg_metadata(path: str) -> None:
+def _normalise_text_output_file(file_path: str) -> None:
+    """Write ``file_path`` back through :func:`_normalise_text_output`."""
+    with open(file_path, "rb") as handle:
+        text = handle.read().decode("utf-8")
+    with open(file_path, "wb") as handle:
+        handle.write(_normalise_text_output(text).encode("utf-8"))
+
+
+def _drop_svg_metadata(file_path: str) -> None:
     """Remove the RDF block that stamps the library version into the file.
 
     Upgrading matplotlib would otherwise rewrite every drawing.
     """
-    with open(path, "rb") as handle:
+    with open(file_path, "rb") as handle:
         data = handle.read()
     start = data.find(b"<metadata>")
     end = data.find(b"</metadata>")
@@ -56,7 +61,7 @@ def _drop_svg_metadata(path: str) -> None:
         end += 1
     while start > 0 and data[start - 1 : start] in (b" ", b"\t"):
         start -= 1
-    with open(path, "wb") as handle:
+    with open(file_path, "wb") as handle:
         handle.write(data[:start] + data[end:])
 
 
@@ -75,7 +80,6 @@ _MAPPING = {
 def main() -> None:
     for input_path, (data_output_path, plot_output_path) in _MAPPING.items():
         data = read_csv(input_path, header=0)
-        # One bin per mark value, from the lowest to the highest mark.
         data_plot = data.plot.hist(
             bins=range(int(data.min().iloc[0]), ceil(data.max().iloc[0]) + 1)
         )
@@ -83,7 +87,7 @@ def main() -> None:
         data.describe().to_csv(data_output_path)
         data_plot.figure.savefig(plot_output_path, metadata={"Date": None})
         _drop_svg_metadata(plot_output_path)
-        _normalise_text_output(plot_output_path)
+        _normalise_text_output_file(plot_output_path)
 
 
 def __main__():

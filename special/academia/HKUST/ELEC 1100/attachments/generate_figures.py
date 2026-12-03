@@ -415,19 +415,28 @@ def generate_three_pin_regulator(output: Path) -> None:
         d.save(fspath(output))
 
 
-def _normalise_text_output(path: Path) -> None:
-    """Strip trailing spaces and tabs from every line, then end the file in one newline.
+def _normalise_text_output(text: str) -> str:
+    """Strip trailing spaces and tabs from every line, then end the text in one newline.
 
     The repository's hooks fix both at commit time, so a drawing that kept either
     would show up modified the moment it was committed.
     """
-    with open(path, "rb") as handle:
-        data = handle.read()
-    lines = [line.rstrip(b" \t\r") for line in data.split(b"\n")]
+    lines = [line.rstrip(" \t\r") for line in text.split("\n")]
     while lines and not lines[-1]:
         lines.pop()
+    return "\n".join(lines) + "\n"
+
+
+def _normalise_text_output_file(path: Path) -> None:
+    """Write ``path`` back through :func:`_normalise_text_output`.
+
+    Built-in :func:`open` rather than ``anyio.Path``: its ``read_text`` and
+    ``write_text`` are coroutines, and the pool workers call this synchronously.
+    """
+    with open(path, "rb") as handle:
+        text = handle.read().decode("utf-8")
     with open(path, "wb") as handle:
-        handle.write(b"\n".join(lines) + b"\n")
+        handle.write(_normalise_text_output(text).encode("utf-8"))
 
 
 def _drop_svg_metadata(path: Path) -> None:
@@ -455,7 +464,7 @@ def _run_generator(args: tuple[Callable[[Path], None], Path]) -> None:
     func, path = args
     func(path)
     _drop_svg_metadata(path)
-    _normalise_text_output(path)
+    _normalise_text_output_file(path)
 
 
 async def main() -> None:
