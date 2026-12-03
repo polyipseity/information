@@ -69,10 +69,13 @@ def _drop_svg_metadata(path: Path) -> None:
 
 
 def _finalize(path: Path) -> None:
-    """Drop the version stamp and force exactly one trailing newline."""
+    """Drop the version stamp, strip trailing spaces, and end in one newline."""
     _drop_svg_metadata(path)
-    data = path.read_bytes().rstrip(b"\n") + b"\n"
-    path.write_bytes(data)
+    text = path.read_text(encoding="utf-8")
+    lines = [line.rstrip(" \t\r") for line in text.split("\n")]
+    while lines and not lines[-1]:
+        lines.pop()
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def generate_phase_measurement_circuit(output: Path) -> None:

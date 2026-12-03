@@ -622,13 +622,16 @@ FIGURES = (
 )
 
 
-def _normalise_trailing_newline(svg: str) -> str:
-    """Return ``svg`` ending in exactly one newline, whatever it ended in before."""
-    text = svg.rstrip() + "\n"
-    # A tripwire, not a check: the strip above cannot fail, and this stays so a
-    # later edit to that line cannot bring back the missing newline.
-    assert text.endswith("\n") and not text.endswith("\n\n"), repr(text[-20:])
-    return text
+def _normalise_text_output(svg: str) -> str:
+    """Strip trailing spaces and tabs from every line, then end the file in one newline.
+
+    The repository's hooks fix both at commit time, so a drawing that kept either
+    would show up modified the moment it was committed.
+    """
+    lines = [line.rstrip(" \t\r") for line in svg.split("\n")]
+    while lines and not lines[-1]:
+        lines.pop()
+    return "\n".join(lines) + "\n"
 
 
 def _drop_svg_metadata(path: Path) -> None:
@@ -659,7 +662,7 @@ def _write_svg(path: Path) -> None:
     """
     _drop_svg_metadata(path)
     text = path.read_text(encoding="utf-8")
-    path.write_text(_normalise_trailing_newline(text), encoding="utf-8")
+    path.write_text(_normalise_text_output(text), encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> None:

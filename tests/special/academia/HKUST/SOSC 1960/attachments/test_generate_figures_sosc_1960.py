@@ -36,21 +36,21 @@ def test_generator_is_where_the_tree_expects_it() -> None:
 
 def test_normalise_adds_the_missing_newline() -> None:
     """A drawing with no trailing newline gets exactly one."""
-    normalise = _load()._normalise_trailing_newline
+    normalise = _load()._normalise_text_output
 
     assert normalise("<svg/>") == "<svg/>\n"
 
 
 def test_normalise_leaves_one_newline_alone() -> None:
     """A drawing that is already correct is returned unchanged."""
-    normalise = _load()._normalise_trailing_newline
+    normalise = _load()._normalise_text_output
 
     assert normalise("<svg/>\n") == "<svg/>\n"
 
 
 def test_normalise_collapses_several_newlines() -> None:
     """A blank tail of any length comes down to one newline."""
-    normalise = _load()._normalise_trailing_newline
+    normalise = _load()._normalise_text_output
 
     assert normalise("<svg/>\n\n") == "<svg/>\n"
     assert normalise("<svg/>\n\n\n\n") == "<svg/>\n"
@@ -59,14 +59,14 @@ def test_normalise_collapses_several_newlines() -> None:
 
 def test_normalise_drops_whitespace_after_the_last_newline() -> None:
     """Whitespace sitting on the lines after the last newline goes with them."""
-    normalise = _load()._normalise_trailing_newline
+    normalise = _load()._normalise_text_output
 
     assert normalise("<svg/>\n  \n\t\n") == "<svg/>\n"
 
 
 def test_normalise_leaves_the_body_alone() -> None:
     """Only the tail is rewritten, so newlines inside the drawing survive."""
-    normalise = _load()._normalise_trailing_newline
+    normalise = _load()._normalise_text_output
 
     svg = "<svg>\n  <rect/>\n  <rect/>\n</svg>\n\n\n"
     assert normalise(svg) == "<svg>\n  <rect/>\n  <rect/>\n</svg>\n"
@@ -88,3 +88,14 @@ def test_main_normalises_what_it_writes(tmp_path: Path) -> None:
         data = path.read_bytes()
         assert data.endswith(b"</svg>\n"), path
         assert not data.endswith(b"</svg>\n\n"), path
+
+
+def test_normalise_strips_trailing_whitespace_from_every_line() -> None:
+    """A line that ends in spaces or a tab is stripped, and the file still gets one newline."""
+    normalise = _load()._normalise_text_output
+
+    svg = '<svg>\n  <path d="M 0 0 " />   \n  <path d="M 1 1\t"/>\t\n</svg>\n'
+    assert (
+        normalise(svg)
+        == '<svg>\n  <path d="M 0 0 " />\n  <path d="M 1 1\t"/>\n</svg>\n'
+    )

@@ -2211,12 +2211,19 @@ def generate_superposition_power_two_meshes(output: Path) -> None:
         d.save(fspath(output))
 
 
-def _normalise_trailing_newline(path: Path) -> None:
-    """Finish the file with the single trailing newline the repository requires."""
+def _normalise_text_output(path: Path) -> None:
+    """Strip trailing spaces and tabs from every line, then end the file in one newline.
+
+    The repository's hooks fix both at commit time, so a drawing that kept either
+    would show up modified the moment it was committed.
+    """
     with open(path, "rb") as handle:
         data = handle.read()
+    lines = [line.rstrip(b" \t\r") for line in data.split(b"\n")]
+    while lines and not lines[-1]:
+        lines.pop()
     with open(path, "wb") as handle:
-        handle.write(data.rstrip() + b"\n")
+        handle.write(b"\n".join(lines) + b"\n")
 
 
 def _drop_svg_metadata(path: Path) -> None:
@@ -2244,7 +2251,7 @@ def _run_generator(args: tuple[Callable[[Path], None], Path]) -> None:
     func, path = args
     func(path)
     _drop_svg_metadata(path)
-    _normalise_trailing_newline(path)
+    _normalise_text_output(path)
 
 
 async def main() -> None:

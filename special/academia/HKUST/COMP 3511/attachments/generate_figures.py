@@ -36,9 +36,17 @@ matplotlib.rcParams["svg.hashsalt"] = "information.academia-ingest"
 OUTPUT_DIR = Path(__file__).resolve().parent
 
 
-def _normalise_trailing_newline(path: Path) -> None:
-    """Finish the file with the single trailing newline the repository requires."""
-    path.write_bytes(path.read_bytes().rstrip() + b"\n")
+def _normalise_text_output(path: Path) -> None:
+    """Strip trailing spaces and tabs from every line, then end the file in one newline.
+
+    The repository's hooks fix both at commit time, so a drawing that kept either
+    would show up modified the moment it was committed.
+    """
+    text = path.read_text(encoding="utf-8")
+    lines = [line.rstrip(" \t\r") for line in text.split("\n")]
+    while lines and not lines[-1]:
+        lines.pop()
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def _drop_svg_metadata(path: Path) -> None:
@@ -446,7 +454,7 @@ def render(name: str, size: tuple[float, float], draw, *, preview: bool) -> None
     draw(ax)
     fig.savefig(OUTPUT_DIR / name, format="svg", metadata={"Date": None})
     _drop_svg_metadata(OUTPUT_DIR / name)
-    _normalise_trailing_newline(OUTPUT_DIR / name)
+    _normalise_text_output(OUTPUT_DIR / name)
     if preview:
         fig.savefig(
             Path(tempfile.gettempdir()) / (name.removesuffix(".svg") + ".png"),

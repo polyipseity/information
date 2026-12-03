@@ -223,12 +223,16 @@ def build_order_book() -> str:
     return "".join(out)
 
 
-def _normalise_trailing_newline(svg: str) -> str:
-    """Return the SVG ending in exactly one newline."""
-    text = svg.rstrip() + "\n"
-    # Guards the invariant above; the strip itself cannot fail.
-    assert text.endswith("\n") and not text.endswith("\n\n"), repr(text[-20:])
-    return text
+def _normalise_text_output(svg: str) -> str:
+    """Strip trailing spaces and tabs from every line, then end the file in one newline.
+
+    The repository's hooks fix both at commit time, so a drawing that kept either
+    would show up modified the moment it was committed.
+    """
+    lines = [line.rstrip(" \t\r") for line in svg.split("\n")]
+    while lines and not lines[-1]:
+        lines.pop()
+    return "\n".join(lines) + "\n"
 
 
 def main() -> None:
@@ -238,7 +242,7 @@ def main() -> None:
     )
     for name, svg in drawings:
         target = Path(__file__).with_name(name)
-        target.write_text(_normalise_trailing_newline(svg), encoding="utf-8")
+        target.write_text(_normalise_text_output(svg), encoding="utf-8")
         print(f"wrote {target}")
 
 

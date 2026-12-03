@@ -25,12 +25,19 @@ from pandas import read_csv
 matplotlib.rcParams["svg.hashsalt"] = "information.academia-ingest"
 
 
-def _normalise_trailing_newline(file_path: str) -> None:
-    """Finish the file with the single trailing newline the repository requires."""
-    with open(file_path, "rb") as handle:
+def _normalise_text_output(path: str) -> None:
+    """Strip trailing spaces and tabs from every line, then end the file in one newline.
+
+    The repository's hooks fix both at commit time, so a drawing that kept either
+    would show up modified the moment it was committed.
+    """
+    with open(path, "rb") as handle:
         data = handle.read()
-    with open(file_path, "wb") as handle:
-        handle.write(data.rstrip() + b"\n")
+    lines = [line.rstrip(b" \t\r") for line in data.split(b"\n")]
+    while lines and not lines[-1]:
+        lines.pop()
+    with open(path, "wb") as handle:
+        handle.write(b"\n".join(lines) + b"\n")
 
 
 def _drop_svg_metadata(path: str) -> None:
@@ -76,7 +83,7 @@ def main() -> None:
         data.describe().to_csv(data_output_path)
         data_plot.figure.savefig(plot_output_path, metadata={"Date": None})
         _drop_svg_metadata(plot_output_path)
-        _normalise_trailing_newline(plot_output_path)
+        _normalise_text_output(plot_output_path)
 
 
 def __main__():

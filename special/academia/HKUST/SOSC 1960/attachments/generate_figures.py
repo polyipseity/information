@@ -1301,11 +1301,16 @@ FIGURES = {
 }
 
 
-def _normalise_trailing_newline(svg: str) -> str:
-    text = svg.rstrip() + "\n"
-    # A tripwire, not a check: the strip cannot fail, so this guards a later edit.
-    assert text.endswith("\n") and not text.endswith("\n\n"), repr(text[-20:])
-    return text
+def _normalise_text_output(svg: str) -> str:
+    """Strip trailing spaces and tabs from every line, then end the file in one newline.
+
+    The repository's hooks fix both at commit time, so a drawing that kept either
+    would show up modified the moment it was committed.
+    """
+    lines = [line.rstrip(" \t\r") for line in svg.split("\n")]
+    while lines and not lines[-1]:
+        lines.pop()
+    return "\n".join(lines) + "\n"
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -1315,9 +1320,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     outdir: Path = args.outdir
     outdir.mkdir(parents=True, exist_ok=True)
     for name, build in FIGURES.items():
-        (outdir / name).write_text(
-            _normalise_trailing_newline(build()), encoding="utf-8"
-        )
+        (outdir / name).write_text(_normalise_text_output(build()), encoding="utf-8")
         print(f"wrote {fspath(outdir / name)}")
 
 

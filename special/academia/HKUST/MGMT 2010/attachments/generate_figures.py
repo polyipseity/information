@@ -257,9 +257,17 @@ def hierarchy_of_goods() -> str:
     return "\n".join(body) + "\n"
 
 
-def _normalise_trailing_newline(path: Path) -> None:
-    """Finish the file with the single trailing newline the repository requires."""
-    path.write_bytes(path.read_bytes().rstrip() + b"\n")
+def _normalise_text_output(path: Path) -> None:
+    """Strip trailing spaces and tabs from every line, then end the file in one newline.
+
+    The repository's hooks fix both at commit time, so a drawing that kept either
+    would show up modified the moment it was committed.
+    """
+    text = path.read_text(encoding="utf-8")
+    lines = [line.rstrip(" \t\r") for line in text.split("\n")]
+    while lines and not lines[-1]:
+        lines.pop()
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main() -> None:
@@ -272,7 +280,7 @@ def main() -> None:
     for name, content in figures.items():
         target = HERE / name
         target.write_text(content, encoding="utf-8")
-        _normalise_trailing_newline(target)
+        _normalise_text_output(target)
         print(target)
 
 
