@@ -40,6 +40,7 @@ PHYS 2022 is an undergraduate course in modern physics. It covers relativity, qu
 - [Franck–Hertz experiment](Franck%E2%80%93Hertz%20experiment.md)
 - [Lennard-Jones potential](Lennard-Jones%20potential.md)
 - [Max Planck](Max%20Planck.md)
+- [Pauli exclusion principle](Pauli%20exclusion%20principle.md)
 - [Planck's law](Planck%27s%20law.md)
 - [Rayleigh–Jeans law](Rayleigh%E2%80%93Jeans%20law.md)
 - [Rutherford backscattering spectrometry](Rutherford%20backscattering%20spectrometry.md)
@@ -51,8 +52,11 @@ PHYS 2022 is an undergraduate course in modern physics. It covers relativity, qu
 - [X-ray crystallography](X-ray%20crystallography.md)
 - [X-ray photoelectron spectroscopy](X-ray%20photoelectron%20spectroscopy.md)
 - [X-ray](X-ray.md)
+- [Zeeman effect](Zeeman%20effect.md)
 - [absorption spectrum](absorption%20spectrum.md)
 - [annihilation](annihilation.md)
+- [anomalous Zeeman effect](anomalous%20Zeeman%20effect.md)
+- [atomic nucleus](atomic%20nucleus.md)
 - [`HW sample.pdf`](attachments/HW%20sample.pdf)
 - [`Hole in Cavity as Blackbody.png`](attachments/Hole%20in%20Cavity%20as%20Blackbody.png)
 - [`Hydrogen energy levels.svg`](attachments/Hydrogen%20energy%20levels.svg)
@@ -61,29 +65,49 @@ PHYS 2022 is an undergraduate course in modern physics. It covers relativity, qu
 - [`bragg_reflection_geometry.svg`](attachments/bragg_reflection_geometry.svg)
 - [`generate_figures.py`](attachments/generate_figures.py)
 - [`rutherford_scattering_geometry.svg`](attachments/rutherford_scattering_geometry.svg)
+- [band theory of solids](band%20theory%20of%20solids.md)
+- [beyond the standard model](beyond%20the%20standard%20model.md)
 - [black-body radiation](black-body%20radiation.md)
 - [classical physics](classical%20physics.md)
 - [conservation law](conservation%20law.md)
+- [crystal structure](crystal%20structure.md)
+- [deuteron](deuteron.md)
 - [electromagnetic radiation](electromagnetic%20radiation.md)
 - [electron energy loss spectroscopy](electron%20energy%20loss%20spectroscopy.md)
+- [electron probability density](electron%20probability%20density.md)
+- [elementary particle](elementary%20particle.md)
 - [emission spectrum](emission%20spectrum.md)
 - [energy-dispersive X-ray spectroscopy](energy-dispersive%20X-ray%20spectroscopy.md)
 - [expectation value (quantum mechanics)](expectation%20value%20%28quantum%20mechanics%29.md)
+- [fine structure](fine%20structure.md)
 - [finite potential well](finite%20potential%20well.md)
 - [fundamental interaction](fundamental%20interaction.md)
 - [history of atomic theory](history%20of%20atomic%20theory.md)
+- [hydrogen atom](hydrogen%20atom.md)
 - [inertial frame](inertial%20frame.md)
 - [infrared](infrared.md)
 - [interferometry](interferometry.md)
 - [kinetic theory of gases](kinetic%20theory%20of%20gases.md)
+- [laser](laser.md)
 - [light](light.md)
 - [low-energy electron diffraction](low-energy%20electron%20diffraction.md)
+- [magnetism](magnetism.md)
 - [matter wave](matter%20wave.md)
 - [mode density of a cavity](mode%20density%20of%20a%20cavity.md)
 - [modern physics](modern%20physics.md)
+- [molecular bonding](molecular%20bonding.md)
+- [molecular spectra](molecular%20spectra.md)
+- [nanotechnology](nanotechnology.md)
 - [neutron diffraction](neutron%20diffraction.md)
+- [nuclear force](nuclear%20force.md)
 - [nuclear magnetic resonance](nuclear%20magnetic%20resonance.md)
+- [nuclear stability](nuclear%20stability.md)
+- [orbital angular momentum](orbital%20angular%20momentum.md)
+- [p–n junction](p%E2%80%93n%20junction.md)
+- [particle accelerator](particle%20accelerator.md)
+- [particle classification](particle%20classification.md)
 - [particle in a box](particle%20in%20a%20box.md)
+- [periodic table](periodic%20table.md)
 - [photoelectric effect](photoelectric%20effect.md)
 - [photoemission spectroscopy](photoemission%20spectroscopy.md)
 - [physics](physics.md)
@@ -92,10 +116,20 @@ PHYS 2022 is an undergraduate course in modern physics. It covers relativity, qu
 - [pyrometer](pyrometer.md)
 - [quantization](quantization.md)
 - [quantum harmonic oscillator](quantum%20harmonic%20oscillator.md)
+- [quantum number](quantum%20number.md)
 - [quantum tunnelling](quantum%20tunnelling.md)
+- [quark](quark.md)
+- [radioactive decay](radioactive%20decay.md)
 - [scanning probe microscopes](scanning%20probe%20microscopes.md)
+- [selection rule](selection%20rule.md)
+- [semiconductor device](semiconductor%20device.md)
+- [semiconductor](semiconductor.md)
+- [specific heat of solids](specific%20heat%20of%20solids.md)
 - [spectroscopy](spectroscopy.md)
+- [spin (physics)](spin%20%28physics%29.md)
+- [superconductivity](superconductivity.md)
 - [thermal radiation](thermal%20radiation.md)
+- [total angular momentum](total%20angular%20momentum.md)
 - [ultraviolet catastrophe](ultraviolet%20catastrophe.md)
 - [uncertainty principle](uncertainty%20principle.md)
 - [wave function](wave%20function.md)
@@ -110,7 +144,10 @@ PHYS 2022 is an undergraduate course in modern physics. It covers relativity, qu
 - textbook: _Modern Physics for Scientists and Engineers_ (Stephen T. Thornton, Andrew Rex, and Carol Hood; CENGAGE; fifth edition)
 - grading
     - homework: 20%; five textbook end-of-chapter problems per submission; nine of the eleven submissions count
-    - mini projects: 20%; five of the ten projects count; whether project 1 counts is the student's choice, and projects submitted after it count automatically
+    - mini projects: 20%
+    - mini projects under marking scheme A: five of the ten projects count; whether project 1 counts is the student's choice, and projects submitted after it count automatically
+    - mini projects under marking scheme B: seven of the ten projects count, and projects 1–7 handed in late still count up to 2026-11-11
+    - marking scheme for this enrolment: scheme A
     - tutorials: 20%; eight of the ten submissions count; each submission is worth 10 points for the answer and 10 for evaluating a peer
     - mid-term examination: 20%; open book
     - final examination: 20%; open book
@@ -174,6 +211,20 @@ PHYS 2022 is an undergraduate course in modern physics. It covers relativity, qu
         - [Rutherford backscattering spectrometry](Rutherford%20backscattering%20spectrometry.md)
         - [Bohr model](Bohr%20model.md)
         - [Franck–Hertz experiment](Franck%E2%80%93Hertz%20experiment.md)
+        - [hydrogen atom](hydrogen%20atom.md)
+        - [quantum number](quantum%20number.md)
+        - [electron probability density](electron%20probability%20density.md)
+        - [selection rule](selection%20rule.md)
+    - angular momentum and spectra
+        - [orbital angular momentum](orbital%20angular%20momentum.md)
+        - [spin (physics)](spin%20%28physics%29.md)
+        - [Zeeman effect](Zeeman%20effect.md)
+        - [fine structure](fine%20structure.md)
+        - [total angular momentum](total%20angular%20momentum.md)
+        - [anomalous Zeeman effect](anomalous%20Zeeman%20effect.md)
+    - many-electron atoms
+        - [Pauli exclusion principle](Pauli%20exclusion%20principle.md)
+        - [periodic table](periodic%20table.md)
     - matter waves and quantum mechanics
         - [matter wave](matter%20wave.md)
         - [Bragg's law](Bragg%27s%20law.md)
@@ -190,10 +241,28 @@ PHYS 2022 is an undergraduate course in modern physics. It covers relativity, qu
         - [quantum tunnelling](quantum%20tunnelling.md)
     - modern physics
         - [modern physics](modern%20physics.md)
-    - molecules and nuclei
+    - molecules and solids
         - [Lennard-Jones potential](Lennard-Jones%20potential.md)
+        - [molecular bonding](molecular%20bonding.md)
+        - [molecular spectra](molecular%20spectra.md)
+        - [crystal structure](crystal%20structure.md)
+        - [specific heat of solids](specific%20heat%20of%20solids.md)
+        - [magnetism](magnetism.md)
+        - [superconductivity](superconductivity.md)
+        - [laser](laser.md)
+    - nuclei
+        - [atomic nucleus](atomic%20nucleus.md)
+        - [deuteron](deuteron.md)
+        - [nuclear force](nuclear%20force.md)
+        - [nuclear stability](nuclear%20stability.md)
+        - [radioactive decay](radioactive%20decay.md)
         - [nuclear magnetic resonance](nuclear%20magnetic%20resonance.md)
     - particle physics
+        - [elementary particle](elementary%20particle.md)
+        - [quark](quark.md)
+        - [particle classification](particle%20classification.md)
+        - [particle accelerator](particle%20accelerator.md)
+        - [beyond the standard model](beyond%20the%20standard%20model.md)
         - [positron](positron.md)
         - [annihilation](annihilation.md)
         - [positron emission tomography](positron%20emission%20tomography.md)
@@ -560,9 +629,22 @@ PHYS 2022 is an undergraduate course in modern physics. It covers relativity, qu
     - particle in a box / [§ correspondence with the vibrating string](particle%20in%20a%20box.md#correspondence%20with%20the%20vibrating%20string)
     - particle in a box / [§ confinement energy scales](particle%20in%20a%20box.md#confinement%20energy%20scales)
 
-## week 5 lecture 2
+## week 5 tutorial 1
 
-- datetime: 2026-10-01T13:30:00+08:00/2026-10-01T14:50:00+08:00, PT1H20M
+- datetime: 2026-10-02T11:30:00+08:00/2026-10-02T12:20:00+08:00, PT50M
+- venue: G009B, CYT Bldg
+- topic: LEED spot spacing against beam energy; the admissibility conditions on a wave function; the harmonic oscillator's first excited level and its position moments
+- quiz: [tutorial 4](tutorials/tutorial%204/index.md) (grade: 20/20)
+- [low-energy electron diffraction](low-energy%20electron%20diffraction.md)
+    - low-energy electron diffraction / [§ spot motion](low-energy%20electron%20diffraction.md#spot%20motion)
+- [wave function](wave%20function.md)
+    - wave function / [§ conditions on a valid wave function](wave%20function.md#conditions%20on%20a%20valid%20wave%20function)
+- [quantum harmonic oscillator](quantum%20harmonic%20oscillator.md)
+    - quantum harmonic oscillator / [§ zero-point energy and the Heisenberg limit](quantum%20harmonic%20oscillator.md#zero-point%20energy%20and%20the%20heisenberg%20limit)
+
+## week 6 lecture 1
+
+- datetime: 2026-10-06T13:30:00+08:00/2026-10-06T14:50:00+08:00, PT1H20M
 - venue: Lecture Theater G
 - topic: the finite square well and penetration depth; three-dimensional wells and degeneracy; the harmonic oscillator and zero-point energy; quantum tunnelling and the scanning tunnelling microscope
 - PHYS 2022 / [project 5](assignments/project%205/index.md)
@@ -587,18 +669,37 @@ PHYS 2022 is an undergraduate course in modern physics. It covers relativity, qu
     - quantum tunnelling / [§ tunnel diode](quantum%20tunnelling.md#tunnel%20diode)
     - quantum tunnelling / [§ scanning tunnelling microscope](scanning%20probe%20microscopes.md#scanning%20tunnelling%20microscope)
 
-## week 5 tutorial 1
+## week 6 lecture 2
 
-- datetime: 2026-10-02T11:30:00+08:00/2026-10-02T12:20:00+08:00, PT50M
-- venue: G009B, CYT Bldg
-- topic: LEED spot spacing against beam energy; the admissibility conditions on a wave function; the harmonic oscillator's first excited level and its position moments
-- quiz: [tutorial 4](tutorials/tutorial%204/index.md) (grade: 20/20)
-- [low-energy electron diffraction](low-energy%20electron%20diffraction.md)
-    - low-energy electron diffraction / [§ spot motion](low-energy%20electron%20diffraction.md#spot%20motion)
-- [wave function](wave%20function.md)
-    - wave function / [§ conditions on a valid wave function](wave%20function.md#conditions%20on%20a%20valid%20wave%20function)
-- [quantum harmonic oscillator](quantum%20harmonic%20oscillator.md)
-    - quantum harmonic oscillator / [§ zero-point energy and the Heisenberg limit](quantum%20harmonic%20oscillator.md#zero-point%20energy%20and%20the%20heisenberg%20limit)
+- datetime: 2026-10-08T13:30:00+08:00/2026-10-08T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the Schrödinger equation for the hydrogen atom and its separation into three equations; the azimuthal, polar, and radial solutions; the principal quantum number and radial wave functions; radial probability distributions; spherical harmonics and the quantum numbers; orbitals and degenerate states; transition selection rules
+- [hydrogen atom](hydrogen%20atom.md)
+    - hydrogen atom / [§ Coulomb potential](hydrogen%20atom.md#coulomb%20potential)
+    - hydrogen atom / [§ separation into three equations](hydrogen%20atom.md#separation%20into%20three%20equations)
+        - hydrogen atom / [§ azimuthal equation](hydrogen%20atom.md#azimuthal%20equation)
+        - hydrogen atom / [§ polar equation](hydrogen%20atom.md#polar%20equation)
+        - hydrogen atom / [§ radial equation](hydrogen%20atom.md#radial%20equation)
+    - hydrogen atom / [§ ground state](hydrogen%20atom.md#ground%20state)
+    - hydrogen atom / [§ radial wave functions](hydrogen%20atom.md#radial%20wave%20functions)
+    - hydrogen atom / [§ energy levels](hydrogen%20atom.md#energy%20levels)
+    - hydrogen atom / [§ departures from the Bohr model](hydrogen%20atom.md#departures%20from%20the%20bohr%20model)
+- [quantum number](quantum%20number.md)
+    - quantum number / [§ principal quantum number](quantum%20number.md#principal%20quantum%20number)
+    - quantum number / [§ orbital angular momentum quantum number](quantum%20number.md#orbital%20angular%20momentum%20quantum%20number)
+    - quantum number / [§ magnetic quantum number](quantum%20number.md#magnetic%20quantum%20number)
+    - quantum number / [§ degeneracy](quantum%20number.md#degeneracy)
+- [electron probability density](electron%20probability%20density.md)
+    - electron probability density / [§ probability density and volume element](electron%20probability%20density.md#probability%20density%20and%20volume%20element)
+    - electron probability density / [§ radial distribution function](electron%20probability%20density.md#radial%20distribution%20function)
+    - electron probability density / [§ most probable radius](electron%20probability%20density.md#most%20probable%20radius)
+    - electron probability density / [§ nodes](electron%20probability%20density.md#nodes)
+    - electron probability density / [§ spherical states](electron%20probability%20density.md#spherical%20states)
+- [selection rule](selection%20rule.md)
+    - selection rule / [§ allowed transitions](selection%20rule.md#allowed%20transitions)
+    - selection rule / [§ what each rule forbids](selection%20rule.md#scope%20of%20each%20rule)
+    - selection rule / [§ forbidden transitions](selection%20rule.md#forbidden%20transitions)
+    - selection rule / [§ spectral series](selection%20rule.md#spectral%20series)
 
 ## week 6 tutorial 1
 
@@ -606,6 +707,400 @@ PHYS 2022 is an undergraduate course in modern physics. It covers relativity, qu
 - venue: G009B, CYT Bldg
 - topic: midterm examination review, held after the midterm examination
 - [tutorial 5](tutorials/tutorial%205/index.md)
+
+## week 7 lecture 1
+
+- datetime: 2026-10-13T13:30:00+08:00/2026-10-13T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: angular momentum operators and their expectation values; the quantisation of $L^2$ and $L_z$; space quantisation and the vector model; the magnetic moment in a field and Larmor precession; the normal Zeeman effect
+- [orbital angular momentum](orbital%20angular%20momentum.md)
+    - orbital angular momentum / [§ magnitude and projection](orbital%20angular%20momentum.md#magnitude%20and%20projection)
+        - orbital angular momentum / [§ magnitude from the mean square](orbital%20angular%20momentum.md#magnitude%20from%20the%20mean%20square)
+    - orbital angular momentum / [§ one component at a time](orbital%20angular%20momentum.md#one%20component%20at%20a%20time)
+    - orbital angular momentum / [§ space quantization](orbital%20angular%20momentum.md#space%20quantization)
+    - orbital angular momentum / [§ vector model](orbital%20angular%20momentum.md#vector%20model)
+- [Zeeman effect](Zeeman%20effect.md)
+    - Zeeman effect / [§ orbital magnetic moment](Zeeman%20effect.md#orbital%20magnetic%20moment)
+    - Zeeman effect / [§ energy in a magnetic field](Zeeman%20effect.md#energy%20in%20a%20magnetic%20field)
+    - Zeeman effect / [§ normal Zeeman pattern](Zeeman%20effect.md#normal%20zeeman%20pattern)
+        - Zeeman effect / [§ polarisation](Zeeman%20effect.md#polarisation)
+    - Zeeman effect / [§ measuring the splitting](Zeeman%20effect.md#measuring%20the%20splitting)
+    - Zeeman effect / [§ classical account](Zeeman%20effect.md#classical%20account)
+
+## week 7 lecture 2
+
+- datetime: 2026-10-15T13:30:00+08:00/2026-10-15T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the Stern–Gerlach experiment; intrinsic spin and its half-integer angular momentum; the spin magnetic moment and the fourth quantum number; nuclear spin, nuclear magnetic resonance, and the 21-cm line
+- [spin (physics)](spin%20%28physics%29.md)
+    - spin (physics) / [§ Stern–Gerlach experiment](spin%20%28physics%29.md#stern%E2%80%93gerlach%20experiment)
+    - spin (physics) / [§ half-integer angular momentum](spin%20%28physics%29.md#half-integer%20angular%20momentum)
+    - spin (physics) / [§ spin magnetic moment](spin%20%28physics%29.md#spin%20magnetic%20moment)
+    - spin (physics) / [§ fourth quantum number](spin%20%28physics%29.md#fourth%20quantum%20number)
+    - spin (physics) / [§ nuclear spin and the 21-cm line](spin%20%28physics%29.md#nuclear%20spin%20and%20the%2021-cm%20line)
+- [orbital angular momentum](orbital%20angular%20momentum.md)
+    - orbital angular momentum / [§ deflection in an inhomogeneous field](orbital%20angular%20momentum.md#deflection%20in%20an%20inhomogeneous%20field)
+
+## week 8 lecture 1
+
+- datetime: 2026-10-20T13:30:00+08:00/2026-10-20T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: spin-orbit coupling and the fine structure it produces; total angular momentum and its quantum numbers; the Landé g factor and the anomalous Zeeman effect
+- [fine structure](fine%20structure.md)
+    - fine structure / [§ spin-orbit coupling](fine%20structure.md#spin-orbit%20coupling)
+        - fine structure / [§ internal magnetic field](fine%20structure.md#internal%20magnetic%20field)
+        - fine structure / [§ ordering of the doublet](fine%20structure.md#ordering%20of%20the%20doublet)
+    - fine structure / [§ hydrogen levels](fine%20structure.md#hydrogen%20levels)
+    - fine structure / [§ transitions between split levels](fine%20structure.md#transitions%20between%20split%20levels)
+    - fine structure / [§ sodium doublet](fine%20structure.md#sodium%20doublet)
+- [total angular momentum](total%20angular%20momentum.md)
+    - total angular momentum / [§ magnitude and projection](total%20angular%20momentum.md#magnitude%20and%20projection)
+    - total angular momentum / [§ coupling two angular momenta](total%20angular%20momentum.md#coupling%20two%20angular%20momenta)
+    - total angular momentum / [§ term symbol](total%20angular%20momentum.md#term%20symbol)
+    - total angular momentum / [§ several electrons](total%20angular%20momentum.md#several%20electrons)
+        - total angular momentum / [§ multiplicity](total%20angular%20momentum.md#multiplicity)
+- [anomalous Zeeman effect](anomalous%20Zeeman%20effect.md)
+    - anomalous Zeeman effect / [§ magnetic moment of the coupled state](anomalous%20Zeeman%20effect.md#magnetic%20moment%20of%20the%20coupled%20state)
+    - anomalous Zeeman effect / [§ Landé g factor](anomalous%20Zeeman%20effect.md#land%C3%A9%20g%20factor)
+    - anomalous Zeeman effect / [§ g factors of single-electron terms](anomalous%20Zeeman%20effect.md#g%20factors%20of%20single-electron%20terms)
+    - anomalous Zeeman effect / [§ sodium pattern](anomalous%20Zeeman%20effect.md#sodium%20pattern)
+    - anomalous Zeeman effect / [§ normal effect as a special case](anomalous%20Zeeman%20effect.md#normal%20effect%20as%20a%20special%20case)
+    - anomalous Zeeman effect / [§ strong-field limit](anomalous%20Zeeman%20effect.md#strong-field%20limit)
+
+## week 8 lecture 2
+
+- datetime: 2026-10-22T13:30:00+08:00/2026-10-22T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the Pauli exclusion principle and the fermion picture behind it; subshell capacity; the filling order with penetration and shielding; periods, groups, and the ionisation-energy and atomic-radius trends; the group properties
+- [Pauli exclusion principle](Pauli%20exclusion%20principle.md)
+    - Pauli exclusion principle / [§ fermions](Pauli%20exclusion%20principle.md#fermions)
+    - Pauli exclusion principle / [§ forbidden configurations](Pauli%20exclusion%20principle.md#forbidden%20configurations)
+    - Pauli exclusion principle / [§ paired spins](Pauli%20exclusion%20principle.md#paired%20spins)
+    - Pauli exclusion principle / [§ subshell capacity](Pauli%20exclusion%20principle.md#subshell%20capacity)
+    - Pauli exclusion principle / [§ structure it forces](Pauli%20exclusion%20principle.md#structure%20it%20forces)
+- [periodic table](periodic%20table.md)
+    - periodic table / [§ shells and subshells](periodic%20table.md#shells%20and%20subshells)
+    - periodic table / [§ filling order](periodic%20table.md#filling%20order)
+        - periodic table / [§ penetration and shielding](periodic%20table.md#penetration%20and%20shielding)
+    - periodic table / [§ periods and groups](periodic%20table.md#periods%20and%20groups)
+    - periodic table / [§ ionisation energy](periodic%20table.md#ionisation%20energy)
+    - periodic table / [§ atomic radius](periodic%20table.md#atomic%20radius)
+    - periodic table / [§ group properties](periodic%20table.md#group%20properties)
+        - periodic table / [§ inert gases](periodic%20table.md#inert%20gases)
+        - periodic table / [§ alkalis](periodic%20table.md#alkalis)
+        - periodic table / [§ alkaline earths](periodic%20table.md#alkaline%20earths)
+        - periodic table / [§ halogens](periodic%20table.md#halogens)
+        - periodic table / [§ transition metals](periodic%20table.md#transition%20metals)
+        - periodic table / [§ lanthanides and actinides](periodic%20table.md#lanthanides%20and%20actinides)
+    - periodic table / [§ irregular configurations](periodic%20table.md#irregular%20configurations)
+
+## week 9 lecture 1
+
+- datetime: 2026-10-27T13:30:00+08:00/2026-10-27T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: molecular bonding and the bond-energy curve; rotational and vibrational states and the spectrum they combine into; the hydrogen chloride absorption spectrum; infrared absorption by atmospheric gases; the structural properties of solids and thermal expansion
+- [molecular bonding](molecular%20bonding.md)
+    - molecular bonding / [§ bond classes](molecular%20bonding.md#bond%20classes)
+        - molecular bonding / [§ ionic bond](molecular%20bonding.md#ionic%20bond)
+        - molecular bonding / [§ covalent bond](molecular%20bonding.md#covalent%20bond)
+        - molecular bonding / [§ weak bonds](molecular%20bonding.md#weak%20bonds)
+    - molecular bonding / [§ potential energy curve](molecular%20bonding.md#potential%20energy%20curve)
+    - molecular bonding / [§ ionic crystal](molecular%20bonding.md#ionic%20crystal)
+    - molecular bonding / [§ binding energy](molecular%20bonding.md#binding%20energy)
+- [molecular spectra](molecular%20spectra.md)
+    - molecular spectra / [§ rotational states](molecular%20spectra.md#rotational%20states)
+    - molecular spectra / [§ rotational spectrum](molecular%20spectra.md#rotational%20spectrum)
+    - molecular spectra / [§ vibrational states](molecular%20spectra.md#vibrational%20states)
+    - molecular spectra / [§ rotation and vibration combined](molecular%20spectra.md#rotation%20and%20vibration%20combined)
+    - molecular spectra / [§ hydrogen chloride absorption spectrum](molecular%20spectra.md#hydrogen%20chloride%20absorption%20spectrum)
+    - molecular spectra / [§ infrared absorption by atmospheric gases](molecular%20spectra.md#infrared%20absorption%20by%20atmospheric%20gases)
+- [crystal structure](crystal%20structure.md)
+    - crystal structure / [§ lattice](crystal%20structure.md#lattice)
+        - crystal structure / [§ diffraction](crystal%20structure.md#diffraction)
+    - crystal structure / [§ crystal, polycrystal and glass](crystal%20structure.md#crystal%2C%20polycrystal%20and%20glass)
+    - crystal structure / [§ minimum-energy lattice](crystal%20structure.md#minimum-energy%20lattice)
+    - crystal structure / [§ sodium chloride structure](crystal%20structure.md#sodium%20chloride%20structure)
+    - crystal structure / [§ thermal expansion](crystal%20structure.md#thermal%20expansion)
+
+## week 9 lecture 2
+
+- datetime: 2026-10-29T13:30:00+08:00/2026-10-29T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the specific heat of a solid and its low-temperature failure; the Einstein and Debye models; diamagnetism, paramagnetism, ferromagnetism, antiferromagnetism and ferrimagnetism; superconductivity, the Meissner effect, electron pairing and the cuprates
+- [specific heat of solids](specific%20heat%20of%20solids.md)
+    - specific heat of solids / [§ equipartition prediction](specific%20heat%20of%20solids.md#equipartition%20prediction)
+    - specific heat of solids / [§ low-temperature failure](specific%20heat%20of%20solids.md#low-temperature%20failure)
+    - specific heat of solids / [§ uniform-frequency model (Einstein)](specific%20heat%20of%20solids.md#uniform-frequency%20model%20%28einstein%29)
+    - specific heat of solids / [§ frequency-spectrum model (Debye)](specific%20heat%20of%20solids.md#frequency-spectrum%20model%20%28debye%29)
+    - specific heat of solids / [§ reading the measured curve](specific%20heat%20of%20solids.md#reading%20the%20measured%20curve)
+- [magnetism](magnetism.md)
+    - magnetism / [§ atomic origin](magnetism.md#atomic%20origin)
+    - magnetism / [§ susceptibility](magnetism.md#susceptibility)
+    - magnetism / [§ diamagnetism](magnetism.md#diamagnetism)
+    - magnetism / [§ paramagnetism](magnetism.md#paramagnetism)
+    - magnetism / [§ ferromagnetism](magnetism.md#ferromagnetism)
+    - magnetism / [§ antiferromagnetism](magnetism.md#antiferromagnetism)
+        - magnetism / [§ magnetic frustration](magnetism.md#magnetic%20frustration)
+    - magnetism / [§ ferrimagnetism](magnetism.md#ferrimagnetism)
+- [superconductivity](superconductivity.md)
+    - superconductivity / [§ zero-resistance state](superconductivity.md#zero-resistance%20state)
+    - superconductivity / [§ Meissner effect](superconductivity.md#meissner%20effect)
+    - superconductivity / [§ type I and type II superconductors](superconductivity.md#type%20i%20and%20type%20ii%20superconductors)
+    - superconductivity / [§ electron pairing](superconductivity.md#electron%20pairing)
+        - superconductivity / [§ energy gap](superconductivity.md#energy%20gap)
+        - superconductivity / [§ flux quantisation](superconductivity.md#flux%20quantisation)
+    - superconductivity / [§ cuprate superconductors](superconductivity.md#cuprate%20superconductors)
+    - superconductivity / [§ applications](superconductivity.md#applications)
+
+## week 10 lecture 1
+
+- datetime: 2026-11-03T13:30:00+08:00/2026-11-03T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: how atomic levels broaden into bands and the band gap that separates metals, semiconductors and insulators; the Kronig–Penney model and Brillouin zones; intrinsic carriers, holes and doping into n-type and p-type
+- [band theory of solids](band%20theory%20of%20solids.md)
+    - band theory of solids / [§ three classes of solids](band%20theory%20of%20solids.md#three%20classes%20of%20solids)
+    - band theory of solids / [§ resistivity against temperature](band%20theory%20of%20solids.md#resistivity%20against%20temperature)
+    - band theory of solids / [§ molecular orbitals from two atoms](band%20theory%20of%20solids.md#molecular%20orbitals%20from%20two%20atoms)
+    - band theory of solids / [§ from levels to bands](band%20theory%20of%20solids.md#from%20levels%20to%20bands)
+    - band theory of solids / [§ Kronig–Penney model](band%20theory%20of%20solids.md#kronig%E2%80%93penney%20model)
+        - band theory of solids / [§ limiting cases](band%20theory%20of%20solids.md#limiting%20cases)
+        - band theory of solids / [§ gaps at the zone boundary](band%20theory%20of%20solids.md#gaps%20at%20the%20zone%20boundary)
+    - band theory of solids / [§ Brillouin zones](band%20theory%20of%20solids.md#brillouin%20zones)
+    - band theory of solids / [§ bands and conduction](band%20theory%20of%20solids.md#bands%20and%20conduction)
+        - band theory of solids / [§ valence and conduction bands](band%20theory%20of%20solids.md#valence%20and%20conduction%20bands)
+- [semiconductor](semiconductor.md)
+    - semiconductor / [§ intrinsic conduction](semiconductor.md#intrinsic%20conduction)
+        - semiconductor / [§ Fermi–Dirac occupation](semiconductor.md#fermi%E2%80%93dirac%20occupation)
+    - semiconductor / [§ hole conduction and conductivity](semiconductor.md#hole%20conduction%20and%20conductivity)
+    - semiconductor / [§ doping](semiconductor.md#doping)
+        - semiconductor / [§ donor and acceptor levels](semiconductor.md#donor%20and%20acceptor%20levels)
+    - semiconductor / [§ compound semiconductors](semiconductor.md#compound%20semiconductors)
+    - semiconductor / [§ thermoelectric effect](semiconductor.md#thermoelectric%20effect)
+
+## week 10 lecture 2
+
+- datetime: 2026-11-05T13:30:00+08:00/2026-11-05T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the p–n junction, its depletion region and bias; diodes, Zener diodes, light-emitting diodes, photovoltaic cells, transistors and field-effect transistors, Schottky barriers and semiconductor lasers; carbon nanotubes, graphene, nanoscale electronics and quantum dots
+- [p–n junction](p%E2%80%93n%20junction.md)
+    - p–n junction / [§ formation of the junction](p%E2%80%93n%20junction.md#formation%20of%20the%20junction)
+    - p–n junction / [§ depletion region and built-in potential](p%E2%80%93n%20junction.md#depletion%20region%20and%20built-in%20potential)
+    - p–n junction / [§ forward and reverse bias](p%E2%80%93n%20junction.md#forward%20and%20reverse%20bias)
+        - p–n junction / [§ current–voltage characteristic](p%E2%80%93n%20junction.md#current%E2%80%93voltage%20characteristic)
+- [semiconductor device](semiconductor%20device.md)
+    - semiconductor device / [§ diodes and rectifiers](semiconductor%20device.md#diodes%20and%20rectifiers)
+        - semiconductor device / [§ rectification](semiconductor%20device.md#rectification)
+    - semiconductor device / [§ Zener diodes](semiconductor%20device.md#zener%20diodes)
+        - semiconductor device / [§ breakdown mechanisms](semiconductor%20device.md#breakdown%20mechanisms)
+        - semiconductor device / [§ voltage regulation](semiconductor%20device.md#voltage%20regulation)
+    - semiconductor device / [§ light-emitting diodes](semiconductor%20device.md#light-emitting%20diodes)
+    - semiconductor device / [§ photovoltaic cells](semiconductor%20device.md#photovoltaic%20cells)
+        - semiconductor device / [§ efficiency](semiconductor%20device.md#efficiency)
+        - semiconductor device / [§ output at scale](semiconductor%20device.md#output%20at%20scale)
+    - semiconductor device / [§ transistors](semiconductor%20device.md#transistors)
+    - semiconductor device / [§ field-effect transistors](semiconductor%20device.md#field-effect%20transistors)
+    - semiconductor device / [§ Schottky barriers](semiconductor%20device.md#schottky%20barriers)
+    - semiconductor device / [§ semiconductor lasers](semiconductor%20device.md#semiconductor%20lasers)
+    - semiconductor device / [§ integrated circuits](semiconductor%20device.md#integrated%20circuits)
+        - semiconductor device / [§ moore's law](semiconductor%20device.md#moore%27s%20law)
+- [nanotechnology](nanotechnology.md)
+    - nanotechnology / [§ origin of the idea](nanotechnology.md#origin%20of%20the%20idea)
+    - nanotechnology / [§ carbon nanotubes](nanotechnology.md#carbon%20nanotubes)
+    - nanotechnology / [§ graphene](nanotechnology.md#graphene)
+    - nanotechnology / [§ nanoscale electronics](nanotechnology.md#nanoscale%20electronics)
+    - nanotechnology / [§ quantum dots](nanotechnology.md#quantum%20dots)
+    - nanotechnology / [§ life-science applications](nanotechnology.md#life-science%20applications)
+
+## week 11 lecture 1
+
+- datetime: 2026-11-10T13:30:00+08:00/2026-11-10T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the discovery of the neutron and the nuclide notation it made possible; isotopes; the size, density, spin and magnetic moment of nuclei; the deuteron as the simplest bound nucleon pair
+- [atomic nucleus](atomic%20nucleus.md)
+    - atomic nucleus / [§ nuclide notation](atomic%20nucleus.md#nuclide%20notation)
+        - atomic nucleus / [§ isotopes and isotones](atomic%20nucleus.md#isotopes%20and%20isotones)
+    - atomic nucleus / [§ discovery of the neutron](atomic%20nucleus.md#discovery%20of%20the%20neutron)
+        - atomic nucleus / [§ exclusion of the electron](atomic%20nucleus.md#exclusion%20of%20the%20electron)
+        - atomic nucleus / [§ beryllium radiation](atomic%20nucleus.md#beryllium%20radiation)
+        - atomic nucleus / [§ neutron mass](atomic%20nucleus.md#neutron%20mass)
+    - atomic nucleus / [§ size and density](atomic%20nucleus.md#size%20and%20density)
+        - atomic nucleus / [§ radius law](atomic%20nucleus.md#radius%20law)
+        - atomic nucleus / [§ charge distribution](atomic%20nucleus.md#charge%20distribution)
+        - atomic nucleus / [§ nuclear density](atomic%20nucleus.md#nuclear%20density)
+    - atomic nucleus / [§ spin and magnetic moment](atomic%20nucleus.md#spin%20and%20magnetic%20moment)
+        - atomic nucleus / [§ intrinsic spin](atomic%20nucleus.md#intrinsic%20spin)
+        - atomic nucleus / [§ nuclear magneton](atomic%20nucleus.md#nuclear%20magneton)
+- [deuteron](deuteron.md)
+    - deuteron / [§ binding energy](deuteron.md#binding%20energy)
+        - deuteron / [§ atomic masses and the electron](deuteron.md#atomic%20masses%20and%20the%20electron)
+        - deuteron / [§ photodisintegration](deuteron.md#photodisintegration)
+    - deuteron / [§ spin and magnetic moment](deuteron.md#spin%20and%20magnetic%20moment)
+    - deuteron / [§ square-well model](deuteron.md#square-well%20model)
+
+## week 11 lecture 2
+
+- datetime: 2026-11-12T13:30:00+08:00/2026-11-12T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the range, spin dependence, charge independence and saturation of the nuclear force; the valley of stability, the binding energy per nucleon, and the liquid-drop and shell models; the radioactive decay law and alpha, beta and gamma decay
+- [nuclear force](nuclear%20force.md)
+    - nuclear force / [§ range and shape](nuclear%20force.md#range%20and%20shape)
+        - nuclear force / [§ hard core](nuclear%20force.md#hard%20core)
+        - nuclear force / [§ np and pp potentials](nuclear%20force.md#np%20and%20pp%20potentials)
+    - nuclear force / [§ spin dependence](nuclear%20force.md#spin%20dependence)
+    - nuclear force / [§ charge independence](nuclear%20force.md#charge%20independence)
+    - nuclear force / [§ saturation](nuclear%20force.md#saturation)
+- [nuclear stability](nuclear%20stability.md)
+    - nuclear stability / [§ valley of stability](nuclear%20stability.md#valley%20of%20stability)
+        - nuclear stability / [§ coulomb energy](nuclear%20stability.md#coulomb%20energy)
+        - nuclear stability / [§ pairing preference](nuclear%20stability.md#pairing%20preference)
+    - nuclear stability / [§ binding energy per nucleon](nuclear%20stability.md#binding%20energy%20per%20nucleon)
+    - nuclear stability / [§ liquid drop model](nuclear%20stability.md#liquid%20drop%20model)
+    - nuclear stability / [§ shell model](nuclear%20stability.md#shell%20model)
+- [radioactive decay](radioactive%20decay.md)
+    - radioactive decay / [§ decay law](radioactive%20decay.md#decay%20law)
+    - radioactive decay / [§ half-life and mean lifetime](radioactive%20decay.md#half-life%20and%20mean%20lifetime)
+    - radioactive decay / [§ disintegration energy](radioactive%20decay.md#disintegration%20energy)
+    - radioactive decay / [§ conservation laws](radioactive%20decay.md#conservation%20laws)
+    - radioactive decay / [§ decay modes](radioactive%20decay.md#decay%20modes)
+        - radioactive decay / [§ alpha decay](radioactive%20decay.md#alpha%20decay)
+        - radioactive decay / [§ beta decay](radioactive%20decay.md#beta%20decay)
+        - radioactive decay / [§ gamma decay](radioactive%20decay.md#gamma%20decay)
+    - radioactive decay / [§ radioactive series](radioactive%20decay.md#radioactive%20series)
+
+## week 12 lecture 1
+
+- datetime: 2026-11-17T13:30:00+08:00/2026-11-17T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the fundamental interactions and their mediating bosons; fermions and bosons; the classification of particles into leptons and hadrons across the three generations; the quark model, colour charge and confinement
+- [fundamental interaction](fundamental%20interaction.md)
+    - fundamental interaction / [§ gravity and electromagnetism](fundamental%20interaction.md#gravity%20and%20electromagnetism)
+        - fundamental interaction / [§ gravitational force](fundamental%20interaction.md#gravitational%20force)
+        - fundamental interaction / [§ electromagnetic force](fundamental%20interaction.md#electromagnetic%20force)
+        - fundamental interaction / [§ Coulomb's experiment](fundamental%20interaction.md#coulomb%27s%20experiment)
+    - fundamental interaction / [§ nuclear interactions](fundamental%20interaction.md#nuclear%20interactions)
+        - fundamental interaction / [§ weak interaction](fundamental%20interaction.md#weak%20interaction)
+        - fundamental interaction / [§ strong force](fundamental%20interaction.md#strong%20force)
+    - fundamental interaction / [§ mediation by bosons](fundamental%20interaction.md#mediation%20by%20bosons)
+        - fundamental interaction / [§ gauge bosons](fundamental%20interaction.md#gauge%20bosons)
+        - fundamental interaction / [§ range from the mediator mass](fundamental%20interaction.md#range%20from%20the%20mediator%20mass)
+    - fundamental interaction / [§ comparisons and unification](fundamental%20interaction.md#comparisons%20and%20unification)
+        - fundamental interaction / [§ relative strengths and ranges](fundamental%20interaction.md#relative%20strengths%20and%20ranges)
+        - fundamental interaction / [§ unification of forces](fundamental%20interaction.md#unification%20of%20forces)
+- [elementary particle](elementary%20particle.md)
+    - elementary particle / [§ fermions and bosons](elementary%20particle.md#fermions%20and%20bosons)
+    - elementary particle / [§ gauge bosons](elementary%20particle.md#gauge%20bosons)
+    - elementary particle / [§ Higgs boson](elementary%20particle.md#higgs%20boson)
+    - elementary particle / [§ graviton](elementary%20particle.md#graviton)
+    - elementary particle / [§ content and limits](elementary%20particle.md#content%20and%20limits)
+- [particle classification](particle%20classification.md)
+    - particle classification / [§ leptons](particle%20classification.md#leptons)
+    - particle classification / [§ hadrons](particle%20classification.md#hadrons)
+    - particle classification / [§ generations](particle%20classification.md#generations)
+    - particle classification / [§ lifetimes as a force label](particle%20classification.md#lifetimes%20as%20a%20force%20label)
+- [quark](quark.md)
+    - quark / [§ flavours](quark.md#flavours)
+    - quark / [§ colour charge](quark.md#colour%20charge)
+    - quark / [§ confinement](quark.md#confinement)
+    - quark / [§ quark content of hadrons](quark.md#quark%20content%20of%20hadrons)
+
+## week 12 lecture 2
+
+- datetime: 2026-11-19T13:30:00+08:00/2026-11-19T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the additive quantum numbers and the discrete symmetries, including the parity-violation experiment and CP violation in the neutral kaon; neutrino oscillation, the matter–antimatter asymmetry, and grand unified theories; synchrotrons, linear accelerators, fixed-target machines and colliders
+- [conservation law](conservation%20law.md)
+    - conservation law / [§ invariances behind the laws](conservation%20law.md#invariances%20behind%20the%20laws)
+    - conservation law / [§ additive quantum numbers](conservation%20law.md#additive%20quantum%20numbers)
+        - conservation law / [§ baryon number](conservation%20law.md#baryon%20number)
+        - conservation law / [§ lepton number](conservation%20law.md#lepton%20number)
+        - conservation law / [§ strangeness](conservation%20law.md#strangeness)
+    - conservation law / [§ discrete symmetries](conservation%20law.md#discrete%20symmetries)
+        - conservation law / [§ parity](conservation%20law.md#parity)
+        - conservation law / [§ parity violation experiment](conservation%20law.md#parity%20violation%20experiment)
+        - conservation law / [§ charge conjugation and CP](conservation%20law.md#charge%20conjugation%20and%20cp)
+    - conservation law / [§ status of the laws](conservation%20law.md#status%20of%20the%20laws)
+- [beyond the standard model](beyond%20the%20standard%20model.md)
+    - beyond the standard model / [§ neutrino oscillation](beyond%20the%20standard%20model.md#neutrino%20oscillation)
+    - beyond the standard model / [§ matter–antimatter asymmetry](beyond%20the%20standard%20model.md#matter%E2%80%93antimatter%20asymmetry)
+    - beyond the standard model / [§ grand unified theories](beyond%20the%20standard%20model.md#grand%20unified%20theories)
+    - beyond the standard model / [§ supersymmetry and strings](beyond%20the%20standard%20model.md#supersymmetry%20and%20strings)
+- [particle accelerator](particle%20accelerator.md)
+    - particle accelerator / [§ circular machines](particle%20accelerator.md#circular%20machines)
+    - particle accelerator / [§ linear accelerators](particle%20accelerator.md#linear%20accelerators)
+    - particle accelerator / [§ fixed-target machines](particle%20accelerator.md#fixed-target%20machines)
+    - particle accelerator / [§ colliders](particle%20accelerator.md#colliders)
+
+## week 13 lecture 1
+
+- datetime: 2026-11-24T13:30:00+08:00/2026-11-24T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the failure of the aether and of Galilean invariance; Einstein's two postulates; the relativity of simultaneity; the Lorentz transformation and the factor $\gamma$; time dilation and length contraction, with the muon-decay verification
+- [special relativity](special%20relativity.md)
+    - special relativity / [§ problem it answers](special%20relativity.md#problem%20it%20answers)
+    - special relativity / [§ relativity of simultaneity](special%20relativity.md#relativity%20of%20simultaneity)
+- [Lorentz transformation](Lorentz%20transformation.md)
+    - Lorentz transformation / [§ derivation](Lorentz%20transformation.md#derivation)
+    - Lorentz transformation / [§ inverse transformation](Lorentz%20transformation.md#inverse%20transformation)
+    - Lorentz transformation / [§ factor gamma](Lorentz%20transformation.md#factor%20gamma)
+- [time dilation](time%20dilation.md)
+    - time dilation / [§ light clock](time%20dilation.md#light%20clock)
+    - time dilation / [§ muon decay](time%20dilation.md#muon%20decay)
+    - time dilation / [§ everyday sizes](time%20dilation.md#everyday%20sizes)
+- [length contraction](length%20contraction.md)
+    - length contraction / [§ measuring a moving stick](length%20contraction.md#measuring%20a%20moving%20stick)
+    - length contraction / [§ field of a current-carrying wire](length%20contraction.md#field%20of%20a%20current-carrying%20wire)
+
+## week 13 lecture 2
+
+- datetime: 2026-11-26T13:30:00+08:00/2026-11-26T14:50:00+08:00, PT1H20M
+- venue: Lecture Theater G
+- topic: the velocity-addition formula; the twin paradox; spacetime diagrams, worldlines, light cones and the invariant interval; the relativistic Doppler effect including the transverse shift and laser cooling; relativistic momentum, rest energy, binding energy and the energy–momentum relation; the units used in modern physics
+- [velocity-addition formula](velocity-addition%20formula.md)
+    - velocity-addition formula / [§ transverse components](velocity-addition%20formula.md#transverse%20components)
+    - velocity-addition formula / [§ worked case](velocity-addition%20formula.md#worked%20case)
+- [twin paradox](twin%20paradox.md)
+    - twin paradox / [§ resolution](twin%20paradox.md#resolution)
+    - twin paradox / [§ worked case](twin%20paradox.md#worked%20case)
+- [spacetime](spacetime.md)
+    - spacetime / [§ causality](spacetime.md#causality)
+    - spacetime / [§ classifying an interval](spacetime.md#classifying%20an%20interval)
+- [relativistic Doppler effect](relativistic%20Doppler%20effect.md)
+    - relativistic Doppler effect / [§ transverse shift](relativistic%20Doppler%20effect.md#transverse%20shift)
+    - relativistic Doppler effect / [§ applications](relativistic%20Doppler%20effect.md#applications)
+- [relativistic momentum](relativistic%20momentum.md)
+    - relativistic momentum / [§ failure of classical momentum](relativistic%20momentum.md#failure%20of%20classical%20momentum)
+    - relativistic momentum / [§ mass and the speed of light](relativistic%20momentum.md#mass%20and%20the%20speed%20of%20light)
+- [mass–energy equivalence](mass%E2%80%93energy%20equivalence.md)
+    - mass–energy equivalence / [§ kinetic energy](mass%E2%80%93energy%20equivalence.md#kinetic%20energy)
+    - mass–energy equivalence / [§ energy into mass](mass%E2%80%93energy%20equivalence.md#energy%20into%20mass)
+- [energy–momentum relation](energy%E2%80%93momentum%20relation.md)
+    - energy–momentum relation / [§ derivation](energy%E2%80%93momentum%20relation.md#derivation)
+    - energy–momentum relation / [§ massless particles](energy%E2%80%93momentum%20relation.md#massless%20particles)
+- [electronvolt](electronvolt.md)
+    - electronvolt / [§ mass and momentum](electronvolt.md#mass%20and%20momentum)
+    - electronvolt / [§ binding energy](electronvolt.md#binding%20energy)
+
+## final examination
+
+- datetime: \[missing\]
+- venue: \[missing\]
+- scope: all contents taught in the semester
+- format:
+    - calculator: yes
+    - open book: yes (printed hardcopies only)
+    - questions: \[missing\]
+- grade: \[missing\]
+- statistics: \[missing\]
+- breakdown: \[missing\]
+- report: \[missing\]
+
+---
+
+> __Final Exam__
+>
+> LIN, Nian, posted 2026-11-26
+>
+> The Final exam is open book (only printed hardcopy, not electronic version) and covers all contents taught in this semester.
 
 ## midterm examination
 

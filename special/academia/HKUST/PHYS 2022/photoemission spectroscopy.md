@@ -26,11 +26,15 @@ The balance behind one point of the spectrum is $E_b = hf - K$: the binding ener
 
 The electron has to escape to be counted. One born deeper than a few nanometres scatters on its way out and arrives with less kinetic energy than its binding energy predicts, so its peak moves or it never arrives at all. Only the near-surface layers of a solid contribute clean peaks, so its photoemission spectrum is a surface reading.
 
+![the levels of a solid from the vacuum level down through the Fermi level and the valence band to two core levels, with a photon hf freeing one core electron that leaves with kinetic energy K, the binding energy measured down from the Fermi level to that level, and a spectrum beside it carrying one peak per level at the depth that level sits](attachments/photoemission_levels.svg)
+
 ---
 
 Flashcards for this section are as follows:
 
 - how a photoemission spectrum of a solid is built ::@:: Counts of emitted electrons against binding energy. Each electronic level gives one peak, so the peaks name the elements present.
+- ![the levels of a solid from the vacuum level down through the Fermi level and the valence band to two core levels, with a photon hf freeing one core electron that leaves with kinetic energy K, the binding energy measured down from the Fermi level to that level, and a spectrum beside it carrying one peak per level at the depth that level sits](attachments/photoemission_levels.svg) ::@:: A photon of energy $hf$ frees an electron from a core level, and the electron leaves with kinetic energy $K$. The level's binding energy $E_b$ is measured from the Fermi level down to it, and the valence band and the two core levels each give one peak, at the depth that level sits. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- draw the levels a photoemission spectrum reads, with the photon in, the photoelectron out and one peak per level ::@:: The vacuum level above the Fermi level, a valence band below it, and core levels deeper still. A photon arrow $hf$ frees a core electron, which leaves with kinetic $K$, while $E_b$ spans the Fermi level down to that core level. The spectrum beside it carries one peak per level, at the same depth. <p> ![the levels of a solid from the vacuum level down through the Fermi level and the valence band to two core levels, with a photon hf freeing one core electron that leaves with kinetic energy K, the binding energy measured down from the Fermi level to that level, and a spectrum beside it carrying one peak per level at the depth that level sits](attachments/photoemission_levels.svg) <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - the binding energy $E_b$ of a level, from photon energy $hf$ and measured kinetic energy $K$ ::@:: $E_b = hf - K$, with the work-function offset between sample and spectrometer calibrated out against a known line.
 - why only the near-surface layers give clean peaks ::@:: Electrons born deeper than a few nanometres scatter on the way out and lose energy. Their peaks shift, or they never arrive.
 

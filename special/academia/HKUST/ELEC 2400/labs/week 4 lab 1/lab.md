@@ -70,15 +70,15 @@ Flashcards for this section are as follows:
 
 ## predicting the capacitor voltage
 
-The same circuit predicts $V_A(t)$ before the oscilloscope confirms it. With $V_1(t) = 2\sin(2\pi \cdot 1000\, t)\ \text{V}$ applied, the capacitor presents the reactance $X_C = 1/(2\pi f C)$ at the driving frequency: about $159\ \Omega$ for $C = 1\ \mu\text{F}$ at $f = 1000\ \text{Hz}$, in series with $R = 330\ \Omega$.
+The same circuit predicts $V_A(t)$ before the oscilloscope confirms it. With $V_1(t) = 2\sin(2\pi \cdot 1000\, t)\ \text{V}$ applied, the capacitor presents the reactance $X_C = -1/(2\pi f C)$ at the driving frequency: about $-159\ \Omega$ for $C = 1\ \mu\text{F}$ at $f = 1000\ \text{Hz}$, in series with $R = 330\ \Omega$.
 
-The two impedances divide the source between them. The resistor takes the share $R / \sqrt{R^2 + X_C^2}$ of the amplitude, and the reactive part of the capacitor's impedance tilts the phase, so $V_A$ leads $V_1$ by $\arctan(X_C / R)$. Both numbers put the prediction at $V_A(t) \approx 1.80\sin(2\pi \cdot 1000\, t + 25.8^{\circ})\ \text{V}$, which the oscilloscope trace at node A is compared against.
+The two impedances divide the source between them. The resistor takes the share $R / \sqrt{R^2 + X_C^2}$ of the amplitude, and the reactive part of the capacitor's impedance tilts the phase, so $V_A$ leads $V_1$ by $\arctan(|X_C| / R)$. Both numbers put the prediction at $V_A(t) \approx 1.80\sin(2\pi \cdot 1000\, t + 25.8^{\circ})\ \text{V}$, which the oscilloscope trace at node A is compared against.
 
 ---
 
 Flashcards for this section are as follows:
 
-- capacitive reactance: what does a capacitance $C$ present at the frequency $f$? For $C = 1\ \mu\text{F}$ at $f = 1000\ \text{Hz}$, what is that reactance worth? ::@:: The reactance $X_C = 1/(2\pi f C)$, about $159\ \Omega$ for those values.
+- capacitive reactance: what does a capacitance $C$ present at the frequency $f$? For $C = 1\ \mu\text{F}$ at $f = 1000\ \text{Hz}$, what is that reactance worth? ::@:: The reactance $X_C = -1/(2\pi f C)$, about $-159\ \Omega$ for those values.
 - amplitude share: the capacitor's reactance $X_C$ and the resistance $R$ sit in series across the source; how large is the resistor voltage against the source voltage? ::@:: The resistor takes the share $R/\sqrt{R^2 + X_C^2}$ of the source amplitude.
-- phase lead: the capacitor's reactance $X_C$ sits in series with $R$; by how much does the resistor voltage lead the source? ::@:: By $\arctan(X_C/R)$, about $25.8^{\circ}$ for $X_C \approx 159\ \Omega$ and $R = 330\ \Omega$.
+- phase lead: the capacitor's reactance $X_C$ sits in series with $R$; by how much does the resistor voltage lead the source? ::@:: By $\arctan(|X_C|/R)$, about $25.8^{\circ}$ for $X_C \approx -159\ \Omega$ and $R = 330\ \Omega$.
 - full prediction: with $V_1(t) = 2\sin(2\pi \cdot 1000\, t)\ \text{V}$, $C = 1\ \mu\text{F}$, and $R = 330\ \Omega$ in series, what is $V_A(t)$? <p> ![series RC circuit: V1(t) drives node B, a 1 uF capacitor sits between node B and node A, and a 330 ohm resistor runs from node A to ground](attachments/phase_measurement_circuit.svg) ::@:: $V_A(t) \approx 1.80\sin(2\pi \cdot 1000\, t + 25.8^{\circ})\ \text{V}$.

@@ -1,37 +1,22 @@
 # /// script
 # requires-python = ">=3.13.0"
 # ///
-"""Generate the definitional drawings for the FINA 4103 notes.
+"""Draw the FINA 4103 definitional figures.
 
-Two figures are written beside this script:
+Each drawing is written as SVG beside this script. Commons was searched for
+both; nothing usable came back:
 
-- ``utp_listing_and_trading.svg`` shows how a single-listed stock reaches
-  trading venues other than its listing exchange: one box for the stock, a bus
-  of three drops, and the listing exchange separated from the two unlisted
-  trading privilege venues.
-- ``symbol_one_share_order_book.svg`` is the one-share order book that defines
-  the Roll model notation: one share offered at the ask ``a_t``, one share
-  wanted at the bid ``b_t``, the spread ``S = a_t - b_t`` between them, and the
-  midpoint ``m_t = (a_t + b_t) / 2``.
-
-Wikimedia Commons was searched before each drawing was generated. For the
-unlisted trading privileges figure, "unlisted trading privileges" returned no
-filetype:bitmap hits, and the hits for "national market system securities
-information processor" and "Regulation NMS" were unrelated (a photograph
-titled File:HARVEST-tape.jpg, and National Monument System entries in
-Washington, Michigan, Minnesota, and Norfolk). For the one-share order book,
-searches for "bid ask spread midpoint diagram", "limit order book schematic
-ask bid", and "Roll model bid-ask bounce diagram" returned only depth charts
-(File:Order book depth chart.gif, File:Order Book, depth of market.jpg), a
-supply-and-demand crossing (File:Price of market balance.svg), and an
-unexplained 172x220 upload (File:Bid ask.png); none carries the a_t / b_t / S /
-m_t notation the Roll model is defined by, so both drawings are generated.
-
-Run from the attachments directory:
-
-    uv run python generate_figures.py
-
-Deterministic: fixed coordinates, no randomness, no timestamps.
+- utp_listing_and_trading.svg: "unlisted trading privileges" returned no
+  bitmap. "national market system securities information processor" and
+  "Regulation NMS" returned only unrelated hits: a tape photograph
+  (File:HARVEST-tape.jpg) and National Monument System entries for Washington,
+  Michigan, Minnesota and Norfolk. None shows a stock traded beyond its listing
+  exchange.
+- symbol_one_share_order_book.svg: "bid ask spread midpoint diagram", "limit
+  order book schematic ask bid" and "Roll model bid-ask bounce diagram" returned
+  only depth charts. Those are File:Order book depth chart.gif and File:Order
+  Book, depth of market.jpg. A crossing, File:Price of market balance.svg, and
+  File:Bid ask.png also came back. None carries the a_t, b_t, S, m_t notation.
 """
 
 from pathlib import Path
@@ -77,6 +62,7 @@ def arrow(x: float, y1: float, y2: float) -> str:
 
 
 def build() -> str:
+    """Build utp_listing_and_trading.svg."""
     out = [
         '<?xml version="1.0" encoding="UTF-8"?>\n',
         '<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" '
@@ -92,12 +78,11 @@ def build() -> str:
         "  </defs>\n",
     ]
 
-    # The listed stock, alone at the top.
     out.append(box(40, 20, 300, 80, BLUE_EDGE, BLUE_FILL))
     out.append(label(190, 55, "AAPL", 24, "bold"))
     out.append(label(190, 82, "single-listed on NYSE", 17))
 
-    # A bus splitting the listing into the venues that may trade it.
+    # A bus feeding the three venues from the one stock.
     first = DROPS[0][0] + BOX_W / 2
     last = DROPS[-1][0] + BOX_W / 2
     out.append(
@@ -121,7 +106,7 @@ def build() -> str:
         out.append(label(centre, 288, name, 22, "bold"))
         out.append(label(centre, 316, sub, 16))
 
-    # The bracket that names the two groups the split produces.
+    # The bracket naming the two groups the bus produces.
     out.append(
         '  <path d="M1090,20 L1090,340" stroke="#6a8f3a" stroke-width="3" fill="none" '
         'transform="translate(0,0)"/>\n'
@@ -165,6 +150,7 @@ def double_arrow(x: float, y1: float, y2: float) -> str:
 
 
 def build_order_book() -> str:
+    """Build symbol_one_share_order_book.svg."""
     out = [
         '<?xml version="1.0" encoding="UTF-8"?>\n',
         '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" '
@@ -184,7 +170,7 @@ def build_order_book() -> str:
         "  </defs>\n",
     ]
 
-    # Column headers and the rule under them.
+    # Column headers.
     out.append(label(170, 50, "Sell", 24, "bold"))
     out.append(label(450, 50, "price", 24, "bold"))
     out.append(label(730, 50, "Buy", 24, "bold"))
@@ -192,31 +178,30 @@ def build_order_book() -> str:
         '  <line x1="60" y1="64" x2="840" y2="64" stroke="#555555" stroke-width="3"/>\n'
     )
 
-    # Ask row: one share offered at the ask price.
+    # Ask row, above the bid.
     out.append(cell(60, 80, 220, 80, RED_EDGE, RED_FILL))
     out.append(label(170, 132, "1", 26))
     out.append(cell(340, 80, 220, 80, BLUE_EDGE, BLUE_FILL))
     out.append(label_sub(450, 132, "a", "t", 26))
     out.append(cell(620, 80, 220, 80, "#999999", "#f2f2f2"))
 
-    # Bid row: one share wanted at the bid price.
+    # Bid row.
     out.append(cell(60, 265, 220, 80, "#999999", "#f2f2f2"))
     out.append(cell(340, 265, 220, 80, BLUE_EDGE, BLUE_FILL))
     out.append(label_sub(450, 317, "b", "t", 26))
     out.append(cell(620, 265, 220, 80, RED_EDGE, RED_FILL))
     out.append(label(730, 317, "1", 26))
 
-    # The midpoint level, drawn clear of the price column on its own leader.
+    # Midpoint level on its own leader, clear of the price column.
     out.append(
         '  <line x1="100" y1="212" x2="332" y2="212" stroke="#555555" '
         'stroke-width="2" stroke-dasharray="8 6"/>\n'
     )
     out.append(label_sub(82, 219, "m", "t", 22))
-    # The spread, measured between the two price levels inside the price column.
+    # The spread between the two price levels, inside the price column.
     out.append(double_arrow(450, 161, 264))
     out.append(label(486, 219, "S", 22))
 
-    # The two definitions the drawing exists to carry.
     eq_left = (
         '  <text x="300" y="400" font-family="{0}" font-size="24" fill="{1}" '
         'text-anchor="middle">S = a'
@@ -239,10 +224,9 @@ def build_order_book() -> str:
 
 
 def _normalise_trailing_newline(svg: str) -> str:
-    """Return ``svg`` ending in exactly one newline, whatever it ended in before."""
+    """Return the SVG ending in exactly one newline."""
     text = svg.rstrip() + "\n"
-    # A tripwire, not a check. The strip above cannot fail; this is here so a
-    # later edit to that line cannot bring back the defect this prevents.
+    # Guards the invariant above; the strip itself cannot fail.
     assert text.endswith("\n") and not text.endswith("\n\n"), repr(text[-20:])
     return text
 

@@ -9,18 +9,14 @@
 # ///
 """Generate the SVG drawings that define the phase-measurement setup.
 
-A drawing is part of a definition: the series RC hookup fixes where the two
-oscilloscope channels connect, and the Lissajous ellipse fixes which two
-distances the relation sin(theta) = a/b is read from. Prose cannot state
-either without the picture, so the drawings are attached to the lab note and
-this script is their single source. Wikimedia Commons carries no figure of
-these two lab-defined constructions; they are redrawn here at the user's
-direction from the definitions the session material gives.
+The series RC hookup and the Lissajous ellipse are written beside this script.
+Wikimedia Commons has no figure of either; the closest matches lack what the
+note reads from them:
 
-Outputs are written beside this script. The circuit is placed by schemdraw;
-the ellipse is placed by matplotlib. Running the module without arguments
-generates the drawings in place; the optional ``outdir`` parameter exists only
-for testing. Every saved file is forced to end with exactly one newline.
+- ``AC Source-R-C-Branches.svg`` draws the series RC loop with branch currents
+  but no source symbol and no oscilloscope channels.
+- ``Lissajous phase.svg`` places the ellipse on a phase wheel labeled in
+  degrees, without the a and b distances.
 """
 
 import argparse
@@ -44,10 +40,7 @@ matplotlib.rcParams["svg.hashsalt"] = "information.academia-ingest"
 
 @contextmanager
 def drawing_context():
-    """Yield a schemdraw Drawing and close its matplotlib figure on exit.
-
-    Use: ``with drawing_context() as d: ... d.save(...)``
-    """
+    """Yield a Drawing, closing its matplotlib figure when the block exits."""
     d = Drawing()
     try:
         yield d
@@ -58,40 +51,47 @@ def drawing_context():
             plt.close(mpl_fig)
 
 
+def _drop_svg_metadata(path: Path) -> None:
+    """Drop the ``<metadata>`` block so a library upgrade cannot rewrite the file."""
+    with open(path, "rb") as handle:
+        data = handle.read()
+    start = data.find(b"<metadata>")
+    end = data.find(b"</metadata>")
+    if start < 0 or end < 0:
+        return
+    end += len(b"</metadata>")
+    if data[end : end + 1] == b"\n":
+        end += 1
+    while start > 0 and data[start - 1 : start] in (b" ", b"\t"):
+        start -= 1
+    with open(path, "wb") as handle:
+        handle.write(data[:start] + data[end:])
+
+
 def _finalize(path: Path) -> None:
-    """Force the saved SVG to end with exactly one newline."""
+    """Drop the version stamp and force exactly one trailing newline."""
+    _drop_svg_metadata(path)
     data = path.read_bytes().rstrip(b"\n") + b"\n"
     path.write_bytes(data)
 
 
 def generate_phase_measurement_circuit(output: Path) -> None:
-    """Series RC hookup: source, capacitor, node A, resistor, ground.
-
-    Node B is the wire between the source and the capacitor, node A the wire
-    between the capacitor and the resistor, so the drawing fixes where each
-    oscilloscope channel connects and which element sits between the nodes.
-    """
+    """Series RC hookup: source, node B, capacitor, node A, resistor, ground."""
     with drawing_context() as d:
         source = elm.SourceSin().up().label("$V_1(t)$", loc="top")
         d += source
         rail = elm.Line().right().at(source.end)
         d += rail
-        # Node B is the wire from the source to the capacitor; a labelled dot
-        # at the corner marks it, as in the definition the material gives.
         d += elm.Dot().label("$B$", loc="top")
-        # loc="left" on a two-terminal element is element-local: schemdraw
-        # rotates it with the element, and on a vertical element it lands at
-        # the element's end. loc="top" is what sits on the screen-left of a
-        # vertical element, so the value labels use it.
+        # loc="left" rotates with the element and lands at the end of a vertical
+        # one, so the value labels use loc="top", which sits screen-left.
         d += elm.Capacitor().down().label("$C$", loc="top")
         d += elm.Dot().label("$A$", loc="right")
         d += elm.Resistor().down().label("$R$", loc="top")
         bottom = elm.Line().left()
         d += bottom
-        # The bottom lead and the left branch meet at the bottom-left node,
-        # which a dot marks as the junction it is; the ground hangs on its
-        # own short lead off that node, so the symbol ends a wire instead of
-        # sitting in the middle of one.
+        # The ground hangs on its own short lead off the bottom-left junction, so
+        # the symbol ends a wire instead of sitting in the middle of one.
         d += elm.Dot().at(bottom.end)
         ground_lead = elm.Line().at(bottom.end).down().length(0.5)
         d += ground_lead
@@ -102,17 +102,10 @@ def generate_phase_measurement_circuit(output: Path) -> None:
 
 
 def generate_lissajous_phase_ellipse(output: Path) -> None:
-    """Lissajous ellipse: a the intercept on the vertical axis, b the extent.
-
-    The channel-A voltage sets the horizontal coordinate and the channel-B
-    voltage the vertical one, so a phase difference traces an ellipse. The
-    height a is where the ellipse crosses the vertical axis and the height b
-    its greatest distance above the horizontal axis, giving sin(theta) = a/b.
-    """
-    # ellipse tilted at 45 degrees with semi-axes a0 (major) and b0 (minor):
-    # its vertical intercept sits at 2*a0*b0/hypot(a0, b0) and its greatest
-    # height at hypot(a0, b0), both in the rotated frame, and the 2**0.5
-    # that turns that frame into x and y shrinks each by the same factor
+    """Lissajous ellipse marked with a, its vertical intercept, and b, its height."""
+    # Semi-axes of an ellipse tilted 45 degrees: in the rotated frame its vertical
+    # intercept is 2*a0*b0/hypot(a0, b0) and its greatest height hypot(a0, b0), and
+    # the 2**0.5 into x and y shrinks both by the same factor.
     a0, b0 = 1.25, 0.4
     span = float(np.hypot(a0, b0))
     a_height = 2 * a0 * b0 / (span * 2**0.5)
@@ -129,8 +122,7 @@ def generate_lissajous_phase_ellipse(output: Path) -> None:
     ax.plot([-1.6, 1.6], [0, 0], color="black", lw=1.2)
     ax.plot([0, 0], [-1.45, 1.45], color="black", lw=1.2)
 
-    # a: horizontal guide at the ellipse's crossing of the vertical axis,
-    # with the measuring arrow beside the axis
+    # a: arrow beside the axis, from the horizontal axis to the vertical intercept.
     ax.plot([-0.9, 0], [a_height, a_height], color="black", lw=0.8)
     ax.annotate(
         "",
@@ -140,8 +132,7 @@ def generate_lissajous_phase_ellipse(output: Path) -> None:
     )
     ax.text(-0.85, a_height / 2, "$a$", ha="right", va="center", fontsize=13)
 
-    # b: horizontal guide at the ellipse's greatest height, with the arrow
-    # outside the ellipse
+    # b: arrow outside the ellipse, so it does not cross the curve.
     ax.plot([0, 1.35], [b_height, b_height], color="black", lw=0.8)
     ax.annotate(
         "",
@@ -160,9 +151,7 @@ def generate_lissajous_phase_ellipse(output: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description=(
-            "Generate the ELEC 2400 lab 1(a) phase-measurement drawings (SVG)"
-        )
+        description=("Generate the ELEC 2400 lab 1(a) phase-measurement drawings (SVG)")
     )
     parser.add_argument(
         "outdir",

@@ -10,42 +10,9 @@
 # ]
 # requires-python = ">=3.13.0"
 # ///
-"""Generate SVG circuit diagrams for the ELEC 1100 lecture notes.
+"""Draw the ELEC 1100 circuit and component diagrams as SVG files.
 
-This module uses :mod:`schemdraw` to create a set of simple circuit
-illustrations referenced throughout the course material.  The current
-collection covers:
-
-* a closed series loop (source plus three resistors);
-* a parallel resistor network with a single source;
-* a four‑branch KCL node;
-* a KVL loop annotated with a mesh arrow;
-* the two‑branch 5 V/50–75–25 worked‑example circuit; and
-* a symmetric bridge network with two sources;
-* basic component symbols (resistor, capacitor, diode, Zener, NPN/PNP);
-* BJT equivalent circuits (NPN and PNP: diode plus dependent current source); and
-* a few small application circuits used in ELEC 1100 (series diode + resistor,
-  Zener clamp regulator, NPN low-side switch, and a 3‑pin regulator with
-  bypass capacitors).
-
-Application circuits use a consistent style: either built ground-up (e.g. diode–
-resistor loop, Zener clamp) or with the main component placed first and branches
-attached via ``.at()``; voltage sources use ``.reverse()`` where needed for polarity.
-
-Outputs are written as SVG files into the ``attachments`` directory next
-to the script so they can be committed to version control.  Running the
-module without arguments generates diagrams in place; the optional
-``outdir`` parameter exists only for testing.
-
-The generator is intentionally minimal and deterministic.  There are no
-unit tests by design; this comment documents that fact for future
-maintainers.
-
-Each diagram is built inside a :func:`drawing_context` context manager so the
-matplotlib figure is closed after saving, avoiding a RuntimeWarning when
-generating many figures in one run. Diagrams are generated concurrently via
-:mod:`multiprocessing` so each runs in its own process (matplotlib is not
-thread-safe).
+Each drawing is written into the ``attachments`` directory beside this script.
 """
 
 import argparse
@@ -61,96 +28,59 @@ from anyio import Path
 from asyncer import runnify
 from schemdraw import Drawing
 
-# Reproducible SVG output. matplotlib salts the element ids it generates with a
-# fresh uuid4 per process and stamps every file with the current time, so
-# redrawing an unchanged diagram still produces a diff. Pinning the salt and the
-# timestamp makes a regenerated file byte-identical to the committed one.
-#
-# Both settings sit at module level, not inside main(): diagrams are drawn in
-# multiprocessing Pool workers, which re-import this module under macOS spawn.
-#
-# schemdraw's Drawing.save() takes no ``metadata=`` argument, so the date cannot
-# be dropped the way the plain-matplotlib generators drop it; it is pinned
-# instead, leaving these files with a SOURCE_DATE_EPOCH stamp they would not
-# otherwise carry. Changing the salt rewrites every SVG this script produces.
+# Reproducible SVG output. matplotlib salts element ids with a fresh uuid4 and
+# stamps the file with the current time, so both are pinned here; changing the
+# salt rewrites every drawing. Module level, because Pool workers re-import
+# this module under macOS spawn.
 environ.setdefault("SOURCE_DATE_EPOCH", "0")
 matplotlib.rcParams["svg.hashsalt"] = "information.academia-ingest"
 
-# cap worker count to avoid overloading the machine (matplotlib is process-heavy)
+# matplotlib is process-heavy, so cap the pool.
 _MAX_POOL_WORKERS = min(4, cpu_count() or 1)
 
 
 @contextmanager
 def drawing_context():
-    """Yield a schemdraw Drawing and close its matplotlib figure on exit.
-
-    Avoids RuntimeWarning about too many figures when generating many diagrams.
-    Use: ``with drawing_context() as d: ... d.save(...)``
-    """
+    """Yield a Drawing whose matplotlib figure is closed on exit."""
     d = Drawing()
     try:
         yield d
     finally:
         backend_fig = getattr(d, "fig", None)
         if backend_fig is not None:
-            # schemdraw mpl backend wraps matplotlib Figure as backend_fig.fig
+            # the mpl backend's Figure wrapper holds the matplotlib Figure as .fig
             mpl_fig = getattr(backend_fig, "fig", backend_fig)
             plt.close(mpl_fig)
 
 
 def generate_series_resistor(output: Path) -> None:
-    """Draw a closed series circuit with a voltage source and three resistors.
-
-    This version replaces an earlier open‑loop sketch.  A source is placed
-    on the left, followed by two resistors along the top branch.  A third
-    resistor on the right side completes the series chain back to the
-    source.  No mesh arrow is included here; that appearance is handled by
-    :func:`generate_kvl_loop`.
-    """
+    """Draw a closed series loop of a source and three resistors."""
     with drawing_context() as d:
-        # left vertical source, top branch has two resistors, right branch
-        # consists of a third resistor which closes the loop; bottom horizontal
-        # wire returns to the source negative terminal.
         d += elm.SourceV().up().label("V")
         d += elm.Resistor().right().label("R1")
         d += elm.Resistor().down().label("R2")
-        d += elm.Resistor().left().label("R3")  # back to source bottom
+        d += elm.Resistor().left().label("R3")
         d.save(fspath(output))
 
 
 def generate_parallel_resistor(output: Path) -> None:
-    """Draw a voltage source supplying two resistors connected in parallel.
-
-    Earlier notes included just the pair of resistors; here the source and
-    both the upper and lower rails are added to make the topology clear.  A
-    horizontal return wire ties the bottoms of the two branches together
-    and leads back to the source negative terminal.
-    """
+    """Draw a voltage source feeding two parallel resistors."""
     with drawing_context() as d:
-        # source on left, run right to the top junction node
         d += elm.SourceV().up().label("V")
         d += elm.Line().right(2)
-        # first parallel branch: down through R1 and return toward the source
+        # both branches hang from the same top junction
         d.push()
         d += elm.Resistor().down().label("R1")
         d += elm.Line().left(2)
         d.pop()
-        # second branch from the same top node
         d += elm.Line().right(2)
         d += elm.Resistor().down().label("R2")
-        # complete bottom rail back to source negative
         d += elm.Line().left(4)
         d.save(fspath(output))
 
 
 def generate_kcl_node(output: Path) -> None:
-    """Illustrate Kirchhoff's current law using a four‑branch junction node.
-
-    A dot marks the junction; arrows depict two currents entering (I1 from
-    the left, I2 from the right) and two leaving (I3 upward, I4 downward).
-    The figure accompanies the discussion of the junction rule in the
-    lecture notes.
-    """
+    """Draw the KCL junction node with four labeled currents."""
     with drawing_context() as d:
         d += elm.Dot()
         d.push()
@@ -171,36 +101,27 @@ def generate_kcl_node(output: Path) -> None:
 
 
 def generate_kvl_loop(output: Path) -> None:
-    """Closed series loop containing a source and two resistors, with a mesh
-    arrow to indicate the direction used when writing KVL equations.
-    """
+    """Draw a series loop with a mesh arrow marking the KVL traversal direction."""
     with drawing_context() as d:
         d += elm.SourceV().up().label("V")
         d += elm.Resistor().right().label("R1")
         d += elm.Resistor().down().label("R2")
         d += elm.Line().left().label("R3")
-        # add a mesh arrow to indicate current/voltage traversal direction
+        # the loop is 3 units square, so (1.5, 1.5) centers the arrow in it
         d += elm.LoopArrow(direction="ccw").at((1.5, 1.5)).label("loop")
         d.save(fspath(output))
 
 
 def generate_two_branch(output: Path) -> None:
-    """Circuit showing a 5 V source supplying two parallel branches.  The left
-    branch has two series resistors (R1 = 50 Ω, R2 = 75 Ω) while the right
-    branch is a single 25 Ω resistor R3.  This configuration mirrors the
-    sample problem discussed in lecture.
-    """
+    """Draw a 5 V source across a two-branch network."""
     with drawing_context() as d:
-        # source on the left, creating a top junction node
         d += elm.SourceV().up().label("5V")
-        # move rightwards to start the left branch components
         d += elm.Line().right(2)
         d.push()
         d += elm.Resistor().right().label("R1\n50Ω")
         d += elm.Resistor().down().label("R2\n75Ω")
-        # close bottom rail back to the source negative terminal
         d += elm.Line().left(5)
-        # return to the top junction and draw downward branch R3
+        # pop back to the top junction, where the third branch hangs
         d.pop()
         d += elm.Resistor().down().label("R3\n25Ω")
         d += elm.Ground()
@@ -208,25 +129,16 @@ def generate_two_branch(output: Path) -> None:
 
 
 def generate_bridge_two_sources(output: Path) -> None:
-    """Bridge‑style circuit with two independent sources and a central resistor.
-
-    A 6 V source with a 2 Ω series resistor forms the left loop; a 10 V
-    source with a 2 Ω resistor forms the right loop (source drawn with
-    ``.reverse()``).  The central 1 Ω resistor sits between the top and
-    bottom rails and carries the sum of the two loop currents, giving
-    rise to the $(I_1+I_2)$ term in the KVL equations discussed in class.
-    """
+    """Draw a bridge driven by two sources through a shared resistor."""
     with drawing_context() as d:
-        d += elm.Dot().label("X")  # centre node reference for analysis
+        d += elm.Dot().label("X")
 
-        # left loop
         d += elm.Resistor().down().label("1Ω")
         d += elm.Ground()
         d += elm.Line().left()
         d += elm.SourceV().up().label("6V")
         d += elm.Resistor().right().label("2Ω")
 
-        # right loop
         d += elm.SourceV().right().reverse().label("10V")
         d += elm.Resistor().down().label("2Ω")
         d += elm.Line().left()
@@ -235,21 +147,21 @@ def generate_bridge_two_sources(output: Path) -> None:
 
 
 def generate_symbol_resistor(output: Path) -> None:
-    """Single resistor symbol with terminals."""
+    """Draw the resistor symbol."""
     with drawing_context() as d:
         d += elm.Resistor().right().label("R")
         d.save(fspath(output))
 
 
 def generate_symbol_capacitor(output: Path) -> None:
-    """Single capacitor symbol with terminals."""
+    """Draw the capacitor symbol."""
     with drawing_context() as d:
         d += elm.Capacitor().right().label("C")
         d.save(fspath(output))
 
 
 def generate_symbol_diode(output: Path) -> None:
-    """Single diode symbol with anode and cathode dots and labels."""
+    """Draw the diode symbol with its anode and cathode marked."""
     with drawing_context() as d:
         d += elm.Dot().label("anode")
         d += elm.Line().right(0.5)
@@ -260,28 +172,28 @@ def generate_symbol_diode(output: Path) -> None:
 
 
 def generate_symbol_zener(output: Path) -> None:
-    """Single Zener diode symbol."""
+    """Draw the Zener diode symbol."""
     with drawing_context() as d:
         d += elm.Zener().right().label("Zener")
         d.save(fspath(output))
 
 
 def generate_symbol_voltage_source(output: Path) -> None:
-    """Single DC voltage source/battery symbol."""
+    """Draw the DC voltage source symbol."""
     with drawing_context() as d:
         d += elm.SourceV().right().label("$V$")
         d.save(fspath(output))
 
 
 def generate_symbol_ground(output: Path) -> None:
-    """Ground symbol."""
+    """Draw the ground symbol."""
     with drawing_context() as d:
         d += elm.Ground()
         d.save(fspath(output))
 
 
 def generate_symbol_npn(output: Path) -> None:
-    """NPN BJT symbol (circle=True) with B/C/E terminals via .at() and short lines."""
+    """Draw the NPN symbol with leads on B, C and E."""
     with drawing_context() as d:
         bjt = elm.BjtNpn(circle=True).label("NPN")
         d += bjt
@@ -292,7 +204,7 @@ def generate_symbol_npn(output: Path) -> None:
 
 
 def generate_symbol_pnp(output: Path) -> None:
-    """PNP BJT symbol (circle=True) with B/C/E terminals via .at() and short lines."""
+    """Draw the PNP symbol with leads on B, C and E."""
     with drawing_context() as d:
         bjt = elm.BjtPnp(circle=True).label("PNP")
         d += bjt
@@ -303,12 +215,7 @@ def generate_symbol_pnp(output: Path) -> None:
 
 
 def generate_equivalent_npn(output: Path) -> None:
-    """NPN BJT equivalent: C–E path with dependent current source β·I_B, B–E diode from emitter to base.
-
-    Collector at top; controlled current source down; push() to hold the node below it;
-    line down to emitter E. Pop to that node; add B–E diode left with .reverse() (anode at B,
-    cathode at E); then base dot B.
-    """
+    """Draw the NPN equivalent, with the B–E diode reversed so its anode sits at B."""
     with drawing_context() as d:
         d += elm.Dot().label("C")
         d += elm.SourceControlledI().down().label(r"$\beta I_B$")
@@ -324,12 +231,7 @@ def generate_equivalent_npn(output: Path) -> None:
 
 
 def generate_equivalent_pnp(output: Path) -> None:
-    """PNP BJT equivalent: E–C path with dependent current source β·I_B, E–B diode from emitter to base.
-
-    Emitter E at top; line down; push() to hold the node below it; controlled current source
-    down to collector C. Pop to that node; add E–B diode left (anode at E, cathode at B);
-    then base dot B.
-    """
+    """Draw the PNP equivalent, whose E–B diode needs no reversal."""
     with drawing_context() as d:
         d += elm.Dot().label("E")
         d += elm.Line().down()
@@ -345,10 +247,7 @@ def generate_equivalent_pnp(output: Path) -> None:
 
 
 def generate_series_diode_resistor(output: Path) -> None:
-    """Series source–resistor–diode loop (common intro analysis).
-
-    Built ground-up: GND – V_S up – R right – diode down – line left to close.
-    """
+    """Draw a series source, resistor and diode loop."""
     with drawing_context() as d:
         d += elm.Ground()
         d += elm.SourceV().up().label("$V_S$")
@@ -359,50 +258,36 @@ def generate_series_diode_resistor(output: Path) -> None:
 
 
 def generate_zener_clamp(output: Path) -> None:
-    """Zener clamp regulator: V_in -> R_S -> node -> (Zener || R_L) -> GND.
-
-    Built ground-up; Zener branch uses .reverse() for correct polarity.
-    Push/pop for the two shunt branches from the node.
-    """
+    """Draw a Zener clamp regulator: series resistor, Zener and load in parallel."""
     with drawing_context() as d:
         d += elm.Ground()
         d += elm.SourceV().up().label("$V_{in}$")
         d += elm.Resistor().right().label("$R_S$")
         d += elm.Dot().label("$V_{node}$")
-        # Branch 1: Zener diode to ground (shunt clamp)
         d.push()
         d += elm.Zener().down().reverse().label("$V_Z$")
-        d += elm.Line().left()  # return to voltage source
+        d += elm.Line().left()
         d.pop()
-        # Branch 2: load resistor to ground
         d.push()
         d += elm.Line().right(1.5)
         d += elm.Resistor().down().label("$R_L$")
-        d += elm.Line().left(1.5)  # return
+        d += elm.Line().left(1.5)
         d.pop()
         d.save(fspath(output))
 
 
 def generate_npn_low_side_switch(output: Path) -> None:
-    """NPN low-side switch: Vcc -> load -> collector; emitter to GND; base via R_B.
-
-    Central component (BJT, circle=True) placed first; each branch attached with
-    .at(q.collector), .at(q.emitter), .at(q.base). Sources use .reverse() so
-    polarity is toward the transistor.
-    """
+    """Draw an NPN low-side switch: load above the collector, emitter grounded."""
     with drawing_context() as d:
         q = elm.BjtNpn(circle=True).label("Q")
         d += q
 
-        # Vcc -> load -> collector
         d += elm.Resistor().at(q.collector).up().label("load")
         d += elm.SourceV().left().reverse().label(R"$V_{\mathrm{CC}}$")
         d += elm.Ground()
 
-        # emitter -> GND
         d += elm.Ground().at(q.emitter)
 
-        # Vin -> Rb -> base
         d += elm.Resistor().at(q.base).left().label("$R_B$")
         d += elm.SourceV().up().reverse().label(R"$V_{\mathrm{IN}}$")
         d += elm.Ground().left()
@@ -411,18 +296,14 @@ def generate_npn_low_side_switch(output: Path) -> None:
 
 
 def generate_h_bridge(output: Path) -> None:
-    """H-bridge with four transistors S1–S4 (PNP high-side, NPN low-side) and motor.
+    """Draw an H-bridge of two PNP and two NPN switches around a motor.
 
-    Start with the motor (a horizontal Line left to right). Use the motor's
-    start for the left rail (up: S1 PNP–Vcc, down: S4 NPN–GND) and the motor's
-    end for the right rail (up: S2 PNP–Vcc, down: S3 NPN–GND). BJTs use circle=True.
+    The motor is drawn first as a plain line, and each rail hangs off one of its ends.
     """
     with drawing_context() as d:
-        # Motor: horizontal line from left to right
         motor = elm.Line().right(2).label("motor")
         d += motor
 
-        # Left rail from motor.start: up (S1 PNP, Vcc) and down (S4 NPN, GND)
         d.push()
         d += elm.Line().at(motor.start).up().length(1)
         d += elm.BjtPnp(circle=True).anchor("collector").right().label("S1")
@@ -433,7 +314,6 @@ def generate_h_bridge(output: Path) -> None:
         d += bjt
         d += elm.Ground().at(bjt.emitter)
 
-        # Right rail from motor.end: up (S2 PNP, Vcc) and down (S3 NPN, GND)
         d.push()
         d += elm.Line().at(motor.end).up().length(1)
         d += elm.BjtPnp(circle=True).anchor("collector").right().reverse().label("S2")
@@ -448,11 +328,9 @@ def generate_h_bridge(output: Path) -> None:
 
 
 def generate_74hc14_pinout(output: Path) -> None:
-    """74HC14 hex inverter IC pinout (14-pin DIP).
+    """Draw the 74HC14 hex inverter pinout for the 14-pin DIP.
 
-    Rectangular IC body; pin 1 top-left, pins 1–7 down left side, 8–14 up right
-    side. VCC (14) and GND (7) highlighted; one inverter pair (1A, 1Y) shown
-    for reference. Style: central box with Ic, size chosen for 14 pins.
+    Pins are listed bottom-up per side, which puts pin 1 at the top left.
     """
     with drawing_context() as d:
         ic = elm.Ic(
@@ -479,10 +357,9 @@ def generate_74hc14_pinout(output: Path) -> None:
 
 
 def generate_l293_block(output: Path) -> None:
-    """L293 dual H-bridge motor driver IC block (16-pin DIP).
+    """Draw the L293 dual H-bridge driver block for the 16-pin DIP.
 
-    Key pins: 8 = VS (motor supply), 16 = VCC (logic); EN_12, IN_1, OUT_1,
-    OUT_2, IN_2 for H-bridge 1; EN_34, IN_3, OUT_3, OUT_4, IN_4 for H-bridge 2.
+    Pins are listed bottom-up per side, which puts pin 1 at the top left.
     """
     with drawing_context() as d:
         ic = elm.Ic(
@@ -511,14 +388,7 @@ def generate_l293_block(output: Path) -> None:
 
 
 def generate_three_pin_regulator(output: Path) -> None:
-    """3-pin regulator with input/output capacitors (e.g. 7805-style).
-
-    Style follows generate_npn_low_side_switch: regulator (Ic with IN/OUT/GND
-    pins, size=(3,2), label REG 5V) placed first; branches attached with
-    .at(reg.v_in), .at(reg.v_out), .at(reg.gnd).  IN branch: line left –
-    V_in node – C_in down – GND.  OUT branch: line right – V_out node –
-    C_out down – GND.  GND pin – Ground().
-    """
+    """Draw a 7805-style 3-pin regulator with input and output capacitors."""
     with drawing_context() as d:
         reg = elm.Ic(
             size=(3, 2),
@@ -530,28 +400,55 @@ def generate_three_pin_regulator(output: Path) -> None:
         ).label("REG\n5V")
         d += reg
 
-        # IN: input rail – line left to node, then V_in up (reverse) to GND; C_in from node down to GND
         d += elm.Line().left(0.5).at(reg.v_in)
         d += elm.Dot().label(R"$V_{\mathrm{in}}$")
         d += elm.Capacitor().down().label(R"$C_{\mathrm{in}}$")
         d += elm.Ground()
 
-        # OUT: output rail – line right, V_out node, C_out down to GND
         d += elm.Line().right(0.5).at(reg.v_out)
         d += elm.Dot().label(R"$V_{\mathrm{out}}$")
         d += elm.Capacitor().down().label(R"$C_{\mathrm{out}}$")
         d += elm.Ground()
 
-        # GND pin
         d += elm.Ground().at(reg.gnd)
 
         d.save(fspath(output))
 
 
+def _normalise_trailing_newline(path: Path) -> None:
+    """Finish the file with the single trailing newline the repository requires."""
+    with open(path, "rb") as handle:
+        data = handle.read()
+    with open(path, "wb") as handle:
+        handle.write(data.rstrip() + b"\n")
+
+
+def _drop_svg_metadata(path: Path) -> None:
+    """Remove the RDF block that stamps the library version into the file.
+
+    Otherwise a matplotlib upgrade rewrites every drawing here, changed or not.
+    """
+    with open(path, "rb") as handle:
+        data = handle.read()
+    start = data.find(b"<metadata>")
+    end = data.find(b"</metadata>")
+    if start < 0 or end < 0:
+        return
+    end += len(b"</metadata>")
+    if data[end : end + 1] == b"\n":
+        end += 1
+    while start > 0 and data[start - 1 : start] in (b" ", b"\t"):
+        start -= 1
+    with open(path, "wb") as handle:
+        handle.write(data[:start] + data[end:])
+
+
 def _run_generator(args: tuple[Callable[[Path], None], Path]) -> None:
-    """Run a single generator (func, path) for multiprocessing Pool."""
+    """Run one generator in a worker, then drop metadata and fix the final newline."""
     func, path = args
     func(path)
+    _drop_svg_metadata(path)
+    _normalise_trailing_newline(path)
 
 
 async def main() -> None:
@@ -568,11 +465,9 @@ async def main() -> None:
     if args.outdir:
         outdir = Path(args.outdir)
     else:
-        # default to the directory where the script resides (attachments)
         outdir = Path(__file__).parent
     await outdir.mkdir(parents=True, exist_ok=True)
 
-    # Path paths for pickling in worker processes
     outdir_path = Path(fspath(outdir))
     generators: list[tuple[Callable[[Path], None], Path]] = [
         (generate_series_resistor, outdir_path / "series.svg"),
@@ -605,7 +500,7 @@ async def main() -> None:
 
 
 def __main__():
-    """Entry point for running the script directly."""
+    """Run main on the uvloop backend."""
     runnify(main, backend_options={"use_uvloop": True})()
 
 

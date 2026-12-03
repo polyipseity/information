@@ -32,13 +32,9 @@ Flashcards for this section are as follows:
 
 ## bremsstrahlung
 
+### emission mechanism
+
 In an X-ray tube, thermionic emission electrons are accelerated by thousands of volts and impinge on a metal target. When an energetic electron passes near a nucleus in the target, it decelerates and radiates a photon. This braking radiation is called bremsstrahlung (German for "braking radiation"). The photon energy equals the kinetic energy lost by the electron: $hf = E_i - E_f$, where $E_i$ and $E_f$ are the initial and final kinetic energies of the electron. The maximum photon energy corresponds to the electron losing all its kinetic energy in a single encounter.
-
-The glass envelope of the tube is evacuated to a high vacuum. A filament (cathode) is heated by a separate current, causing thermionic emission of electrons. A high voltage (typically 30 to 150 kV) accelerates these electrons across the gap toward a rotating anode target, usually made of tungsten. The rotating target spreads the heat over a larger area to prevent melting. About 99% of the electron energy is converted to heat; only about 1% emerges as X-rays. The voltage determines the maximum photon energy ($hf_{\max} = eV$). The tube current, set by the filament temperature, determines the number of electrons and so the X-ray intensity.
-
-The same voltage sets the short-wavelength edge of the spectrum. An electron that gives up all its kinetic energy in one encounter makes one photon of that energy, $hf_{\max} = eV_0 = hc/\lambda_{\min}$, so the cutoff sits at $\lambda_{\min} = hc/(eV_0) = 1.240 \times 10^{-6}\ \text{V}\cdot\text{m}/V_0$. This is the Duane-Hunt rule, found from the measurements before quantum theory explained it in 1915. It depends on the accelerating voltage alone: at a fixed voltage every target shows the same cutoff wavelength. X-ray wavelengths typically run from about $0.01$ to $1\ \text{nm}$. The continuous spectrum spans that band from the long-wavelength end down to this cutoff.
-
-How bright the beam is follows the target and the voltage. The intensity rises with the square of the atomic number $Z$, since a heavier nucleus gives the electron a stronger field to radiate in, and roughly with the square of the voltage. Tungsten carries that load: its high melting point lets it withstand high electron-beam currents.
 
 ---
 
@@ -47,11 +43,35 @@ Flashcards for this section are as follows:
 - bremsstrahlung: what it is ::@:: Braking radiation produced when an energetic electron decelerates near a nucleus, emitting a photon with energy equal to the kinetic energy lost.
 - the energy relation in bremsstrahlung ::@:: $hf = E_i - E_f$, where $E_i$ and $E_f$ are the electron's initial and final kinetic energies. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - the maximum photon energy in bremsstrahlung ::@:: Corresponds to the electron losing all its kinetic energy: $hf_{\max} = E_i$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+
+### tube construction
+
+The glass envelope of the tube is evacuated to a high vacuum. A filament (cathode) is heated by a separate current, causing thermionic emission of electrons. A high voltage (typically 30 to 150 kV) accelerates these electrons across the gap toward a rotating anode target, usually made of tungsten. The rotating target spreads the heat over a larger area to prevent melting. About 99% of the electron energy is converted to heat; only about 1% emerges as X-rays. The voltage determines the maximum photon energy ($hf_{\max} = eV$). The tube current, set by the filament temperature, determines the number of electrons and so the X-ray intensity.
+
+---
+
+Flashcards for this section are as follows:
+
 - the X-ray tube: its main components ::@:: A heated filament (cathode) for thermionic emission, a high-voltage accelerating gap, and a rotating tungsten anode target.
 - what determines the maximum X-ray photon energy ::@:: The accelerating voltage: $hf_{\max} = eV$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - what determines the X-ray intensity ::@:: The tube current, which controls the number of electrons hitting the target.
+
+### spectrum and intensity
+
+The same voltage sets the short-wavelength edge of the spectrum. An electron that gives up all its kinetic energy in one encounter makes one photon of that energy, $hf_{\max} = eV_0 = hc/\lambda_{\min}$, so the cutoff sits at $\lambda_{\min} = hc/(eV_0) = 1.240 \times 10^{-6}\ \text{V}\cdot\text{m}/V_0$. This is the Duane-Hunt rule, found from the measurements before quantum theory explained it in 1915. It depends on the accelerating voltage alone: at a fixed voltage every target shows the same cutoff wavelength. X-ray wavelengths typically run from about $0.01$ to $1\ \text{nm}$. The continuous spectrum spans that band from the long-wavelength end down to this cutoff.
+
+![an X-ray tube spectrum from a rhodium target at 60 kilovolts: a continuous bremsstrahlung curve rising from a hard short-wavelength edge at about 21 picometres, with two sharp characteristic K spikes near 55 and 61 picometres standing far above it](attachments/TubeSpectrum-en.svg)
+
+How bright the beam is follows the target and the voltage. The intensity rises with the square of the atomic number $Z$, since a heavier nucleus gives the electron a stronger field to radiate in, and roughly with the square of the voltage. Tungsten carries that load: its high melting point lets it withstand high electron-beam currents.
+
+---
+
+Flashcards for this section are as follows:
+
 - the Duane-Hunt rule: the cutoff wavelength $\lambda_{\min}$ of the continuous spectrum, and what it depends on ::@:: $\lambda_{\min} = hc/(eV_0) = 1.240 \times 10^{-6}\ \text{V}\cdot\text{m}/V_0$, set by the accelerating voltage alone, so at a fixed voltage every target shows the same cutoff.
 - how X-ray intensity scales with the target's atomic number $Z$ and the accelerating voltage ::@:: It rises with the square of $Z$ and roughly with the square of the voltage, so tubes run at high voltage on tungsten anodes that can take high beam currents.
+- ![an X-ray tube spectrum from a rhodium target at 60 kilovolts: a continuous bremsstrahlung curve rising from a hard short-wavelength edge at about 21 picometres, with two sharp characteristic K spikes near 55 and 61 picometres standing far above it](attachments/TubeSpectrum-en.svg) ::@:: An X-ray tube's spectrum: the continuous bremsstrahlung curve stops at a short-wavelength edge near $21\ \text{pm}$, and the two sharp characteristic $K\alpha$ and $K\beta$ spikes stand above it at about $61\ \text{pm}$ and $55\ \text{pm}$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- the continuous curve and the sharp spikes of an X-ray tube's spectrum, at $60\ \text{kV}$ on a rhodium target, put together on one pair of axes ::@:: The bremsstrahlung continuum runs out to long wavelengths and ends at the short-wavelength cutoff $\lambda_{\min} = hc/(eV_0)$ that the voltage fixes, while the characteristic spikes sit at fixed wavelengths set by the target element's shell levels and not by the voltage. <p> ![an X-ray tube spectrum from a rhodium target at 60 kilovolts: a continuous bremsstrahlung curve rising from a hard short-wavelength edge at about 21 picometres, with two sharp characteristic K spikes near 55 and 61 picometres standing far above it](attachments/TubeSpectrum-en.svg)
 
 ## characteristic X-rays
 
@@ -68,12 +88,11 @@ Flashcards for this section are as follows:
 - the transitions named $L\alpha$ and $L\beta$ ::@:: $L\alpha$ is the drop from the $M$ shell to the $L$ shell; $L\beta$ is the drop from the $N$ shell to the $L$ shell.
 - the technique that reads a sample's elemental composition from the characteristic X-rays a beam drives out of it ::@:: [Energy-dispersive X-ray spectroscopy](energy-dispersive%20X-ray%20spectroscopy.md), the standard compositional tool of scanning electron microscopy.
 
-<!-- check: ignore-next-line[header_style]: proper noun (eponym) -->
 ## Moseley's law
 
-Henry Moseley measured the frequencies of the characteristic X-rays across the elements and found them tied to the atomic number $Z$, the number of protons in the nucleus. The $K$ series follows from a drop into the $K$ shell out of level $n$: $$\frac{1}{\lambda_K} = R(Z-1)^2\left(\frac{1}{1^2} - \frac{1}{n^2}\right),$$ with $R$ the Rydberg constant and $n = 2, 3, \ldots$ The $K\alpha$ line, the $n = 2$ to $n = 1$ drop, then has frequency $f_{K\alpha} = \tfrac{3}{4}cR(Z-1)^2$. The $(Z-1)^2$ carries a Bohr-like reading. In the $K\alpha$ line the falling electron comes from the $L$ shell. The single electron remaining in the $K$ shell screens the nucleus from it, so the falling electron feels an effective charge of $(Z-1)e$ and moves like a hydrogen-like ion. Bohr energies scale with the square of the charge an electron sees, so the drop into the $K$ shell radiates a frequency $f \propto (Z-1)^2$. In the general form $\sqrt{f} = A(Z-b)$, $A$ collects the level difference of the series line and the screening constant $b$ is about $1$ for the $K$ series, so Moseley's plot of $\sqrt{f}$ against $Z$ came out straight. The $L$ series screens harder. The $L$ shell lies outside the $K$ shell, so an $L$-shell electron has the two $K$ electrons between it and the nucleus, screened further by its fellow $L$ electrons. Fitting the $L$ lines gives $b \approx 7.4$. Moseley's law fixed every element's place on a numerical scale: the electron shell picture holds for all of them, not for hydrogen alone.
+### screening constant
 
-The plot also fixed what the periodic table is ordered by. That order is atomic number $Z$, the number of protons in the nucleus, not atomic weight, which is why potassium ($Z = 19$, $A = 39.10$) follows argon ($Z = 18$, $A = 39.95$) instead of preceding it. Moseley's own table ran from aluminium ($Z = 13$) to gold ($Z = 79$) and left three gaps at $Z = 43$, $61$, and $75$, elements nobody had yet found. The $Z = 61$ element, promethium, turned up around 1940.
+Henry Moseley measured the frequencies of the characteristic X-rays across the elements and found them tied to the atomic number $Z$, the number of protons in the nucleus. The $K$ series follows from a drop into the $K$ shell out of level $n$: $$\frac{1}{\lambda_K} = R(Z-1)^2\left(\frac{1}{1^2} - \frac{1}{n^2}\right),$$ with $R$ the Rydberg constant and $n = 2, 3, \ldots$ The $K\alpha$ line, the $n = 2$ to $n = 1$ drop, then has frequency $f_{K\alpha} = \tfrac{3}{4}cR(Z-1)^2$. The $(Z-1)^2$ carries a Bohr-like reading. In the $K\alpha$ line the falling electron comes from the $L$ shell. The single electron remaining in the $K$ shell screens the nucleus from it, so the falling electron feels an effective charge of $(Z-1)e$ and moves like a hydrogen-like ion. Bohr energies scale with the square of the charge an electron sees, so the drop into the $K$ shell radiates a frequency $f \propto (Z-1)^2$. In the general form $\sqrt{f} = A(Z-b)$, $A$ collects the level difference of the series line and the screening constant $b$ is about $1$ for the $K$ series, so Moseley's plot of $\sqrt{f}$ against $Z$ came out straight. The $L$ series screens harder. The $L$ shell lies outside the $K$ shell, so an $L$-shell electron has the two $K$ electrons between it and the nucleus, screened further by its fellow $L$ electrons. Fitting the $L$ lines gives $b \approx 7.4$. Moseley's law fixed every element's place on a numerical scale: the electron shell picture holds for all of them, not for hydrogen alone.
 
 ---
 
@@ -85,16 +104,25 @@ Flashcards for this section are as follows:
 - what screens the nuclear charge from the falling $L$-shell electron in Moseley's $K\alpha$ line ::@:: The single electron remaining in the $K$ shell screens the nucleus, so the falling $L$-shell electron sees an effective charge of $(Z-1)e$ and behaves like a hydrogen-like ion.
 - how the Bohr energies of a hydrogen-like ion of charge $(Z-1)e$ set the radiated frequency ::@:: Bohr level energies scale with the square of the charge the electron sees, so the drop into the $K$ shell radiates a frequency $f \propto (Z-1)^2$.
 - Moseley's law in the general form $\sqrt{f} = A(Z-b)$: what $A$ and $b$ are for the $K$ series ::@:: $A$ collects the level difference of the series line, and the screening constant $b$ is about $1$, so $\sqrt{f}$ plotted against $Z$ is a straight line.
-- what orders the periodic table according to Moseley's law, for potassium ($Z = 19$, $A = 39.10$) and argon ($Z = 18$, $A = 39.95$) ::@:: Atomic number $Z$, the number of protons in the nucleus, not atomic weight: potassium follows argon even though potassium's atomic weight is the smaller one.
 - the screening constant $b$ in $\sqrt{f} = A(Z-b)$ for the $K$ series and for the $L$ series ::@:: About $1$ for the $K$ series and about $7.4$ for the $L$ series, where the $L$ shell lies outside the $K$ shell and an $L$-shell electron is screened by the two $K$ electrons and by its fellow $L$ electrons.
 
+### periodic table order
+
+The plot also fixed what the periodic table is ordered by. That order is atomic number $Z$, the number of protons in the nucleus, not atomic weight, which is why potassium ($Z = 19$, $A = 39.10$) follows argon ($Z = 18$, $A = 39.95$) instead of preceding it. Moseley's own table ran from aluminium ($Z = 13$) to gold ($Z = 79$) and left three gaps at $Z = 43$, $61$, and $75$, elements nobody had yet found. The $Z = 61$ element, promethium, turned up around 1940.
+
+---
+
+Flashcards for this section are as follows:
+
+- what orders the periodic table according to Moseley's law, for potassium ($Z = 19$, $A = 39.10$) and argon ($Z = 18$, $A = 39.95$) ::@:: Atomic number $Z$, the number of protons in the nucleus, not atomic weight: potassium follows argon even though potassium's atomic weight is the smaller one.
+
 ## wave nature
+
+### wave evidence
 
 Röntgen's discovery left the nature of the new rays open, and the effort to establish it ran through the early 1900s. Charles Barkla found that each element emits X-rays of its own characteristic wavelengths and that X-rays show polarisation, evidence that they are electromagnetic waves. By 1912 that reading was widely accepted, yet X-rays had never been diffracted the way visible light is. A grating diffracts a wave strongly only when its spacing is near the wavelength, and the suspicion was that X-ray wavelengths lie far below those of visible light.
 
 The wavelength estimates soon put numbers on the suspicion: Wilhelm Wien and Arnold Sommerfeld placed X-ray wavelengths between $10^{-10}$ and $10^{-11}\ \text{m}$. Max von Laue's 1912 proposal answered with the crystal itself: the atoms sit in a regular lattice about $10^{-10}\ \text{m}$ apart, so a crystal acts as a three-dimensional grating at exactly the right spacing. X-rays passed through crystals produced diffraction patterns with maxima only along specific directions, and Laue's analysis of the patterns matched the measurements. X-rays are electromagnetic waves of very short wavelength. The reflection analysis of the same effect, and the structure determination it made possible, are [Bragg's law](Bragg%27s%20law.md).
-
-Scattering from matter is elastic at these energies. An incident X-ray photon makes the electrons of an atom oscillate, and the atom re-emits a photon of the same energy in a different direction, with no energy transfer, no ionisation, and no electron ejection.
 
 ---
 
@@ -104,6 +132,15 @@ Flashcards for this section are as follows:
 - why X-rays resisted the diffraction that visible light showed ::@:: A grating diffracts strongly only when its spacing approaches the wavelength, and X-ray wavelengths were suspected to be far shorter than those of visible light.
 - the X-ray wavelength range $\lambda$ that Wilhelm Wien and Arnold Sommerfeld estimated ::@:: Between $10^{-10}$ and $10^{-11}\ \text{m}$.
 - what Max von Laue's 1912 crystal diffraction established about X-rays, and the wavelength scale $\lambda$ it showed ::@:: X-rays are electromagnetic waves of very short wavelength near $10^{-10}\ \text{m}$, with diffraction maxima only along specific directions.
+
+### elastic scattering
+
+Scattering from matter is elastic at these energies. An incident X-ray photon makes the electrons of an atom oscillate, and the atom re-emits a photon of the same energy in a different direction, with no energy transfer, no ionisation, and no electron ejection.
+
+---
+
+Flashcards for this section are as follows:
+
 - why the scattering of an X-ray photon by an atom is elastic ::@:: Because the photon drives the atom's electrons to oscillate and is re-emitted with the same energy in a different direction, with no energy transfer, no ionisation, and no electron ejection.
 
 ## synchrotron radiation

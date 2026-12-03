@@ -8,21 +8,11 @@
 # ///
 """Generate the SVG drawing that defines the loading-effect hookup.
 
-A drawing is part of a definition: the two dividers, the nodes A, B, C, and
-the instrument drawn as an input resistance Rin across the measured branch
-fix what "connecting the instrument to node B" means. Prose cannot state the
-hookup without the picture, so the drawing is attached to the lab note and
-this script is its single source. Wikimedia Commons carries no figure of this
-lab-defined construction; it is redrawn here at the user's direction from the
-definition the session material gives.
+The SVG is written beside this script. Wikimedia Commons has no figure of this
+hookup; the closest match omits what the note reads from it:
 
-The output is written beside this script. Everything is placed by schemdraw:
-the circuit is chained in drawing order, the bottom rail closes back to the
-source's corner on named anchors, and the dashed instrument box is computed
-around the input resistance by EncircleBox. Running the module without
-without arguments generates the drawing in place; the optional ``outdir``
-parameter exists only for testing. The saved file is forced to end with
-exactly one newline.
+- ``Voltage divider-loaded.svg`` loads one divider's lower branch, with no
+  instrument enclosure and no second divider.
 """
 
 import argparse
@@ -45,10 +35,7 @@ matplotlib.rcParams["svg.hashsalt"] = "information.academia-ingest"
 
 @contextmanager
 def drawing_context():
-    """Yield a schemdraw Drawing and close its matplotlib figure on exit.
-
-    Use: ``with drawing_context() as d: ... d.save(...)``
-    """
+    """Yield a Drawing, closing its matplotlib figure when the block exits."""
     d = Drawing()
     try:
         yield d
@@ -59,8 +46,26 @@ def drawing_context():
             plt.close(mpl_fig)
 
 
+def _drop_svg_metadata(path: Path) -> None:
+    """Drop the ``<metadata>`` block so a library upgrade cannot rewrite the file."""
+    with open(path, "rb") as handle:
+        data = handle.read()
+    start = data.find(b"<metadata>")
+    end = data.find(b"</metadata>")
+    if start < 0 or end < 0:
+        return
+    end += len(b"</metadata>")
+    if data[end : end + 1] == b"\n":
+        end += 1
+    while start > 0 and data[start - 1 : start] in (b" ", b"\t"):
+        start -= 1
+    with open(path, "wb") as handle:
+        handle.write(data[:start] + data[end:])
+
+
 def _finalize(path: Path) -> None:
-    """Force the saved SVG to end with exactly one newline."""
+    """Drop the version stamp and force exactly one trailing newline."""
+    _drop_svg_metadata(path)
     data = path.read_bytes().rstrip(b"\n") + b"\n"
     path.write_bytes(data)
 
@@ -68,18 +73,12 @@ def _finalize(path: Path) -> None:
 def generate_loading_effect_circuit(output: Path) -> None:
     """Two dividers fed by one source, with the instrument drawn as Rin.
 
-    The first divider R1-R2 carries node A, the second R3-R4 node B with R3
-    above B and R4 below it, and the instrument connects at node B: its
-    input resistance Rin appears between B and the bottom rail, inside a
-    dashed box that marks it as the instrument rather than a circuit
-    element. The bottom rail closes from Rin's foot back to the source's
-    grounded corner, so no branch floats.
+    The second divider runs upward from the middle line, so node B lands between
+    R4 below it and R3 above it.
     """
     with drawing_context() as d:
-        # loc="left" on a two-terminal element is element-local: schemdraw
-        # rotates it with the element, and on a vertical element it lands at
-        # the element's end. loc="top" is what sits on the screen-left of a
-        # vertical element, so the value labels use it.
+        # loc="left" rotates with the element and lands at the end of a vertical
+        # one, so the value labels use loc="top", which sits screen-left.
         source = elm.SourceV().up().label("$V_1$", loc="top")
         d += source
         d += elm.Dot().at(source.end).label("$C$", loc="top")
@@ -104,8 +103,8 @@ def generate_loading_effect_circuit(output: Path) -> None:
         d += elm.Ground().at(drop.end)
         d += elm.Line().right()
         d += (
-            # The box takes Rin's own label in: drawing it around the resistor
-            # body alone leaves the box's left edge cutting through Rin.
+            # The box takes Rin's label with it: drawn around the body alone, its
+            # left edge cuts through Rin.
             elm.EncircleBox(
                 [rin],
                 padx=0.4,
@@ -113,8 +112,7 @@ def generate_loading_effect_circuit(output: Path) -> None:
                 cornerradius=0,
                 includelabels=True,
                 ls="dashed",
-            )
-            .label("DMM or oscilloscope", loc="top")
+            ).label("DMM or oscilloscope", loc="top")
         )
         d.save(fspath(output))
     _finalize(output)
@@ -122,9 +120,7 @@ def generate_loading_effect_circuit(output: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description=(
-            "Generate the ELEC 2400 lab 1(b) loading-effect drawing (SVG)"
-        )
+        description=("Generate the ELEC 2400 lab 1(b) loading-effect drawing (SVG)")
     )
     parser.add_argument(
         "outdir",

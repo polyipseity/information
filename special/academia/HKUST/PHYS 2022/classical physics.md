@@ -64,7 +64,6 @@ Flashcards for this section are as follows:
 - the people behind electromagnetism: the five born before 1790 ::@:: Charles-Augustin de Coulomb (1736–1806), Thomas Young (1773–1829), André-Marie Ampère (1775–1836), Hans Christian Ørsted (1777–1851), and Carl Friedrich Gauss (1777–1855).
 - the people behind electromagnetism: the four born after 1790 ::@:: Michael Faraday (1791–1867), Joseph Henry (1797–1878), James Clerk Maxwell (1831–1879), and Heinrich Hertz (1857–1894).
 
-<!-- check: ignore-next-line[header_style]: Maxwell is a proper noun -->
 ### Maxwell's equations
 
 Maxwell's equations state the theory: $\nabla\cdot D = \rho_v$, $\nabla\cdot B = 0$, $\nabla\times E = -\frac{\partial B}{\partial t}$, and $\nabla\times H = \frac{\partial D}{\partial t} + J$. Together with the Lorentz force law $\vec F = q\vec E + q\vec v \times \vec B$ on a charge $q$, they explain much of electromagnetism: charges and currents create fields, and those fields in turn create further electric and magnetic fields.

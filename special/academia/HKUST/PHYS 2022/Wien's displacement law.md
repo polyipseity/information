@@ -19,6 +19,8 @@ Height reports the power a body radiates; the peak reports a wavelength. This la
 
 The height has a scaling of its own. The peak sits at $\lambda_{\max} \propto 1/T$, so the spectrum evaluated there carries one extra factor of temperature beyond the curve's own shape, and the peak intensity rises as the fifth power of $T$. The total power a surface radiates rises as the fourth power instead, the [Stefan–Boltzmann law](Stefan–Boltzmann%20law.md), because integrating over every wavelength adds no such factor.
 
+![two black-body spectra against wavelength on a logarithmic radiance axis: the 1800 K curve peaks at 1.6 micrometres, and the dashed 900 K curve peaks at 3.2 micrometres, a factor of 32 lower, with a dotted vertical dropping from each peak to its wavelength](attachments/wien_displacement_curves.svg)
+
 ---
 
 Flashcards for this section are as follows:
@@ -31,6 +33,8 @@ Flashcards for this section are as follows:
 - the $900\ \text{K}$ curve: where its peak sits against the $1800\ \text{K}$ curve ::@:: Past $3\ \mu\text{m}$, roughly twice as long as the $1800\ \text{K}$ peak, because the temperature is half as large.
 - the height of a black-body curve against the position of its peak: what each one reports ::@:: Height reports the power a body radiates, the peak reports a wavelength, and this law fixes only the peak.
 - the peak intensity of a black-body spectrum against the absolute temperature $T$ ::@:: Proportional to the fifth power of the absolute temperature, because the peak sits at $\lambda_{\max} \propto 1/T$ and picks up one extra factor of $T$; the total power rises as the fourth power instead.
+- ![two black-body spectra against wavelength on a logarithmic radiance axis: the 1800 K curve peaks at 1.6 micrometres, and the dashed 900 K curve peaks at 3.2 micrometres, a factor of 32 lower, with a dotted vertical dropping from each peak to its wavelength](attachments/wien_displacement_curves.svg) ::@:: Two black-body spectra on a logarithmic radiance axis: halving the temperature from $1800\ \text{K}$ to $900\ \text{K}$ moves the peak from $1.6\ \mu\text{m}$ to $3.2\ \mu\text{m}$ and drops the curve to $1/32$ of its height. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- two black-body spectra, one at $1800\ \text{K}$ and one at half that temperature: how the two peaks compare ::@:: The cooler peak sits at twice the wavelength, $3.2\ \mu\text{m}$ against $1.6\ \mu\text{m}$, and reaches $1/32$ of the height of the hotter one. <p> ![two black-body spectra against wavelength on a logarithmic radiance axis: the 1800 K curve peaks at 1.6 micrometres, and the dashed 900 K curve peaks at 3.2 micrometres, a factor of 32 lower, with a dotted vertical dropping from each peak to its wavelength](attachments/wien_displacement_curves.svg)
 
 ## deriving the peak position
 

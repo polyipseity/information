@@ -1,15 +1,9 @@
 #!/usr/bin/env python
-"""Draw the course's definitional figures that no free image covers.
+"""Draw the course's definitional figures as SVGs beside this script.
 
 Searched Wikimedia Commons first, and these came up empty, so they are drawn
-here: "moral compass spectrum" returns compass roses and a patent drawing,
-and "五常" returns the place in Wuhan.
-
-The moral compass spectrum reproduces the course's own drawing: five terms in
-a row, each slightly tilted, over a bar reading "Power and Culture", with the
-definition that separates each term from its neighbours. Every position is
-computed from one row of constants, so widening a label or changing a term
-cannot push a box into its neighbour.
+here. "moral compass spectrum" returns compass roses and a patent drawing, and
+"五常" returns the place in Wuhan.
 """
 
 from pathlib import Path
@@ -18,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 
 FONT = "DejaVu Sans, Helvetica, Arial, sans-serif"
 
+# Reproduces the course's own drawing: the order and tilts are given, not chosen.
 TERMS: tuple[tuple[str, str, float], ...] = (
     ("Justice", "administering of deserved punishment or reward", -12.0),
     (
@@ -40,13 +35,13 @@ LABEL_SIZE = 22
 CARD_SIZE = 14
 CARD_PAD = 12.0
 CARD_WRAP = 30
+# A card is wider than the box pitch, so neighbours alternate between two heights.
 CARD_Y = (168.0, 62.0, 168.0, 62.0, 168.0)
 ARCH_Y = 470.0
 ARCH_H = 46.0
 
 
 def wrap(text: str, limit: int) -> list[str]:
-    """Break *text* into lines no longer than *limit* characters."""
     lines: list[str] = []
     current = ""
     for word in text.split():
@@ -61,7 +56,6 @@ def wrap(text: str, limit: int) -> list[str]:
 
 
 def row_left(index: int) -> float:
-    """Return the left edge of box *index* in a row centred on the canvas."""
     width = len(TERMS) * BOX_W + (len(TERMS) - 1) * GAP
     return (CANVAS_W - width) / 2 + index * (BOX_W + GAP)
 
@@ -214,11 +208,11 @@ def dissonance_routes() -> str:
 
 
 def hierarchy_of_goods() -> str:
-    """Draw Aristotle's ranking of goods, highest at the top.
+    """Draw Aristotle's ranking of goods, the highest good at the top.
 
-    Commons has no figure for this ranking. Bands rather than a pyramid, because
-    a pyramid's apex is too narrow to hold a label, and Maslow's pyramid already
-    shows the comparison elsewhere in the note.
+    Commons has no figure for this ranking. Bands rather than a pyramid, whose
+    apex is too narrow to hold a label, and the note already sets Maslow's
+    pyramid beside this drawing.
     """
     width = 900
     height = 470
@@ -263,6 +257,11 @@ def hierarchy_of_goods() -> str:
     return "\n".join(body) + "\n"
 
 
+def _normalise_trailing_newline(path: Path) -> None:
+    """Finish the file with the single trailing newline the repository requires."""
+    path.write_bytes(path.read_bytes().rstrip() + b"\n")
+
+
 def main() -> None:
     figures = {
         "moral_compass_spectrum.svg": moral_compass_spectrum(),
@@ -273,6 +272,7 @@ def main() -> None:
     for name, content in figures.items():
         target = HERE / name
         target.write_text(content, encoding="utf-8")
+        _normalise_trailing_newline(target)
         print(target)
 
 

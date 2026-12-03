@@ -10,69 +10,8 @@
 # ]
 # requires-python = ">=3.13.0"
 # ///
-"""Generate the SVG circuit drawings for the ELEC 2400 notes.
-
-A drawing is part of a definition: recognising a source, a resistor, or a
-ground on a diagram, and knowing which way a reference direction runs, means
-knowing what the drawing looks like. The notes therefore embed the drawings
-beside the prose that defines them, and this script is their single source.
-
-The collection covers the drawings introduced by the tutorials and lectures:
-
-* the resistor symbol (a zigzag line labelled ``R``);
-* the ground symbol (stacked strokes at a reference node);
-* the voltmeter with its red positive and black negative probe;
-* the three drawings used for one and the same ideal voltage source, each in
-  its own file (battery, circle, rectangle) with its value label;
-* the reference direction of a current through a resistor, drawn both with and
-  against the resistor voltage marks;
-* the marks alone, with no value written; and
-* the power reference of an element, drawn with the current arrow leaving and
-  with the current arrow entering the terminal marked ``+``, which is what
-  decides whether the power is written ``-VI`` or ``+VI``;
-* the operational amplifier symbol, its circuit model inside the triangle, its
-  differential-input transfer characteristic, and the negative-feedback loop;
-* the practical voltage amplifier loading chain (source, amplifier, load);
-* the unity-gain buffer amplifier;
-* the inverting, non-inverting, summing, and difference amplifiers;
-* the instrumentation amplifier with a differential output and its
-  single-ended-output variant;
-* the load-independent op-amp current source, the negative impedance
-  converter, and the voltage-to-current converter built on it;
-* the inverting amplifier with parallel feedback, the difference amplifier
-  with its input mesh, the current-source design check in its failing and
-  its improved form, and the two-op-amp circuit solved from an entry point;
-* the parallel-plate capacitor, the capacitor and inductor symbols, the
-  ideal transformer, and the AC source symbol;
-* the phasor as a rotating vector, the complex plane with a number on it, the
-  unit circle with the common exponentials, phasor addition, the impedance
-  diagram, and the sinusoid with its RMS level.
-
-Every circuit drawing is placed by schemdraw: elements are chained in the
-drawing order, labels sit on the element they belong to, and leads attach to
-named anchors, so a drawing stays correct when an element is added, removed,
-or reordered. The exceptions name their own coordinates on purpose: the
-transfer characteristic is a plot laid out from named level constants, the
-feedback loop is a block diagram, and the two models whose components sit
-inside a triangle or across dashed stage boxes (the op-amp circuit model and
-the loading chain) place their parts against explicit points so the enclosing
-shapes stay recognizable. A drawing that exists in two forms is two files
-laid out beside each other by the Markdown that embeds them, because schemdraw
-has no way to place a second figure without coordinates.
-
-Outputs are written as SVG files into the ``attachments`` directory next to the
-script so they can be committed to version control. Running the module without
-arguments generates the diagrams in place; the optional ``outdir`` parameter
-exists only for testing.
-
-The generator is intentionally minimal and deterministic. There are no unit
-tests by design; this comment documents that fact for future maintainers.
-
-Each diagram is built inside a :func:`drawing_context` context manager so the
-matplotlib figure is closed after saving, avoiding a RuntimeWarning when
-generating many figures in one run. Diagrams are generated concurrently via
-:mod:`multiprocessing` so each runs in its own process (matplotlib is not
-thread-safe).
+"""Draw the SVG circuit diagrams the ELEC 2400 notes embed.
+Each file is written beside this script, in the ``attachments`` directory.
 """
 
 import argparse
@@ -89,46 +28,32 @@ from anyio import Path
 from asyncer import runnify
 from schemdraw import Drawing
 
-# Reproducible SVG output. matplotlib salts the element ids it generates with a
-# fresh uuid4 per process and stamps every file with the current time, so
-# redrawing an unchanged diagram still produces a diff. Pinning the salt and the
-# timestamp makes a regenerated file byte-identical to the committed one.
-#
-# Both settings sit at module level, not inside main(): diagrams are drawn in
-# multiprocessing Pool workers, which re-import this module under macOS spawn.
-#
-# schemdraw's Drawing.save() takes no ``metadata=`` argument, so the date cannot
-# be dropped the way the plain-matplotlib generators drop it; it is pinned
-# instead, leaving these files with a SOURCE_DATE_EPOCH stamp they would not
-# otherwise carry. Changing the salt rewrites every SVG this script produces.
-#
-# Neither setting removes the version stamp, which lives in the metadata block
-# and rewrites every drawing whenever the library is upgraded; see
-# _drop_svg_metadata below.
+# Reproducible SVG output: matplotlib salts element ids with a fresh uuid4 and
+# stamps each file with the current time, so redrawing an unchanged diagram
+# would still produce a diff. Both are set at module level because the Pool
+# workers re-import this module under macOS spawn, and the date is pinned rather
+# than dropped because schemdraw's Drawing.save() takes no ``metadata=``.
+# Changing the salt rewrites every SVG this script produces.
 environ.setdefault("SOURCE_DATE_EPOCH", "0")
 matplotlib.rcParams["svg.hashsalt"] = "information.academia-ingest"
 
-# cap worker count to avoid overloading the machine (matplotlib is process-heavy)
+# cap the workers: each holds its own matplotlib figure
 _MAX_POOL_WORKERS = min(4, cpu_count() or 1)
 
-# the course draws current reference arrows in red and marks the voltmeter's
-# positive probe red, so the same colour carries the same meaning in the SVGs
+# current reference arrows and the voltmeter's positive probe share this red, so
+# one colour carries one meaning across the SVGs
 _RED = "#e00000"
 _ANNOT = "#c0392b"
 _GREEN = "#1f6f1f"
 
-# the three source drawings sit side by side in a note, so they are kept to one
-# height and read as a set; a longer element only stretches the leads
+# the three source drawings sit side by side in a note, so they keep one height
+# and read as a set
 _SOURCE_LENGTH = 2
 
 
 @contextmanager
 def drawing_context():
-    """Yield a schemdraw Drawing and close its matplotlib figure on exit.
-
-    Avoids RuntimeWarning about too many figures when generating many diagrams.
-    Use: ``with drawing_context() as d: ... d.save(...)``
-    """
+    """Yield a Drawing with its matplotlib figure closed on exit."""
     d = Drawing()
     try:
         yield d
@@ -141,26 +66,21 @@ def drawing_context():
 
 
 def generate_symbol_resistor(output: Path) -> None:
-    """Resistor symbol: the zigzag line the course draws, labelled ``R``."""
+    """Resistor symbol: a zigzag line labelled ``R``."""
     with drawing_context() as d:
         d += elm.Resistor().right().label("$R$")
         d.save(fspath(output))
 
 
 def generate_symbol_ground(output: Path) -> None:
-    """Ground symbol: the reference node drawn as stacked horizontal strokes."""
+    """Ground symbol: stacked strokes at a reference node."""
     with drawing_context() as d:
         d += elm.Ground()
         d.save(fspath(output))
 
 
 def generate_symbol_voltmeter(output: Path) -> None:
-    """Voltmeter drawn as the course draws it: a box with a red `+` and a black `-` terminal.
-
-    The red terminal reaches the node marked ``A`` and the black terminal the
-    node marked ``B``, so the drawing carries both the shape of the meter and
-    the colour rule for its terminals.
-    """
+    """Voltmeter with the red ``+`` probe at node ``A`` and the black ``-`` at ``B``."""
     with drawing_context() as d:
         meter = elm.Ic(
             size=(2.5, 2),
@@ -176,23 +96,14 @@ def generate_symbol_voltmeter(output: Path) -> None:
 
 
 def generate_symbol_source_battery(output: Path) -> None:
-    """A source drawn as a battery: two parallel lines, the longer one positive.
-
-    Drawn downwards so the long line sits on top, and kept shorter than the
-    default element so the two lines stay the subject of the drawing, as the
-    course draws it.
-    """
+    """Battery source: two parallel lines, the long positive one drawn on top."""
     with drawing_context() as d:
         d += elm.BatteryCell().down().length(_SOURCE_LENGTH).label("$5\\text{ V}$")
         d.save(fspath(output))
 
 
 def generate_symbol_source_circle(output: Path) -> None:
-    """A source drawn as a circle holding ``+`` and ``-``.
-
-    Drawn upwards so the plus mark sits on top, with the value beside the
-    circle, as the course draws it.
-    """
+    """Voltage source as a circle holding ``+`` above ``-``, the value beside it."""
     with drawing_context() as d:
         d += (
             elm.SourceV()
@@ -204,7 +115,7 @@ def generate_symbol_source_circle(output: Path) -> None:
 
 
 def generate_symbol_source_rectangle(output: Path) -> None:
-    """A source drawn as a rectangle holding the same two marks."""
+    """Voltage source as a rectangle holding the same two marks."""
     with drawing_context() as d:
         box = elm.Ic(
             size=(1.5, 1.5),
@@ -218,7 +129,7 @@ def generate_symbol_source_rectangle(output: Path) -> None:
 
 
 def _generate_reference_direction(output: Path, label: str, reverse: bool) -> None:
-    """One reference-direction drawing: marks above the resistor, arrow below it."""
+    """Reference direction: voltage marks above the resistor, current arrow below."""
     with drawing_context() as d:
         resistor = elm.Resistor().right().label(["$+$", "$V_1$", "$-$"], loc="top")
         d += resistor
@@ -227,23 +138,17 @@ def _generate_reference_direction(output: Path, label: str, reverse: bool) -> No
 
 
 def generate_reference_direction_with(output: Path) -> None:
-    """Current arrow drawn from the plus mark to the minus mark of the voltage."""
+    """Current arrow from the voltage plus mark to the minus mark."""
     _generate_reference_direction(output, "$I_1 = 2\\text{ A}$", False)
 
 
 def generate_reference_direction_against(output: Path) -> None:
-    """Current arrow drawn from the minus mark to the plus mark of the voltage."""
+    """Current arrow from the minus mark to the plus mark."""
     _generate_reference_direction(output, "$I_2 = -2\\text{ A}$", True)
 
 
 def generate_reference_marks(output: Path) -> None:
-    """Reference marks alone: an element marked ``+`` and ``-`` with no value written.
-
-    The marks fix only which terminal counts as positive, so the drawing
-    carries no number and no current arrow. Drawn upwards so the plus mark sits
-    at the top, with the upper node named ``A`` and the lower one ``B``, as the
-    course draws it.
-    """
+    """Marks alone: ``+`` on node ``A`` above ``-`` on node ``B``, no value written."""
     with drawing_context() as d:
         source = elm.SourceV().up()
         d += source
@@ -252,24 +157,13 @@ def generate_reference_marks(output: Path) -> None:
         d.save(fspath(output))
 
 
-#: The current arrow runs along the upper lead, so the lead is drawn long enough
-#: that the arrowhead and its label clear the ``+`` mark and the terminal dot,
-#: and no longer than that: at 2.1 the arrowhead already crowds the dot, and at
-#: 1.9 it touches it.
+#: Long enough that the arrowhead and its label clear the ``+`` mark and the dot,
+#: and no longer: at 2.1 the arrowhead already crowds the dot.
 _POWER_LEAD_LENGTH = 2.3
 
 
 def _generate_power_reference(output: Path, reverse: bool) -> None:
-    """One power-reference drawing: where the current arrow sits against the ``+`` mark.
-
-    The element is drawn upwards so its ``+`` mark sits at the top, and the
-    current arrow is hung on the upper lead, next to that mark. With
-    ``reverse=False`` the arrow runs from the ``+`` mark away from the element,
-    so the current leaves the positive terminal; with ``reverse=True`` it runs
-    back towards the mark, so the current enters the positive terminal. The two
-    files differ only in that one direction, which is the whole of the
-    convention they state.
-    """
+    """The power-reference drawing: current arrow on the upper lead, beside ``+``."""
     with drawing_context() as d:
         d += elm.SourceV().up().label("$V_1$", loc="left")
         d += elm.Line().up().length(_POWER_LEAD_LENGTH)
@@ -280,27 +174,21 @@ def _generate_power_reference(output: Path, reverse: bool) -> None:
 
 
 def generate_power_reference_current_out_of_plus(output: Path) -> None:
-    """Current arrow leaving the terminal marked ``+``, so the power is ``-VI``."""
+    """Current arrow leaving the ``+`` terminal, so the power is ``-VI``."""
     _generate_power_reference(output, reverse=False)
 
 
 def generate_power_reference_current_into_plus(output: Path) -> None:
-    """Current arrow entering the terminal marked ``+``, so the power is ``+VI``."""
+    """Current arrow entering the ``+`` terminal, so the power is ``+VI``."""
     _generate_power_reference(output, reverse=True)
 
 
 def _op_amp_supplies(
     d: Drawing, op: elm.Opamp, *, flip: bool, label_side: str = "left"
 ) -> None:
-    """Attach the supply leads of an operational amplifier.
+    """Attach an op amp's supply leads, with ``V_dd`` above and ``-V_ss`` below.
 
-    ``flip`` mirrors the default triangle: unflipped, ``vd`` sits on top and
-    ``vs`` below; flipped, they exchange sides. The labels do not change: the
-    upper lead is always ``V_dd`` and the lower one ``-V_ss``.
-
-    ``label_side`` keeps both rail names on the left of their leads by
-    default, and moves them to the right for the few figures whose left-hand
-    side carries the wiring.
+    ``label_side="right"`` moves both rail names clear of wiring drawn on their left.
     """
     top_anchor, bottom_anchor = (op.vs, op.vd) if flip else (op.vd, op.vs)
     dx = -1.15 if label_side == "left" else 1.15
@@ -315,13 +203,7 @@ def _op_amp_supplies(
 
 
 def generate_op_amp_symbol(output: Path) -> None:
-    """Operational amplifier symbol with its two inputs and supply terminals.
-
-    The course draws the non-inverting input (+) on top, so the triangle is
-    flipped from schemdraw's default (which puts the inverting input there),
-    and the gain ``A`` is written inside the triangle with the input names
-    ``V+`` and ``V-`` beside their leads.
-    """
+    """Op amp symbol with ``+`` on top and the gain ``A`` inside the triangle."""
     with drawing_context() as d:
         op = elm.Opamp().right().flip().anchor("center").label("$A$", loc="center")
         d += op
@@ -335,14 +217,13 @@ def generate_op_amp_symbol(output: Path) -> None:
 def generate_op_amp_circuit_model(output: Path) -> None:
     """Circuit model of a practical op amp, drawn inside the triangle."""
     with drawing_context() as d:
-        # The triangle is drawn from its corners so the model can sit inside it.
+        # drawn from its corners so the model can sit inside it
         top, bottom, tip = (0.0, 4.5), (0.0, -4.5), (14.0, 0.0)
         d += elm.Line().at(top).to(tip)
         d += elm.Line().at(tip).to(bottom)
         d += elm.Line().at(bottom).to(top)
-        # input leads and the resistance between them; the course draws the
-        # + input on top, names the inputs V+ and V-, and marks the input
-        # voltage with + and - at the lead ends
+        # input port: leads, the input resistance, and the input voltage marked
+        # at the lead ends
         d += elm.Line().at((-2.2, 1.5)).to((0.0, 1.5)).label("$V_+$", loc="top")
         d += elm.Line().at((-2.2, -1.5)).to((0.0, -1.5)).label("$V_-$", loc="bottom")
         d += elm.Label().at((-2.3, 1.75)).label("$+$")
@@ -351,8 +232,7 @@ def generate_op_amp_circuit_model(output: Path) -> None:
         d += elm.Line().at((0.0, 1.5)).to((1.5, 1.5))
         d += elm.Resistor().at((1.5, 1.5)).to((1.5, -1.5)).label("$R_i$", loc="left")
         d += elm.Line().at((1.5, -1.5)).to((0.0, -1.5))
-        # controlled source, its ground, and the output resistance; the
-        # diamond is drawn upward from its lower anchor, so it is placed from
+        # the diamond draws upwards from its lower anchor, so it is placed from
         # the lead the ground hangs below rather than from the top lead
         source = elm.SourceControlledV().up().at((4.6, -0.9)).length(1.8)
         d += source
@@ -374,14 +254,7 @@ def generate_op_amp_circuit_model(output: Path) -> None:
 
 
 def generate_op_amp_transfer_characteristic(output: Path) -> None:
-    """Differential-input transfer characteristic of an operational amplifier.
-
-    The input axis is labelled ``V+ - V-``, the differential voltage the
-    course writes, the rails are marked ``V_dd`` and ``-V_ss`` where the
-    output saturates (as the course plots it for the inverting amplifier),
-    the knees sit a rail-gain below and above the origin, and the linear
-    segment is annotated with its slope ``A``.
-    """
+    """Differential-input transfer characteristic, saturating at the two rails."""
     rail_high, rail_low = 2.4, -2.4
     knee = 0.6
     with drawing_context() as d:
@@ -392,7 +265,7 @@ def generate_op_amp_transfer_characteristic(output: Path) -> None:
         d += elm.Arrow().at((0.0, 3.3)).to((0.0, 4.0))
         d += elm.Label().at((0.8, 4.05)).label("$V_o$")
         d += elm.Label().at((-0.5, 0.35)).label("$0$")
-        # the characteristic itself is drawn in the course's curve colour
+        # the characteristic in the curve colour
         d += elm.Line().at((-6.0, rail_low)).to((-knee, rail_low)).color(_RED)
         d += elm.Line().at((-knee, rail_low)).to((knee, rail_high)).color(_RED)
         d += elm.Line().at((knee, rail_high)).to((6.0, rail_high)).color(_RED)
@@ -404,7 +277,7 @@ def generate_op_amp_transfer_characteristic(output: Path) -> None:
         d += elm.Label().at((-6.55, rail_high)).label("$V_{dd}$")
         d += elm.Label().at((-6.55, rail_low)).label("$-V_{ss}$")
         d += elm.Label().at((2.55, 0.95)).label("Slope $= A$")
-        # the three regions named in one row below the plot, two lines each
+        # the three regions in one row below the plot, two lines each
         d += elm.Label().at((-3.5, -3.55)).label("Negative")
         d += elm.Label().at((-3.5, -3.97)).label("saturation region")
         d += elm.Label().at((0.0, -3.55)).label("Linear")
@@ -415,17 +288,11 @@ def generate_op_amp_transfer_characteristic(output: Path) -> None:
 
 
 def generate_feedback_loop(output: Path) -> None:
-    """Block diagram of an amplifier under negative feedback.
-
-    The course draws the closed loop as a summing junction feeding a forward
-    gain block, with the output tapped and returned through a feedback gain
-    block into the junction from below.
-    """
+    """Block diagram of an amplifier under negative feedback."""
     with drawing_context() as d:
         junction = (2.0, 0.0)
-        # the gain blocks are plain four-line boxes: elm.Rect drops its path
-        # when a Line follows it, and elm.RBox is an IEC box resistor whose
-        # lead line runs through the block text
+        # four plain lines per box: elm.Rect drops its path when a Line follows,
+        # and elm.RBox is a resistor whose lead runs through the block text
         for corner_a, corner_b in (
             ((3.2, 0.6), (6.4, 0.6)),
             ((6.4, 0.6), (6.4, -0.6)),
@@ -440,9 +307,8 @@ def generate_feedback_loop(output: Path) -> None:
         d += elm.Label().at((4.8, 0.0)).label("Forward Gain")
         d += elm.Label().at((4.8, -2.6)).label("Feedback Gain")
         d += elm.Label().at((0.4, 0.0)).label("$V_{in}$")
-        # the summing junction, drawn point by point: elm.Encircle measures
-        # its arc from an element bbox that is not yet placed and yields NaN
-        # geometry, so the circle and its label were silently dropped
+        # point by point: elm.Encircle measures its arc from an element bbox
+        # that is not yet placed, yields NaN, and the circle is dropped
         ring = _ellipse_around(junction, 0.55, 0.62)
         for start, end in zip(ring, ring[1:]):
             d += elm.Line().at(start).to(end)
@@ -465,10 +331,9 @@ _FEEDBACK_VIN = 0.8
 
 
 def _block(d: Drawing, x0: float, y0: float, w: float, h: float, text: str) -> None:
-    """An empty rectangle with centred text, for block diagrams.
+    """Empty rectangle with centred text, for block diagrams.
 
-    Explicit corner-to-corner lines rather than a rectangle element, so the
-    size is in drawing units and nothing depends on the element's anchor.
+    Corner-to-corner lines, not a rectangle element, so nothing depends on its anchor.
     """
     d += elm.Line().at((x0, y0)).to((x0 + w, y0))
     d += elm.Line().at((x0 + w, y0)).to((x0 + w, y0 + h))
@@ -486,7 +351,6 @@ def generate_oscillator_loop(output: Path) -> None:
         _block(d, xs[0], y0, box_w, box_h, "integrator 1")
         _block(d, xs[1], y0, box_w, box_h, "integrator 2")
         _block(d, xs[2], y0, box_w, box_h, "inverting\namplifier")
-        # signal arrows between the blocks, named after the voltages the note uses
         # no external input: the ring starts at the riser from the inverter
         for x_start, x_end, name in [
             (-1.0, xs[0], "$V_C$"),
@@ -495,7 +359,6 @@ def generate_oscillator_loop(output: Path) -> None:
         ]:
             d += elm.Arrow().at((x_start, 0.0)).to((x_end, 0.0))
             d += elm.Label().at(((x_start + x_end) / 2, 0.45)).label(name)
-        # the inverter closes the ring: down, back along the bottom, up into the first block
         d += elm.Line().at((xs[2] + box_w, 0.0)).to((xs[2] + box_w + 1.0, 0.0))
         d += elm.Label().at((xs[2] + box_w + 0.55, 0.45)).label("$V_C$")
         d += elm.Line().at((xs[2] + box_w + 1.0, 0.0)).to((xs[2] + box_w + 1.0, -2.4))
@@ -535,20 +398,17 @@ def generate_schmitt_hysteresis(output: Path) -> None:
         d += elm.Label().at((thresh + 0.42, -0.45)).label("$V_H$")
         d += elm.Label().at((-thresh - 0.42, -0.45)).label("$V_L$")
         d += elm.Arrow().at((-thresh, -1.15)).to((thresh, -1.15))
-        # clear of the vertical axis: the label sits under the right half of
-        # the arrow, not across x = 0
+        # clear of the vertical axis: under the right half of the arrow, not
+        # across x = 0
         d += elm.Label().at((0.8, -1.95)).label("$\\Delta V_{hys}$")
         d.save(fspath(output))
 
 
 def _characteristic_frame(d: Drawing) -> None:
-    """Axes and the saturating characteristic, for the feedback-solution figures.
+    """Axes and the saturating characteristic used by both feedback-solution figures.
 
-    Same geometry as ``generate_op_amp_transfer_characteristic``: rails at
-    plus and minus 2.4, knees at plus and minus 0.6, input axis from -6 to 6.
-    The steep middle is drawn far wider than a real amplifier's, so the
-    crossings the two figures are about stay visible instead of collapsing
-    onto the vertical axis.
+    The steep middle is drawn wide, so the crossings the two figures are about stay
+    visible.
     """
     d += elm.Line().at((_AXIS_X0, 0.0)).to((_AXIS_X1, 0.0))
     d += elm.Arrow().at((_AXIS_X1, 0.0)).to((_AXIS_X1 + 0.9, 0.0))
@@ -587,8 +447,8 @@ def generate_feedback_one_solution(output: Path) -> None:
             .at((-2.35, -3.7))
             .label("Negative feedback:  $V_o = V_{in} - (V_+ - V_-)$")
         )
-        # the middle segment rises 2.4 over 0.6, so its slope is 4 on this
-        # drawing and the crossing satisfies 4x = V_in - x
+        # the middle segment rises 2.4 over 0.6, so its slope is 4 here and the
+        # crossing satisfies 4x = V_in - x
         x = vin / 5.0
         d += elm.Dot(radius=0.14).at((x, 4.0 * x))
         d += elm.Label().at((2.9, 1.45)).label("one solution")
@@ -609,8 +469,8 @@ def generate_feedback_three_solutions(output: Path) -> None:
             .at((-2.35, -3.7))
             .label("Positive feedback:  $V_o = (V_+ - V_-) - V_{in}$")
         )
-        # 4x = x - V_in puts the middle crossing left of the origin, and the
-        # two rail crossings follow from 2.4 = x - V_in and -2.4 = x - V_in
+        # 4x = x - V_in puts the middle crossing left of the origin; the rail
+        # crossings follow from 2.4 = x - V_in and -2.4 = x - V_in
         x = -vin / 3.0
         d += elm.Dot(open=True, radius=0.14).at((x, 4.0 * x))
         d += elm.Label().at((0.95, -1.95)).label("unstable")
@@ -622,17 +482,7 @@ def generate_feedback_three_solutions(output: Path) -> None:
 
 
 def generate_amplifier_loading(output: Path) -> None:
-    """Practical voltage amplifier loaded by a resistor, in three stages.
-
-    Follows the course figure with one dashed box per stage (source,
-    amplifier, load) over one continuous return wire, with no ground symbol.
-    Inside the amplifier box the input port and the output port are two
-    separate loops that share only that return wire: the source drives ``R_i``
-    across the input terminals, and the dependent source ``A_v V_i`` drives its
-    own loop through ``R_o`` and the load.  ``A_v V_i`` sits beside the diamond,
-    ``V_i`` is marked inside the input loop, ``V_o`` to the right of the load
-    loop, and each resistance beside the resistor that carries it.
-    """
+    """Practical voltage amplifier in three dashed boxes: source, amplifier, load."""
     with drawing_context() as d:
         source = elm.SourceV().up().at((0.0, -2.0)).length(2.0)
         d += source
@@ -645,8 +495,8 @@ def generate_amplifier_loading(output: Path) -> None:
         d += elm.Label().at((3.2, -0.45)).label("$+$")
         d += elm.Label().at((3.2, -1.0)).label("$V_i$")
         d += elm.Label().at((3.2, -1.55)).label("$-$")
-        # the output port: the dependent source drives its own loop through
-        # R_o and the load, meeting the input port only on the return wire
+        # the output port: its own loop, meeting the input port only on the
+        # return wire
         amp = elm.SourceControlledV().up().at((5.6, -2.0)).length(2.0)
         d += amp
         d += elm.Label().at((6.75, -1.3)).label("$A_v V_i$")
@@ -673,13 +523,7 @@ def generate_amplifier_loading(output: Path) -> None:
 
 
 def generate_buffer_amplifier(output: Path) -> None:
-    """Unity-gain buffer (voltage follower).
-
-    Flipped from the default, the non-inverting input (+) sits on top, fed
-    by ``V_in``; the output is wired back to the inverting input below it,
-    as the course draws the circuit, with the gain ``A`` inside the
-    triangle.
-    """
+    """Unity-gain buffer: ``V_in`` on ``+``, the output wired back to ``-``."""
     with drawing_context() as d:
         op = (
             elm.Opamp()
@@ -703,14 +547,7 @@ def generate_buffer_amplifier(output: Path) -> None:
 
 
 def generate_schmitt_trigger(output: Path) -> None:
-    """Schmitt trigger: a comparator with the divider moved onto the + input.
-
-    Follows the course figure: the non-inverting input sits on top and takes
-    the tap of the ``R_1``/``R_2`` divider, which runs along a rail above the
-    triangle from ground to the output node; ``V_in`` enters the inverting
-    input below it.  The rail clears the ``V_dd`` supply lead, so no wire
-    crosses another and each resistance sits above its own resistor.
-    """
+    """Schmitt trigger: a divider on a rail above taps the ``+`` input."""
     with drawing_context() as d:
         op = (
             elm.Opamp()
@@ -730,7 +567,6 @@ def generate_schmitt_trigger(output: Path) -> None:
         rail_y = op.vs[1] + 2.4
         tap_x = op.in2[0] - 0.9
         node = (op.out[0] + 2.4, 0.0)
-        # the divider rail: ground, R_1, the tap on the + input, R_2, output
         ground_x = tap_x - 2.2
         d += elm.Line().at((ground_x, rail_y)).down().length(0.6)
         d += elm.Ground().at((ground_x, rail_y - 0.6))
@@ -750,11 +586,9 @@ def generate_schmitt_trigger(output: Path) -> None:
         d += elm.Line().at((tap_x, rail_y)).to((tap_x, op.in2[1]))
         d += elm.Line().at((tap_x, op.in2[1])).to(op.in2)
         d += elm.Label().at((tap_x - 0.6, op.in2[1] + 0.5)).label("$V_+$")
-        # the input enters the inverting terminal, marked with its own name
         d += elm.Line().at(op.in1).left().length(2.6)
         d += elm.Label().at((op.in1[0] - 2.55, op.in1[1] - 0.45)).label("$V_{in}$")
         d += elm.Label().at((op.in1[0] - 0.85, op.in1[1] + 0.42)).label("$V_-$")
-        # the output node the feedback divider hangs from
         d += elm.Line().at(op.out).to(node)
         d += elm.Dot().at(node)
         d += elm.Line().at((node[0], rail_y)).to(node)
@@ -763,12 +597,7 @@ def generate_schmitt_trigger(output: Path) -> None:
 
 
 def generate_non_inverting_amplifier(output: Path) -> None:
-    """Non-inverting amplifier with its feedback divider.
-
-    Flipped from the default, the non-inverting input (+) sits on top and
-    receives ``V_in``; the ``R2``/``R1`` divider tapped off the output feeds
-    the inverting input below it, as the course draws the circuit.
-    """
+    """Non-inverting amplifier with its ``R_2``/``R_1`` feedback divider."""
     with drawing_context() as d:
         op = (
             elm.Opamp()
@@ -807,12 +636,10 @@ def generate_non_inverting_amplifier(output: Path) -> None:
 def _capacitor_branch(
     d: Drawing, x0: float, x1: float, y: float, name: str, label_dy: float = 1.0
 ) -> elm.Line:
-    """A capacitor sitting in a horizontal branch that runs from ``x0`` to ``x1``.
+    """A capacitor in a horizontal branch, returning the lead a current arrow may use.
 
-    Schemdraw's own capacitor element is avoided on purpose: the plates here
-    sit at a fixed gap so the two figures that swap the capacitor and the
-    resistor read at the same scale. Returns the lead the caller may hang a
-    current arrow on.
+    Plates at a fixed gap rather than schemdraw's capacitor element, so the figures
+    that swap it for a resistor read at the same scale.
     """
     xm = (x0 + x1) / 2
     lead = elm.Line().at((x0, y)).to((xm - 0.12, y))
@@ -827,11 +654,7 @@ def _capacitor_branch(
 def _inverting_skeleton(
     d: Drawing,
 ) -> tuple[elm.Opamp, elm.SourceV, tuple[float, float]]:
-    """Draw the parts shared by the inverting amplifier and its two calculus stages.
-
-    Returns the amplifier, the input source and the summing node, so each
-    caller only has to fill in the input path and the feedback path.
-    """
+    """Draw the parts shared by the inverting amplifier and its two calculus stages."""
     op = (
         elm.Opamp()
         .right()
@@ -859,15 +682,15 @@ def _inverting_skeleton(
 RAIL_Y = 3.3
 """Height of the feedback rail in the calculus stages.
 
-Higher than the inverting amplifier's 2.7 because the capacitor sits on the
-rail here, and its plates would otherwise crowd the ``V_dd`` supply label.
+Above the inverting amplifier's 2.7 because the capacitor plates would otherwise
+crowd the ``V_dd`` supply label.
 """
 
 
 def _feedback_rail(
     d: Drawing, op: elm.Opamp, node_a: tuple[float, float]
 ) -> tuple[float, float]:
-    """Output node and the start of the feedback rail that clears the V_dd lead."""
+    """Output node, and the feedback rail that clears the ``V_dd`` lead."""
     node = (op.out[0] + 2.6, 0.0)
     d += elm.Line().at(op.out).to(node)
     d += elm.Dot().at(node)
@@ -877,14 +700,7 @@ def _feedback_rail(
 
 
 def generate_dac_converter(output: Path) -> None:
-    """4-bit digital-to-analog converter, weighting stage and sign restore.
-
-    Four bits close four switches into branches weighted ``2R``, ``4R``,
-    ``8R`` and ``16R`` against the feedback ``R`` of an inverting summing
-    amplifier, so the word becomes a sum.  A second inverting amplifier with
-    equal ``R_a`` resistors follows it and cancels the minus sign, which is
-    how the output leaves the converter.
-    """
+    """4-bit digital-to-analog converter: weighted summing stage and sign restore."""
     with drawing_context() as d:
         op1 = (
             elm.Opamp()
@@ -918,7 +734,6 @@ def generate_dac_converter(output: Path) -> None:
             d += elm.Resistor().at((1.55, y)).to((3.3, y))
             d += elm.Label().at((2.42, y + 0.55)).label(weight)
             d += elm.Line().at((3.3, y)).to((4.3, y))
-        # the four branches meet at the summing node of the first amplifier
         d += elm.Line().at((4.3, branch_y[0])).to((4.3, branch_y[-1]))
         for y in branch_y:
             d += elm.Dot().at((4.3, y))
@@ -969,16 +784,7 @@ def generate_dac_converter(output: Path) -> None:
 
 
 def generate_flash_adc(output: Path) -> None:
-    """2-bit flash analog-to-digital converter, chain and encoder.
-
-    A chain of four equal ``R`` divides ``V_ref`` into the three references;
-    each comparator takes ``V_in`` on its plus input and one reference on its
-    minus input, and the three outputs ``A``, ``B`` and ``C`` enter a binary
-    encoder that prints the two-bit word.  The ``V_in`` bus crosses the
-    reference leads without a dot: the two nets do not meet.  The comparators
-    are drawn wider than the usual symbol so their ``+``, ``-`` and ``CMP``
-    marks fit inside and beside them at full size.
-    """
+    """2-bit flash analog-to-digital converter: resistor chain and binary encoder."""
     with drawing_context() as d:
         top_y, step = 7.2, 2.1
         d += elm.Label().at((0.0, top_y + 0.55)).label("$V_{ref}$")
@@ -988,7 +794,6 @@ def generate_flash_adc(output: Path) -> None:
             d += elm.Resistor().at((0.0, y0)).to((0.0, y1))
             d += elm.Label().at((-0.78, (y0 + y1) / 2)).label("$R$")
         d += elm.Ground().at((0.0, ys[-1]))
-        # the three references, written beside their taps
         for y, text in zip(ys[1:4], ("$3V_{ref}/4$", "$V_{ref}/2$", "$V_{ref}/4$")):
             d += elm.Label().at((-1.55, y)).label(text)
             d += elm.Dot().at((0.0, y))
@@ -999,7 +804,6 @@ def generate_flash_adc(output: Path) -> None:
         d += elm.Label().at((bus_x, top_y + 0.55)).label("$V_{in}$")
         for y_plus in plus_y[:-1]:
             d += elm.Dot().at((bus_x, y_plus))
-        # three comparators: plus from the input bus, minus from the chain
         tip_x, half = 6.3, 0.9
         centres = [y + 0.3 for y in ys[1:4]]
         for y_ref, y_plus, centre, name in zip(
@@ -1024,9 +828,8 @@ def generate_flash_adc(output: Path) -> None:
             )
             d += elm.Label().at((6.95, centre - 0.45)).label("CMP")
             d += elm.Label().at((6.95, centre + 0.4)).label(name)
-        # the encoder, drawn as one block that prints the reduced logic
-        # explicit corner-to-corner lines: elm.Rect inherits the previous
-        # element's angle and would arrive rotated
+        # corner-to-corner lines: elm.Rect inherits the previous element's angle
+        # and would arrive rotated
         left, right = 8.2, 13.4
         top, bottom = centres[0] + 1.0, centres[-1] - 1.3
         for corner_a, corner_b in (
@@ -1049,7 +852,7 @@ def generate_flash_adc(output: Path) -> None:
 
 
 def generate_integrator(output: Path) -> None:
-    """Inverting integrator: resistor in the input path, capacitor feeding back."""
+    """Inverting integrator: resistor in, capacitor feeding back, reset switch above."""
 
     with drawing_context() as d:
         op, source, node_a = _inverting_skeleton(d)
@@ -1089,7 +892,7 @@ def generate_integrator(output: Path) -> None:
 
 
 def generate_differentiator(output: Path) -> None:
-    """Inverting differentiator: capacitor in the input path, resistor feeding back."""
+    """Inverting differentiator: capacitor in, resistor feeding back."""
 
     with drawing_context() as d:
         op, source, node_a = _inverting_skeleton(d)
@@ -1113,13 +916,7 @@ def generate_differentiator(output: Path) -> None:
 
 
 def generate_inverting_amplifier(output: Path) -> None:
-    """Inverting amplifier with the inverting input at virtual ground.
-
-    The default triangle already has the inverting input (-) on top, as the
-    course draws this circuit: ``R1`` carries ``V_in`` to that input, ``R2``
-    returns from the output to the same node, and the non-inverting input
-    below is grounded.
-    """
+    """Inverting amplifier whose inverting input sits at virtual ground."""
     with drawing_context() as d:
         op = (
             elm.Opamp()
@@ -1144,8 +941,8 @@ def generate_inverting_amplifier(output: Path) -> None:
         d += elm.Ground().at(source.start)
         node_a = (-2.4, op.in1[1])
         r1 = elm.Resistor().at(source.end).to(node_a)
-        # the name sits directly above the current arrow that schemdraw
-        # draws over the body, so the two read as one label on R_1
+        # directly above the arrow schemdraw draws over the body, so the two
+        # read as one label on R_1
         d += (
             elm.Label()
             .at(((source.end[0] + node_a[0]) / 2, node_a[1] + 1.35))
@@ -1168,21 +965,14 @@ def generate_inverting_amplifier(output: Path) -> None:
         d += elm.Label().at(((node_a[0] + node[0]) / 2, 3.35 + 0.7)).label("$R_2$")
         d += elm.CurrentLabel(top=True).at(r2).label("$I$")
         d += elm.Line().at((node[0], 2.7)).to(node)
-        # the name hangs left of the summing node on two lines, so it stays
-        # close to the node while ending well clear of it, and clear of the
-        # wire that carries the non-inverting input down to ground
+        # two lines, hanging left: close to the node, clear of the wire that
+        # carries the non-inverting input down to ground
         d += elm.Label().at((node_a[0] - 2.0, node_a[1] - 1.1)).label("virtual\nground")
         d.save(fspath(output))
 
 
 def generate_summing_amplifier(output: Path) -> None:
-    """Two-input summing amplifier.
-
-    The default triangle already has the inverting input (-) on top, as the
-    course draws this circuit: both sources reach that input through their
-    resistors, ``Rf`` returns from the output to the same node, and the
-    non-inverting input below is grounded.
-    """
+    """Two-input summing amplifier with its feedback ``R_f``."""
     with drawing_context() as d:
         op = (
             elm.Opamp()
@@ -1237,13 +1027,7 @@ def generate_summing_amplifier(output: Path) -> None:
 
 
 def generate_difference_amplifier(output: Path) -> None:
-    """Difference amplifier with its four-resistor network.
-
-    The default triangle already has the inverting input (-) on top, as the
-    course draws this circuit: ``V1`` reaches it through ``R1`` with ``R2``
-    returning from the output, and ``V2`` feeds the non-inverting input
-    below through its own ``R1``/``R2`` divider.
-    """
+    """Difference amplifier with its four-resistor network."""
     with drawing_context() as d:
         op = (
             elm.Opamp()
@@ -1292,13 +1076,7 @@ def generate_difference_amplifier(output: Path) -> None:
 
 
 def generate_instrumentation_amplifier(output: Path) -> None:
-    """Two-op-amp instrumentation amplifier with a differential output.
-
-    A string of ``R1``, ``R``, ``R1`` hangs between the two op-amp outputs;
-    each inverting input taps the string, so the gain resistor ``R`` carries
-    the whole input difference and the output is read between the two
-    outputs.
-    """
+    """Two-op-amp instrumentation amplifier with a differential output."""
     with drawing_context() as d:
         top = (
             elm.Opamp()
@@ -1317,9 +1095,8 @@ def generate_instrumentation_amplifier(output: Path) -> None:
             .label(r"$\infty$", loc="center")
         )
         d += bottom
-        # each signal enters the non-inverting input (+): flipped from the
-        # default, the top triangle has + on top, and the bottom one keeps
-        # + below, as the course draws them
+        # each signal enters ``+``: flipped, the top triangle puts it on top and
+        # the bottom one keeps it below
         d += elm.Line().at(top.in2).left().length(2.2)
         d += elm.Label().at((top.in2[0] - 2.2, top.in2[1] - 0.6)).label("$V_2$")
         d += elm.Line().at(bottom.in2).left().length(2.2)
@@ -1343,7 +1120,6 @@ def generate_instrumentation_amplifier(output: Path) -> None:
         d += elm.Label().at((out_top[0] + 0.55, out_top[1] - 0.75)).label("$R_1$")
         d += elm.Dot().at(r1_top_end)
         d += elm.Label().at((r1_top_end[0] - 0.95, r1_top_end[1] - 0.35)).label("$V_2$")
-        # each inverting input taps the string through an elbow wire
         top_jog = (top.in1[0] - 1.0, r1_top_end[1])
         d += elm.Line().at(r1_top_end).to(top_jog)
         d += elm.Line().at(top_jog).to((top_jog[0], top.in1[1]))
@@ -1374,19 +1150,7 @@ def generate_instrumentation_amplifier(output: Path) -> None:
 
 
 def generate_instrumentation_amplifier_single_ended(output: Path) -> None:
-    """Instrumentation amplifier reshaped for a ground-referenced output.
-
-    The top amplifier feeds back through ``R2`` to the top tap, and the bottom
-    amplifier's output drives the midpoint between the two ``R1`` while its
-    inverting terminal sits on the bottom node. ``RG`` joins the two taps,
-    exactly as the gain resistor does in the differential version, and the
-    bottom ``R2`` grounds the bottom node, which is what makes ``V_o``
-    proportional to the difference alone.
-
-    Reading down the string from ``V_o``: ``R2``, ``R1``, ``R1``, ``R2``, with
-    the top tap at ``V_2``, the midpoint at the bottom amplifier's output, and
-    the bottom node at ``V_1``.
-    """
+    """Instrumentation amplifier reshaped for a ground-referenced output."""
     with drawing_context() as d:
         top = (
             elm.Opamp()
@@ -1450,8 +1214,8 @@ def generate_instrumentation_amplifier_single_ended(output: Path) -> None:
             .at((node_b[0] + 0.7, (node_b[1] + node_c[1]) / 2))
             .label("$R_1$")
         )
-        # the bottom output drives the midpoint of the pair, not the bottom
-        # node: it is the current the two R1 carry that it supplies
+        # the bottom output drives the midpoint, not the bottom node: it
+        # supplies the current the two R_1 carry
         d += elm.Line().at(bottom.out).to(node_b)
         d += elm.Dot().at(node_c)
         d += elm.Label().at((node_c[0] - 1.15, node_c[1] + 0.45)).label("$V_1$")
@@ -1459,8 +1223,8 @@ def generate_instrumentation_amplifier_single_ended(output: Path) -> None:
         d += r2_bottom
         d += elm.Label().at((node_c[0] + 0.7, node_c[1] - 0.9)).label("$R_2$")
         d += elm.Ground().at(r2_bottom.end)
-        # the gain resistor joins the two taps, the same role R plays in the
-        # differential version; drawn to the right so nothing crosses
+        # drawn to the right so nothing crosses; it plays the part R plays in
+        # the differential version
         shoulder_top = (node_a[0] + 2.6, node_a[1])
         shoulder_bottom = (shoulder_top[0], node_c[1])
         d += elm.Line().at(node_a).to(shoulder_top)
@@ -1476,22 +1240,15 @@ def generate_instrumentation_amplifier_single_ended(output: Path) -> None:
 
 
 def generate_negative_impedance_converter(output: Path) -> None:
-    """Op-amp negative impedance converter seen from its input port.
-
-    ``R`` bridges the input node to the output, and the inverting input taps
-    the ``R2``/``R1`` divider hung from the output, so the resistance looking
-    into the input is a scaled negative copy of ``R1``. That input resistance
-    ``R_i`` is drawn as the element the source drives through on the way to
-    the input node, and ``I_i`` is the current of the branch reaching it.
-    """
+    """Op-amp negative impedance converter seen from its input port."""
     with drawing_context() as d:
         node_p = (-6.4, -0.575)
         source = elm.SourceV().up().at((-6.4, -4.575)).length(1.7)
         d += elm.Label().at((-7.5, -3.725)).label("$V_s$")
         d += source
         d += elm.Ground().at(source.start)
-        # the converter presents R_i at its input, so the source drives it
-        # through R_i; I_i is the current of that branch into the node
+        # the converter presents R_i at its input, so the source drives it; I_i
+        # is that branch's current into the node
         d += elm.Resistor().at(source.end).to((-6.4, -1.375))
         d += elm.Label().at((-7.15, -2.125)).label("$R_i$")
         i_lead = elm.Line().at((-6.4, -1.375)).to(node_p)
@@ -1500,13 +1257,11 @@ def generate_negative_impedance_converter(output: Path) -> None:
         d += elm.Dot().at(node_p)
         op = elm.Opamp().right().flip().at((-1.2, -1.2)).anchor("center")
         d += op
-        # flipped from the default, the non-inverting input (+) sits on top
-        # and takes the node along its own row, while the inverting input
-        # below taps the divider; the other wiring would feed back with the
+        # flipped, ``+`` sits on top and takes the node along its own row, while
+        # ``-`` below taps the divider; the other way round feeds back with the
         # wrong sign
         d += elm.Line().at(node_p).to(op.in2)
-        # R bridges the node to the output over the top of the triangle, one
-        # row below whose corner the triangle's upper corner now sits
+        # R bridges the node to the output over the top of the triangle
         d += elm.Line().at(node_p).to((-6.4, 0.9))
         d += elm.Line().at((-6.4, 0.9)).to((-5.2, 0.9))
         d += elm.Resistor().at((-5.2, 0.9)).to((-3.5, 0.9)).label("$R$", loc="top")
@@ -1542,15 +1297,7 @@ def generate_negative_impedance_converter(output: Path) -> None:
 
 
 def generate_negative_impedance_converter_source_loop(output: Path) -> None:
-    """Source resistance in series with the converter's negative resistance.
-
-    The converter is replaced by the single element it presents at its port,
-    ``-R_mag``, drawn as an ordinary resistor so the loop reads as three
-    elements in a ring. ``R_s`` stands between the source and that element,
-    and the grounded return rail grounds the far end of ``-R_mag``, so the
-    loop current ``I`` is the one the three cases of ``V_s = I(R_s - R_mag)``
-    describe.
-    """
+    """The converter replaced by the ``-R_mag`` it presents, with ``R_s`` in series."""
     with drawing_context() as d:
         source = (
             elm.SourceV().up().at((0.0, 0.0)).length(2.4).label("$V_s$", loc="bottom")
@@ -1565,23 +1312,15 @@ def generate_negative_impedance_converter_source_loop(output: Path) -> None:
         d += elm.Line().at(r_s.end).to((4.6, 2.4))
         r_neg = elm.Resistor().at((4.6, 2.4)).to((4.6, 0.0))
         d += r_neg
-        # the label sits inside the loop, level with the middle of the
-        # resistor: written to the right of it, the text is wider than the
-        # margin the drawing keeps outside its rightmost element
+        # inside the loop, level with the resistor: to its right the text is
+        # wider than the margin the drawing keeps outside its rightmost element
         d += elm.Label().at((3.4, 1.35)).label("$-R_{\\text{mag}}$")
         d += elm.Line().at(r_neg.end).to((0.0, 0.0))
         d.save(fspath(output))
 
 
 def generate_negative_impedance_converter_load_in_parallel(output: Path) -> None:
-    """The converter's negative resistance with its load in parallel.
-
-    Replacing the converter by the ``-R`` it presents puts the load across the
-    same two nodes as the negative resistance: ``R`` arrives from the source,
-    and both ``-R`` and ``R_L`` drop from that node to the grounded rail. The
-    load current ``I_L`` therefore bypasses the negative resistance, and the
-    grounded rail grounds the far end of ``-R`` as well as the load.
-    """
+    """The converter's ``-R`` with its load in parallel across the same nodes."""
     with drawing_context() as d:
         source = (
             elm.SourceV().up().at((0.0, 0.0)).length(2.6).label("$V_s$", loc="bottom")
@@ -1609,12 +1348,7 @@ def generate_negative_impedance_converter_load_in_parallel(output: Path) -> None
 
 
 def generate_voltage_to_current_converter(output: Path) -> None:
-    """Voltage-to-current converter: a negative impedance converter load-cancelled source.
-
-    The ``R``/op-amp subtree presents ``-R`` at the node ``V1``, cancelling
-    the ``R`` that feeds it from ``V_s``, so the load current ``I_L`` is set
-    by ``V_s`` and ``R`` alone. The load sits between that node and ground.
-    """
+    """Voltage-to-current converter whose negative impedance cancels the load."""
     with drawing_context() as d:
         source = (
             elm.SourceV().up().at((-6.4, -2.4)).length(2.4).label("$V_s$", loc="bottom")
@@ -1684,13 +1418,7 @@ def generate_voltage_to_current_converter(output: Path) -> None:
 
 
 def generate_op_amp_current_source(output: Path) -> None:
-    """Load-independent op-amp current source with a floating load.
-
-    ``R3`` sets the current into the virtual ground at the inverting input,
-    ``R2`` carries it on to the node ``V1``, and ``R1`` returns it to ground;
-    the load ``R_L`` sits between the op-amp output and that node, so the
-    current it carries does not depend on its resistance.
-    """
+    """Load-independent op-amp current source with a floating load."""
     with drawing_context() as d:
         source = (
             elm.SourceV().up().at((-8.0, -2.6)).length(2.6).label("$V_s$", loc="bottom")
@@ -1702,8 +1430,8 @@ def generate_op_amp_current_source(output: Path) -> None:
         d += elm.Dot().at(node_p)
         op = elm.Opamp().right().at((-1.6, -2.0)).anchor("center")
         d += op
-        # the inverting input taps the R3/R2 node from above and the
-        # non-inverting input is grounded below, as the course draws it
+        # the inverting input taps the R3/R2 node from above, the non-inverting
+        # input is grounded below
         d += elm.Line().at(op.in2).left().length(1.0)
         d += elm.Line().at((op.in2[0] - 1.0, op.in2[1])).down().length(1.0)
         d += elm.Ground().at((op.in2[0] - 1.0, op.in2[1] - 1.0))
@@ -1775,7 +1503,7 @@ def _poly(
 
 
 def generate_inverting_parallel_feedback(output: Path) -> None:
-    """Inverting amplifier whose feedback path is a 6 kOhm || 3 kOhm pair."""
+    """Inverting amplifier whose feedback is ``6 kOhm`` in parallel with ``3 kOhm``."""
 
     with drawing_context() as d:
         op = (
@@ -1834,18 +1562,7 @@ def generate_inverting_parallel_feedback(output: Path) -> None:
 
 
 def generate_difference_amplifier_iin_mesh(output: Path) -> None:
-    """Difference amplifier driven by one floating source, with the input mesh drawn.
-
-    The course puts a single source ``V_2 - V_1`` between the two input
-    resistors, and only then is the loop real: the amplifier forces its two
-    input terminals to the same potential, so the two ``R_1`` form a series
-    path across that source, and KVL around the loop gives
-    ``I_in = (V_2 - V_1) / (2 R_1)``. Both ``R_1`` carry that one current, in
-    opposite directions, as the two arrows show.
-
-    Two separately grounded sources would not do: with the common mode fixed
-    the two ``R_1`` currents differ, and no single mesh exists.
-    """
+    """Difference amplifier driven by one floating source, with the input mesh drawn."""
 
     with drawing_context() as d:
         op = (
@@ -1858,9 +1575,8 @@ def generate_difference_amplifier_iin_mesh(output: Path) -> None:
         d += op
         node_a = (-2.6, 1.2)
         node_b = (-2.6, -1.2)
-        # the source floats between the two input resistors, as the course
-        # draws it; grounding either end would fix the common mode and kill
-        # the single mesh
+        # floating between the two input resistors: grounding either end would
+        # fix the common mode and kill the single mesh
         source = elm.SourceV().up().at((-7.6, -1.2)).length(2.4)
         d += source
         # written left of the symbol: beside it the text sits under the mesh
@@ -1899,9 +1615,8 @@ def generate_difference_amplifier_iin_mesh(output: Path) -> None:
         d += elm.Resistor().at((-2.6, 2.6)).to((node[0], 2.6))
         d += elm.Label().at(((-2.6 + node[0]) / 2, 3.05)).label("$R_2$")
         d += elm.Line().at((node[0], 2.6)).to(node)
-        # the loop closes through the two op-amp input terminals, which the
-        # amplifier holds at one potential: no current passes there, but the
-        # KVL mesh runs through it, so the closure is marked
+        # the amplifier holds both input terminals at one potential: no current
+        # passes, but the KVL mesh runs through it, so the closure is marked
         d += (
             elm.Line()
             .at((-1.7, op.in1[1]))
@@ -1914,8 +1629,8 @@ def generate_difference_amplifier_iin_mesh(output: Path) -> None:
             .at((-1.2, (op.in1[1] + op.in2[1]) / 2))
             .label("virtual\nshort", fontsize=9)
         )
-        # no label of its own: the two arrows on the resistors already name
-        # the current, and a third would sit on the source's label
+        # no label: the arrows on the resistors name the current, and a third
+        # would sit on the source's label
         d += (
             elm.LoopArrow(direction="cw", width=1.9, height=1.15)
             .at((-5.3, 0.0))
@@ -1934,7 +1649,7 @@ def _generate_current_source_design(
     caption: str,
     annotate: bool,
 ) -> None:
-    """Op-amp current source with concrete values, as the course checks it."""
+    """Op-amp current source with concrete values."""
 
     with drawing_context() as d:
         source = (
@@ -1978,8 +1693,8 @@ def _generate_current_source_design(
         node_v1 = (4.4, 0.0)
         d += elm.Dot().at(node_v1)
         # the load between the op-amp output and that node
-        # the load box is four lines, not elm.Rect: schemdraw 0.23 drops a
-        # Rect's path when a Line is added after it in the same drawing
+        # four lines, not elm.Rect: schemdraw 0.23 drops a Rect's path when a
+        # Line is added after it in the same drawing
         for corner_a, corner_b in (
             ((0.8, -1.25), (0.8, -2.15)),
             ((0.8, -2.15), (3.4, -2.15)),
@@ -1996,7 +1711,7 @@ def _generate_current_source_design(
         d += elm.Label().at((5.35, -1.5)).label(shunt)
         d += elm.Ground().at((4.4, -3.0))
         if annotate:
-            # the voltages and currents the course writes on the figure
+            # the values written on the figure
             d += (
                 elm.Label()
                 .at((-6.1, -0.42))
@@ -2046,13 +1761,7 @@ def generate_current_source_design_improved(output: Path) -> None:
 
 
 def generate_entry_point_annotated(output: Path) -> None:
-    """Two-op-amp circuit solved from an entry point, with every value marked.
-
-    All four op-amp inputs sit at 5 V and draw no current, so the analysis
-    starts at the 1 kOhm resistor under the 5 V source and walks the rest of
-    the circuit from there. Every wire runs horizontally or vertically, and
-    every annotation sits beside the branch it describes.
-    """
+    """Two-op-amp circuit solved from an entry point, every value marked."""
 
     with drawing_context() as d:
         y_top = 0.0
@@ -2165,8 +1874,7 @@ def generate_entry_point_annotated(output: Path) -> None:
 
 
 def generate_plate_capacitor_geometry(output: Path) -> None:
-    """Parallel-plate capacitor: two plates, the dielectric, the field, the
-    voltage."""
+    """Parallel-plate capacitor: plates, dielectric, field, and voltage."""
 
     with drawing_context() as d:
         # the dielectric slab first so the plates and charges draw over it
@@ -2174,11 +1882,9 @@ def generate_plate_capacitor_geometry(output: Path) -> None:
         d += plate_box.at((0.0, 0.0)).fill("#e6e6e6").linestyle("--")
         d += elm.Line().at((0.0, 1.0)).to((2.6, 1.0)).linewidth(3)
         d += elm.Line().at((0.0, -1.0)).to((2.6, -1.0)).linewidth(3)
-        # the field arrows inside the dielectric
         for x in (0.7, 1.3, 1.9):
             d += elm.Arrow().at((x, 0.6)).to((x, -0.6)).color(_ANNOT)
         d += elm.Label().at((0.2, 0.0)).label("$E$").color(_ANNOT)
-        # the bound charge rows on the inner faces
         for x in (0.45, 0.9, 1.35, 1.8, 2.2):
             d += elm.Label().at((x, 1.42)).label("+")
             d += elm.Label().at((x, -1.42)).label("-")
@@ -2298,13 +2004,11 @@ def generate_phasor_rotating_vector(output: Path) -> None:
         _poly(d, _circle_points(2.0), linestyle="--", color="#999999")
         tip = (2.0 * cos(pi / 3), 2.0 * sin(pi / 3))
         d += elm.Arrow().at((0.0, 0.0)).to(tip).label(r"$\vec{z}$", loc="right")
-        # the angle from the real axis
         arc = [
             (0.7 * cos(a * pi / 180), 0.7 * sin(a * pi / 180)) for a in range(8, 61, 4)
         ]
         _poly(d, arc)
         d += elm.Label().at((0.35, 1.2)).label(r"$\theta$")
-        # projection of the tip on both axes
         d += elm.Line().at(tip).to((tip[0], 0.0)).linestyle("--")
         d += elm.Line().at(tip).to((0.0, tip[1])).linestyle("--")
         d += elm.Dot().at((tip[0], 0.0))
@@ -2345,7 +2049,7 @@ def generate_complex_plane(output: Path) -> None:
 
 
 def generate_unit_circle_common_values(output: Path) -> None:
-    """The unit circle with the exponentials the course uses by heart."""
+    """The unit circle marked with the common exponentials."""
 
     with drawing_context() as d:
         _poly(d, _circle_points(2.0))
@@ -2383,8 +2087,7 @@ def generate_unit_circle_common_values(output: Path) -> None:
 
 
 def generate_phasor_diagram_addition(output: Path) -> None:
-    """Phasor addition: two vectors placed head to tail, the sum drawn from
-    the origin."""
+    """Phasor addition: two vectors head to tail, the sum from the origin."""
 
     with drawing_context() as d:
         d += elm.Line().at((-1.0, 0.0)).to((5.6, 0.0))
@@ -2409,8 +2112,7 @@ def generate_phasor_diagram_addition(output: Path) -> None:
 
 
 def generate_impedance_diagram(output: Path) -> None:
-    """Impedance diagram: resistance on the real axis, inductive reactance
-    up, the resultant impedance."""
+    """Impedance diagram: resistance on the real axis, reactance up, the resultant."""
 
     with drawing_context() as d:
         d += elm.Line().at((-0.6, 0.0)).to((4.0, 0.0))
@@ -2434,8 +2136,7 @@ def generate_impedance_diagram(output: Path) -> None:
 
 
 def generate_admittance_diagram(output: Path) -> None:
-    """Admittance diagram: conductance on the real axis, the susceptance of an
-    inductor below it, the resultant admittance."""
+    """Admittance diagram: conductance on the real axis, susceptance below."""
 
     with drawing_context() as d:
         d += elm.Line().at((-0.6, 0.0)).to((4.0, 0.0))
@@ -2460,7 +2161,7 @@ def generate_admittance_diagram(output: Path) -> None:
 
 
 def generate_rms_waveform(output: Path) -> None:
-    """A sinusoid with its peak, its RMS level, and its period marked."""
+    """A sinusoid with its peak, its rms level, and its period marked."""
 
     with drawing_context() as d:
         period = 6.0
@@ -2492,12 +2193,7 @@ def generate_rms_waveform(output: Path) -> None:
 
 
 def generate_superposition_power_two_meshes(output: Path) -> None:
-    """A voltage source across one resistor, a current source in series with
-    another, the two meshes spanning the same pair of rails.
-
-    Killing either source leaves the other mesh looking after one resistor
-    alone, which is what makes the powers of the two sources look additive.
-    """
+    """A voltage source and a current source on two meshes sharing the same rails."""
 
     with drawing_context() as d:
         d += elm.Line().right()
@@ -2515,12 +2211,18 @@ def generate_superposition_power_two_meshes(output: Path) -> None:
         d.save(fspath(output))
 
 
-def _drop_svg_metadata(path: Path) -> None:
-    """Remove the RDF block that stamps the library version into the file.
+def _normalise_trailing_newline(path: Path) -> None:
+    """Finish the file with the single trailing newline the repository requires."""
+    with open(path, "rb") as handle:
+        data = handle.read()
+    with open(path, "wb") as handle:
+        handle.write(data.rstrip() + b"\n")
 
-    matplotlib writes ``Matplotlib vX.Y.Z`` into ``<dc:title>``, so upgrading it
-    rewrites every drawing even when none of them changed. Nothing else in the
-    block is used here.
+
+def _drop_svg_metadata(path: Path) -> None:
+    """Drop the RDF block that stamps the matplotlib version into the file.
+
+    Its version goes into ``dc:title``, so an upgrade rewrites every drawing.
     """
     with open(path, "rb") as handle:
         data = handle.read()
@@ -2538,10 +2240,11 @@ def _drop_svg_metadata(path: Path) -> None:
 
 
 def _run_generator(args: tuple[Callable[[Path], None], Path]) -> None:
-    """Run a single generator (func, path) for multiprocessing Pool."""
+    """Run one generator in a Pool worker, then clean up the SVG it wrote."""
     func, path = args
     func(path)
     _drop_svg_metadata(path)
+    _normalise_trailing_newline(path)
 
 
 async def main() -> None:
@@ -2558,7 +2261,7 @@ async def main() -> None:
     if args.outdir:
         outdir = Path(args.outdir)
     else:
-        # default to the directory where the script resides (attachments)
+        # beside this script
         outdir = Path(__file__).parent
     await outdir.mkdir(parents=True, exist_ok=True)
 

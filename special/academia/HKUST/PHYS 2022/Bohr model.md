@@ -57,7 +57,6 @@ Flashcards for this section are as follows:
 - the assumption about classical physics during transitions ::@:: Classical laws of physics do not apply to the transitions between stationary states.
 - the angular-momentum quantisation condition on $mvr$ in terms of $\hbar = h/2\pi$ ::@:: The angular momentum of a stationary state is an integral multiple of $\hbar$, so $mvr = n\hbar$ for $n = 1, 2, 3, \ldots$
 
-<!-- check: ignore-next-line[header_style]: proper noun (eponym) -->
 ### Bohr radius
 
 Two equations now close on each other. The force balance $m v^2/r = e^2/(4\pi\varepsilon_0 r^2)$ holds on every orbit, and the quantisation condition $mvr = n\hbar$ decides which orbits survive. The quantisation sets the speed at each radius, $v = n\hbar/(mr)$, and putting that into the force balance turns it into $n^2\hbar^2/(m r^3) = e^2/(4\pi\varepsilon_0 r^2)$. Clearing denominators then leaves the allowed radii $r_n = 4\pi\varepsilon_0 n^2\hbar^2/(m e^2) = n^2 a_0$, with the Bohr radius $$a_0 = \frac{4\pi\varepsilon_0 \hbar^2}{m e^2} = 0.53\ \text{Å},$$ built from constants already known: $\hbar = 1.055 \times 10^{-34}\ \text{J s}$, $\varepsilon_0 = 8.85 \times 10^{-12}\ \text{F/m}$, $m = 9.11 \times 10^{-31}\ \text{kg}$, and $e = 1.60 \times 10^{-19}\ \text{C}$. The ground-state orbit therefore has radius about $0.53\ \text{Å}$, and hydrogen's size, a diameter near $1\ \text{Å}$, falls out of the model instead of being put in by hand.

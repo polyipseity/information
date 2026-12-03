@@ -20,14 +20,13 @@ Flashcards for this section are as follows:
 - the law of motion that defines the inertial frames ::@:: Newton's first law, the law of inertia: an object keeps a constant velocity unless a net external force acts on it.
 - how a non-inertial frame differs from an inertial frame ::@:: It accelerates relative to an inertial frame, and its motion obeys Newton's second law only once fictitious forces join the real ones.
 
-<!-- check: ignore-next-line[header_style]: proper noun -->
 ## Galilean transformation
 
 Two inertial frames at constant relative velocity $v$ along the $x$ axis convert each other's measurements through the Galilean transformation: $x' = x - vt$, $y' = y$, $z' = z$, and $t' = t$. The frames share one time, and a velocity $v_x$ along the $x$ axis reads $v_x - v$ in the frame moving at $v$.
 
 Every law of mechanics keeps its form on both sides of the transformation. That is Galilean invariance. The two frames stand alike under it, so no experiment confined to one inertial frame detects its uniform motion through space. No inertial frame is absolute, and no state of motion through space is marked out as the one at rest.
 
-Galilean invariance fails where the relative speed of the frames approaches the speed of light. Maxwell's equations do not keep their form under a Galilean transformation. Special relativity replaces it with the Lorentz transformation, whose invariance leaves every inertial frame equal again.
+Galilean invariance fails for light. Maxwell's equations do not keep their form under the Galilean transformation, so a wavefront cannot be spherical in two frames at once. [Special relativity](special%20relativity.md) replaces the transformation with the [Lorentz transformation](Lorentz%20transformation.md), which leaves Maxwell's equations invariant and every inertial frame equal again, at the price of a time coordinate that depends on place.
 
 ---
 
@@ -37,4 +36,5 @@ Flashcards for this section are as follows:
 - a velocity component $v_x$ along the $x$ axis in one inertial frame, as seen from a frame moving at speed $v$ along that axis ::@:: $v_x - v$, since the Galilean transformation subtracts the frame speed.
 - Galilean invariance: what stays the same across two inertial frames related by $x' = x - vt$ and $t' = t$ ::@:: Every law of mechanics keeps its form, so measurements convert between the frames without changing the laws.
 - what the symmetry of the Galilean transformation implies for motion through space ::@:: No experiment confined to one inertial frame detects its uniform motion, so no inertial frame is absolute.
-- where Galilean invariance fails, and which transformation takes its place ::@:: It fails as the relative speed of the frames approaches the speed of light, and special relativity's Lorentz transformation takes its place.
+- where Galilean invariance fails, and which transformation takes its place ::@:: It fails for Maxwell's equations, under which a wavefront cannot be spherical in two frames at once; special relativity's Lorentz transformation takes its place.
+- what the Lorentz transformation costs, giving $t'$ in exchange for keeping Maxwell's equations invariant ::@:: A time coordinate that depends on position, $t' = \gamma(t - vx/c^2)$, so the two frames no longer share one time.

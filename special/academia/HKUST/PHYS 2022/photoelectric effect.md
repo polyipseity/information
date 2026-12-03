@@ -72,12 +72,13 @@ Flashcards for this section are as follows:
 - the photoelectric effect: what the number of photoelectrons is proportional to ::@:: The intensity of the incident light.
 - the photoelectric effect: the emission delay ::@:: Photoelectrons are emitted almost instantaneously, within about $3 \times 10^{-9}\ \text{s}$ of illumination, independent of light intensity. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
-<!-- check: ignore-next-line[header_style]: proper noun -->
 ## Einstein's interpretation
 
 Einstein explained the photoelectric effect by treating light as a stream of photons, each carrying energy $E = hf$, where $h$ is the Planck constant and $f$ is the frequency. A photon transfers all its energy in one collision with an electron in the metal. Energy conservation splits that energy in two: the electron pays the work function $\Phi$, the binding energy holding it in the material, and keeps the rest as kinetic energy, $$hf = \Phi + K,$$ so the kinetic energy left over is $K = hf - \Phi$. The most energetic photoelectrons are those freed from the surface with no energy spent travelling out of the metal, so $KE_{\text{max}} = hf - \Phi$. The threshold frequency is $f_0 = \Phi / h$; below it, $hf < \Phi$ and no electron is ejected.
 
 Run together with $KE_{\text{max}} = eV_s$ from the apparatus, the photoelectric equation makes the stopping voltage a straight line in the frequency, $V_s = (h/e)f - \Phi/e$. Its slope $h/e$ is the same for every metal, and each metal contributes only its work function through the intercept: a larger work function drops the line and pushes the threshold frequency $f_0 = \Phi/h$ higher.
+
+![the maximum kinetic energy of the photoelectrons against the frequency of the light, drawn as three straight lines of the same slope for caesium, zinc and silver, each crossing zero at its own threshold frequency and continuing dashed down to minus its work function, with the visible range of frequencies shaded](attachments/Photoelectric%20effect%20diagram-Cs-Zn-Ag.svg)
 
 ---
 
@@ -90,6 +91,8 @@ Flashcards for this section are as follows:
 - the work function $\Phi$: what it represents ::@:: The minimum energy an electron must gain to escape from the surface of the material.
 - the threshold frequency: its relation to the work function ::@:: $f_0 = \Phi / h$; below this frequency, no electrons are emitted. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - the stopping voltage against frequency for a metal of work function $\Phi$ ::@:: $V_s = (h/e)f - \Phi/e$: a straight line whose slope $h/e$ is the same for every metal and whose intercept fixes the work function.
+- ![the maximum kinetic energy of the photoelectrons against the frequency of the light, drawn as three straight lines of the same slope for caesium, zinc and silver, each crossing zero at its own threshold frequency and continuing dashed down to minus its work function, with the visible range of frequencies shaded](attachments/Photoelectric%20effect%20diagram-Cs-Zn-Ag.svg) maximum kinetic energy against frequency for three metals, as the drawing shows it: what do the three straight lines share, and where does each one cross zero? ::@:: They share the slope, which is $h/e$ for every metal. Each line crosses zero at its own threshold frequency $f_0 = \Phi/h$, and its dashed continuation meets the energy axis at $-\Phi$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- draw the maximum kinetic energy of the photoelectrons against frequency for several metals, marking the common slope and each threshold ::@:: Parallel lines of the same slope $h/e$, one per metal; the metal with the larger work function sits lower and crosses zero at a higher $f_0 = \Phi/h$, and each line runs back to $-\Phi$ at zero frequency. <p> ![the maximum kinetic energy of the photoelectrons against the frequency of the light, drawn as three straight lines of the same slope for caesium, zinc and silver, each crossing zero at its own threshold frequency and continuing dashed down to minus its work function, with the visible range of frequencies shaded](attachments/Photoelectric%20effect%20diagram-Cs-Zn-Ag.svg) <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
 ## applications
 
@@ -101,7 +104,6 @@ Flashcards for this section are as follows:
 
 - overview: the two applications of the photoelectric effect covered here ::@:: X-ray photoelectron spectroscopy, which reads elemental composition from binding energies, and charge-coupled device cameras, which trap photoelectrons as charge.
 
-<!-- check: ignore-next-line[header_style]: proper noun -->
 ### X-ray photoelectron spectroscopy
 
 [X-ray photoelectron spectroscopy](X-ray%20photoelectron%20spectroscopy.md) (XPS) uses the photoelectric effect to identify the elemental composition of materials. Each element produces characteristic peaks at specific binding energies.

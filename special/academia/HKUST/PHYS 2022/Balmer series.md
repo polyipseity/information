@@ -31,7 +31,6 @@ Flashcards for this section are as follows:
 - where the Lyman, Balmer, and Paschen series fall, which level each ends on, and why ::@:: Lyman ends on the ground state in the ultraviolet, Balmer on the second level in the visible, Paschen on the third in the infrared, because the end level fixes the energy drop onto that level, and the drop fixes the photon energy.
 - where the Brackett and Pfund series fall, and which level each ends on ::@:: Both lie in the infrared; the Brackett series ends on the fourth level and the Pfund series on the fifth.
 
-<!-- check: ignore-next-line[header_style]: proper noun (eponym) -->
 ## Balmer formula
 
 Balmer's relation gives the wavelength of a line in terms of a single integer $k$: $\lambda = 364.56\,\dfrac{k^2}{k^2 - 4}\ \text{nm}$, where $k = 3, 4, 5, \ldots$ and $k > 2$. The restriction $k > 2$ is not a convenience. At $k = 2$ the denominator $k^2 - 4$ vanishes and the expression has no value.

@@ -41,12 +41,16 @@ Flashcards for this section are as follows:
 
 Send electrons through a slit of width $a$ and the diffraction angle satisfies $\theta \approx \lambda/a$. A screen a distance $L$ away shows a band of width $\Delta y \approx \lambda L/a$, so the transverse momentum spread is $\Delta p_y \approx h/a$. The product $\Delta y \cdot \Delta p_y \approx h$ matches the uncertainty bound. Narrowing the slit does not sharpen the beam. It broadens the pattern on the screen, because a tighter transverse localisation at the slit forces a wider momentum spread.
 
+![an electron plane wave arriving at a wall with a slit of width a, the beam leaving the slit at the angle theta between its two edges and reaching a screen a distance L away, where the band it covers is marked delta y](attachments/single_slit_broadening.svg)
+
 ---
 
 Flashcards for this section are as follows:
 
 - what happens to the single-slit pattern as the slit width $a$ is reduced ::@:: The band on the screen broadens, since a smaller $\Delta y$ at the slit forces a larger $\Delta p_y$, with $\Delta y \cdot \Delta p_y \geq \hbar/2$.
 - the transverse momentum spread for slit width $a$ ::@:: $\Delta p_y \approx h/a$, giving band width $\Delta y \approx \lambda L/a$.
+- ![an electron plane wave arriving at a wall with a slit of width a, the beam leaving the slit at the angle theta between its two edges and reaching a screen a distance L away, where the band it covers is marked delta y](attachments/single_slit_broadening.svg) ::@:: The geometry of single-slit broadening: an electron beam through a slit of width $a$, the beam spreading at the diffraction angle $\theta \approx \lambda/a$, and the band $\Delta y \approx \lambda L/a$ it covers on a screen a distance $L$ away. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- draw the single-slit geometry behind the transverse uncertainty, marking the slit width, the diffraction angle, the screen distance and the band width ::@:: A slit of width $a$ in a wall, the beam leaving it at $\theta \approx \lambda/a$, the screen a distance $L$ away, and the band $\Delta y \approx \lambda L/a$ between the beam's two edges. <p> ![an electron plane wave arriving at a wall with a slit of width a, the beam leaving the slit at the angle theta between its two edges and reaching a screen a distance L away, where the band it covers is marked delta y](attachments/single_slit_broadening.svg) <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 
 ## energy and time
 

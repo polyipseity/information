@@ -25,7 +25,6 @@ Flashcards for this section are as follows:
 - the technique that images where inside a body a positron is made ::@:: Positron emission tomography.
 - why a free positron has to be produced on purpose ::@:: Because ordinary matter contains no free positrons.
 
-<!-- check: ignore-next-line[header_style]: Dirac is a proper noun -->
 ## Dirac's prediction
 
 Paul Dirac, a British physicist, showed in 1928 that every particle should have an antiparticle of the same mass and opposite charge. The claim was open to a laboratory test before the particle existed, because a detector can look for a second particle of a definite mass and charge. It went untested for four years. It had come out of an equation rather than a cloud chamber, and nothing in the laboratory had yet forced anyone to look.

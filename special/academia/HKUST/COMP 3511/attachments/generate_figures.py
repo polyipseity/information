@@ -5,31 +5,9 @@
 # ]
 # requires-python = ">=3.13.0"
 # ///
-"""Generate the drawings for the COMP 3511 notes.
+"""Draw the process states, multilevel feedback queue and resource allocation graph.
 
-Three drawings are produced, and each one is the definition of what its note
-states in prose.
-
-``process_states.svg`` is the five-state process model: the five states and the
-six transitions that connect them. A state and the event that moves a process
-out of it are one fact, so the drawing carries the event labels rather than
-leaving the prose to name them. The note cards it both ways, and the labels are
-what the recall card asks for.
-
-``mlfq_structure.svg`` is the three-queue multilevel feedback queue of the
-course's worked example: a new job entering the highest-priority queue, the
-quantum each queue grants before demoting a job, and the run-to-completion
-queue at the bottom. The quanta are the parameters of the algorithm, so they
-sit in the drawing.
-
-``resource_allocation_graph.svg`` is a resource-allocation graph: processes as
-circles, resource types as rectangles with one dot per instance, and the two
-kinds of edge that make the graph a statement about who holds what and who
-waits for what. The convention is what the note defines, so a reader has to be
-able to draw it from the card, not only to read it.
-
-Output is written beside this script so that it can be committed. Run it with
-``uv run <path to this file>``.
+The SVGs are written beside this script.
 """
 
 from __future__ import annotations
@@ -50,13 +28,39 @@ from matplotlib.patches import (
     Rectangle,
 )
 
-# Reproducible SVG output. matplotlib salts the element ids it generates with a
-# fresh uuid4 per process, so redrawing an unchanged figure still produces a
-# diff; pinning the salt makes a regenerated file byte-identical to the
-# committed one. The date is dropped outright via ``metadata`` below.
+# Reproducible SVG output: matplotlib salts the element ids it generates from a
+# fresh uuid4 per process, so an unchanged redraw still differs; pinning the salt
+# makes the regenerated file byte-identical to the committed one.
 matplotlib.rcParams["svg.hashsalt"] = "information.academia-ingest"
 
 OUTPUT_DIR = Path(__file__).resolve().parent
+
+
+def _normalise_trailing_newline(path: Path) -> None:
+    """Finish the file with the single trailing newline the repository requires."""
+    path.write_bytes(path.read_bytes().rstrip() + b"\n")
+
+
+def _drop_svg_metadata(path: Path) -> None:
+    """Remove the RDF block that stamps the matplotlib version into the file.
+
+    matplotlib writes its version into ``<dc:title>``, so an upgrade would
+    otherwise rewrite every drawing in the course.
+    """
+    with open(path, "rb") as handle:
+        data = handle.read()
+    start = data.find(b"<metadata>")
+    end = data.find(b"</metadata>")
+    if start < 0 or end < 0:
+        return
+    end += len(b"</metadata>")
+    if data[end : end + 1] == b"\n":
+        end += 1
+    while start > 0 and data[start - 1 : start] in (b" ", b"\t"):
+        start -= 1
+    with open(path, "wb") as handle:
+        handle.write(data[:start] + data[end:])
+
 
 STATE_FILL = "#cfe3ef"
 RESOURCE_FILL = "#e6e6e6"
@@ -123,9 +127,7 @@ def _beside(
 ) -> None:
     """Place ``text`` beside a segment so that no arrow runs through it.
 
-    The label sits ``distance`` to the left of the segment at fraction ``t``
-    when ``side`` is positive, and to the right when it is negative. Text is
-    anchored away from that point, so the box never straddles the line.
+    A positive ``side`` puts it left of the segment, a negative one right.
     """
     dx = end[0] - start[0]
     dy = end[1] - start[1]
@@ -144,7 +146,7 @@ def _beside(
 
 
 def _edge(centre, w, h, toward: tuple[float, float]) -> tuple[float, float]:
-    """Return the point where the ray from ``centre`` to ``toward`` leaves the ellipse."""
+    """Return where the ray from ``centre`` to ``toward`` leaves the ellipse."""
     dx = toward[0] - centre[0]
     dy = toward[1] - centre[1]
     scale = 1.0 / (((dx / (w / 2)) ** 2 + (dy / (h / 2)) ** 2) ** 0.5)
@@ -165,7 +167,7 @@ def _ellipse(ax, centre: tuple[float, float], w: float, h: float) -> None:
 
 
 def draw_process_states(ax) -> None:
-    """Draw the five states and the six transitions between them."""
+    """Draw ``process_states.svg``."""
     ax.set_xlim(0, STATE_SIZE[0])
     ax.set_ylim(0.05, 3.75)
     ax.axis("off")
@@ -241,7 +243,7 @@ def draw_process_states(ax) -> None:
 
 
 def draw_mlfq(ax) -> None:
-    """Draw three priority queues, their quanta and the two demotions."""
+    """Draw ``mlfq_structure.svg``."""
     ax.set_xlim(0, MLFQ_SIZE[0])
     ax.set_ylim(0.30, 4.60)
     ax.axis("off")
@@ -320,7 +322,7 @@ def draw_mlfq(ax) -> None:
 
 
 def draw_resource_allocation_graph(ax) -> None:
-    """Draw processes, resource types with instances, and the two edge kinds."""
+    """Draw ``resource_allocation_graph.svg``."""
     ax.set_xlim(0, RAG_SIZE[0])
     ax.set_ylim(0.20, 4.60)
     ax.axis("off")
@@ -443,6 +445,8 @@ def render(name: str, size: tuple[float, float], draw, *, preview: bool) -> None
     ax = fig.add_axes((0.0, 0.0, 1.0, 1.0))
     draw(ax)
     fig.savefig(OUTPUT_DIR / name, format="svg", metadata={"Date": None})
+    _drop_svg_metadata(OUTPUT_DIR / name)
+    _normalise_trailing_newline(OUTPUT_DIR / name)
     if preview:
         fig.savefig(
             Path(tempfile.gettempdir()) / (name.removesuffix(".svg") + ".png"),
@@ -452,7 +456,6 @@ def render(name: str, size: tuple[float, float], draw, *, preview: bool) -> None
 
 
 def main() -> None:
-    """Write the three drawings beside this script."""
     preview = "preview" in sys.argv[1:]
     render("process_states.svg", STATE_SIZE, draw_process_states, preview=preview)
     render("mlfq_structure.svg", MLFQ_SIZE, draw_mlfq, preview=preview)

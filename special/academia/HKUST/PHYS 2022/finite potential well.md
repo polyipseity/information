@@ -22,12 +22,16 @@ Flashcards for this section are as follows:
 
 Split the line into region I ($x < 0$, $V = V_0$), region II ($0 < x < L$, $V = 0$), and region III ($x > L$, $V = V_0$). In regions I and III the potential is $V_0$, so the Schrödinger equation $-\frac{\hbar^2}{2m}\psi'' + V_0\psi = E\psi$ rearranges to $\frac{d^2\psi}{dx^2} = \frac{2m(V_0 - E)}{\hbar^2}\psi$; the trial $\psi = e^{\lambda x}$ then requires $\lambda^2 = 2m(V_0 - E)/\hbar^2$, so $\lambda = \pm\alpha$ with $\alpha = \sqrt{2m(V_0 - E)}/\hbar$. The bounded solutions are then $\psi_{\mathrm{I}} = Ae^{\alpha x}$ and $\psi_{\mathrm{III}} = Be^{-\alpha x}$, exponentials that decay away from the well. In region II the equation is the free-particle one, $\frac{d^2\psi}{dx^2} = -k^2\psi$ with $k = \sqrt{2mE}/\hbar$, whose solutions oscillate: $\psi_{\mathrm{II}} = Ce^{ikx} + De^{-ikx}$. The particle therefore has a nonzero probability of being found outside a well it cannot classically escape.
 
+![the finite square well of depth V0 running from x = 0 to x = L with the level E below the top, region I left of the well, region II inside it and region III right of it, and the wave function rising inside the well and decaying exponentially into both walls](attachments/finite_well_regions.svg)
+
 ---
 
 Flashcards for this section are as follows:
 
 - the decay constant $\alpha$ outside a finite well of depth $V_0$ ::@:: $\alpha = \sqrt{2m(V_0 - E)}/\hbar$, with $\psi_{\mathrm{I}} = Ae^{\alpha x}$ and $\psi_{\mathrm{III}} = Be^{-\alpha x}$ decaying away from the well.
 - the wave number $k$ inside the finite well ::@:: $k = \sqrt{2mE}/\hbar$, with $\psi_{\mathrm{II}} = Ce^{ikx} + De^{-ikx}$ oscillating in region II.
+- ![the finite square well of depth V0 running from x = 0 to x = L with the level E below the top, region I left of the well, region II inside it and region III right of it, and the wave function rising inside the well and decaying exponentially into both walls](attachments/finite_well_regions.svg) ::@:: A well of depth $V_0$ from $x = 0$ to $x = L$, the level $E$ below its top, and $\psi$ rising inside the well while it decays exponentially into both walls. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- draw the finite well with its three regions, its level $E$ and its wave function ::@:: A well of depth $V_0$ between $x = 0$ and $x = L$, region I for $x < 0$, region II inside it and region III for $x > L$, the level $E$ under the top, $\psi_{\mathrm{II}} = Ce^{ikx} + De^{-ikx}$ inside the well and $\psi_{\mathrm{I}} = Ae^{\alpha x}$, $\psi_{\mathrm{III}} = Be^{-\alpha x}$ in its two walls. <p> ![the finite square well of depth V0 running from x = 0 to x = L with the level E below the top, region I left of the well, region II inside it and region III right of it, and the wave function rising inside the well and decaying exponentially into both walls](attachments/finite_well_regions.svg)
 - the rearranged form of $-\frac{\hbar^2}{2m}\psi'' + V_0\psi = E\psi$ in the wall regions of a finite well ::@:: There $V = V_0$, so the equation rearranges to $\psi'' = 2m(V_0 - E)\psi/\hbar^2$.
 - what the trial $\psi = e^{\lambda x}$ requires in the wall regions of a finite well ::@:: Substitution into $\psi'' = 2m(V_0 - E)\psi/\hbar^2$ forces $\lambda^2 = 2m(V_0 - E)/\hbar^2$, giving $\lambda = \pm\alpha$ with $\alpha = \sqrt{2m(V_0 - E)}/\hbar$.
 

@@ -26,6 +26,8 @@ Flashcards for this section are as follows:
 
 Three parts of one curve give three designs. A brightness pyrometer measures the radiance $B_\lambda$ at a single wavelength and inverts [Planck's law](Planck's%20law.md) for $T$. A total-radiation pyrometer collects the emitted power over a wide band and reads it through the Stefan–Boltzmann law $R = \sigma T^4$. A third reads the peak: put the measured $\lambda_{\max}$ into [Wien's displacement law](Wien's%20displacement%20law.md), $\lambda_{\max}T = 2.898 \times 10^{-3}\ \text{m}\cdot\text{K}$, and $T$ follows.
 
+![one black-body spectrum at 1000 K: a dark slice at 4 micrometres marks the radiance at one wavelength, the shaded area under the whole curve marks the emitted power, and a dotted line drops from the peak to 2.9 micrometres](attachments/pyrometer_readings.svg)
+
 The [infrared thermometer](infrared.md) that reads a person's temperature near the $9\ \mu\text{m}$ peak of body radiation belongs to the same family. It works where the eye does not reach, which is most of the temperature range: only roughly $3000$ to $8000\ \text{K}$ puts a black-body peak inside the visible.
 
 ---
@@ -33,6 +35,8 @@ The [infrared thermometer](infrared.md) that reads a person's temperature near t
 Flashcards for this section are as follows:
 
 - overview: the three ways a pyrometer turns emitted radiation into a temperature ::@:: Radiance at one wavelength inverted through Planck's law; collected power read through $R = \sigma T^4$; and the measured peak wavelength $\lambda_{\max}$ put into Wien's displacement law. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- ![one black-body spectrum at 1000 K: a dark slice at 4 micrometres marks the radiance at one wavelength, the shaded area under the whole curve marks the emitted power, and a dotted line drops from the peak to 2.9 micrometres](attachments/pyrometer_readings.svg) ::@:: The three readings drawn on one spectrum at $1000\ \text{K}$: a brightness pyrometer takes the height of the curve at the one wavelength it works at, $4\ \mu\text{m}$ here; a total-radiation pyrometer takes the whole shaded area under the curve; a peak-reading one takes the wavelength at the maximum, $2.9\ \mu\text{m}$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- the part of one spectrum each pyrometer design reads ::@:: The curve's height at one chosen wavelength for a brightness pyrometer, the whole area under the curve for a total-radiation pyrometer, and the wavelength at the peak for a peak-reading instrument. <p> ![one black-body spectrum at 1000 K: a dark slice at 4 micrometres marks the radiance at one wavelength, the shaded area under the whole curve marks the emitted power, and a dotted line drops from the peak to 2.9 micrometres](attachments/pyrometer_readings.svg)
 - brightness pyrometry: what is measured and what it is inverted through ::@:: The spectral radiance $B_\lambda$ at a single wavelength, inverted through Planck's law to give $T$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - total-radiation pyrometry: what is measured and the law it is read through ::@:: The emitted power collected over a wide band, read through the Stefan–Boltzmann law $R = \sigma T^4$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - the route Wien's displacement law $\lambda_{\max}T = 2.898 \times 10^{-3}\ \text{m}\cdot\text{K}$ offers a pyrometer ::@:: Measure where the emitted spectrum peaks and solve for $T$.

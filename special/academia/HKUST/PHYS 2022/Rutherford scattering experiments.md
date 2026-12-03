@@ -138,7 +138,6 @@ Flashcards for this section are as follows:
 - the annulus of impact parameters from $b$ to $b + db$ around a scatterer, mapped onto the ring of solid angles $[\Omega, \Omega + d\Omega]$: what differential cross section does it carry, and why the absolute value? ::@:: $d\sigma = 2\pi b\,|db|$, since the annulus area is $2\pi b\,db$ and $b$ falls as $\theta$ grows, so the map from $b$ to $\Omega$ reverses orientation.
 - the total cross section $\sigma_{\text{tot}} = \int d\sigma$ summed over every angle, for the bare Coulomb law $b = \dfrac{a}{2}\cot\dfrac{\theta}{2}$, down to a smallest counted angle $\theta_{\min}$: what does the sum evaluate to, why does it diverge, and what makes it finite in a real atom? ::@:: The annuli telescope to the disc of the largest impact parameter, $\sigma_{\text{tot}} = \pi b(\theta_{\min})^2$; it diverges because $b \to \infty$ as $\theta_{\min} \to 0$; in a real atom the electron cloud screens the nuclear field beyond the screening radius, so $b$ saturates there and $\sigma_{\text{tot}} = \pi b_{\text{screen}}^2$ stays finite.
 
-<!-- check: ignore-next-line[header_style]: proper noun (eponym) -->
 ### Rutherford scattering equation
 
 Counting the particles that reach a detector at angle $\theta$ gives the scattering equation. The differential cross section follows from the impact parameter relation $$b = \frac{a}{2}\cot\frac{\theta}{2}, \qquad a = \frac{Z_1 Z_2 e^2}{4\pi\varepsilon_0 K},$$ with $a$ the head-on distance of closest approach.

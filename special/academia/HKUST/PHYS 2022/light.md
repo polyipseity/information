@@ -52,7 +52,6 @@ Flashcards for this section are as follows:
 - the particle view of light: the picture it uses ::@:: Light travels as a shower of particles in a straight line until an obstacle deflects, reflects, or absorbs them.
 - the particle view of light: what it predicts at an obstacle ::@:: Particles produce straight shadows.
 
-<!-- check: ignore-next-line[header_style]: Young is a proper noun -->
 ## Young's double-slit experiment
 
 Thomas Young passed light through two narrow slits in 1801, and the Bakerian lecture on the experiment was published in 1802. A shower of particles would leave two bright lines, but the light formed a pattern of bright bands. That pattern is interference between waves arriving from the two slits. The wave view won out over the following decades, as Fresnel's diffraction work confirmed it. Maxwell later showed that the wave is the electromagnetic wave predicted by his equations.
