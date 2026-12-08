@@ -146,6 +146,22 @@ class TestMathHandling:
         assert f"f(x)\\,${punct}" not in result
 
     @pytest.mark.anyio
+    async def test_inline_math_punctuation_adds_word_boundary_space(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Inline math punctuation before a word needs a separating space."""
+        html = (
+            '<p><span class="mwe-math-mathml-a11y">'
+            '<math class="mwe-math-element mwe-math-element-inline" '
+            'alttext="\\ \\frac{1}{2\\pi\\sqrt{L C}}\\ ," '
+            'xmlns="http://www.w3.org/1998/Math/MathML"></math></span>'
+            "<mjx-container></mjx-container>even though</p>"
+        )
+        result = await _convert(converter, html)
+        assert "$, even though" in result
+        assert result == "\n$\\ \\frac{1}{2\\pi\\sqrt{L C} }\\ $, even though\n\n"
+
+    @pytest.mark.anyio
     @pytest.mark.parametrize(
         ("container", "punct", "latex", "expected"),
         [
