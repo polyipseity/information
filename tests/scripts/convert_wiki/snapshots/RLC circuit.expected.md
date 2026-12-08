@@ -99,7 +99,7 @@ $$V_\mathrm{R}(t) + V_\mathrm{L}(t) + V_\mathrm{C}(t) = V(t)\,,$$
 
 where _V<sub>R</sub>_, _V_<sub>L</sub> and _V_<sub>C</sub> are the voltages across _R_, _L_, and _C_, respectively, and _V_\(_t_\) is the voltage from the source. All are a function of time _t_, since they may be time-varying.
 
-Substituting and $\, V_\mathrm{C}(t) = V_\mathrm{C}(0) + \frac{1}{\,C\,} \int_{0}^t I(\tau) \, \mathrm{d}\tau \,$ into the equation above yields:
+Substituting $V_R(t) = R\ I(t) \,$, $\, V_\mathrm{L}(t) = L\frac{ \mathrm{d}I(t) }{ \mathrm{d}t } \,$ and $\, V_\mathrm{C}(t) = V_\mathrm{C}(0) + \frac{1}{\,C\,} \int_{0}^t I(\tau) \, \mathrm{d}\tau \,$ into the equation above yields:
 
 $$RI(t) + L \frac{\, \mathrm{d} I(t) \,}{ \mathrm{d}t } + V_\mathrm{C}(0) + \frac{1}{\, C \,} \int_{0}^t I(\tau)\, \mathrm{d} \tau = V(t) \;.$$
 
@@ -257,7 +257,7 @@ It holds: $\omega_C < \omega_0 < \omega_L$.
 
 <a id="parallel circuit anchor"></a>
 
-##
+## parallel circuit
 
 > ![RLC parallel circuit](../../archives/Wikimedia%20Commons/RLC%20parallel%20circuit%20v1.svg)
 >
@@ -484,7 +484,7 @@ $$V_0 = \frac{\,-I_0 R\,\alpha\,\beta~}{\alpha + \beta} \left(\frac{1}{\beta} - 
 
 ## notes
 
-1. RLC response to driving voltage occurs at the frequency for lossless oscillation, $\ \frac{1}{\ 2 \pi \sqrt{L C\ } \ }\ $,even though loss resistance R may be present. The driven resonance does not occur at the damped free oscillation frequency, with a more complicated formula \(see below\) that produces a reduced value due to damping \(R\) which only applies to free oscillations \(no driving signal\). <a id="^lower-alpha-1"></a>^lower-alpha-1
+1. RLC response to driving voltage occurs at the frequency for lossless oscillation, $\ \frac{1}{\ 2 \pi \sqrt{L C\ } \ }\ $, even though loss resistance R may be present. The driven resonance does not occur at the damped free oscillation frequency, with a more complicated formula \(see below\) that produces a reduced value due to damping \(R\) which only applies to free oscillations \(no driving signal\). <a id="^lower-alpha-1"></a>^lower-alpha-1
 
 ## references
 
