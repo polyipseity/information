@@ -1688,12 +1688,14 @@ class WikiHtmlConverter:
                 replace_underscores=True,
                 names_map=self._names_map,
             )
-            return _HandlerConfig(
-                full_result=True,
-                prefix="",
-                suffix="",
-                process_strings=lambda _: f'<a id="{anchor_id}"></a> ',
-            )
+
+            def process(strings: str) -> str:
+                text = strings.strip()
+                if text:
+                    return f'<a id="{anchor_id}"></a> {text}'
+                return f'<a id="{anchor_id}"></a> '
+
+            return _HandlerConfig(prefix="", suffix="", process_strings=process)
         return None
 
     @staticmethod
@@ -2387,6 +2389,32 @@ class WikiHtmlConverter:
 
             if inline:
                 alt_text, punct = self._strip_trailing_punctuation(alt_text)
+                if punct:
+                    outer = self._math_outer_span(ele) or ele
+                    boundary: PageElement = outer
+                    a11y = outer.parent
+                    if isinstance(a11y, Tag) and (
+                        "mwe-math-mathml-a11y" in a11y.get_attribute_list("class")
+                    ):
+                        boundary = a11y
+                    next_text = ""
+                    sib: PageElement | None = boundary.next_sibling
+                    while sib is not None:
+                        if isinstance(sib, NavigableString):
+                            next_text = str(sib)
+                            break
+                        if isinstance(sib, Tag):
+                            sib_classes = sib.get_attribute_list("class")
+                            if (
+                                sib.name == "mjx-container"
+                                or "mwe-math-mathml-a11y" in sib_classes
+                            ):
+                                sib = sib.next_sibling
+                                continue
+                        break
+                    first = next_text[:1]
+                    if ("a" <= first.lower() <= "z") or ("0" <= first <= "9"):
+                        punct = f"{punct} "
                 suffix += punct
                 # Prevent trailing \ from escaping closing $ delimiter.
                 # After _strip_trailing_punctuation + rstrip, a trailing

@@ -37,6 +37,7 @@ from scripts.convert_wiki.pipeline import (
     _determine_needs_after,
     _determine_needs_before,
     _math_source_from_data_mw,
+    _merge_adjacent_math_dd,
     _merge_dl_after_thumb_into_list,
     _normalize_math_source,
     _preprocess_html,
@@ -918,6 +919,26 @@ class TestSeparateBlockMath:
         result = _separate_block_math(text)
         # The $$ inside fenced code should be ignored by mistune AST
         assert "$$\nf$$" not in result  # sanity
+
+
+class TestMergeAdjacentMathDd:
+    """Tests for ``_merge_adjacent_math_dd``."""
+
+    def test_merge_adjacent_math_dd_preserves_direct_math_elements(self) -> None:
+        """Direct ``<math>`` elements keep their alttext (no empty merge)."""
+        soup = BeautifulSoup(
+            '<p>Substituting <math class="mwe-math-element mwe-math-element-inline"'
+            ' alttext="V_R(t)=R I(t)"></math> '
+            '<math class="mwe-math-element mwe-math-element-inline"'
+            ' alttext="V_L(t)=L dI/dt"></math> and ...</p>',
+            "html.parser",
+        )
+        p = soup.find("p")
+        assert isinstance(p, Tag)
+        _merge_adjacent_math_dd(p)
+        alttexts = [str(m.get("alttext", "")) for m in p.find_all("math")]
+        assert "V_R(t)=R I(t)" in " ".join(alttexts)
+        assert "V_L(t)=L dI/dt" in " ".join(alttexts)
 
 
 class TestMergeDlAfterThumbIntoList:
