@@ -48,7 +48,7 @@ To {@{nondimensionalize a system of equations}@}, one must {@{do the following}@
 
 There are no {@{restrictions on the variable names used to replace "_x_" and "_t_"}@}. However, they are {@{generally chosen so that it is convenient and intuitive to use for the problem at hand}@}. For example, if "_x_" {@{represented mass}@}, {@{the letter "_m_"}@} might be {@{an appropriate symbol to represent the dimensionless mass quantity}@}.
 
-In this article, t{@{he following conventions}@} have been used: (annotation: {@{_t_ and $\tau$}@} are {@{independent}@}, {@{_x_ and $\chi$}@} are {@{dependent}@})
+In this article, {@{the following conventions}@} have been used: (annotation: {@{_t_ and $\tau$}@} are {@{independent}@}, {@{_x_ and $\chi$}@} are {@{dependent}@})
 
 - _t_ ::@:: – represents the independent variable – usually a time quantity. Its nondimensionalized counterpart is $\tau$.
 - _x_ ::@:: – represents the [dependent variable](dependent%20and%20independent%20variables.md) – can be mass, voltage, or any measurable quantity. Its nondimensionalized counterpart is $\chi$.
