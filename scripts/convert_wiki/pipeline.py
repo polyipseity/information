@@ -287,7 +287,11 @@ def _merge_adjacent_math_dd(dd: Tag) -> None:
                         # Only apply for <p>/<li> to avoid disrupting
                         # existing <dd>/<dt> merges.
                         if dd.name in ("p", "li") and run:
-                            prev_math = run[-1].find("math")
+                            prev_math = (
+                                run[-1]
+                                if run[-1].name == "math"
+                                else run[-1].find("math")
+                            )
                             if isinstance(prev_math, Tag):
                                 raw = prev_math.get("alttext", "")
                                 if raw:
@@ -314,7 +318,7 @@ def _merge_adjacent_math_dd(dd: Tag) -> None:
             # Merge the run into a single span.
             parts: list[str] = []
             for span in run:
-                math = span.find("math")
+                math = span if span.name == "math" else span.find("math")
                 if isinstance(math, Tag):
                     raw = math.get("alttext", "")
                     if raw:
