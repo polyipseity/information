@@ -1264,6 +1264,23 @@ class TestHeaderHandling:
         )
         assert "<!-- markdownlint-disable-next-line MD024 -->" in result
 
+    @pytest.mark.anyio
+    async def test_heading_anchor_span_preserves_text(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A text-bearing anchor span inside a heading must keep both anchor and text."""
+        html = (
+            '<div class="mw-heading mw-heading2">'
+            '<h2 id="Parallel_circuit">'
+            '<span class="anchor" id="parallel_circuit_anchor">Parallel circuit</span>'
+            "</h2></div>"
+        )
+        result = await _convert(converter, html)
+        assert (
+            result.strip()
+            == '<a id="parallel circuit anchor"></a>\n\n## parallel circuit'
+        )
+
 
 # ---------------------------------------------------------------------------
 

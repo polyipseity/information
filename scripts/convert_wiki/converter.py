@@ -1688,12 +1688,14 @@ class WikiHtmlConverter:
                 replace_underscores=True,
                 names_map=self._names_map,
             )
-            return _HandlerConfig(
-                full_result=True,
-                prefix="",
-                suffix="",
-                process_strings=lambda _: f'<a id="{anchor_id}"></a> ',
-            )
+
+            def process(strings: str) -> str:
+                text = strings.strip()
+                if text:
+                    return f'<a id="{anchor_id}"></a> {text}'
+                return f'<a id="{anchor_id}"></a> '
+
+            return _HandlerConfig(prefix="", suffix="", process_strings=process)
         return None
 
     @staticmethod
