@@ -100,17 +100,32 @@
   ],
   // CSS classes that trigger inline-list rendering (list items joined on one line).
   "inline_list_classes": ["portalbox"],
-  // Navbox structural spec.
-  "navbox": {
-    "column_layout": {
-      "linear_indices": [0, 2, 3, 4],
-      "angular_indices": [5, 6, 7, 8],
+  // Table shapes that render as a blockquote holding their inner table.
+  "table_blockquotes": [
+    {
+      "name": "navbox",
+      "trigger_classes": ["navbox-inner"],
+      "required_tr_count": 2,
+      "title": { "row": 0, "element": "styled_div", "style_contains": ["font-size", "114%"] },
+      "navbar": { "row": 0 },
+      "content": { "row": 1 },
+      "min_inner_table_rows": 3,
+      "has_section_headers": true,
+      "split": {
+        "first_indices": [0, 2, 3, 4],
+        "second_indices": [5, 6, 7, 8],
+      },
     },
-    "title_style_pattern": "font-size:114%",
-    "min_inner_table_rows": 3,
-    "required_outer_classes": ["navbox-inner"],
-    "required_tr_count": 2,
-  },
+    {
+      "name": "sidebar",
+      "trigger_classes": ["sidebar", "cm-sidebar"],
+      "required_tr_count": 3,
+      "title": { "row": 0, "row_classes": ["sidebar-title"], "element": "first_link" },
+      "navbar": { "row": 2, "row_classes": ["sidebar-navbar"] },
+      "content": { "row": 1, "row_classes": ["sidebar-content"] },
+      "min_inner_table_rows": 3,
+    },
+  ],
   // Sidebar wrap rules and caption classes.
   "sidebar": {
     "trigger_classes": ["sidebar", "cm-sidebar"],
