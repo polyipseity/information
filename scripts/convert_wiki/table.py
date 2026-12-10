@@ -35,11 +35,11 @@ from .template_config import (
     _CONSECUTIVE_LEADING_WHITESPACES_REGEX,
     _CONSECUTIVE_NEWLINES_REGEX,
     _INFOBOX_CAPTION_RULES,
-    _NAVBOX_SPEC,
     _SEPARATOR_CELL_RE,
     _SIDEBAR_SPEC,
     _TABLE_BLOCKQUOTE_SPECS,
     CellSelector,
+    ColumnSplit,
     TableBlockquoteSpec,
 )
 from .types import _HandlerConfig
@@ -722,84 +722,117 @@ class TableConverter:
             cls._link_comment(shape.navbar_cell),
         )
 
+    @staticmethod
+    def _blockquote_head(link_comment: str, title_md: str) -> list[str]:
+        """Return the blockquote header lines for a comment and a title."""
+        lines: list[str] = []
+        if link_comment:
+            lines.extend([f"> {link_comment}", ">"])
+        if title_md:
+            lines.extend([f"> __{title_md}__", ">"])
+        return lines
+
     @classmethod
-    def _extract_navbox_section_headers(cls, inner_wikitable: Tag) -> tuple[str, str]:
-        """Extract CSS-bold section header text from the inner wikitable.
+    def _blockquote_wrap_table(cls, s: str, *, link_comment: str, title_md: str) -> str:
+        """Wrap a rendered Markdown table in a blockquote with its header.
 
-        The inner wikitable's first row contains two ``<td>`` cells with
-        ``font-weight:bold`` styling that serve as section headers for the
-        linear and angular columns.  This method extracts their plain text
-        and removes them from the DOM so the remaining rows form a
-        standard Markdown table.
-
-        Returns
-        -------
-        A tuple of ``(linear_header, angular_header)`` where each string
-        is the plain text of the corresponding section header, or empty
-        if the cell was not found.
+        The table's own separator row is kept as rendered; alignment is
+        derived before this point and padding happens afterwards in
+        ``_reformat_blockquoted_tables``.
         """
-        tbody = inner_wikitable.find("tbody", recursive=False)
-        if tbody is None:
-            return "", ""
-        trs = tbody.find_all("tr", recursive=False)
-        if not trs:
-            return "", ""
-        first_row = trs[0]
-        bold_cells = [
-            c
-            for c in first_row.children
-            if isinstance(c, Tag)
-            and c.name == "td"
-            and _BOLD_FONT_STYLE_REGEX.search(str(c.get("style", "")))
-        ]
-        linear_header = ""
-        angular_header = ""
-        if len(bold_cells) >= 1:
-            linear_header = bold_cells[0].get_text(strip=True)
-            bold_cells[0].extract()
-        if len(bold_cells) >= 2:
-            # After extracting the first, the second is still in bold_cells
-            # only if it wasn't removed from the list.  Re-find to be safe.
-            remaining = [
-                c
-                for c in first_row.children
-                if isinstance(c, Tag)
-                and c.name == "td"
-                and _BOLD_FONT_STYLE_REGEX.search(str(c.get("style", "")))
-            ]
-            if remaining:
-                angular_header = remaining[0].get_text(strip=True)
-                remaining[0].extract()
-        return linear_header, angular_header
+        body = [f"> {line}" if line.strip() else ">" for line in s.strip().split("\n")]
+        return "\n".join([*cls._blockquote_head(link_comment, title_md), *body])
 
     @classmethod
-    def _blockquote_wrap_navbox(
+    def _blockquote_wrap(
+        cls,
+        s: str,
+        *,
+        shape: _BlockquoteShape,
+        link_comment: str,
+        title_md: str,
+        section_headers: list[str],
+    ) -> str:
+        """Wrap rendered inner-table output in the shape's blockquote form."""
+        if shape.spec.split is None:
+            return cls._blockquote_wrap_table(
+                s, link_comment=link_comment, title_md=title_md
+            )
+        return cls._blockquote_wrap_split(
+            s,
+            link_comment=link_comment,
+            title_md=title_md,
+            split=shape.spec.split,
+            section_headers=section_headers,
+        )
+
+    @classmethod
+    def _promote_first_row_to_header(cls, table: Tag) -> None:
+        """Turn a ``<td>``-only first row into a ``<th>`` header row.
+
+        The row labels the table's columns.  Without this the rendered
+        Markdown table starts with the empty header row that
+        ``_ensure_th_less_header_row`` synthesizes for a ``<th>``-less table.
+        Cell styles are untouched, so alignment derivation is unchanged.
+        """
+        rows = cls._table_rows(table)
+        if not rows:
+            return
+        cells = [
+            c for c in rows[0].children if isinstance(c, Tag) and c.name in _TD_OR_TH
+        ]
+        if not cells or any(cell.name == "th" for cell in cells):
+            return
+        for cell in cells:
+            cell.name = "th"
+
+    @staticmethod
+    def _extract_section_headers(inner_table: Tag) -> list[str]:
+        """Remove and return the bold section-header texts of a split layout.
+
+        The split layout labels its column groups with CSS-bold ``<td>`` cells
+        in the first row of the inner table.  Removing them leaves a header
+        row that converts to a Markdown table.
+        """
+        tbody = inner_table.find("tbody", recursive=False)
+        container = tbody if tbody is not None else inner_table
+        rows = container.find_all("tr", recursive=False)
+        if not rows:
+            return []
+        bold_cells = [
+            cell
+            for cell in rows[0].children
+            if isinstance(cell, Tag)
+            and cell.name == "td"
+            and _BOLD_FONT_STYLE_REGEX.search(str(cell.get("style", "")))
+        ]
+        headers = [cell.get_text(strip=True) for cell in bold_cells]
+        for cell in bold_cells:
+            cell.extract()
+        return headers
+
+    @classmethod
+    def _blockquote_wrap_split(
         cls,
         s: str,
         *,
         link_comment: str,
         title_md: str,
-        linear_header: str,
-        angular_header: str,
+        split: ColumnSplit,
+        section_headers: list[str],
     ) -> str:
-        """Wrap rendered navbox content in a blockquote with two 4-column tables.
+        """Wrap rendered split-layout content in a blockquote with two tables.
 
         The pipeline renders the inner wikitable as a single Markdown table
-        with 9 columns (4 linear + 1 empty separator + 4 angular).  This
-        method splits each data row into two groups, constructs separate
-        linear and angular Markdown tables, and wraps every line in a
-        blockquote prefix (``> ``).
+        with grouped columns.  This method splits each data row into two
+        groups, constructs separate Markdown tables, and wraps every line in
+        a blockquote prefix (``> ``).
         """
-        lines: list[str] = []
-        if link_comment:
-            lines.append(f"> {link_comment}")
-            lines.append(">")
-        if title_md:
-            lines.append(f"> __{title_md}__")
-            lines.append(">")
-        if linear_header:
-            lines.append(f"> __{linear_header}__")
-            lines.append(">")
+        first_header = section_headers[0] if section_headers else ""
+        second_header = section_headers[1] if len(section_headers) > 1 else ""
+        lines = cls._blockquote_head(link_comment, title_md)
+        if first_header:
+            lines.extend([f"> __{first_header}__", ">"])
 
         header_row: list[str] = []
         data_rows: list[list[str]] = []
@@ -833,28 +866,28 @@ class TableConverter:
             """Format a list of cell values as a pipe-table row."""
             return f"> | {' | '.join(c if c else ' ' for c in cells)} |"
 
-        # Build linear table (columns at _NAVBOX_SPEC.linear_indices).
+        # Build linear/first table.
         if header_row:
-            lin_cols = _pick(header_row, _NAVBOX_SPEC.linear_indices)
+            lin_cols = _pick(header_row, split.first_indices)
             sep_cells = [_format_separator_cell(3, ":-:") for _ in lin_cols]
             lines.append(_fmt(lin_cols))
             lines.append(f"> | {' | '.join(sep_cells)} |")
         for row_cells in data_rows:
-            lines.append(_fmt(_pick(row_cells, _NAVBOX_SPEC.linear_indices)))
+            lines.append(_fmt(_pick(row_cells, split.first_indices)))
 
-        if angular_header:
+        if second_header:
             lines.append(">")
-            lines.append(f"> __{angular_header}__")
+            lines.append(f"> __{second_header}__")
             lines.append(">")
 
-        # Build angular table (columns at _NAVBOX_SPEC.angular_indices).
+        # Build angular/second table.
         if header_row:
-            ang_cols = _pick(header_row, _NAVBOX_SPEC.angular_indices)
+            ang_cols = _pick(header_row, split.second_indices)
             sep_cells = [_format_separator_cell(3, ":-:") for _ in ang_cols]
             lines.append(_fmt(ang_cols))
             lines.append(f"> | {' | '.join(sep_cells)} |")
         for row_cells in data_rows:
-            lines.append(_fmt(_pick(row_cells, _NAVBOX_SPEC.angular_indices)))
+            lines.append(_fmt(_pick(row_cells, split.second_indices)))
 
         return "\n".join(lines)
 
@@ -884,39 +917,32 @@ class TableConverter:
         """
         # Check for a configured table-blockquote shape before flattening.
         shape = cls._blockquote_table_shape(ele)
-        if shape is not None and shape.spec.split is not None:
+        if shape is not None:
+            inner_table = shape.inner_table
+            inner_table.extract()
+            section_headers = (
+                cls._extract_section_headers(inner_table)
+                if shape.spec.has_section_headers
+                else []
+            )
+            cls._promote_first_row_to_header(inner_table)
+            ele.append(inner_table)
+            for tr in ele.find_all("tr", recursive=False):
+                tr.extract()
             title_md, link_comment = cls._extract_blockquote_header(
-                shape,
-                names_map=names_map,
+                shape, names_map=names_map
             )
-            inner_wikitable = shape.inner_table
-            inner_wikitable.extract()
-            ele.append(inner_wikitable)
-            trs = ele.find_all("tr", recursive=False)
-            for tr in trs:
-                if shape.inner_table not in tr.descendants:
-                    tr.extract()
-
-            # Extract section headers from the inner wikitable's first row
-            # BEFORE the pipeline converts it.  These bold <td> cells serve
-            # as section headers for the linear and angular columns.
-            linear_header, angular_header = cls._extract_navbox_section_headers(
-                inner_wikitable
-            )
-
-            # Let the remaining structure (inner wikitable in its own TR)
-            # convert normally via the dispatch pipeline.
             cls._flatten_nested_tables(ele, soup)
             cls._normalize_table_cells(ele, soup)
 
             def _wrap(s: str) -> str:
-                """Wrap inner wikitable output in blockquote with navbox headers."""
-                result = cls._blockquote_wrap_navbox(
+                """Wrap the inner table output in the blockquote form."""
+                result = cls._blockquote_wrap(
                     s,
+                    shape=shape,
                     link_comment=link_comment,
                     title_md=title_md,
-                    linear_header=linear_header,
-                    angular_header=angular_header,
+                    section_headers=section_headers,
                 )
                 return result + "\n\n" if result else result
 

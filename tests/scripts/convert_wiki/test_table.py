@@ -483,6 +483,133 @@ class TestBlockquoteHeader:
         assert title_md == "Classical mechanics"
 
 
+class TestBlockquoteWrapTable:
+    """Tests for TableConverter._blockquote_wrap_table."""
+
+    def test_prefixes_every_line(self) -> None:
+        """The comment, title, and table all sit inside one blockquote."""
+        rendered = (
+            "| [Covering problems](covering%20problems.md) | [Packing problems](packing%20problems.md) |\n"
+            "| --- | --- |\n"
+            "| [Minimum set cover](set%20cover%20problem.md) | [Maximum set packing](set%20packing.md) |\n"
+        )
+
+        wrapped = TableConverter._blockquote_wrap_table(
+            rendered,
+            link_comment="<!-- - [v](/wiki/Template:Example) -->",
+            title_md="[Covering/packing-problem pairs](linear%20programming.md)",
+        )
+
+        assert wrapped == (
+            "> <!-- - [v](/wiki/Template:Example) -->\n"
+            ">\n"
+            "> __[Covering/packing-problem pairs](linear%20programming.md)__\n"
+            ">\n"
+            "> | [Covering problems](covering%20problems.md) | [Packing problems](packing%20problems.md) |\n"
+            "> | --- | --- |\n"
+            "> | [Minimum set cover](set%20cover%20problem.md) | [Maximum set packing](set%20packing.md) |"
+        )
+
+    def test_keeps_the_separator_the_table_already_has(self) -> None:
+        """Alignment markers pass through untouched, whatever they are."""
+        wrapped = TableConverter._blockquote_wrap_table(
+            "| a | b |\n| :-- | --: |\n| c | d |\n", link_comment="", title_md=""
+        )
+
+        assert wrapped.split("\n") == [
+            "> | a | b |",
+            "> | :-- | --: |",
+            "> | c | d |",
+        ]
+
+    def test_omits_missing_head_lines(self) -> None:
+        """An empty comment and title leave only the table."""
+        wrapped = TableConverter._blockquote_wrap_table(
+            "| a |\n| --- |\n", link_comment="", title_md=""
+        )
+
+        assert wrapped == "> | a |\n> | --- |"
+
+
+class TestPromoteFirstRowToHeader:
+    """Tests for TableConverter._promote_first_row_to_header."""
+
+    def test_td_only_first_row_becomes_th(self) -> None:
+        """The pair-label row turns into the table header row."""
+        soup = BeautifulSoup(
+            "<table><tbody>"
+            "<tr><td>Covering problems</td><td>Packing problems</td></tr>"
+            "<tr><td>Minimum set cover</td><td>Maximum set packing</td></tr>"
+            "</tbody></table>",
+            "html.parser",
+        )
+        table = soup.find("table")
+        assert table is not None
+
+        TableConverter._promote_first_row_to_header(table)
+
+        rows = table.find_all("tr")
+        assert [c.name for c in rows[0].find_all(["td", "th"])] == ["th", "th"]
+        assert [c.name for c in rows[1].find_all(["td", "th"])] == ["td", "td"]
+
+    def test_row_with_th_is_left_alone(self) -> None:
+        """A first row that already holds header cells keeps its tags."""
+        soup = BeautifulSoup(
+            "<table><tbody>"
+            "<tr><th>Covering problems</th><th>Packing problems</th></tr>"
+            "<tr><td>Minimum set cover</td><td>Maximum set packing</td></tr>"
+            "</tbody></table>",
+            "html.parser",
+        )
+        table = soup.find("table")
+        assert table is not None
+
+        TableConverter._promote_first_row_to_header(table)
+
+        rows = table.find_all("tr")
+        assert [c.name for c in rows[0].find_all(["td", "th"])] == ["th", "th"]
+
+    def test_promotion_keeps_the_majority_marker(self) -> None:
+        """The separator still comes from the data cells, not the header."""
+        soup = BeautifulSoup(
+            "<table><tbody>"
+            '<tr><td style="text-align: center">Covering problems</td>'
+            '<td style="text-align: center">Packing problems</td></tr>'
+            "<tr><td>Minimum set cover</td><td>Maximum set packing</td></tr>"
+            "<tr><td>Minimum edge cover</td><td>Maximum matching</td></tr>"
+            "</tbody></table>",
+            "html.parser",
+        )
+        table = soup.find("table")
+        assert table is not None
+
+        TableConverter._promote_first_row_to_header(table)
+        markers, cols_with_data = TableConverter._td_cell_alignments(table)
+
+        assert markers == ["---", "---"]
+        assert cols_with_data == {0, 1}
+
+    def test_promotion_follows_data_alignment(self) -> None:
+        """Centered data cells win the majority and align the column."""
+        soup = BeautifulSoup(
+            "<table><tbody>"
+            "<tr><td>Covering problems</td><td>Packing problems</td></tr>"
+            '<tr><td style="text-align: center">Minimum set cover</td>'
+            '<td style="text-align: center">Maximum set packing</td></tr>'
+            '<tr><td style="text-align: center">Minimum edge cover</td>'
+            '<td style="text-align: center">Maximum matching</td></tr>'
+            "</tbody></table>",
+            "html.parser",
+        )
+        table = soup.find("table")
+        assert table is not None
+
+        TableConverter._promote_first_row_to_header(table)
+        markers, _cols_with_data = TableConverter._td_cell_alignments(table)
+
+        assert markers == [":-:", ":-:"]
+
+
 class TestHandleTbodyNavboxNamesMap:
     """Tests for TableConverter.handle_tbody navbox path with names_map."""
 
