@@ -43,7 +43,12 @@ from .template_config import (
     TableBlockquoteSpec,
 )
 from .types import _HandlerConfig
-from .utils import _ZERO_WIDTH_CHARS_RE, _fix_name_maybe
+from .utils import (
+    _ZERO_WIDTH_CHARS_RE,
+    _fix_name_maybe,
+    _markdown_link_target,
+    _plain_fragment,
+)
 
 """Table cell tag names."""
 _TD_OR_TH = frozenset({"td", "th"})
@@ -627,68 +632,95 @@ class TableConverter:
             )
         return None
 
+    @staticmethod
+    def _www_href_parts(href: str) -> tuple[str, str]:
+        """Split a Wikipedia link href into ``(page_title, fragment)``."""
+        for prefix in (f"{_cfg._WIKI_HOST_URL}/wiki/", "/wiki/"):
+            if href.startswith(prefix):
+                href = href[len(prefix) :]
+                break
+        page, _, fragment = href.partition("#")
+        page = urllib.parse.unquote(page).replace("_", " ")
+        return page, _plain_fragment(fragment) if fragment else ""
+
     @classmethod
-    def _extract_navbox_blockquote_header(
-        cls,
-        tbody: Tag,
-        *,
-        names_map: Mapping[str, str] | None = None,
-    ) -> tuple[str, str]:
-        """Extract the blockquote title and v/t/e link comment from a navbox header row.
-
-        Returns a tuple of ``(title_md, link_comment)`` where
-        *title_md* is the Markdown-formatted title (with resolved relative
-        links) and *link_comment* is an HTML comment string containing the
-        navbox template links (raw Wikipedia URLs).
-
-        The title div (identified by ``font-size:114%`` in its style) may
-        contain ``<a>`` tags whose hrefs are resolved through
-        :func:`_fix_name_maybe` to produce local relative links.  Non-link
-        text in the title is preserved as-is.
-        """
-        trs = tbody.find_all("tr", recursive=False)
-        header_cell = next(
-            (c for c in trs[0].children if isinstance(c, Tag) and c.name in _TD_OR_TH),
-            None,
+    def _title_link_markdown(
+        cls, anchor: Tag, *, names_map: Mapping[str, str] | None = None
+    ) -> str:
+        """Render one anchor as the relative Markdown link the pipeline uses."""
+        page, fragment = cls._www_href_parts(str(anchor.get("href", "")))
+        if not page:
+            return anchor.get_text(strip=True)
+        page_md = _fix_name_maybe(page, replace_underscores=True, names_map=names_map)
+        fragment_md = (
+            _fix_name_maybe(fragment, replace_underscores=True, names_map=names_map)
+            if fragment
+            else ""
         )
-        if header_cell is None:
-            return "", ""
-        # Build link comment from <a> tags, preserving href as Markdown links.
-        links = header_cell.find_all("a")
-        link_parts = [f"- [{a.get_text()}]({a.get('href', '')})" for a in links]
-        link_comment = f"<!-- {' '.join(link_parts)} -->" if link_parts else ""
-        # Extract the title div (font-size:114%).
-        title_div = header_cell.find(
-            "div",
-            style=lambda s: s and "font-size" in s and "114%" in s,
+        return (
+            f"[{anchor.get_text(strip=True)}]"
+            f"({_markdown_link_target(page_md, fragment_md)})"
         )
-        if title_div is None:
-            # Fallback: plain text without links.
-            title_text = header_cell.get_text()
-            title_text = re.sub(r"^vte\s*", "", title_text)
-            title_text = title_text.strip()
-            return title_text, link_comment
-        # Build Markdown title from the div's <a> tags and text nodes.
-        title_parts: list[str] = []
-        for child in title_div.children:
+
+    @classmethod
+    def _inline_links_markdown(
+        cls, element: Tag, *, names_map: Mapping[str, str] | None = None
+    ) -> str:
+        """Render an element's text and anchors as one Markdown line."""
+        parts: list[str] = []
+        for child in element.children:
             if isinstance(child, NavigableString):
                 text = child.strip()
                 if text:
-                    title_parts.append(text)
+                    parts.append(text)
             elif isinstance(child, Tag) and child.name == "a":
-                href = str(child.get("href", ""))
-                display = child.get_text(strip=True)
-                # Resolve /wiki/Target → local relative link.
-                wiki_title = href.removeprefix("/wiki/").replace("_", " ")
-                resolved = _fix_name_maybe(
-                    wiki_title,
-                    replace_underscores=True,
-                    names_map=names_map,
-                )
-                encoded = urllib.parse.quote(resolved, safe="").replace("_", "%5F")
-                title_parts.append(f"[{display}]({encoded}.md)")
-        title_md = " ".join(title_parts)
-        return title_md, link_comment
+                parts.append(cls._title_link_markdown(child, names_map=names_map))
+        return " ".join(parts)
+
+    @staticmethod
+    def _link_comment(cell: Tag | None) -> str:
+        """Build the v/t/e link comment from a cell's anchors."""
+        if cell is None:
+            return ""
+        parts = [f"- [{a.get_text()}]({a.get('href', '')})" for a in cell.find_all("a")]
+        return f"<!-- {' '.join(parts)} -->" if parts else ""
+
+    @staticmethod
+    def _style_contains(style: str, needles: tuple[str, ...]) -> bool:
+        """Return whether every needle appears in a style attribute."""
+        return all(needle in style for needle in needles)
+
+    @classmethod
+    def _blockquote_title_md(
+        cls, shape: _BlockquoteShape, *, names_map: Mapping[str, str] | None
+    ) -> str:
+        """Read a shape's title using the strategy its spec names."""
+        selector = shape.spec.title
+        if selector.element == "styled_div":
+            for div in shape.title_cell.find_all("div"):
+                if cls._style_contains(
+                    str(div.get("style", "")), selector.style_contains
+                ):
+                    return cls._inline_links_markdown(div, names_map=names_map)
+            return re.sub(r"^vte\s*", "", shape.title_cell.get_text()).strip()
+        if selector.element == "first_link":
+            anchor = shape.title_cell.find("a")
+            if isinstance(anchor, Tag):
+                return cls._title_link_markdown(anchor, names_map=names_map)
+        return shape.title_cell.get_text(strip=True)
+
+    @classmethod
+    def _extract_blockquote_header(
+        cls,
+        shape: _BlockquoteShape,
+        *,
+        names_map: Mapping[str, str] | None = None,
+    ) -> tuple[str, str]:
+        """Return the blockquote title and the navbar link comment."""
+        return (
+            cls._blockquote_title_md(shape, names_map=names_map),
+            cls._link_comment(shape.navbar_cell),
+        )
 
     @classmethod
     def _extract_navbox_section_headers(cls, inner_wikitable: Tag) -> tuple[str, str]:
@@ -853,8 +885,8 @@ class TableConverter:
         # Check for a configured table-blockquote shape before flattening.
         shape = cls._blockquote_table_shape(ele)
         if shape is not None and shape.spec.split is not None:
-            title_md, link_comment = cls._extract_navbox_blockquote_header(
-                ele,
+            title_md, link_comment = cls._extract_blockquote_header(
+                shape,
                 names_map=names_map,
             )
             inner_wikitable = shape.inner_table

@@ -381,99 +381,105 @@ def _make_navbox_html(
     )
 
 
-class TestExtractNavboxBlockquoteHeader:
-    """Tests for TableConverter._extract_navbox_blockquote_header."""
+class TestBlockquoteHeader:
+    """Tests for TableConverter._extract_blockquote_header."""
 
-    def test_plain_title_no_links(self) -> None:
-        """Title div without <a> tags returns plain text."""
-        html = (
+    def test_navbox_title_uses_the_styled_div(self) -> None:
+        """The navbox entry reads the title from the 114% div."""
+        shape = _shape(
             '<table class="navbox-inner"><tbody>'
-            "<tr><th>"
-            '<div style="font-size:114%">Classical mechanics</div>'
-            "</th></tr>"
-            "<tr><td>Content</td></tr>"
+            '<tr><th><div style="font-size:114%">'
+            '<a href="/wiki/Classical_mechanics">Classical mechanics</a> '
+            '<a href="/wiki/International_System_of_Units">SI units</a></div></th></tr>'
+            "<tr><td><table>"
+            "<tr><td>A</td></tr><tr><td>B</td></tr><tr><td>C</td></tr>"
+            "</table></td></tr>"
             "</tbody></table>"
         )
-        soup = BeautifulSoup(html, "html.parser")
+        assert shape is not None
+
+        title_md, link_comment = TableConverter._extract_blockquote_header(
+            shape, names_map={}
+        )
+
+        assert title_md == (
+            "[Classical mechanics](classical%20mechanics.md) "
+            "[SI units](International%20System%20of%20Units.md)"
+        )
+        assert link_comment == (
+            "<!-- - [Classical mechanics](/wiki/Classical_mechanics)"
+            " - [SI units](/wiki/International_System_of_Units) -->"
+        )
+
+    def test_sidebar_title_keeps_its_section_fragment(self) -> None:
+        """The sidebar entry reads the title from the cell's first anchor."""
+        shape = _shape(_SIDEBAR_BLOCKQUOTE_HTML)
+        assert shape is not None
+
+        title_md, _link_comment = TableConverter._extract_blockquote_header(
+            shape, names_map={}
+        )
+
+        assert title_md == (
+            "[Covering/packing-problem pairs]"
+            "(linear%20programming.md#covering%2Fpacking%20dualities)"
+        )
+
+    def test_navbar_links_become_one_comment(self) -> None:
+        """Both entries render the navbar anchors as one HTML comment."""
+        shape = _shape(_SIDEBAR_BLOCKQUOTE_HTML)
+        assert shape is not None
+
+        _title_md, link_comment = TableConverter._extract_blockquote_header(
+            shape, names_map={}
+        )
+
+        assert link_comment == (
+            "<!-- - [v](/wiki/Template:Example)"
+            " - [t](/wiki/Template_talk:Example)"
+            " - [e](/wiki/Special:EditPage/Template:Example) -->"
+        )
+
+    def test_cell_title_without_a_link_keeps_its_text(self) -> None:
+        """A title cell holding plain text renders that text."""
+        soup = BeautifulSoup(
+            '<table class="sidebar"><tbody>'
+            '<tr><th class="sidebar-title">Plain title</th></tr>'
+            '<tr><td class="sidebar-content">'
+            "<table><tr><td>A</td></tr><tr><td>B</td></tr><tr><td>C</td></tr></table>"
+            "</td></tr>"
+            '<tr><td class="sidebar-navbar"></td></tr>'
+            "</tbody></table>",
+            "html.parser",
+        )
         tbody = soup.find("tbody")
         assert tbody is not None
-        title_md, link_comment = TableConverter._extract_navbox_blockquote_header(
-            tbody,
+        shape = TableConverter._blockquote_table_shape(tbody)
+        assert shape is not None
+
+        title_md, link_comment = TableConverter._extract_blockquote_header(
+            shape, names_map={}
         )
-        assert title_md == "Classical mechanics"
+
+        assert title_md == "Plain title"
         assert link_comment == ""
 
-    def test_title_with_links_no_names_map(self) -> None:
-        """Title div with <a> tags uses lowercase-first-char fallback without names_map."""
-        html = (
-            '<table class="navbox-inner"><tbody>'
-            "<tr><th>"
-            '<div style="font-size:114%">'
-            '<a href="/wiki/Force">Force</a> and '
-            '<a href="/wiki/Mass">Mass</a>'
-            "</div>"
-            "</th></tr>"
-            "<tr><td>Content</td></tr>"
-            "</tbody></table>"
-        )
-        soup = BeautifulSoup(html, "html.parser")
-        tbody = soup.find("tbody")
-        assert tbody is not None
-        title_md, link_comment = TableConverter._extract_navbox_blockquote_header(
-            tbody,
-        )
-        # Without names_map, _fix_name_maybe lowercases first char when rest
-        # is all lowercase (Force→force, Mass→mass).
-        assert "[Force](force.md)" in title_md
-        assert "[Mass](mass.md)" in title_md
-        # Link comment should contain raw Wikipedia URLs.
-        assert "[Force](/wiki/Force)" in link_comment
-        assert "[Mass](/wiki/Mass)" in link_comment
-
-    def test_title_with_links_with_names_map(self) -> None:
-        """Title div with <a> tags resolves hrefs through names_map."""
-        names_map = {
-            "Force": "force",
-            "Mass": "mass",
-        }
-        html = (
-            '<table class="navbox-inner"><tbody>'
-            "<tr><th>"
-            '<div style="font-size:114%">'
-            '<a href="/wiki/Force">Force</a> and '
-            '<a href="/wiki/Mass">Mass</a>'
-            "</div>"
-            "</th></tr>"
-            "<tr><td>Content</td></tr>"
-            "</tbody></table>"
-        )
-        soup = BeautifulSoup(html, "html.parser")
-        tbody = soup.find("tbody")
-        assert tbody is not None
-        title_md, link_comment = TableConverter._extract_navbox_blockquote_header(
-            tbody,
-            names_map=names_map,
-        )
-        assert "[Force](force.md)" in title_md
-        assert "[Mass](mass.md)" in title_md
-
-    def test_title_vte_prefix_stripped(self) -> None:
-        """'vte' text before the title div is stripped from fallback plain text."""
-        # The vte prefix only gets stripped in the fallback path (no title_div).
-        # When no title_div is found, the full header_cell text is used with
-        # vte prefix stripped. Test this fallback path.
-        html = (
+    def test_navbox_without_the_styled_div_drops_the_vte_prefix(self) -> None:
+        """The styled-div fallback keeps the plain title, minus the vte marker."""
+        shape = _shape(
             '<table class="navbox-inner"><tbody>'
             "<tr><th>vte Classical mechanics</th></tr>"
-            "<tr><td>Content</td></tr>"
+            "<tr><td><table>"
+            "<tr><td>A</td></tr><tr><td>B</td></tr><tr><td>C</td></tr>"
+            "</table></td></tr>"
             "</tbody></table>"
         )
-        soup = BeautifulSoup(html, "html.parser")
-        tbody = soup.find("tbody")
-        assert tbody is not None
-        title_md, _link_comment = TableConverter._extract_navbox_blockquote_header(
-            tbody,
+        assert shape is not None
+
+        title_md, _link_comment = TableConverter._extract_blockquote_header(
+            shape, names_map={}
         )
+
         assert title_md == "Classical mechanics"
 
 
