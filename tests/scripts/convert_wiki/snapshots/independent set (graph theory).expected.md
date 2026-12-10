@@ -17,12 +17,12 @@ Every maximum independent set also is maximal, but the converse implication does
 > __[Covering/packing-problem pairs](linear%20programming.md#covering%2Fpacking%20dualities)__
 >
 > | __[Covering problems](covering%20problems.md)__ | <!-- markdown separator -->__[Packing problems](packing%20problems.md)__ |
-> | ----------------------------------------------- | ------------------------------------------------------------------------ |
-> | [Minimum set cover](set%20cover%20problem.md)   | [Maximum set packing](set%20packing.md)                                  |
-> | [Minimum edge cover](edge%20cover.md)           | [Maximum matching](matching%20(graph%20theory).md)                       |
-> | [Minimum vertex cover](vertex%20cover.md)       | [Maximum independent set](independent%20set%20(graph%20theory).md)       |
-> | [Bin covering](bin%20covering%20problem.md)     | [Bin packing](bin%20packing%20problem.md)                                |
-> | [Polygon covering](polygon%20covering.md)       | [Rectangle packing](rectangle%20packing.md)                              |
+> | :---------------------------------------------: | :----------------------------------------------------------------------: |
+> |  [Minimum set cover](set%20cover%20problem.md)  |                 [Maximum set packing](set%20packing.md)                  |
+> |      [Minimum edge cover](edge%20cover.md)      |            [Maximum matching](matching%20(graph%20theory).md)            |
+> |    [Minimum vertex cover](vertex%20cover.md)    |    [Maximum independent set](independent%20set%20(graph%20theory).md)    |
+> |   [Bin covering](bin%20covering%20problem.md)   |                [Bin packing](bin%20packing%20problem.md)                 |
+> |    [Polygon covering](polygon%20covering.md)    |               [Rectangle packing](rectangle%20packing.md)                |
 
 ### relationship to other graph parameters
 
