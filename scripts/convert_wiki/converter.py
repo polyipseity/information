@@ -1307,12 +1307,18 @@ class WikiHtmlConverter:
         """Check if the effective next sibling is a heading.
 
         Handles the case where the next sibling is a ``<section>`` wrapper
-        containing a heading as a direct child (not nested deeper).
+        containing a heading as a direct child (not nested deeper), and the
+        symmetric case where *ele* is the last rendered child of a section and
+        the next section begins with a heading.
         """
         node: PageElement = ele
         while True:
             sibling = node.next_sibling
             if sibling is None:
+                parent = node.parent
+                if isinstance(parent, Tag) and parent.name == "section":
+                    node = parent
+                    continue
                 return False
             if isinstance(sibling, NavigableString):
                 if not sibling.strip():
