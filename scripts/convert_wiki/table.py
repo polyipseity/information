@@ -288,6 +288,27 @@ def _set_text_align(cell: Tag, align: str) -> None:
     cell["style"] = f"{style}text-align: {align};"
 
 
+def _propagate_text_align(inner_table: Tag, container: Tag) -> None:
+    """Copy the nearest declared ``text-align`` onto *inner_table*.
+
+    ``text-align`` inherits, so a widget that centers its own text centers
+    the tables it contains.  ``_cell_alignment`` stops its cascade at the
+    nearest ``<table>``, so the widget's declaration is copied onto that
+    table instead.  The walk stops at *container*: an alignment declared
+    above the matched widget is page styling and must not reach the table.
+    """
+    if _TEXT_ALIGN_REGEX.search(str(inner_table.get("style", ""))):
+        return
+    for element in inner_table.parents:
+        if not isinstance(element, Tag):
+            continue
+        if match := _TEXT_ALIGN_REGEX.search(str(element.get("style", ""))):
+            _set_text_align(inner_table, match[1])
+            return
+        if element is container:
+            return
+
+
 def _strip_cell_bold(cell: Tag) -> None:
     """Remove ``font-weight: bold`` from *cell*'s style.
 
@@ -919,6 +940,9 @@ class TableConverter:
         shape = cls._blockquote_table_shape(ele)
         if shape is not None:
             inner_table = shape.inner_table
+            container = ele.find_parent("table")
+            if container is not None:
+                _propagate_text_align(inner_table, container)
             inner_table.extract()
             section_headers = (
                 cls._extract_section_headers(inner_table)
@@ -1621,6 +1645,10 @@ class TableConverter:
         enclosing ``<table>`` — the precedence a browser applies, so tables
         like Wikipedia's ``{{Isotope sequence}}`` (row-level
         ``text-align: center``, width-only cells) keep their centering.
+        Alignment declared by a blockquote widget is copied down onto its
+        content table by ``_propagate_text_align`` before rendering.
+        Alignments declared above that widget are page styling and are not
+        followed.
 
         Returns one of:
 

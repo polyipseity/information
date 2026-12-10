@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from bs4 import BeautifulSoup, Tag
 
-from scripts.convert_wiki.table import TableConverter, _smart_split_row
+from scripts.convert_wiki.table import (
+    TableConverter,
+    _propagate_text_align,
+    _smart_split_row,
+)
 
 """Public API of this test module (empty: no symbols are exported)."""
 __all__ = ()
@@ -608,6 +612,65 @@ class TestPromoteFirstRowToHeader:
         markers, _cols_with_data = TableConverter._td_cell_alignments(table)
 
         assert markers == [":-:", ":-:"]
+
+
+def _centered_sidebar_html() -> str:
+    """Sidebar fixture whose outer table centers its content, as Wikipedia does."""
+    return _SIDEBAR_BLOCKQUOTE_HTML.replace(
+        '<table class="sidebar nomobile nowraplinks">',
+        '<table class="sidebar nomobile nowraplinks" style="text-align: center;">',
+        1,
+    )
+
+
+def _shape_and_container(html: str) -> tuple[TableConverter._BlockquoteShape, Tag]:
+    """Return the detected shape and its enclosing widget table."""
+    soup = BeautifulSoup(html, "html.parser")
+    tbody = soup.find("tbody")
+    assert tbody is not None
+    shape = TableConverter._blockquote_table_shape(tbody)
+    assert shape is not None
+    container = tbody.find_parent("table")
+    assert container is not None
+    return shape, container
+
+
+class TestPropagateTextAlign:
+    """Tests for _propagate_text_align on blockquote table shapes."""
+
+    def test_container_alignment_reaches_inner_table(self) -> None:
+        """A centered sidebar centers the columns of its content table."""
+        shape, container = _shape_and_container(_centered_sidebar_html())
+
+        _propagate_text_align(shape.inner_table, container)
+
+        markers, cols = TableConverter._td_cell_alignments(shape.inner_table)
+        assert markers == [":-:", ":-:"]
+        assert cols == {0, 1}
+
+    def test_inner_table_declaration_wins(self) -> None:
+        """A content table with its own text-align keeps it."""
+        html = _centered_sidebar_html().replace(
+            "<table>", '<table style="text-align: left;">', 1
+        )
+        shape, container = _shape_and_container(html)
+
+        _propagate_text_align(shape.inner_table, container)
+
+        assert "text-align: left;" in str(shape.inner_table.get("style", ""))
+        markers, _ = TableConverter._td_cell_alignments(shape.inner_table)
+        assert markers == [":--", ":--"]
+
+    def test_alignment_above_container_does_not_leak(self) -> None:
+        """Page styling above the widget never reaches the content table."""
+        html = f'<div style="text-align: center;">{_SIDEBAR_BLOCKQUOTE_HTML}</div>'
+        shape, container = _shape_and_container(html)
+
+        _propagate_text_align(shape.inner_table, container)
+
+        assert not shape.inner_table.get("style")
+        markers, _ = TableConverter._td_cell_alignments(shape.inner_table)
+        assert markers == ["---", "---"]
 
 
 class TestHandleTbodyNavboxNamesMap:
