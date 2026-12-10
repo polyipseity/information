@@ -1,0 +1,1364 @@
+{
+  "api_titles": [
+    "Packing problems",
+    "Robert Endre Tarjan",
+    "Modular decomposition",
+    "Workshop on Algorithms and Data Structures",
+    "Earliest deadline first scheduling",
+    "Set packing",
+    "Doi (identifier)",
+    "Bin packing problem",
+    "Truth value",
+    "Automatic label placement",
+    "NP-completeness",
+    "Springer Science+Business Media",
+    "Maximal independent set",
+    "Bipartite graph",
+    "SODA (Symposium on Discrete Algorithms)",
+    "Takao Nishizeki",
+    "RP (complexity)",
+    "Padovan sequence",
+    "Generalized Petersen graph",
+    "Complement graph",
+    "Covering problems",
+    "Leo Moser",
+    "Planar graph",
+    "Brute-force search",
+    "Job scheduling",
+    "Degree (graph theory)",
+    "Strong NP-completeness",
+    "Najiba Sbihi",
+    "Wayback Machine",
+    "Theoretical Computer Science",
+    "Linear programming",
+    "András Frank",
+    "Perrin number",
+    "Discrete & Computational Geometry",
+    "MathWorld",
+    "Edge cover",
+    "Interval graph",
+    "Computational complexity theory",
+    "OCLC (identifier)",
+    "Graph coloring",
+    "Proper subset",
+    "Alexander Schrijver",
+    "Computational problems",
+    "Claw-free graph",
+    "Intersection graph",
+    "Plastic ratio",
+    "Cristina Bazgan",
+    "Path graph",
+    "Journal of Graph Theory",
+    "SIAM Journal on Computing",
+    "Chris Godsil",
+    "László Lovász",
+    "Eric W. Weisstein",
+    "Matching (graph theory)",
+    "Springer-Verlag",
+    "Partition of a set",
+    "Timothy M. Chan",
+    "Kőnig's theorem (graph theory)",
+    "Information and Computation",
+    "Hdl (identifier)",
+    "Journal of Combinatorial Theory, Series B",
+    "Perfect graph",
+    "Cograph",
+    "Gordon Royle",
+    "Combinatorica",
+    "Clique problem",
+    "Minor (graph theory)",
+    "Sariel Har-Peled",
+    "NP (complexity)",
+    "Computer science",
+    "NP-complete",
+    "Polygon covering",
+    "Dominating set",
+    "MR (identifier)",
+    "Vertex coloring",
+    "Polynomial-time approximation scheme",
+    "Janka Chlebíková",
+    "Vertex (graph theory)",
+    "Israel Journal of Mathematics",
+    "Set cover problem",
+    "ISSN (identifier)",
+    "Martin Grötschel",
+    "Graph theory",
+    "List of unsolved problems in computer science",
+    "Journal of the ACM",
+    "Brenda Baker",
+    "Approximation ratio",
+    "Algorithmica",
+    "Counting maximal independent sets",
+    "Cycle graph",
+    "Chordal graph",
+    "Graph (discrete mathematics)",
+    "Vertex cover",
+    "SNP (complexity)",
+    "Ramsey theory",
+    "Rectangle packing",
+    "Greedy algorithm",
+    "Quasi-polynomial time",
+    "Maximum disjoint set",
+    "Edge (graph theory)",
+    "Michael Luby",
+    "NP-hard",
+    "ISBN (identifier)",
+    "Approximation algorithm",
+    "Optimization problem",
+    "Zoltán Füredi",
+    "Bin covering problem",
+    "Edge covering",
+    "Clique (graph theory)",
+    "Dense graph",
+    "APX",
+    "♯P",
+    "SWAT and WADS conferences",
+    "Counting problem (complexity)",
+    "Polynomial time",
+    "S2CID (identifier)",
+    "Lecture Notes in Computer Science",
+    "Martin Grohe",
+    "Bibcode (identifier)",
+    "ArXiv (identifier)",
+    "Interval scheduling"
+  ],
+  "api_responses": [
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Proper subset",
+            "to": "Subset"
+          },
+          {
+            "from": "Job scheduling",
+            "to": "Job scheduler"
+          },
+          {
+            "from": "Theoretical Computer Science",
+            "to": "Theoretical computer science"
+          },
+          {
+            "from": "Computational problems",
+            "to": "Computational problem"
+          },
+          {
+            "from": "Workshop on Algorithms and Data Structures",
+            "to": "SWAT and WADS conferences"
+          },
+          {
+            "from": "Robert Endre Tarjan",
+            "to": "Robert Tarjan"
+          },
+          {
+            "from": "SODA (Symposium on Discrete Algorithms)",
+            "to": "Symposium on Discrete Algorithms"
+          },
+          {
+            "from": "Doi (identifier)",
+            "to": "Digital object identifier"
+          },
+          {
+            "from": "OCLC (identifier)",
+            "to": "OCLC",
+            "tofragment": "Identifiers and linked data"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 7543,
+            "ns": 0,
+            "title": "Computational complexity theory"
+          },
+          {
+            "pageid": 24314,
+            "ns": 0,
+            "title": "Planar graph"
+          },
+          {
+            "pageid": 27631,
+            "ns": 0,
+            "title": "Subset"
+          },
+          {
+            "pageid": 43730,
+            "ns": 0,
+            "title": "Linear programming"
+          },
+          {
+            "pageid": 46127,
+            "ns": 0,
+            "title": "Robert Tarjan"
+          },
+          {
+            "pageid": 54771,
+            "ns": 0,
+            "title": "RP (complexity)"
+          },
+          {
+            "pageid": 103127,
+            "ns": 0,
+            "title": "Brute-force search"
+          },
+          {
+            "pageid": 161711,
+            "ns": 0,
+            "title": "Truth value"
+          },
+          {
+            "pageid": 213003,
+            "ns": 0,
+            "title": "Packing problems"
+          },
+          {
+            "pageid": 244431,
+            "ns": 0,
+            "title": "Bipartite graph"
+          },
+          {
+            "pageid": 287015,
+            "ns": 0,
+            "title": "Bin packing problem"
+          },
+          {
+            "pageid": 320025,
+            "ns": 0,
+            "title": "Automatic label placement"
+          },
+          {
+            "pageid": 323392,
+            "ns": 0,
+            "title": "Theoretical computer science"
+          },
+          {
+            "pageid": 363423,
+            "ns": 0,
+            "title": "Interval graph"
+          },
+          {
+            "pageid": 374235,
+            "ns": 0,
+            "title": "MathWorld"
+          },
+          {
+            "pageid": 422994,
+            "ns": 0,
+            "title": "Digital object identifier"
+          },
+          {
+            "pageid": 426743,
+            "ns": 0,
+            "title": "Graph coloring"
+          },
+          {
+            "pageid": 745180,
+            "ns": 0,
+            "title": "Leo Moser"
+          },
+          {
+            "pageid": 883885,
+            "ns": 0,
+            "title": "OCLC"
+          },
+          {
+            "pageid": 1045640,
+            "ns": 0,
+            "title": "Covering problems"
+          },
+          {
+            "pageid": 1175649,
+            "ns": 0,
+            "title": "Complement graph"
+          },
+          {
+            "pageid": 1230724,
+            "ns": 0,
+            "title": "SIAM Journal on Computing"
+          },
+          {
+            "pageid": 1374448,
+            "ns": 0,
+            "title": "Degree (graph theory)"
+          },
+          {
+            "pageid": 1418949,
+            "ns": 0,
+            "title": "Springer Science+Business Media"
+          },
+          {
+            "pageid": 1793590,
+            "ns": 0,
+            "title": "Maximal independent set"
+          },
+          {
+            "pageid": 2017636,
+            "ns": 0,
+            "title": "Set packing"
+          },
+          {
+            "pageid": 2148532,
+            "ns": 0,
+            "title": "Plastic ratio"
+          },
+          {
+            "pageid": 2161709,
+            "ns": 0,
+            "title": "Padovan sequence"
+          },
+          {
+            "pageid": 2348164,
+            "ns": 0,
+            "title": "Job scheduler"
+          },
+          {
+            "pageid": 4577392,
+            "ns": 0,
+            "title": "Edge cover"
+          },
+          {
+            "pageid": 4587190,
+            "ns": 0,
+            "title": "Path graph"
+          },
+          {
+            "pageid": 4594672,
+            "ns": 0,
+            "title": "Computational problem"
+          },
+          {
+            "pageid": 6319351,
+            "ns": 0,
+            "title": "Strong NP-completeness"
+          },
+          {
+            "pageid": 7726759,
+            "ns": 0,
+            "title": "Intersection graph"
+          },
+          {
+            "pageid": 12415907,
+            "ns": 0,
+            "title": "Claw-free graph"
+          },
+          {
+            "pageid": 15095049,
+            "ns": 0,
+            "title": "Journal of Graph Theory"
+          },
+          {
+            "pageid": 20009802,
+            "ns": 0,
+            "title": "Discrete & Computational Geometry"
+          },
+          {
+            "pageid": 21263381,
+            "ns": 0,
+            "title": "SWAT and WADS conferences"
+          },
+          {
+            "pageid": 22912777,
+            "ns": 0,
+            "title": "András Frank"
+          },
+          {
+            "pageid": 23385892,
+            "ns": 0,
+            "title": "NP-completeness"
+          },
+          {
+            "pageid": 23538754,
+            "ns": 0,
+            "title": "Wayback Machine"
+          },
+          {
+            "pageid": 23716451,
+            "ns": 0,
+            "title": "Generalized Petersen graph"
+          },
+          {
+            "pageid": 28310124,
+            "ns": 0,
+            "title": "Modular decomposition"
+          },
+          {
+            "pageid": 30863738,
+            "ns": 0,
+            "title": "Perrin number"
+          },
+          {
+            "pageid": 33719526,
+            "ns": 0,
+            "title": "Earliest deadline first scheduling"
+          },
+          {
+            "pageid": 35280549,
+            "ns": 0,
+            "title": "Alexander Schrijver"
+          },
+          {
+            "pageid": 44632347,
+            "ns": 0,
+            "title": "Symposium on Discrete Algorithms"
+          },
+          {
+            "pageid": 46176291,
+            "ns": 0,
+            "title": "Takao Nishizeki"
+          },
+          {
+            "pageid": 61781276,
+            "ns": 0,
+            "title": "Cristina Bazgan"
+          },
+          {
+            "pageid": 78136327,
+            "ns": 0,
+            "title": "Najiba Sbihi"
+          }
+        ]
+      }
+    },
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Edge (graph theory)",
+            "to": "Glossary of graph theory",
+            "tofragment": "edge"
+          },
+          {
+            "from": "Springer-Verlag",
+            "to": "Springer Science+Business Media",
+            "tofragment": "History"
+          },
+          {
+            "from": "Vertex coloring",
+            "to": "Graph coloring",
+            "tofragment": "Vertex coloring"
+          },
+          {
+            "from": "Approximation ratio",
+            "to": "Approximation algorithm"
+          },
+          {
+            "from": "Journal of Combinatorial Theory, Series B",
+            "to": "Journal of Combinatorial Theory"
+          },
+          {
+            "from": "Minor (graph theory)",
+            "to": "Graph minor"
+          },
+          {
+            "from": "NP-complete",
+            "to": "NP-completeness"
+          },
+          {
+            "from": "ISSN (identifier)",
+            "to": "ISSN"
+          },
+          {
+            "from": "Hdl (identifier)",
+            "to": "Handle System"
+          },
+          {
+            "from": "MR (identifier)",
+            "to": "Mathematical Reviews"
+          },
+          {
+            "from": "Counting maximal independent sets",
+            "to": "Maximal independent set",
+            "tofragment": "Counting maximal independent sets"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 5323,
+            "ns": 0,
+            "title": "Computer science"
+          },
+          {
+            "pageid": 12401,
+            "ns": 0,
+            "title": "Graph theory"
+          },
+          {
+            "pageid": 21562,
+            "ns": 0,
+            "title": "NP (complexity)"
+          },
+          {
+            "pageid": 89247,
+            "ns": 0,
+            "title": "Greedy algorithm"
+          },
+          {
+            "pageid": 157175,
+            "ns": 0,
+            "title": "Ramsey theory"
+          },
+          {
+            "pageid": 234930,
+            "ns": 0,
+            "title": "ISSN"
+          },
+          {
+            "pageid": 249254,
+            "ns": 0,
+            "title": "Clique problem"
+          },
+          {
+            "pageid": 325802,
+            "ns": 0,
+            "title": "Glossary of graph theory"
+          },
+          {
+            "pageid": 325806,
+            "ns": 0,
+            "title": "Graph (discrete mathematics)"
+          },
+          {
+            "pageid": 340240,
+            "ns": 0,
+            "title": "Partition of a set"
+          },
+          {
+            "pageid": 353042,
+            "ns": 0,
+            "title": "Graph minor"
+          },
+          {
+            "pageid": 426743,
+            "ns": 0,
+            "title": "Graph coloring"
+          },
+          {
+            "pageid": 562782,
+            "ns": 0,
+            "title": "Vertex cover"
+          },
+          {
+            "pageid": 563105,
+            "ns": 0,
+            "title": "Approximation algorithm"
+          },
+          {
+            "pageid": 581797,
+            "ns": 0,
+            "title": "Matching (graph theory)"
+          },
+          {
+            "pageid": 638899,
+            "ns": 0,
+            "title": "Vertex (graph theory)"
+          },
+          {
+            "pageid": 666431,
+            "ns": 0,
+            "title": "Polynomial-time approximation scheme"
+          },
+          {
+            "pageid": 670531,
+            "ns": 0,
+            "title": "Perfect graph"
+          },
+          {
+            "pageid": 744165,
+            "ns": 0,
+            "title": "Chordal graph"
+          },
+          {
+            "pageid": 836189,
+            "ns": 0,
+            "title": "Eric W. Weisstein"
+          },
+          {
+            "pageid": 870399,
+            "ns": 0,
+            "title": "Set cover problem"
+          },
+          {
+            "pageid": 878962,
+            "ns": 0,
+            "title": "Cycle graph"
+          },
+          {
+            "pageid": 1101069,
+            "ns": 0,
+            "title": "List of unsolved problems in computer science"
+          },
+          {
+            "pageid": 1175666,
+            "ns": 0,
+            "title": "Cograph"
+          },
+          {
+            "pageid": 1418949,
+            "ns": 0,
+            "title": "Springer Science+Business Media"
+          },
+          {
+            "pageid": 1485646,
+            "ns": 0,
+            "title": "Mathematical Reviews"
+          },
+          {
+            "pageid": 1623938,
+            "ns": 0,
+            "title": "László Lovász"
+          },
+          {
+            "pageid": 1747972,
+            "ns": 0,
+            "title": "Dominating set"
+          },
+          {
+            "pageid": 1793590,
+            "ns": 0,
+            "title": "Maximal independent set"
+          },
+          {
+            "pageid": 2321845,
+            "ns": 0,
+            "title": "Journal of the ACM"
+          },
+          {
+            "pageid": 2538620,
+            "ns": 0,
+            "title": "Timothy M. Chan"
+          },
+          {
+            "pageid": 5465118,
+            "ns": 0,
+            "title": "Kőnig's theorem (graph theory)"
+          },
+          {
+            "pageid": 10305032,
+            "ns": 0,
+            "title": "Gordon Royle"
+          },
+          {
+            "pageid": 13270149,
+            "ns": 0,
+            "title": "SNP (complexity)"
+          },
+          {
+            "pageid": 15094960,
+            "ns": 0,
+            "title": "Journal of Combinatorial Theory"
+          },
+          {
+            "pageid": 22048289,
+            "ns": 0,
+            "title": "Handle System"
+          },
+          {
+            "pageid": 22679865,
+            "ns": 0,
+            "title": "Combinatorica"
+          },
+          {
+            "pageid": 22882248,
+            "ns": 0,
+            "title": "Algorithmica"
+          },
+          {
+            "pageid": 23385892,
+            "ns": 0,
+            "title": "NP-completeness"
+          },
+          {
+            "pageid": 24400641,
+            "ns": 0,
+            "title": "Chris Godsil"
+          },
+          {
+            "pageid": 24480524,
+            "ns": 0,
+            "title": "Information and Computation"
+          },
+          {
+            "pageid": 25269049,
+            "ns": 0,
+            "title": "Quasi-polynomial time"
+          },
+          {
+            "pageid": 30655038,
+            "ns": 0,
+            "title": "Israel Journal of Mathematics"
+          },
+          {
+            "pageid": 41701177,
+            "ns": 0,
+            "title": "Maximum disjoint set"
+          },
+          {
+            "pageid": 43043289,
+            "ns": 0,
+            "title": "Polygon covering"
+          },
+          {
+            "pageid": 49864735,
+            "ns": 0,
+            "title": "Brenda Baker"
+          },
+          {
+            "pageid": 55085835,
+            "ns": 0,
+            "title": "Martin Grötschel"
+          },
+          {
+            "pageid": 58555077,
+            "ns": 0,
+            "title": "Sariel Har-Peled"
+          },
+          {
+            "pageid": 65267385,
+            "ns": 0,
+            "title": "Rectangle packing"
+          },
+          {
+            "pageid": 68330609,
+            "ns": 0,
+            "title": "Janka Chlebíková"
+          }
+        ]
+      }
+    },
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Polynomial time",
+            "to": "Time complexity",
+            "tofragment": "Polynomial time"
+          },
+          {
+            "from": "Edge covering",
+            "to": "Edge cover"
+          },
+          {
+            "from": "NP-hard",
+            "to": "NP-hardness"
+          },
+          {
+            "from": "ISBN (identifier)",
+            "to": "ISBN"
+          },
+          {
+            "from": "S2CID (identifier)",
+            "to": "Semantic Scholar",
+            "tofragment": "S2CID"
+          },
+          {
+            "from": "ArXiv (identifier)",
+            "to": "ArXiv"
+          },
+          {
+            "from": "Bibcode (identifier)",
+            "to": "Bibcode"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 14919,
+            "ns": 0,
+            "title": "ISBN"
+          },
+          {
+            "pageid": 27924,
+            "ns": 0,
+            "title": "♯P"
+          },
+          {
+            "pageid": 38751,
+            "ns": 0,
+            "title": "ArXiv"
+          },
+          {
+            "pageid": 54681,
+            "ns": 0,
+            "title": "NP-hardness"
+          },
+          {
+            "pageid": 405944,
+            "ns": 0,
+            "title": "Time complexity"
+          },
+          {
+            "pageid": 524466,
+            "ns": 0,
+            "title": "Clique (graph theory)"
+          },
+          {
+            "pageid": 563105,
+            "ns": 0,
+            "title": "Approximation algorithm"
+          },
+          {
+            "pageid": 1126536,
+            "ns": 0,
+            "title": "Optimization problem"
+          },
+          {
+            "pageid": 1471307,
+            "ns": 0,
+            "title": "Counting problem (complexity)"
+          },
+          {
+            "pageid": 2018925,
+            "ns": 0,
+            "title": "APX"
+          },
+          {
+            "pageid": 2578159,
+            "ns": 0,
+            "title": "Lecture Notes in Computer Science"
+          },
+          {
+            "pageid": 2777098,
+            "ns": 0,
+            "title": "Dense graph"
+          },
+          {
+            "pageid": 4577392,
+            "ns": 0,
+            "title": "Edge cover"
+          },
+          {
+            "pageid": 7570573,
+            "ns": 0,
+            "title": "Interval scheduling"
+          },
+          {
+            "pageid": 9552275,
+            "ns": 0,
+            "title": "Michael Luby"
+          },
+          {
+            "pageid": 14092434,
+            "ns": 0,
+            "title": "Bibcode"
+          },
+          {
+            "pageid": 21263381,
+            "ns": 0,
+            "title": "SWAT and WADS conferences"
+          },
+          {
+            "pageid": 22730000,
+            "ns": 0,
+            "title": "Zoltán Füredi"
+          },
+          {
+            "pageid": 48455863,
+            "ns": 0,
+            "title": "Semantic Scholar"
+          },
+          {
+            "pageid": 59328065,
+            "ns": 0,
+            "title": "Martin Grohe"
+          },
+          {
+            "pageid": 65887746,
+            "ns": 0,
+            "title": "Bin covering problem"
+          }
+        ]
+      }
+    }
+  ],
+  "redirect_cache": {
+    "Proper subset": {
+      "to": "Subset",
+      "tofragment": ""
+    },
+    "Job scheduling": {
+      "to": "Job scheduler",
+      "tofragment": ""
+    },
+    "Theoretical Computer Science": {
+      "to": "Theoretical computer science",
+      "tofragment": ""
+    },
+    "Computational problems": {
+      "to": "Computational problem",
+      "tofragment": ""
+    },
+    "Workshop on Algorithms and Data Structures": {
+      "to": "SWAT and WADS conferences",
+      "tofragment": ""
+    },
+    "Robert Endre Tarjan": {
+      "to": "Robert Tarjan",
+      "tofragment": ""
+    },
+    "SODA (Symposium on Discrete Algorithms)": {
+      "to": "Symposium on Discrete Algorithms",
+      "tofragment": ""
+    },
+    "Doi (identifier)": {
+      "to": "Digital object identifier",
+      "tofragment": ""
+    },
+    "OCLC (identifier)": {
+      "to": "OCLC",
+      "tofragment": "Identifiers and linked data"
+    },
+    "Packing problems": {
+      "to": "Packing problems",
+      "tofragment": ""
+    },
+    "Modular decomposition": {
+      "to": "Modular decomposition",
+      "tofragment": ""
+    },
+    "Earliest deadline first scheduling": {
+      "to": "Earliest deadline first scheduling",
+      "tofragment": ""
+    },
+    "Set packing": {
+      "to": "Set packing",
+      "tofragment": ""
+    },
+    "Bin packing problem": {
+      "to": "Bin packing problem",
+      "tofragment": ""
+    },
+    "Truth value": {
+      "to": "Truth value",
+      "tofragment": ""
+    },
+    "Automatic label placement": {
+      "to": "Automatic label placement",
+      "tofragment": ""
+    },
+    "NP-completeness": {
+      "to": "NP-completeness",
+      "tofragment": ""
+    },
+    "Springer Science+Business Media": {
+      "to": "Springer Science+Business Media",
+      "tofragment": ""
+    },
+    "Maximal independent set": {
+      "to": "Maximal independent set",
+      "tofragment": ""
+    },
+    "Bipartite graph": {
+      "to": "Bipartite graph",
+      "tofragment": ""
+    },
+    "Takao Nishizeki": {
+      "to": "Takao Nishizeki",
+      "tofragment": ""
+    },
+    "RP (complexity)": {
+      "to": "RP (complexity)",
+      "tofragment": ""
+    },
+    "Padovan sequence": {
+      "to": "Padovan sequence",
+      "tofragment": ""
+    },
+    "Generalized Petersen graph": {
+      "to": "Generalized Petersen graph",
+      "tofragment": ""
+    },
+    "Complement graph": {
+      "to": "Complement graph",
+      "tofragment": ""
+    },
+    "Covering problems": {
+      "to": "Covering problems",
+      "tofragment": ""
+    },
+    "Leo Moser": {
+      "to": "Leo Moser",
+      "tofragment": ""
+    },
+    "Planar graph": {
+      "to": "Planar graph",
+      "tofragment": ""
+    },
+    "Brute-force search": {
+      "to": "Brute-force search",
+      "tofragment": ""
+    },
+    "Degree (graph theory)": {
+      "to": "Degree (graph theory)",
+      "tofragment": ""
+    },
+    "Strong NP-completeness": {
+      "to": "Strong NP-completeness",
+      "tofragment": ""
+    },
+    "Najiba Sbihi": {
+      "to": "Najiba Sbihi",
+      "tofragment": ""
+    },
+    "Wayback Machine": {
+      "to": "Wayback Machine",
+      "tofragment": ""
+    },
+    "Linear programming": {
+      "to": "Linear programming",
+      "tofragment": ""
+    },
+    "András Frank": {
+      "to": "András Frank",
+      "tofragment": ""
+    },
+    "Perrin number": {
+      "to": "Perrin number",
+      "tofragment": ""
+    },
+    "Discrete & Computational Geometry": {
+      "to": "Discrete & Computational Geometry",
+      "tofragment": ""
+    },
+    "MathWorld": {
+      "to": "MathWorld",
+      "tofragment": ""
+    },
+    "Edge cover": {
+      "to": "Edge cover",
+      "tofragment": ""
+    },
+    "Interval graph": {
+      "to": "Interval graph",
+      "tofragment": ""
+    },
+    "Computational complexity theory": {
+      "to": "Computational complexity theory",
+      "tofragment": ""
+    },
+    "Graph coloring": {
+      "to": "Graph coloring",
+      "tofragment": ""
+    },
+    "Alexander Schrijver": {
+      "to": "Alexander Schrijver",
+      "tofragment": ""
+    },
+    "Claw-free graph": {
+      "to": "Claw-free graph",
+      "tofragment": ""
+    },
+    "Intersection graph": {
+      "to": "Intersection graph",
+      "tofragment": ""
+    },
+    "Plastic ratio": {
+      "to": "Plastic ratio",
+      "tofragment": ""
+    },
+    "Cristina Bazgan": {
+      "to": "Cristina Bazgan",
+      "tofragment": ""
+    },
+    "Path graph": {
+      "to": "Path graph",
+      "tofragment": ""
+    },
+    "Journal of Graph Theory": {
+      "to": "Journal of Graph Theory",
+      "tofragment": ""
+    },
+    "SIAM Journal on Computing": {
+      "to": "SIAM Journal on Computing",
+      "tofragment": ""
+    },
+    "Edge (graph theory)": {
+      "to": "Glossary of graph theory",
+      "tofragment": "edge"
+    },
+    "Springer-Verlag": {
+      "to": "Springer Science+Business Media",
+      "tofragment": "History"
+    },
+    "Vertex coloring": {
+      "to": "Graph coloring",
+      "tofragment": "Vertex coloring"
+    },
+    "Approximation ratio": {
+      "to": "Approximation algorithm",
+      "tofragment": ""
+    },
+    "Journal of Combinatorial Theory, Series B": {
+      "to": "Journal of Combinatorial Theory",
+      "tofragment": ""
+    },
+    "Minor (graph theory)": {
+      "to": "Graph minor",
+      "tofragment": ""
+    },
+    "NP-complete": {
+      "to": "NP-completeness",
+      "tofragment": ""
+    },
+    "ISSN (identifier)": {
+      "to": "ISSN",
+      "tofragment": ""
+    },
+    "Hdl (identifier)": {
+      "to": "Handle System",
+      "tofragment": ""
+    },
+    "MR (identifier)": {
+      "to": "Mathematical Reviews",
+      "tofragment": ""
+    },
+    "Counting maximal independent sets": {
+      "to": "Maximal independent set",
+      "tofragment": "Counting maximal independent sets"
+    },
+    "Chris Godsil": {
+      "to": "Chris Godsil",
+      "tofragment": ""
+    },
+    "László Lovász": {
+      "to": "László Lovász",
+      "tofragment": ""
+    },
+    "Eric W. Weisstein": {
+      "to": "Eric W. Weisstein",
+      "tofragment": ""
+    },
+    "Matching (graph theory)": {
+      "to": "Matching (graph theory)",
+      "tofragment": ""
+    },
+    "Partition of a set": {
+      "to": "Partition of a set",
+      "tofragment": ""
+    },
+    "Timothy M. Chan": {
+      "to": "Timothy M. Chan",
+      "tofragment": ""
+    },
+    "Kőnig's theorem (graph theory)": {
+      "to": "Kőnig's theorem (graph theory)",
+      "tofragment": ""
+    },
+    "Information and Computation": {
+      "to": "Information and Computation",
+      "tofragment": ""
+    },
+    "Perfect graph": {
+      "to": "Perfect graph",
+      "tofragment": ""
+    },
+    "Cograph": {
+      "to": "Cograph",
+      "tofragment": ""
+    },
+    "Gordon Royle": {
+      "to": "Gordon Royle",
+      "tofragment": ""
+    },
+    "Combinatorica": {
+      "to": "Combinatorica",
+      "tofragment": ""
+    },
+    "Clique problem": {
+      "to": "Clique problem",
+      "tofragment": ""
+    },
+    "Sariel Har-Peled": {
+      "to": "Sariel Har-Peled",
+      "tofragment": ""
+    },
+    "NP (complexity)": {
+      "to": "NP (complexity)",
+      "tofragment": ""
+    },
+    "Computer science": {
+      "to": "Computer science",
+      "tofragment": ""
+    },
+    "Polygon covering": {
+      "to": "Polygon covering",
+      "tofragment": ""
+    },
+    "Dominating set": {
+      "to": "Dominating set",
+      "tofragment": ""
+    },
+    "Polynomial-time approximation scheme": {
+      "to": "Polynomial-time approximation scheme",
+      "tofragment": ""
+    },
+    "Janka Chlebíková": {
+      "to": "Janka Chlebíková",
+      "tofragment": ""
+    },
+    "Vertex (graph theory)": {
+      "to": "Vertex (graph theory)",
+      "tofragment": ""
+    },
+    "Israel Journal of Mathematics": {
+      "to": "Israel Journal of Mathematics",
+      "tofragment": ""
+    },
+    "Set cover problem": {
+      "to": "Set cover problem",
+      "tofragment": ""
+    },
+    "Martin Grötschel": {
+      "to": "Martin Grötschel",
+      "tofragment": ""
+    },
+    "Graph theory": {
+      "to": "Graph theory",
+      "tofragment": ""
+    },
+    "List of unsolved problems in computer science": {
+      "to": "List of unsolved problems in computer science",
+      "tofragment": ""
+    },
+    "Journal of the ACM": {
+      "to": "Journal of the ACM",
+      "tofragment": ""
+    },
+    "Brenda Baker": {
+      "to": "Brenda Baker",
+      "tofragment": ""
+    },
+    "Algorithmica": {
+      "to": "Algorithmica",
+      "tofragment": ""
+    },
+    "Cycle graph": {
+      "to": "Cycle graph",
+      "tofragment": ""
+    },
+    "Chordal graph": {
+      "to": "Chordal graph",
+      "tofragment": ""
+    },
+    "Graph (discrete mathematics)": {
+      "to": "Graph (discrete mathematics)",
+      "tofragment": ""
+    },
+    "Vertex cover": {
+      "to": "Vertex cover",
+      "tofragment": ""
+    },
+    "SNP (complexity)": {
+      "to": "SNP (complexity)",
+      "tofragment": ""
+    },
+    "Ramsey theory": {
+      "to": "Ramsey theory",
+      "tofragment": ""
+    },
+    "Rectangle packing": {
+      "to": "Rectangle packing",
+      "tofragment": ""
+    },
+    "Greedy algorithm": {
+      "to": "Greedy algorithm",
+      "tofragment": ""
+    },
+    "Quasi-polynomial time": {
+      "to": "Quasi-polynomial time",
+      "tofragment": ""
+    },
+    "Maximum disjoint set": {
+      "to": "Maximum disjoint set",
+      "tofragment": ""
+    },
+    "Polynomial time": {
+      "to": "Time complexity",
+      "tofragment": "Polynomial time"
+    },
+    "Edge covering": {
+      "to": "Edge cover",
+      "tofragment": ""
+    },
+    "NP-hard": {
+      "to": "NP-hardness",
+      "tofragment": ""
+    },
+    "ISBN (identifier)": {
+      "to": "ISBN",
+      "tofragment": ""
+    },
+    "S2CID (identifier)": {
+      "to": "Semantic Scholar",
+      "tofragment": "S2CID"
+    },
+    "ArXiv (identifier)": {
+      "to": "ArXiv",
+      "tofragment": ""
+    },
+    "Bibcode (identifier)": {
+      "to": "Bibcode",
+      "tofragment": ""
+    },
+    "Michael Luby": {
+      "to": "Michael Luby",
+      "tofragment": ""
+    },
+    "Approximation algorithm": {
+      "to": "Approximation algorithm",
+      "tofragment": ""
+    },
+    "Optimization problem": {
+      "to": "Optimization problem",
+      "tofragment": ""
+    },
+    "Zoltán Füredi": {
+      "to": "Zoltán Füredi",
+      "tofragment": ""
+    },
+    "Bin covering problem": {
+      "to": "Bin covering problem",
+      "tofragment": ""
+    },
+    "Clique (graph theory)": {
+      "to": "Clique (graph theory)",
+      "tofragment": ""
+    },
+    "Dense graph": {
+      "to": "Dense graph",
+      "tofragment": ""
+    },
+    "APX": {
+      "to": "APX",
+      "tofragment": ""
+    },
+    "♯P": {
+      "to": "♯P",
+      "tofragment": ""
+    },
+    "SWAT and WADS conferences": {
+      "to": "SWAT and WADS conferences",
+      "tofragment": ""
+    },
+    "Counting problem (complexity)": {
+      "to": "Counting problem (complexity)",
+      "tofragment": ""
+    },
+    "Lecture Notes in Computer Science": {
+      "to": "Lecture Notes in Computer Science",
+      "tofragment": ""
+    },
+    "Martin Grohe": {
+      "to": "Martin Grohe",
+      "tofragment": ""
+    },
+    "Interval scheduling": {
+      "to": "Interval scheduling",
+      "tofragment": ""
+    }
+  },
+  "image_metadata": {
+    "File:Independent set graph.svg": "Independent set graph illustration used in the article [w:en:Independent set \\(graph theory\\)](https://en.wikipedia.org/wiki/en:Independent_set_(graph_theory)) in the English Wikipedia and other Wikipedias. This image is based upon, and is an SVG replacement for [File:Independent set graph.gif](//commons.wikimedia.org/wiki/File:Independent_set_graph.gif) by [User:Rocchini](//commons.wikimedia.org/wiki/User:Rocchini)."
+  },
+  "name_map_overrides": {}
+}

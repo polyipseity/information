@@ -170,6 +170,7 @@ def _discover_snapshot_cases() -> list[str]:
         "Hilbert's Nullstellensatz",
         "max-flow min-cut theorem",
         "RLC circuit",
+        "independent set (graph theory)",
     }
     return [c for c in all_cases if c in slow]
 
