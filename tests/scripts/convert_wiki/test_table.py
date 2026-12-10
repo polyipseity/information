@@ -199,98 +199,119 @@ class TestFlattenNestedTables:
         assert any("Group" in b.get_text() for b in bold_tags)
 
 
-class TestNavboxBlockquotePattern:
-    """Tests for TableConverter._is_navbox_blockquote_pattern."""
+"""Sidebar with a title row, one nested pair table, and a navbar row."""
+_SIDEBAR_BLOCKQUOTE_HTML = (
+    '<table class="sidebar nomobile nowraplinks">'
+    "<tbody>"
+    '<tr><th class="sidebar-title">'
+    '<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Linear_programming#Covering/packing_dualities"'
+    ' title="Linear programming">Covering/packing-problem pairs</a></th></tr>'
+    '<tr><td class="sidebar-content">'
+    "<table>"
+    '<tr><td style="font-weight: bold; text-align: center;">'
+    '<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Covering_problems">Covering problems</a></td>'
+    '<td style="font-weight: bold; text-align: center;">'
+    '<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Packing_problems">Packing problems</a></td></tr>'
+    '<tr><td><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Set_cover_problem">Minimum set cover</a></td>'
+    '<td><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Set_packing">Maximum set packing</a></td></tr>'
+    '<tr><td><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Edge_cover">Minimum edge cover</a></td>'
+    '<td><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Matching_(graph_theory)">Maximum matching</a></td></tr>'
+    "</table>"
+    "</td></tr>"
+    '<tr><td class="sidebar-navbar"><div class="navbar plainlinks hlist navbar-mini"><ul>'
+    '<li class="nv-view"><a rel="mw:WikiLink" href="/wiki/Template:Example">v</a></li>'
+    '<li class="nv-talk"><a rel="mw:WikiLink" href="/wiki/Template_talk:Example">t</a></li>'
+    '<li class="nv-edit"><a rel="mw:WikiLink" href="/wiki/Special:EditPage/Template:Example">e</a></li>'
+    "</ul></div></td></tr>"
+    "</tbody></table>"
+)
 
-    def test_positive_match_2tr_navbox_inner(self) -> None:
-        """2-TR navbox-inner with inner wikitable returns True."""
-        html = (
-            '<table class="navbox-inner">'
-            "<tbody>"
-            "<tr><th>vte Classical mechanics SI units</th></tr>"
-            "<tr><td>"
-            '<div><table class="wikitable">'
+
+def _shape(html: str) -> TableConverter._BlockquoteShape | None:
+    """Parse *html* and run the shape detector on its first tbody."""
+    soup = BeautifulSoup(html, "html.parser")
+    tbody = soup.find("tbody")
+    assert tbody is not None
+    return TableConverter._blockquote_table_shape(tbody)
+
+
+class TestBlockquoteTableShape:
+    """Tests for TableConverter._blockquote_table_shape."""
+
+    def test_matches_the_navbox_shape(self) -> None:
+        """A 2-TR navbox-inner with a substantial inner table matches."""
+        shape = _shape(
+            '<table class="navbox-inner"><tbody>'
+            '<tr><th><span>vte</span><div style="font-size:114%">'
+            '<a href="/wiki/Classical_mechanics">Classical mechanics</a></div></th></tr>'
+            "<tr><td><table>"
             "<tr><td>Linear quantities</td></tr>"
             "<tr><th>Dimensions</th><th>1</th></tr>"
             "<tr><td>Length</td><td>L</td></tr>"
             "<tr><td>Mass</td><td>M</td></tr>"
-            "<tr><td>Time</td><td>T</td></tr>"
-            "</table></div>"
+            "</table></td></tr>"
+            "</tbody></table>"
+        )
+
+        assert shape is not None
+        assert shape.spec.name == "navbox"
+        assert shape.inner_table is not None
+
+    def test_matches_the_sidebar_shape(self) -> None:
+        """A 3-row sidebar whose content holds a 3-row table matches."""
+        shape = _shape(_SIDEBAR_BLOCKQUOTE_HTML)
+
+        assert shape is not None
+        assert shape.spec.name == "sidebar"
+        assert shape.title_cell.get_text(strip=True) == "Covering/packing-problem pairs"
+        assert "sidebar-navbar" in shape.navbar_cell.get_attribute_list("class")
+        assert shape.inner_table is not None
+
+    def test_ignores_sidebar_without_a_nested_table(self) -> None:
+        """A three-row sidebar whose content is a list does not match."""
+        shape = _shape(
+            '<table class="sidebar"><tbody>'
+            '<tr><th class="sidebar-title">Sample sidebar</th></tr>'
+            '<tr><td class="sidebar-content"><ul><li>Item</li></ul></td></tr>'
+            '<tr><td class="sidebar-navbar">v t e</td></tr>'
+            "</tbody></table>"
+        )
+
+        assert shape is None
+
+    def test_ignores_sidebar_with_the_wrong_row_count(self) -> None:
+        """A sidebar without a navbar row does not match."""
+        shape = _shape(
+            '<table class="sidebar"><tbody>'
+            '<tr><th class="sidebar-title">Title</th></tr>'
+            '<tr><td class="sidebar-content">'
+            "<table><tr><td>A</td></tr><tr><td>B</td></tr><tr><td>C</td></tr></table>"
             "</td></tr>"
-            "</tbody>"
-            "</table>"
+            "</tbody></table>"
         )
-        soup = BeautifulSoup(html, "html.parser")
-        tbody = soup.find("tbody")
-        assert tbody is not None
-        assert TableConverter._is_navbox_blockquote_pattern(tbody) is True
 
-    def test_negative_not_navbox_inner(self) -> None:
-        """Table without navbox-inner class returns False."""
-        html = (
-            '<table class="wikitable">'
-            "<tbody>"
-            "<tr><th>Col A</th><th>Col B</th></tr>"
-            "<tr><td>Data 1</td><td>Data 2</td></tr>"
-            "<tr><td>Data 3</td><td>Data 4</td></tr>"
-            "</tbody>"
-            "</table>"
+        assert shape is None
+
+    def test_ignores_sidebar_cells_without_their_classes(self) -> None:
+        """Sidebar row classes are part of the shape, not decoration."""
+        shape = _shape(
+            _SIDEBAR_BLOCKQUOTE_HTML.replace(
+                'class="sidebar-content"', 'class="sidebar-list-content"'
+            )
         )
-        soup = BeautifulSoup(html, "html.parser")
-        tbody = soup.find("tbody")
-        assert tbody is not None
-        assert TableConverter._is_navbox_blockquote_pattern(tbody) is False
 
-    def test_negative_3_tr_navbox(self) -> None:
-        """Navbox-inner with 3 TRs returns False."""
-        html = (
-            '<table class="navbox-inner">'
-            "<tbody>"
+        assert shape is None
+
+    def test_ignores_navbox_with_a_short_inner_table(self) -> None:
+        """A 2-TR navbox-inner with a two-row inner table does not match."""
+        shape = _shape(
+            '<table class="navbox-inner"><tbody>'
             "<tr><th>Header</th></tr>"
-            "<tr><td>Content A</td></tr>"
-            "<tr><td>Content B</td></tr>"
-            "</tbody>"
-            "</table>"
+            "<tr><td><table><tr><td>A</td><td>B</td></tr><tr><td>C</td><td>D</td></tr></table></td></tr>"
+            "</tbody></table>"
         )
-        soup = BeautifulSoup(html, "html.parser")
-        tbody = soup.find("tbody")
-        assert tbody is not None
-        assert TableConverter._is_navbox_blockquote_pattern(tbody) is False
 
-    def test_negative_no_inner_table(self) -> None:
-        """2-TR navbox-inner without nested table returns False."""
-        html = (
-            '<table class="navbox-inner">'
-            "<tbody>"
-            "<tr><th>Header</th></tr>"
-            "<tr><td>Plain content</td></tr>"
-            "</tbody>"
-            "</table>"
-        )
-        soup = BeautifulSoup(html, "html.parser")
-        tbody = soup.find("tbody")
-        assert tbody is not None
-        assert TableConverter._is_navbox_blockquote_pattern(tbody) is False
-
-    def test_negative_inner_table_too_few_rows(self) -> None:
-        """2-TR navbox-inner with inner table having only 2 rows returns False."""
-        html = (
-            '<table class="navbox-inner">'
-            "<tbody>"
-            "<tr><th>Header</th></tr>"
-            "<tr><td>"
-            "<table>"
-            "<tr><td>A</td><td>B</td></tr>"
-            "<tr><td>C</td><td>D</td></tr>"
-            "</table>"
-            "</td></tr>"
-            "</tbody>"
-            "</table>"
-        )
-        soup = BeautifulSoup(html, "html.parser")
-        tbody = soup.find("tbody")
-        assert tbody is not None
-        assert TableConverter._is_navbox_blockquote_pattern(tbody) is False
+        assert shape is None
 
 
 class TestFlattenNestedTablesCssBoldTd:

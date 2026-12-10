@@ -18,6 +18,7 @@ import re
 import urllib.parse
 from collections.abc import Mapping
 from copy import copy
+from dataclasses import dataclass
 
 from bs4 import NavigableString, PageElement, Tag
 
@@ -37,6 +38,9 @@ from .template_config import (
     _NAVBOX_SPEC,
     _SEPARATOR_CELL_RE,
     _SIDEBAR_SPEC,
+    _TABLE_BLOCKQUOTE_SPECS,
+    CellSelector,
+    TableBlockquoteSpec,
 )
 from .types import _HandlerConfig
 from .utils import _ZERO_WIDTH_CHARS_RE, _fix_name_maybe
@@ -260,6 +264,17 @@ def _reformat_table(text: str) -> str:
     return "".join(parts)
 
 
+@dataclass(frozen=True)
+class _BlockquoteShape:
+    """A matched blockquote table shape and the cells it selects."""
+
+    spec: TableBlockquoteSpec
+    title_cell: Tag
+    navbar_cell: Tag
+    content_cell: Tag
+    inner_table: Tag
+
+
 def _set_text_align(cell: Tag, align: str) -> None:
     """Append ``text-align`` to *cell*'s style unless it already declares one."""
     style = str(cell.get("style", ""))
@@ -420,6 +435,8 @@ class TableConverter:
     explicit parameter.
     """
 
+    _BlockquoteShape = _BlockquoteShape
+
     # -- Handlers mirroring WikiHtmlConverter._handle_* --
 
     @classmethod
@@ -543,50 +560,72 @@ class TableConverter:
         caption.decompose()
         return None
 
-    @classmethod
-    def _is_navbox_blockquote_pattern(cls, tbody: Tag) -> bool:
-        """Detect navbox tables with a single standalone inner wikitable.
+    @staticmethod
+    def _select_cell(trs: list[Tag], selector: CellSelector) -> Tag | None:
+        """Return the single cell a selector names, or ``None``."""
+        if selector.row >= len(trs):
+            return None
+        cell = TableConverter._single_cell(trs[selector.row])
+        if cell is None:
+            return None
+        if selector.row_classes and not selector.row_classes & set(
+            cell.get_attribute_list("class")
+        ):
+            return None
+        return cell
 
-        Returns True when the ``<tbody>`` belongs to a 2-TR navbox-inner
-        table whose second row wraps a substantial inner wikitable (≥ 3
-        rows).  These tables should be rendered as a blockquote containing
-        the inner wikitable as a proper Markdown table, rather than
-        flattened into br-separated inline text.
+    @staticmethod
+    def _single_cell(tr: Tag) -> Tag | None:
+        """Return the only ``<td>``/``<th>`` child of *tr*, or ``None``."""
+        cells = [c for c in tr.children if isinstance(c, Tag) and c.name in _TD_OR_TH]
+        return cells[0] if len(cells) == 1 else None
+
+    @classmethod
+    def _substantial_inner_table(cls, cell: Tag, min_rows: int) -> Tag | None:
+        """Return the cell's first descendant table with at least *min_rows*."""
+        for inner in cell.find_all("table"):
+            if len(cls._table_rows(inner)) >= min_rows:
+                return inner
+        return None
+
+    @classmethod
+    def _blockquote_table_shape(cls, tbody: Tag) -> _BlockquoteShape | None:
+        """Return the configured table shape this ``<tbody>`` matches.
+
+        Shapes come from ``_TABLE_BLOCKQUOTE_SPECS`` in declaration order, so
+        the most specific trigger class list wins.  A shape matches when the
+        table carries a trigger class, the row count and each selected row
+        class agree, and the content cell holds a table of at least the
+        configured height.
         """
         table = tbody.find_parent("table")
         if table is None:
-            return False
+            return None
         classes = set(table.get_attribute_list("class"))
-        if not _NAVBOX_SPEC.required_outer_classes & set(classes):
-            return False
         trs = tbody.find_all("tr", recursive=False)
-        if len(trs) != _NAVBOX_SPEC.required_tr_count:
-            return False
-        # First TR: single header cell.
-        tr0_cells = [
-            c for c in trs[0].children if isinstance(c, Tag) and c.name in _TD_OR_TH
-        ]
-        if len(tr0_cells) != 1:
-            return False
-        # Second TR: single td cell containing a nested table.
-        tr1_cells = [
-            c for c in trs[1].children if isinstance(c, Tag) and c.name in _TD_OR_TH
-        ]
-        if len(tr1_cells) != 1:
-            return False
-        inner_tables = tr1_cells[0].find_all("table")
-        if not inner_tables:
-            return False
-        # Inner table should have multiple rows (substantial standalone table).
-        for it in inner_tables:
-            it_rows = it.find_all("tr", recursive=False)
-            if not it_rows:
-                it_tbody = it.find("tbody", recursive=False)
-                if it_tbody:
-                    it_rows = it_tbody.find_all("tr", recursive=False)
-            if len(it_rows) >= _NAVBOX_SPEC.min_inner_table_rows:
-                return True
-        return False
+        for spec in _TABLE_BLOCKQUOTE_SPECS:
+            if not spec.trigger_classes & classes:
+                continue
+            if len(trs) != spec.required_tr_count:
+                continue
+            title_cell = cls._select_cell(trs, spec.title)
+            navbar_cell = cls._select_cell(trs, spec.navbar)
+            content_cell = cls._select_cell(trs, spec.content)
+            if title_cell is None or navbar_cell is None or content_cell is None:
+                continue
+            inner_table = cls._substantial_inner_table(
+                content_cell, spec.min_inner_table_rows
+            )
+            if inner_table is None:
+                continue
+            return _BlockquoteShape(
+                spec=spec,
+                title_cell=title_cell,
+                navbar_cell=navbar_cell,
+                content_cell=content_cell,
+                inner_table=inner_table,
+            )
+        return None
 
     @classmethod
     def _extract_navbox_blockquote_header(
@@ -811,44 +850,27 @@ class TableConverter:
             stems.  Passed through to the navbox blockquote header
             extractor.
         """
-        # Check for navbox blockquote pattern BEFORE flattening.
-        if cls._is_navbox_blockquote_pattern(ele):
+        # Check for a configured table-blockquote shape before flattening.
+        shape = cls._blockquote_table_shape(ele)
+        if shape is not None and shape.spec.split is not None:
             title_md, link_comment = cls._extract_navbox_blockquote_header(
                 ele,
                 names_map=names_map,
             )
+            inner_wikitable = shape.inner_table
+            inner_wikitable.extract()
+            ele.append(inner_wikitable)
             trs = ele.find_all("tr", recursive=False)
-            inner_wikitable: Tag | None = None
-            if len(trs) >= 2:
-                # Extract the inner wikitable from the second TR's cell.
-                second_td = next(
-                    (
-                        c
-                        for c in trs[1].children
-                        if isinstance(c, Tag) and c.name in _TD_OR_TH
-                    ),
-                    None,
-                )
-                if second_td is not None:
-                    inner_wikitable = second_td.find("table")
-                    if inner_wikitable is not None:
-                        # Place inner wikitable directly in the <tbody> so
-                        # _flatten_nested_tables won't wrap it in inline HTML.
-                        inner_wikitable.extract()
-                        ele.append(inner_wikitable)
-                # Remove navbox header and second TRs.
-                for tr in reversed(trs):
+            for tr in trs:
+                if shape.inner_table not in tr.descendants:
                     tr.extract()
 
             # Extract section headers from the inner wikitable's first row
             # BEFORE the pipeline converts it.  These bold <td> cells serve
             # as section headers for the linear and angular columns.
-            linear_header = ""
-            angular_header = ""
-            if inner_wikitable is not None:
-                linear_header, angular_header = cls._extract_navbox_section_headers(
-                    inner_wikitable
-                )
+            linear_header, angular_header = cls._extract_navbox_section_headers(
+                inner_wikitable
+            )
 
             # Let the remaining structure (inner wikitable in its own TR)
             # convert normally via the dispatch pipeline.
@@ -1864,6 +1886,8 @@ class TableConverter:
 
         return cls.handle_table(ele, frozenset(), soup)
 
+
+TableConverter._BlockquoteShape = _BlockquoteShape
 
 """Exported names from this module."""
 __all__ = ()
