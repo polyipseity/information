@@ -250,8 +250,9 @@ def _merge_adjacent_math_dd(dd: Tag) -> None:
     ``<span class="mwe-math-element mwe-math-element-inline">``
     children separated only by whitespace. This method detects runs
     of ≥2 such spans (with only whitespace NavigableStrings between)
-    and replaces each run with a single merged span whose alttext is
-    the space-joined LaTeX of all parts.
+    and replaces each run with a single merged span whose alttext keeps
+    the separator the source had: a control space for whitespace, none
+    for adjacent spans.
     """
     # Repeat until no more merges are possible.
     while True:
@@ -267,12 +268,15 @@ def _merge_adjacent_math_dd(dd: Tag) -> None:
                 continue
             # Start of a potential run.
             run = [child]
+            gaps = [False]
+            pending_gap = False
             j = i + 1
             while j < len(children):
                 nxt = children[j]
                 if isinstance(nxt, NavigableString):
                     if nxt.strip():
                         break  # non-whitespace text ends run
+                    pending_gap = True
                     j += 1
                     continue
                 if isinstance(nxt, Tag):
@@ -302,6 +306,8 @@ def _merge_adjacent_math_dd(dd: Tag) -> None:
                                     if not prev_alt.rstrip("}{{").endswith("="):
                                         break
                         run.append(nxt)
+                        gaps.append(pending_gap)
+                        pending_gap = False
                         j += 1
                         continue
                 break
@@ -315,15 +321,22 @@ def _merge_adjacent_math_dd(dd: Tag) -> None:
             ):
                 i = j
                 continue
-            # Merge the run into a single span.
-            parts: list[str] = []
-            for span in run:
+            # Merge the run into a single span.  The boundary carries the
+            # separator the source had: a control space where whitespace
+            # stood between the two spans, nothing where they were adjacent.
+            merged_alt = ""
+            has_part = False
+            for index, span in enumerate(run):
                 math = span if span.name == "math" else span.find("math")
-                if isinstance(math, Tag):
-                    raw = math.get("alttext", "")
-                    if raw:
-                        parts.append(WikiHtmlConverter._prepare_math_alttext(str(raw)))
-            merged_alt = " ".join(parts)
+                if not isinstance(math, Tag):
+                    continue
+                raw = math.get("alttext", "")
+                if not raw:
+                    continue
+                if has_part:
+                    merged_alt += "\\ " if gaps[index] else ""
+                merged_alt += WikiHtmlConverter._prepare_math_alttext(str(raw))
+                has_part = True
             # Build replacement element.
             new_span = dd.new_tag(
                 "span",

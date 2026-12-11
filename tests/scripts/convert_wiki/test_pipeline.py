@@ -940,6 +940,34 @@ class TestMergeAdjacentMathDd:
         assert "V_R(t)=R I(t)" in " ".join(alttexts)
         assert "V_L(t)=L dI/dt" in " ".join(alttexts)
 
+    def test_merge_encodes_source_whitespace(self) -> None:
+        """A whitespace boundary becomes one LaTeX control space."""
+        soup = BeautifulSoup(
+            "<dl><dd>"
+            '<math class="mwe-math-element mwe-math-element-inline" alttext="a=1"></math> '
+            '<math class="mwe-math-element mwe-math-element-inline" alttext="b=2"></math>'
+            "</dd></dl>",
+            "html.parser",
+        )
+        dd = soup.find("dd")
+        assert isinstance(dd, Tag)
+        _merge_adjacent_math_dd(dd)
+        assert [str(m.get("alttext", "")) for m in dd.find_all("math")] == ["a=1\\ b=2"]
+
+    def test_merge_encodes_absent_whitespace(self) -> None:
+        """Adjacent spans merge with no separator between the parts."""
+        soup = BeautifulSoup(
+            "<dl><dd>"
+            '<math class="mwe-math-element mwe-math-element-inline" alttext="a=1"></math>'
+            '<math class="mwe-math-element mwe-math-element-inline" alttext="b=2"></math>'
+            "</dd></dl>",
+            "html.parser",
+        )
+        dd = soup.find("dd")
+        assert isinstance(dd, Tag)
+        _merge_adjacent_math_dd(dd)
+        assert [str(m.get("alttext", "")) for m in dd.find_all("math")] == ["a=1b=2"]
+
 
 class TestMergeDlAfterThumbIntoList:
     """Tests for ``_merge_dl_after_thumb_into_list``."""
@@ -1453,10 +1481,10 @@ class TestDataMwMergeOrdering:
             "html.parser",
         )
         _preprocess_html(soup)
-        assert _math_alttexts(soup) == ["a b"]
+        assert _math_alttexts(soup) == ["a\ b"]
 
     def test_paragraph_merges_when_first_part_ends_with_equals(self) -> None:
-        """A trailing ``=`` plus a lifted source merges into ``a = b``.
+        """A trailing ``=`` plus a lifted source merges into ``a =\ b``.
 
         The guard only lets the run continue while the previous part looks
         unfinished, so the continuation is kept when it should be.
@@ -1466,7 +1494,7 @@ class TestDataMwMergeOrdering:
             "html.parser",
         )
         _preprocess_html(soup)
-        assert _math_alttexts(soup) == ["a = b"]
+        assert _math_alttexts(soup) == ["a =\ b"]
 
     def test_paragraph_keeps_parts_apart_without_trailing_equals(self) -> None:
         """Without a trailing ``=`` the two spans stay separate.
@@ -1505,7 +1533,7 @@ class TestDataMwMergeOrdering:
             "html.parser",
         )
         _preprocess_html(soup)
-        assert _math_alttexts(soup) == [r"\begin{aligned} a \end{aligned} b"]
+        assert _math_alttexts(soup) == [r"\begin{aligned} a \end{aligned}\ b"]
 
 
 class TestWikiHtmlToPlaintext:
