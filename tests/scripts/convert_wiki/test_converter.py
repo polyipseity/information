@@ -16,6 +16,7 @@ from scripts.convert_wiki.converter import WikiHtmlConverter, _discards_subtree
 from scripts.convert_wiki.inline_context import (
     _in_inline_context,
     _is_display_formula_dl,
+    _is_indented_box_blockquote,
 )
 from scripts.convert_wiki.latex import LatexConverter
 from scripts.convert_wiki.markdown_rewrite import _rewrite_link_target
@@ -143,6 +144,22 @@ class TestMathHandling:
         result = await _convert(converter, html)
         assert expected in result
         assert f"f(x)\\,${punct}" not in result
+
+    @pytest.mark.anyio
+    async def test_inline_math_punctuation_adds_word_boundary_space(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Inline math punctuation before a word needs a separating space."""
+        html = (
+            '<p><span class="mwe-math-mathml-a11y">'
+            '<math class="mwe-math-element mwe-math-element-inline" '
+            'alttext="\\ \\frac{1}{2\\pi\\sqrt{L C}}\\ ," '
+            'xmlns="http://www.w3.org/1998/Math/MathML"></math></span>'
+            "<mjx-container></mjx-container>even though</p>"
+        )
+        result = await _convert(converter, html)
+        assert "$, even though" in result
+        assert result == "\n$\\ \\frac{1}{2\\pi\\sqrt{L C} }\\ $, even though\n\n"
 
     @pytest.mark.anyio
     @pytest.mark.parametrize(
@@ -1263,6 +1280,23 @@ class TestHeaderHandling:
         )
         assert "<!-- markdownlint-disable-next-line MD024 -->" in result
 
+    @pytest.mark.anyio
+    async def test_heading_anchor_span_preserves_text(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A text-bearing anchor span inside a heading must keep both anchor and text."""
+        html = (
+            '<div class="mw-heading mw-heading2">'
+            '<h2 id="Parallel_circuit">'
+            '<span class="anchor" id="parallel_circuit_anchor">Parallel circuit</span>'
+            "</h2></div>"
+        )
+        result = await _convert(converter, html)
+        assert (
+            result.strip()
+            == '<a id="parallel circuit anchor"></a>\n\n## parallel circuit'
+        )
+
 
 # ---------------------------------------------------------------------------
 
@@ -1880,6 +1914,96 @@ class TestBoldItalicHandling:
             '<div class="hatnote" style="font-weight: bold">See <b>also</b></div>',
         )
         assert "- See __also__" in result
+
+
+class TestMathOnlyEmphasis:
+    """Tests for dropping emphasis that wraps only math and optional dash.
+
+    Math cannot sit inside Markdown emphasis.  The wrapper is removed when all
+    non-math text is whitespace or a bare dash; classification also steps past
+    such wrappers so inline math stays inline.
+    """
+
+    @pytest.mark.anyio
+    async def test_math_only_italic_in_prose(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Math-only italic in prose should render as inline math."""
+        html = f"<p>affine <i>{_inline_math_span(r'{\displaystyle K^n}')}</i> space</p>"
+        result = await _convert(converter, html)
+        assert "affine $K^n$ space" in result
+        assert "_$K^n$" not in result
+        assert "$$K^n$$" not in result
+
+    @pytest.mark.anyio
+    async def test_hyphen_renders_as_math_dash_space(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Italic single-letter math plus hyphen should drop the wrapper."""
+        html = f"<p>affine <i>{_inline_math_span(r'{\displaystyle n}')}-</i>space</p>"
+        result = await _convert(converter, html)
+        assert "affine $n$-space" in result
+        assert "_$n$_" not in result
+        assert "<!-- markdown separator -->" not in result
+
+    @pytest.mark.anyio
+    async def test_en_dash_renders_as_math_dash_space(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Italic single-letter math plus en dash should drop the wrapper."""
+        html = f"<p>affine <i>{_inline_math_span(r'{\displaystyle n}')}–</i>space</p>"
+        result = await _convert(converter, html)
+        assert "affine $n$–space" in result
+        assert "_$n$_" not in result
+        assert "<!-- markdown separator -->" not in result
+
+    @pytest.mark.anyio
+    async def test_two_letters_plus_hyphen_unwrapped(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Two-letter math plus hyphen should drop the wrapper."""
+        html = f"<p><i>{_inline_math_span(r'{\displaystyle ab}')}-</i>space</p>"
+        result = await _convert(converter, html)
+        assert "$ab$-space" in result
+        assert "_$ab$" not in result
+        assert "<!-- markdown separator -->" not in result
+
+    @pytest.mark.anyio
+    async def test_dash_plus_trailing_words_unchanged(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Dash followed by trailing words should keep the italic wrapper."""
+        html = (
+            f"<p><i>{_inline_math_span(r'{\displaystyle n}')}-tuple of things</i></p>"
+        )
+        result = await _convert(converter, html)
+        assert "_$n$-tuple of things_" in result
+
+    @pytest.mark.anyio
+    async def test_plain_i_n_unchanged(self, converter: WikiHtmlConverter) -> None:
+        """Plain italic text should keep the italic wrapper."""
+        result = await _convert(converter, "<p><i>n</i>-space</p>")
+        assert "_n_-space" in result
+
+    @pytest.mark.anyio
+    async def test_block_math_inside_i_unwrapped(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Block math inside italic should drop emphasis and keep block math."""
+        html = f"<p><i>{_block_math_span(r'{\displaystyle n}')}-</i>space</p>"
+        result = await _convert(converter, html)
+        assert "$$n$$-space" in result
+        assert "_$$n$$" not in result
+        assert "$$n$$-_" not in result
+
+    @pytest.mark.anyio
+    async def test_i_containing_math_plus_word_unchanged(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Italic containing math plus a word should keep the wrapper."""
+        html = f"<p><i>{_inline_math_span(r'{\displaystyle n}')} space</i></p>"
+        result = await _convert(converter, html)
+        assert "_$n$ space_" in result
 
 
 # ---------------------------------------------------------------------------
@@ -2975,7 +3099,10 @@ class TestTextNormalization:
             # At a block boundary nothing renders beside the run, so it goes.
             ("<div>\n      Text here\n    </div>", "Text here"),
             ("<div>text here\n   </div>", "text here"),
-            ("<dl><dd>\n  Text here\n</dd></dl>", "Text here\n\n"),
+            (
+                "<dl><dd>\n  Text here\n</dd></dl>",
+                "&nbsp;&nbsp;&nbsp;&nbsp; Text here\n\n",
+            ),
             # Between two inline tokens the run is the separation they need.
             ("<div><b>x</b>\n     text here\n</div>", "__x__ text here"),
             ("<div>one\n   two</div>", "one two"),
@@ -3816,6 +3943,101 @@ async def test_selflink_fragment_without_page_name(
     assert "[linearity](#properties)" in result
 
 
+class TestIndentedDefinitionRows:
+    """Prose ``<dd>`` rows in non-display-formula ``<dl>`` blocks are indented."""
+
+    @pytest.mark.anyio
+    async def test_two_prose_rows(self, converter: WikiHtmlConverter) -> None:
+        """Two prose rows produce two indented lines."""
+        result = await _convert(
+            converter, "<dl><dd>first row</dd><dd>second row</dd></dl>"
+        )
+        assert (
+            result
+            == "&nbsp;&nbsp;&nbsp;&nbsp; first row\n&nbsp;&nbsp;&nbsp;&nbsp; second row\n\n"
+        )
+
+    @pytest.mark.anyio
+    async def test_dt_dd_mix(self, converter: WikiHtmlConverter) -> None:
+        """A ``<dt>`` stays unindented while its ``<dd>`` is indented."""
+        result = await _convert(converter, "<dl><dt>Term</dt><dd>definition</dd></dl>")
+        assert result == "Term\n&nbsp;&nbsp;&nbsp;&nbsp; definition\n\n"
+
+    @pytest.mark.anyio
+    async def test_p_wrapped_row(self, converter: WikiHtmlConverter) -> None:
+        """Both paragraph lines in a ``<p>``-wrapped row are indented."""
+        result = await _convert(
+            converter, "<dl><dd><p>first</p><p>second</p></dd></dl>"
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; first" in result
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; second" in result
+        assert result.lstrip("\n").startswith("&nbsp;&nbsp;&nbsp;&nbsp; first")
+
+    @pytest.mark.anyio
+    async def test_nested_ul_not_indented(self, converter: WikiHtmlConverter) -> None:
+        """A row carrying a nested ``<ul>`` is not indented."""
+        result = await _convert(
+            converter, "<dl><dd>text<ul><li>item</li></ul></dd></dl>"
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; text" not in result
+        assert "text" in result
+        assert "- item" in result
+
+    @pytest.mark.anyio
+    async def test_row_inside_li_not_indented(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A row inside ``<li>`` is not indented."""
+        result = await _convert(converter, "<ul><li><dl><dd>text</dd></dl></li></ul>")
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; text" not in result
+        assert "- text" in result
+
+    @pytest.mark.anyio
+    async def test_row_inside_td_not_indented(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A row inside ``<td>`` is not indented."""
+        result = await _convert(
+            converter, "<table><tr><td><dl><dd>text</dd></dl></td></tr></table>"
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; text" not in result
+        assert "text" in result
+
+    @pytest.mark.anyio
+    async def test_dl_after_ul_post_list_continuation(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A ``<dl>`` directly after ``<ul>`` stays a post-list continuation."""
+        result = await _convert(
+            converter, "<ul><li>item</li></ul><dl><dd>continuation</dd></dl>"
+        )
+        assert "- item <p> continuation" in result
+        assert "\n&nbsp;&nbsp;&nbsp;&nbsp; continuation" not in result
+
+    @pytest.mark.anyio
+    async def test_sole_block_math_row_not_indented(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A sole block-math row yields ``$$x$$`` with no indent."""
+        result = await _convert(converter, f"<dl><dd>{_block_math_span('x')}</dd></dl>")
+        assert "$$x$$" in result
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; $$x$$" not in result
+
+    @pytest.mark.anyio
+    async def test_italic_styled_row_indent_outside_markers(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """An italic row keeps the indent outside emphasis markers."""
+        result = await _convert(converter, "<dl><dd><i>italic row</i></dd></dl>")
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; _italic row_" in result
+
+    @pytest.mark.anyio
+    async def test_empty_dd(self, converter: WikiHtmlConverter) -> None:
+        """An empty ``<dd>`` produces empty output."""
+        result = await _convert(converter, "<dl><dd></dd></dl>")
+        assert result == ""
+
+
 class TestPostListDlContinuation:
     """Continuation ``<dl><dd>`` blocks immediately after lists."""
 
@@ -4054,3 +4276,325 @@ class TestInListDlContinuation:
         assert "nested" in result
         # Nested list item must remain rendered as a nested list item.
         assert "    - nested" in result or "\n  - nested" in result
+
+
+"""Borderless blockquote HTML used by indented-box tests."""
+_BORDERLESS_BOX_HTML = (
+    '<blockquote style="border-left-style: none; padding: 8px 32px;">'
+    "<p>Consequence.</p></blockquote>"
+)
+
+
+def _first_blockquote(html: str) -> Tag:
+    """Parse *html* and return its first ``<blockquote>`` element."""
+    soup = BeautifulSoup(html, "html.parser")
+    element = soup.find("blockquote")
+    assert isinstance(element, Tag)
+    return element
+
+
+class TestIsIndentedBoxBlockquote:
+    """``_is_indented_box_blockquote`` recognises borderless box quotes only."""
+
+    def test_borderless_classless_box(self) -> None:
+        """A classless blockquote with a suppressed left border is a box."""
+        assert _is_indented_box_blockquote(_first_blockquote(_BORDERLESS_BOX_HTML))
+
+    def test_style_without_spaces(self) -> None:
+        """The border declaration matches without spaces around the colon."""
+        assert _is_indented_box_blockquote(
+            _first_blockquote(
+                '<blockquote style="border-left-style:none"><p>x</p></blockquote>'
+            )
+        )
+
+    def test_style_case_insensitive(self) -> None:
+        """The border declaration matches in upper case."""
+        assert _is_indented_box_blockquote(
+            _first_blockquote(
+                '<blockquote style="BORDER-LEFT-STYLE: NONE"><p>x</p></blockquote>'
+            )
+        )
+
+    def test_drawn_border_is_not_a_box(self) -> None:
+        """A blockquote whose left border is drawn is a quotation."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<blockquote style="border-left-style: solid"><p>x</p></blockquote>'
+            )
+        )
+
+    def test_missing_style_is_not_a_box(self) -> None:
+        """A blockquote with no inline style is not provably a box."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote("<blockquote><p>x</p></blockquote>")
+        )
+
+    def test_classed_box_is_excluded(self) -> None:
+        """A boxed class renders with the ``>`` prefix instead."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<blockquote class="templatequote" '
+                'style="border-left-style: none"><p>x</p></blockquote>'
+            )
+        )
+
+    def test_inside_list_item_is_excluded(self) -> None:
+        """A box nested in a list item keeps the list layout."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<ul><li><blockquote style="border-left-style: none"><p>x</p>'
+                "</blockquote></li></ul>"
+            )
+        )
+
+    def test_inside_table_cell_is_excluded(self) -> None:
+        """A box nested in a table cell keeps the cell layout."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<table><tr><td><blockquote style="border-left-style: none"><p>x</p>'
+                "</blockquote></td></tr></table>"
+            )
+        )
+
+    def test_nested_list_is_excluded(self) -> None:
+        """A box carrying a nested list is left to the list renderer."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<blockquote style="border-left-style: none"><p>Intro.</p>'
+                "<ul><li>a</li></ul></blockquote>"
+            )
+        )
+
+    def test_nested_table_is_excluded(self) -> None:
+        """A box carrying a nested table is left to the table renderer."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<blockquote style="border-left-style: none">'
+                "<table><tr><td>c</td></tr></table></blockquote>"
+            )
+        )
+
+    def test_nested_blockquote_is_excluded(self) -> None:
+        """A box carrying a blockquote descendant keeps quote markup intact."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<blockquote style="border-left-style: none"><p>Alpha.</p>'
+                '<blockquote class="templatequote"><p>Quoted.</p></blockquote>'
+                "</blockquote>"
+            )
+        )
+
+    def test_nested_pre_is_excluded(self) -> None:
+        """A box carrying preformatted text keeps line-start markup intact."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<blockquote style="border-left-style: none"><p>Alpha.</p>'
+                "<pre>code\nline2</pre></blockquote>"
+            )
+        )
+
+    def test_inside_dd_is_excluded(self) -> None:
+        """A box inside a definition description is indented by the dd row."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<dl><dd><blockquote style="border-left-style: none"><p>x</p>'
+                "</blockquote></dd></dl>"
+            )
+        )
+
+    def test_inside_dt_is_excluded(self) -> None:
+        """A box inside a definition term stays out of the box handler."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<dl><dt><blockquote style="border-left-style: none"><p>x</p>'
+                "</blockquote></dt></dl>"
+            )
+        )
+
+    def test_empty_box_is_excluded(self) -> None:
+        """An empty box has nothing to indent."""
+        assert not _is_indented_box_blockquote(
+            _first_blockquote(
+                '<blockquote style="border-left-style: none"></blockquote>'
+            )
+        )
+
+    def test_non_blockquote_tag_is_excluded(self) -> None:
+        """Any other tag name is not a box."""
+        soup = BeautifulSoup(
+            '<div style="border-left-style: none">x</div>', "html.parser"
+        )
+        element = soup.find("div")
+        assert isinstance(element, Tag)
+        assert not _is_indented_box_blockquote(element)
+
+
+"""Inline style for borderless box blockquote tests."""
+_BOX_STYLE = 'style="border-left-style: none; margin: 1em 0px; padding: 8px 32px;"'
+
+
+class TestIndentedBoxBlockquote:
+    """A borderless box blockquote indents each of its lines once."""
+
+    @pytest.mark.anyio
+    async def test_two_paragraphs(self, converter: WikiHtmlConverter) -> None:
+        """Both paragraph lines carry one indent."""
+        result = await _convert(
+            converter,
+            f"<blockquote {_BOX_STYLE}><p>Alpha.</p><p>Beta.</p></blockquote>",
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; Alpha." in result
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; Beta." in result
+
+    @pytest.mark.anyio
+    async def test_bare_text_child(self, converter: WikiHtmlConverter) -> None:
+        """A text-only box is indented too."""
+        result = await _convert(
+            converter, f"<blockquote {_BOX_STYLE}>Alpha.</blockquote>"
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; Alpha." in result
+
+    @pytest.mark.anyio
+    async def test_inline_markup_preserved(self, converter: WikiHtmlConverter) -> None:
+        """The indent lands outside the inline Markdown markers."""
+        result = await _convert(
+            converter,
+            f"<blockquote {_BOX_STYLE}><p><i>Statement.</i></p></blockquote>",
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; _Statement._" in result
+
+    @pytest.mark.anyio
+    async def test_display_math_row_indented(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A display-math row inside a box is indented with the rest."""
+        result = await _convert(
+            converter,
+            f"<blockquote {_BOX_STYLE}><p>Alpha.</p>"
+            f"<p>{_block_math_span('x')}</p></blockquote>",
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; Alpha." in result
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; $$x$$" in result
+
+    @pytest.mark.anyio
+    async def test_classed_box_keeps_quote_prefix(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A boxed class still renders with the ``>`` prefix."""
+        result = await _convert(
+            converter,
+            '<blockquote class="templatequote" '
+            'style="border-left-style: none"><p>Quote.</p></blockquote>',
+        )
+        assert result.startswith("> ")
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; Quote." not in result
+
+    @pytest.mark.anyio
+    async def test_drawn_border_stays_plain(self, converter: WikiHtmlConverter) -> None:
+        """A blockquote with a drawn border is not indented."""
+        result = await _convert(
+            converter,
+            '<blockquote style="border-left-style: solid"><p>Quote.</p></blockquote>',
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp;" not in result
+        assert "Quote." in result
+
+    @pytest.mark.anyio
+    async def test_box_inside_list_item(self, converter: WikiHtmlConverter) -> None:
+        """A box inside a list item keeps the list layout."""
+        result = await _convert(
+            converter,
+            f"<ul><li><blockquote {_BOX_STYLE}><p>Boxed.</p></blockquote></li></ul>",
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp;" not in result
+        assert "Boxed." in result
+
+    @pytest.mark.anyio
+    async def test_box_inside_table_cell(self, converter: WikiHtmlConverter) -> None:
+        """A box inside a table cell keeps the cell layout."""
+        result = await _convert(
+            converter,
+            f"<table><tr><td><blockquote {_BOX_STYLE}><p>Boxed.</p>"
+            "</blockquote></td></tr></table>",
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp;" not in result
+        assert "Boxed." in result
+
+    @pytest.mark.anyio
+    async def test_box_with_nested_list_not_indented(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A box carrying a nested list is left alone."""
+        result = await _convert(
+            converter,
+            f"<blockquote {_BOX_STYLE}><p>Intro.</p><ul><li>a</li></ul></blockquote>",
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp;" not in result
+        assert "- a" in result
+
+    @pytest.mark.anyio
+    async def test_box_with_nested_blockquote_not_indented(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A box carrying a blockquote keeps the quote line-start intact."""
+        result = await _convert(
+            converter,
+            f"<blockquote {_BOX_STYLE}><p>Alpha.</p>"
+            '<blockquote class="templatequote"><p>Quoted.</p></blockquote>'
+            "</blockquote>",
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; > Quoted." not in result
+        assert "> Quoted." in result
+
+    @pytest.mark.anyio
+    async def test_box_with_nested_pre_not_indented(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A box carrying preformatted text keeps its line starts intact."""
+        result = await _convert(
+            converter,
+            f"<blockquote {_BOX_STYLE}><p>Alpha.</p><pre>code line\nline2</pre>"
+            "</blockquote>",
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; code line" not in result
+        assert "code line" in result
+        assert "line2" in result
+
+    @pytest.mark.anyio
+    async def test_empty_box_yields_nothing(self, converter: WikiHtmlConverter) -> None:
+        """An empty box produces empty output."""
+        result = await _convert(converter, f"<blockquote {_BOX_STYLE}></blockquote>")
+        assert result == ""
+
+    @pytest.mark.anyio
+    async def test_box_inside_dd_not_double_indented(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A box inside a dd row is indented by the row, not the handler."""
+        result = await _convert(
+            converter,
+            f"<dl><dd><blockquote {_BOX_STYLE}><p>Boxed.</p></blockquote></dd></dl>",
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; Boxed." in result
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; Boxed." not in result
+
+    @pytest.mark.anyio
+    async def test_box_inside_dt_not_handler_indented(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A box inside a dt stays out of the box handler's indent path."""
+        result = await _convert(
+            converter,
+            f"<dl><dt><blockquote {_BOX_STYLE}><p>Boxed.</p></blockquote></dt></dl>",
+        )
+        assert "&nbsp;&nbsp;&nbsp;&nbsp; Boxed." not in result
+        assert "Boxed." in result
+
+    @pytest.mark.anyio
+    async def test_definition_row_indent_unchanged(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """The renamed helper keeps ``<dd>`` row output identical."""
+        result = await _convert(converter, "<dl><dd>first row</dd></dl>")
+        assert result == "&nbsp;&nbsp;&nbsp;&nbsp; first row\n\n"

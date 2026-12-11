@@ -896,6 +896,28 @@ class TestFindTableBlocks:
         for start, end in result:
             assert 0 <= start <= end <= len(text)
 
+    def test_table_inside_fenced_code_block_ignored(self) -> None:
+        """Pipe-table lines inside a fenced code block are not table blocks."""
+        text = "```\n| a | b |\n|---|---|\n| 1 | 2 |\n```\n"
+        assert _find_table_blocks(text) == []
+
+    def test_table_after_ambiguous_duplicate_text(self) -> None:
+        """A real pipe table is found even when earlier text repeats tokens."""
+        text = (
+            "## filters\n\n"
+            "after\n\n"
+            "## filters\n\n"
+            "|  |  |\n"
+            "| --- | --- |\n"
+            "| a | b |\n\n"
+            "after\n"
+        )
+        result = _find_table_blocks(text)
+        assert len(result) == 1
+        start, end = result[0]
+        assert "| a | b |" in text[start:end]
+        assert "after" not in text[start:end]
+
 
 # =========================================================================
 # _replace_pipes_outside_math

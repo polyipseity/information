@@ -538,94 +538,64 @@ def _replace_pipes_outside_math(text: str) -> str:
 
 
 def _find_table_blocks(text: str) -> list[tuple[int, int]]:
-    """Return byte ranges of pipe-table blocks in *text* using mistune AST.
+    """Return byte ranges of top-level pipe-table blocks in *text*.
 
-    Parses *text* with ``_MISTUNE_PARSER``, walks top-level tokens for
-    ``table`` type, and deduces each table's byte range by finding the
-    raw text of adjacent tokens that have a reconstructable ``raw``.
-
-    Returns an empty list if no tables are found or parsing fails.
+    Scans contiguous ``|``-prefixed lines, skips fenced code blocks, and
+    keeps blocks that mistune parses as a GFM table. Validation avoids
+    false positives where pipes appear but mistune does not parse a table.
     """
-    parse_result, _state = _MISTUNE_PARSER.parse(text)
-    del _state
-    if isinstance(parse_result, str):
-        return []
+    lines = text.split("\n")
+    starts: list[int] = []
+    pos = 0
+    for line in lines:
+        starts.append(pos)
+        pos += len(line) + 1
 
-    # Determine byte ranges for tokens that have a reconstructable raw.
-    # Use rfind for previous-token search to handle cases where
-    # _advance_to_next has moved past the token's actual position.
-    content_ranges: dict[int, tuple[int, int]] = {}
-    for i, tok in enumerate(parse_result):
-        if tok["type"] == "table":
-            continue
-        raw = _reconstruct_token_raw(tok)
-        # An empty raw (an image-only paragraph, for instance) matches at any
-        # position, so it cannot locate its token and must not be used.
-        if raw:
-            found = text.find(raw, 0)
-            if found >= 0:
-                content_ranges[i] = (found, found + len(raw))
+    fenced: list[tuple[int, int]] = []
+    fence_char = ""
+    fence_len = 0
+    fence_start = -1
+    for i, line in enumerate(lines):
+        stripped = line.lstrip(" ")
+        if fence_start < 0:
+            match = re.match(r"(`{3,}|~{3,})", stripped)
+            if match:
+                fence_char = match.group(1)[0]
+                fence_len = len(match.group(1))
+                fence_start = i
+        else:
+            close = re.match(
+                rf"({re.escape(fence_char)}{{{fence_len},}})\s*$", stripped
+            )
+            if close:
+                fenced.append((starts[fence_start], starts[i] + len(lines[i])))
+                fence_start = -1
+    if fence_start >= 0:
+        fenced.append((starts[fence_start], len(text)))
+
+    def in_fence(offset: int) -> bool:
+        return any(start <= offset < end for start, end in fenced)
 
     result: list[tuple[int, int]] = []
-    for i, tok in enumerate(parse_result):
-        if tok["type"] != "table":
-            continue
-
-        # Find the previous non-table token with a known range.
-        prev_end = 0
-        for j in range(i - 1, -1, -1):
-            if j in content_ranges:
-                prev_end = content_ranges[j][1]
-                break
-
-        # Find the next non-table token with a known range.
-        # Search from prev_end forward to handle duplicate raws.
-        next_start = len(text)
-        for j in range(i + 1, len(parse_result)):
-            raw = _reconstruct_token_raw(parse_result[j])
-            if raw:
-                found = text.find(raw, prev_end)
-                if found >= 0:
-                    next_start = found
-                    break
-
-        result.append((prev_end, next_start))
-
-    # Extend each detected block to include all contiguous pipe-table rows.
-    # When _reconstruct_token_raw returns text that doesn't match the source,
-    # the byte-range detection can be too narrow, leaving trailing rows outside
-    # the block.  Scan outward from each block's boundaries to capture them.
-    extended: list[tuple[int, int]] = []
-    for start, end in result:
-        # Find the first pipe-line at or before `start`.
-        line_start = text.rfind("\n", 0, start)
-        if line_start < 0:
-            line_start = 0
+    i = 0
+    while i < len(lines):
+        if lines[i].startswith("|") and not in_fence(starts[i]):
+            j = i
+            while (
+                j < len(lines) and lines[j].startswith("|") and not in_fence(starts[j])
+            ):
+                j += 1
+            block = "\n".join(lines[i:j])
+            parsed, _state = _MISTUNE_PARSER.parse(block)
+            del _state
+            if not isinstance(parsed, str) and any(
+                token.get("type") == "table" for token in parsed
+            ):
+                result.append((starts[i], starts[j - 1] + len(lines[j - 1])))
+            i = j
         else:
-            line_start += 1  # skip the newline, point to line content
-        if text[line_start : line_start + 1] == "|":
-            start = line_start
-
-        # Extend forward: include following contiguous pipe-lines.
-        while end < len(text):
-            # Find the next line start.
-            nl = text.find("\n", end)
-            if nl < 0:
-                # We're at the last line; check if it's a pipe-line.
-                if text[end : end + 1] == "|":
-                    end = len(text)
-                break
-            next_line = nl + 1
-            if next_line >= len(text) or text[next_line] != "|":
-                break
-            # This is a pipe-line; extend end past it.
-            end = text.find("\n", next_line)
-            if end < 0:
-                end = len(text)
-
-        extended.append((start, end))
-
-    return extended
+            i += 1
+    return result
 
 
 def _parse_inline_link_destination(text: str, start: int) -> tuple[str, int] | None:

@@ -1,0 +1,1290 @@
+{
+  "api_titles": [
+    "Inductor",
+    "Network synthesis filters",
+    "Angular frequency",
+    "Bandpass filter",
+    "General mn-type image filter",
+    "Permeability (electromagnetism)",
+    "Band-pass filter",
+    "Hertz",
+    "Electrical circuit",
+    "High impedance",
+    "Heinrich Hertz",
+    "Hyperbolic function",
+    "Pole (complex analysis)",
+    "Elliptic filter",
+    "Farad",
+    "Logarithmic unit",
+    "Bandwidth (signal processing)",
+    "Radian",
+    "Differential equation",
+    "Series and parallel circuits",
+    "Characteristic polynomial",
+    "Felix Savary",
+    "Lattice phase equaliser",
+    "Low-pass filter",
+    "List of trigonometric identities",
+    "Tuning fork",
+    "Linear circuit",
+    "ISBN (identifier)",
+    "Frequency response",
+    "Linear homogeneous differential equation",
+    "Quadratic equation",
+    "Time derivative",
+    "Electrical element",
+    "Constitutive equation",
+    "University of California Santa Barbara",
+    "Joseph Henry",
+    "Shortwave",
+    "Imaginary unit",
+    "Envelope (waves)",
+    "Composite image filter",
+    "Television set",
+    "Linkwitz–Riley filter",
+    "Bessel filter",
+    "Network analysis (electrical circuits)",
+    "Receiver (radio)",
+    "Alternating current",
+    "Critically damped",
+    "Duality (electrical circuits)",
+    "Underdamped",
+    "Bibcode (identifier)",
+    "Voltage source",
+    "Band-stop filter",
+    "Admittance",
+    "Transient response",
+    "RL circuit",
+    "William Thomson, 1st Baron Kelvin",
+    "Variable capacitor",
+    "Tuner (electronics)",
+    "Antiresonance",
+    "Spark-gap transmitter",
+    "Bridged T delay equaliser",
+    "RC circuit",
+    "Chebyshev filter",
+    "Zobel network",
+    "Leyden jar",
+    "Telegrapher's equations",
+    "Cutoff frequency",
+    "Trigonometric functions",
+    "Electric field",
+    "Electrical resonance",
+    "Zero (complex analysis)",
+    "Selectivity (radio)",
+    "Electrical resistance",
+    "Undamped",
+    "Doi (identifier)",
+    "Butterworth filter",
+    "Damping",
+    "Laplace transform",
+    "James Clerk Maxwell",
+    "Henry (unit)",
+    "Induction coil",
+    "Dual impedance",
+    "Mm'-type filter",
+    "Harmonic oscillator",
+    "Electronic oscillator",
+    "Electronic filter",
+    "S2CID (identifier)",
+    "Optimum \"L\" filter",
+    "Notch filter",
+    "Guglielmo Marconi",
+    "Constant k filter",
+    "Kirchhoff's voltage law",
+    "Musical tone",
+    "M-derived filter",
+    "LC circuit",
+    "Filter design",
+    "Ohm",
+    "Topology (electronics)",
+    "Electrical impedance",
+    "Boundary condition",
+    "Resonance",
+    "Capacitor",
+    "High-pass filter",
+    "Intermediate frequency",
+    "Neper",
+    "Oliver Lodge",
+    "Overdamped",
+    "Radio transmitter",
+    "Berend Wilhelm Feddersen",
+    "Q factor",
+    "Gaussian filter",
+    "Volt",
+    "Complex frequency",
+    "Current source"
+  ],
+  "api_responses": [
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Electrical circuit",
+            "to": "Electrical network"
+          },
+          {
+            "from": "Bandpass filter",
+            "to": "Band-pass filter"
+          },
+          {
+            "from": "Hyperbolic function",
+            "to": "Hyperbolic functions"
+          },
+          {
+            "from": "Logarithmic unit",
+            "to": "Logarithmic scale",
+            "tofragment": "Logarithmic units"
+          },
+          {
+            "from": "Critically damped",
+            "to": "Damping"
+          },
+          {
+            "from": "University of California Santa Barbara",
+            "to": "University of California, Santa Barbara"
+          },
+          {
+            "from": "Felix Savary",
+            "to": "Félix Savary"
+          },
+          {
+            "from": "Linear homogeneous differential equation",
+            "to": "Linear differential equation",
+            "tofragment": "Homogeneous equation with constant coefficients"
+          },
+          {
+            "from": "Underdamped",
+            "to": "Damping"
+          },
+          {
+            "from": "Shortwave",
+            "to": "Shortwave radio"
+          },
+          {
+            "from": "Receiver (radio)",
+            "to": "Radio receiver"
+          },
+          {
+            "from": "ISBN (identifier)",
+            "to": "ISBN"
+          },
+          {
+            "from": "Pole (complex analysis)",
+            "to": "Zeros and poles"
+          },
+          {
+            "from": "Bibcode (identifier)",
+            "to": "Bibcode"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 3967,
+            "ns": 0,
+            "title": "Bandwidth (signal processing)"
+          },
+          {
+            "pageid": 9559,
+            "ns": 0,
+            "title": "Electrical network"
+          },
+          {
+            "pageid": 13445,
+            "ns": 0,
+            "title": "Heinrich Hertz"
+          },
+          {
+            "pageid": 14121,
+            "ns": 0,
+            "title": "Hertz"
+          },
+          {
+            "pageid": 14896,
+            "ns": 0,
+            "title": "Inductor"
+          },
+          {
+            "pageid": 14919,
+            "ns": 0,
+            "title": "ISBN"
+          },
+          {
+            "pageid": 25175,
+            "ns": 0,
+            "title": "Quadratic equation"
+          },
+          {
+            "pageid": 26003,
+            "ns": 0,
+            "title": "Radian"
+          },
+          {
+            "pageid": 31198,
+            "ns": 0,
+            "title": "Tuning fork"
+          },
+          {
+            "pageid": 42986,
+            "ns": 0,
+            "title": "Alternating current"
+          },
+          {
+            "pageid": 52358,
+            "ns": 0,
+            "title": "Imaginary unit"
+          },
+          {
+            "pageid": 56484,
+            "ns": 0,
+            "title": "Low-pass filter"
+          },
+          {
+            "pageid": 56567,
+            "ns": 0,
+            "title": "Hyperbolic functions"
+          },
+          {
+            "pageid": 57980,
+            "ns": 0,
+            "title": "Shortwave radio"
+          },
+          {
+            "pageid": 81560,
+            "ns": 0,
+            "title": "Zeros and poles"
+          },
+          {
+            "pageid": 82355,
+            "ns": 0,
+            "title": "Farad"
+          },
+          {
+            "pageid": 164055,
+            "ns": 0,
+            "title": "Logarithmic scale"
+          },
+          {
+            "pageid": 175716,
+            "ns": 0,
+            "title": "Electrical element"
+          },
+          {
+            "pageid": 187477,
+            "ns": 0,
+            "title": "Joseph Henry"
+          },
+          {
+            "pageid": 199829,
+            "ns": 0,
+            "title": "Angular frequency"
+          },
+          {
+            "pageid": 211917,
+            "ns": 0,
+            "title": "University of California, Santa Barbara"
+          },
+          {
+            "pageid": 218268,
+            "ns": 0,
+            "title": "Characteristic polynomial"
+          },
+          {
+            "pageid": 254930,
+            "ns": 0,
+            "title": "Band-pass filter"
+          },
+          {
+            "pageid": 270770,
+            "ns": 0,
+            "title": "Series and parallel circuits"
+          },
+          {
+            "pageid": 302033,
+            "ns": 0,
+            "title": "Frequency response"
+          },
+          {
+            "pageid": 379868,
+            "ns": 0,
+            "title": "Linear differential equation"
+          },
+          {
+            "pageid": 491851,
+            "ns": 0,
+            "title": "Radio receiver"
+          },
+          {
+            "pageid": 628485,
+            "ns": 0,
+            "title": "Television set"
+          },
+          {
+            "pageid": 735611,
+            "ns": 0,
+            "title": "Network analysis (electrical circuits)"
+          },
+          {
+            "pageid": 754487,
+            "ns": 0,
+            "title": "Permeability (electromagnetism)"
+          },
+          {
+            "pageid": 1034699,
+            "ns": 0,
+            "title": "Constitutive equation"
+          },
+          {
+            "pageid": 1424309,
+            "ns": 0,
+            "title": "Differential equation"
+          },
+          {
+            "pageid": 1744868,
+            "ns": 0,
+            "title": "Damping"
+          },
+          {
+            "pageid": 1783069,
+            "ns": 0,
+            "title": "Time derivative"
+          },
+          {
+            "pageid": 1875715,
+            "ns": 0,
+            "title": "Elliptic filter"
+          },
+          {
+            "pageid": 2071179,
+            "ns": 0,
+            "title": "Bessel filter"
+          },
+          {
+            "pageid": 4757497,
+            "ns": 0,
+            "title": "High impedance"
+          },
+          {
+            "pageid": 5036132,
+            "ns": 0,
+            "title": "Linkwitz–Riley filter"
+          },
+          {
+            "pageid": 5503831,
+            "ns": 0,
+            "title": "Duality (electrical circuits)"
+          },
+          {
+            "pageid": 6769882,
+            "ns": 0,
+            "title": "Linear circuit"
+          },
+          {
+            "pageid": 14092434,
+            "ns": 0,
+            "title": "Bibcode"
+          },
+          {
+            "pageid": 16637905,
+            "ns": 0,
+            "title": "Lattice phase equaliser"
+          },
+          {
+            "pageid": 17253501,
+            "ns": 0,
+            "title": "Composite image filter"
+          },
+          {
+            "pageid": 18182881,
+            "ns": 0,
+            "title": "General mn-type image filter"
+          },
+          {
+            "pageid": 18213479,
+            "ns": 0,
+            "title": "Network synthesis filters"
+          },
+          {
+            "pageid": 19181595,
+            "ns": 0,
+            "title": "Félix Savary"
+          },
+          {
+            "pageid": 25804104,
+            "ns": 0,
+            "title": "List of trigonometric identities"
+          },
+          {
+            "pageid": 27367275,
+            "ns": 0,
+            "title": "Envelope (waves)"
+          }
+        ]
+      }
+    },
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "William Thomson, 1st Baron Kelvin",
+            "to": "Lord Kelvin"
+          },
+          {
+            "from": "Boundary condition",
+            "to": "Boundary value problem"
+          },
+          {
+            "from": "Zero (complex analysis)",
+            "to": "Zeros and poles"
+          },
+          {
+            "from": "Notch filter",
+            "to": "Band-stop filter"
+          },
+          {
+            "from": "Kirchhoff's voltage law",
+            "to": "Kirchhoff's circuit laws",
+            "tofragment": "Kirchhoff's voltage law"
+          },
+          {
+            "from": "Tuner (electronics)",
+            "to": "Tuner (radio)"
+          },
+          {
+            "from": "Electrical resistance",
+            "to": "Electrical resistance and conductance"
+          },
+          {
+            "from": "Topology (electronics)",
+            "to": "Circuit topology (electrical)"
+          },
+          {
+            "from": "Undamped",
+            "to": "Damping"
+          },
+          {
+            "from": "S2CID (identifier)",
+            "to": "Semantic Scholar",
+            "tofragment": "S2CID"
+          },
+          {
+            "from": "Doi (identifier)",
+            "to": "Digital object identifier"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 9920,
+            "ns": 0,
+            "title": "Electronic oscillator"
+          },
+          {
+            "pageid": 12104,
+            "ns": 0,
+            "title": "Guglielmo Marconi"
+          },
+          {
+            "pageid": 13899,
+            "ns": 0,
+            "title": "Harmonic oscillator"
+          },
+          {
+            "pageid": 18103,
+            "ns": 0,
+            "title": "Leyden jar"
+          },
+          {
+            "pageid": 18610,
+            "ns": 0,
+            "title": "Laplace transform"
+          },
+          {
+            "pageid": 30367,
+            "ns": 0,
+            "title": "Trigonometric functions"
+          },
+          {
+            "pageid": 33302,
+            "ns": 0,
+            "title": "Lord Kelvin"
+          },
+          {
+            "pageid": 40986,
+            "ns": 0,
+            "title": "Cutoff frequency"
+          },
+          {
+            "pageid": 41092,
+            "ns": 0,
+            "title": "Electric field"
+          },
+          {
+            "pageid": 41957,
+            "ns": 0,
+            "title": "Electrical impedance"
+          },
+          {
+            "pageid": 61577,
+            "ns": 0,
+            "title": "Electrical resistance and conductance"
+          },
+          {
+            "pageid": 81560,
+            "ns": 0,
+            "title": "Zeros and poles"
+          },
+          {
+            "pageid": 82354,
+            "ns": 0,
+            "title": "Henry (unit)"
+          },
+          {
+            "pageid": 173371,
+            "ns": 0,
+            "title": "Filter design"
+          },
+          {
+            "pageid": 231538,
+            "ns": 0,
+            "title": "Selectivity (radio)"
+          },
+          {
+            "pageid": 250708,
+            "ns": 0,
+            "title": "Induction coil"
+          },
+          {
+            "pageid": 296428,
+            "ns": 0,
+            "title": "Admittance"
+          },
+          {
+            "pageid": 299801,
+            "ns": 0,
+            "title": "RC circuit"
+          },
+          {
+            "pageid": 327003,
+            "ns": 0,
+            "title": "Chebyshev filter"
+          },
+          {
+            "pageid": 380487,
+            "ns": 0,
+            "title": "Band-stop filter"
+          },
+          {
+            "pageid": 422994,
+            "ns": 0,
+            "title": "Digital object identifier"
+          },
+          {
+            "pageid": 436779,
+            "ns": 0,
+            "title": "Boundary value problem"
+          },
+          {
+            "pageid": 562353,
+            "ns": 0,
+            "title": "Butterworth filter"
+          },
+          {
+            "pageid": 591253,
+            "ns": 0,
+            "title": "Kirchhoff's circuit laws"
+          },
+          {
+            "pageid": 602264,
+            "ns": 0,
+            "title": "LC circuit"
+          },
+          {
+            "pageid": 903897,
+            "ns": 0,
+            "title": "Tuner (radio)"
+          },
+          {
+            "pageid": 1105907,
+            "ns": 0,
+            "title": "Spark-gap transmitter"
+          },
+          {
+            "pageid": 1585348,
+            "ns": 0,
+            "title": "RL circuit"
+          },
+          {
+            "pageid": 1686418,
+            "ns": 0,
+            "title": "Voltage source"
+          },
+          {
+            "pageid": 1744868,
+            "ns": 0,
+            "title": "Damping"
+          },
+          {
+            "pageid": 1866533,
+            "ns": 0,
+            "title": "Electronic filter"
+          },
+          {
+            "pageid": 2549117,
+            "ns": 0,
+            "title": "Variable capacitor"
+          },
+          {
+            "pageid": 2642314,
+            "ns": 0,
+            "title": "Optimum \"L\" filter"
+          },
+          {
+            "pageid": 3574564,
+            "ns": 0,
+            "title": "Electrical resonance"
+          },
+          {
+            "pageid": 4462484,
+            "ns": 0,
+            "title": "Ohm"
+          },
+          {
+            "pageid": 4622312,
+            "ns": 0,
+            "title": "Transient response"
+          },
+          {
+            "pageid": 5161169,
+            "ns": 0,
+            "title": "Telegrapher's equations"
+          },
+          {
+            "pageid": 10760797,
+            "ns": 0,
+            "title": "Zobel network"
+          },
+          {
+            "pageid": 16627059,
+            "ns": 0,
+            "title": "Dual impedance"
+          },
+          {
+            "pageid": 16637935,
+            "ns": 0,
+            "title": "Bridged T delay equaliser"
+          },
+          {
+            "pageid": 16915857,
+            "ns": 0,
+            "title": "Constant k filter"
+          },
+          {
+            "pageid": 17104784,
+            "ns": 0,
+            "title": "M-derived filter"
+          },
+          {
+            "pageid": 17721090,
+            "ns": 0,
+            "title": "Mm'-type filter"
+          },
+          {
+            "pageid": 19103773,
+            "ns": 0,
+            "title": "Circuit topology (electrical)"
+          },
+          {
+            "pageid": 20177574,
+            "ns": 0,
+            "title": "Antiresonance"
+          },
+          {
+            "pageid": 28865868,
+            "ns": 0,
+            "title": "Musical tone"
+          },
+          {
+            "pageid": 28989696,
+            "ns": 0,
+            "title": "James Clerk Maxwell"
+          },
+          {
+            "pageid": 48455863,
+            "ns": 0,
+            "title": "Semantic Scholar"
+          }
+        ]
+      }
+    },
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Radio transmitter",
+            "to": "Transmitter"
+          },
+          {
+            "from": "Complex frequency",
+            "to": "Laplace transform"
+          },
+          {
+            "from": "Overdamped",
+            "to": "Damping"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 18610,
+            "ns": 0,
+            "title": "Laplace transform"
+          },
+          {
+            "pageid": 32567,
+            "ns": 0,
+            "title": "Volt"
+          },
+          {
+            "pageid": 41402,
+            "ns": 0,
+            "title": "Neper"
+          },
+          {
+            "pageid": 41660,
+            "ns": 0,
+            "title": "Resonance"
+          },
+          {
+            "pageid": 56486,
+            "ns": 0,
+            "title": "High-pass filter"
+          },
+          {
+            "pageid": 61164,
+            "ns": 0,
+            "title": "Transmitter"
+          },
+          {
+            "pageid": 83139,
+            "ns": 0,
+            "title": "Intermediate frequency"
+          },
+          {
+            "pageid": 229160,
+            "ns": 0,
+            "title": "Q factor"
+          },
+          {
+            "pageid": 348879,
+            "ns": 0,
+            "title": "Oliver Lodge"
+          },
+          {
+            "pageid": 749012,
+            "ns": 0,
+            "title": "Current source"
+          },
+          {
+            "pageid": 1744868,
+            "ns": 0,
+            "title": "Damping"
+          },
+          {
+            "pageid": 4932111,
+            "ns": 0,
+            "title": "Capacitor"
+          },
+          {
+            "pageid": 5842389,
+            "ns": 0,
+            "title": "Gaussian filter"
+          },
+          {
+            "pageid": 30279277,
+            "ns": 0,
+            "title": "Berend Wilhelm Feddersen"
+          }
+        ]
+      }
+    }
+  ],
+  "redirect_cache": {
+    "Electrical circuit": {
+      "to": "Electrical network",
+      "tofragment": ""
+    },
+    "Bandpass filter": {
+      "to": "Band-pass filter",
+      "tofragment": ""
+    },
+    "Hyperbolic function": {
+      "to": "Hyperbolic functions",
+      "tofragment": ""
+    },
+    "Logarithmic unit": {
+      "to": "Logarithmic scale",
+      "tofragment": "Logarithmic units"
+    },
+    "Critically damped": {
+      "to": "Damping",
+      "tofragment": ""
+    },
+    "University of California Santa Barbara": {
+      "to": "University of California, Santa Barbara",
+      "tofragment": ""
+    },
+    "Felix Savary": {
+      "to": "Félix Savary",
+      "tofragment": ""
+    },
+    "Linear homogeneous differential equation": {
+      "to": "Linear differential equation",
+      "tofragment": "Homogeneous equation with constant coefficients"
+    },
+    "Underdamped": {
+      "to": "Damping",
+      "tofragment": ""
+    },
+    "Shortwave": {
+      "to": "Shortwave radio",
+      "tofragment": ""
+    },
+    "Receiver (radio)": {
+      "to": "Radio receiver",
+      "tofragment": ""
+    },
+    "ISBN (identifier)": {
+      "to": "ISBN",
+      "tofragment": ""
+    },
+    "Pole (complex analysis)": {
+      "to": "Zeros and poles",
+      "tofragment": ""
+    },
+    "Bibcode (identifier)": {
+      "to": "Bibcode",
+      "tofragment": ""
+    },
+    "Inductor": {
+      "to": "Inductor",
+      "tofragment": ""
+    },
+    "Network synthesis filters": {
+      "to": "Network synthesis filters",
+      "tofragment": ""
+    },
+    "Angular frequency": {
+      "to": "Angular frequency",
+      "tofragment": ""
+    },
+    "General mn-type image filter": {
+      "to": "General mn-type image filter",
+      "tofragment": ""
+    },
+    "Permeability (electromagnetism)": {
+      "to": "Permeability (electromagnetism)",
+      "tofragment": ""
+    },
+    "Band-pass filter": {
+      "to": "Band-pass filter",
+      "tofragment": ""
+    },
+    "Hertz": {
+      "to": "Hertz",
+      "tofragment": ""
+    },
+    "High impedance": {
+      "to": "High impedance",
+      "tofragment": ""
+    },
+    "Heinrich Hertz": {
+      "to": "Heinrich Hertz",
+      "tofragment": ""
+    },
+    "Elliptic filter": {
+      "to": "Elliptic filter",
+      "tofragment": ""
+    },
+    "Farad": {
+      "to": "Farad",
+      "tofragment": ""
+    },
+    "Bandwidth (signal processing)": {
+      "to": "Bandwidth (signal processing)",
+      "tofragment": ""
+    },
+    "Radian": {
+      "to": "Radian",
+      "tofragment": ""
+    },
+    "Differential equation": {
+      "to": "Differential equation",
+      "tofragment": ""
+    },
+    "Series and parallel circuits": {
+      "to": "Series and parallel circuits",
+      "tofragment": ""
+    },
+    "Characteristic polynomial": {
+      "to": "Characteristic polynomial",
+      "tofragment": ""
+    },
+    "Lattice phase equaliser": {
+      "to": "Lattice phase equaliser",
+      "tofragment": ""
+    },
+    "Low-pass filter": {
+      "to": "Low-pass filter",
+      "tofragment": ""
+    },
+    "List of trigonometric identities": {
+      "to": "List of trigonometric identities",
+      "tofragment": ""
+    },
+    "Tuning fork": {
+      "to": "Tuning fork",
+      "tofragment": ""
+    },
+    "Linear circuit": {
+      "to": "Linear circuit",
+      "tofragment": ""
+    },
+    "Frequency response": {
+      "to": "Frequency response",
+      "tofragment": ""
+    },
+    "Quadratic equation": {
+      "to": "Quadratic equation",
+      "tofragment": ""
+    },
+    "Time derivative": {
+      "to": "Time derivative",
+      "tofragment": ""
+    },
+    "Electrical element": {
+      "to": "Electrical element",
+      "tofragment": ""
+    },
+    "Constitutive equation": {
+      "to": "Constitutive equation",
+      "tofragment": ""
+    },
+    "Joseph Henry": {
+      "to": "Joseph Henry",
+      "tofragment": ""
+    },
+    "Imaginary unit": {
+      "to": "Imaginary unit",
+      "tofragment": ""
+    },
+    "Envelope (waves)": {
+      "to": "Envelope (waves)",
+      "tofragment": ""
+    },
+    "Composite image filter": {
+      "to": "Composite image filter",
+      "tofragment": ""
+    },
+    "Television set": {
+      "to": "Television set",
+      "tofragment": ""
+    },
+    "Linkwitz–Riley filter": {
+      "to": "Linkwitz–Riley filter",
+      "tofragment": ""
+    },
+    "Bessel filter": {
+      "to": "Bessel filter",
+      "tofragment": ""
+    },
+    "Network analysis (electrical circuits)": {
+      "to": "Network analysis (electrical circuits)",
+      "tofragment": ""
+    },
+    "Alternating current": {
+      "to": "Alternating current",
+      "tofragment": ""
+    },
+    "Duality (electrical circuits)": {
+      "to": "Duality (electrical circuits)",
+      "tofragment": ""
+    },
+    "William Thomson, 1st Baron Kelvin": {
+      "to": "Lord Kelvin",
+      "tofragment": ""
+    },
+    "Boundary condition": {
+      "to": "Boundary value problem",
+      "tofragment": ""
+    },
+    "Zero (complex analysis)": {
+      "to": "Zeros and poles",
+      "tofragment": ""
+    },
+    "Notch filter": {
+      "to": "Band-stop filter",
+      "tofragment": ""
+    },
+    "Kirchhoff's voltage law": {
+      "to": "Kirchhoff's circuit laws",
+      "tofragment": "Kirchhoff's voltage law"
+    },
+    "Tuner (electronics)": {
+      "to": "Tuner (radio)",
+      "tofragment": ""
+    },
+    "Electrical resistance": {
+      "to": "Electrical resistance and conductance",
+      "tofragment": ""
+    },
+    "Topology (electronics)": {
+      "to": "Circuit topology (electrical)",
+      "tofragment": ""
+    },
+    "Undamped": {
+      "to": "Damping",
+      "tofragment": ""
+    },
+    "S2CID (identifier)": {
+      "to": "Semantic Scholar",
+      "tofragment": "S2CID"
+    },
+    "Doi (identifier)": {
+      "to": "Digital object identifier",
+      "tofragment": ""
+    },
+    "Voltage source": {
+      "to": "Voltage source",
+      "tofragment": ""
+    },
+    "Band-stop filter": {
+      "to": "Band-stop filter",
+      "tofragment": ""
+    },
+    "Admittance": {
+      "to": "Admittance",
+      "tofragment": ""
+    },
+    "Transient response": {
+      "to": "Transient response",
+      "tofragment": ""
+    },
+    "RL circuit": {
+      "to": "RL circuit",
+      "tofragment": ""
+    },
+    "Variable capacitor": {
+      "to": "Variable capacitor",
+      "tofragment": ""
+    },
+    "Antiresonance": {
+      "to": "Antiresonance",
+      "tofragment": ""
+    },
+    "Spark-gap transmitter": {
+      "to": "Spark-gap transmitter",
+      "tofragment": ""
+    },
+    "Bridged T delay equaliser": {
+      "to": "Bridged T delay equaliser",
+      "tofragment": ""
+    },
+    "RC circuit": {
+      "to": "RC circuit",
+      "tofragment": ""
+    },
+    "Chebyshev filter": {
+      "to": "Chebyshev filter",
+      "tofragment": ""
+    },
+    "Zobel network": {
+      "to": "Zobel network",
+      "tofragment": ""
+    },
+    "Leyden jar": {
+      "to": "Leyden jar",
+      "tofragment": ""
+    },
+    "Telegrapher's equations": {
+      "to": "Telegrapher's equations",
+      "tofragment": ""
+    },
+    "Cutoff frequency": {
+      "to": "Cutoff frequency",
+      "tofragment": ""
+    },
+    "Trigonometric functions": {
+      "to": "Trigonometric functions",
+      "tofragment": ""
+    },
+    "Electric field": {
+      "to": "Electric field",
+      "tofragment": ""
+    },
+    "Electrical resonance": {
+      "to": "Electrical resonance",
+      "tofragment": ""
+    },
+    "Selectivity (radio)": {
+      "to": "Selectivity (radio)",
+      "tofragment": ""
+    },
+    "Butterworth filter": {
+      "to": "Butterworth filter",
+      "tofragment": ""
+    },
+    "Damping": {
+      "to": "Damping",
+      "tofragment": ""
+    },
+    "Laplace transform": {
+      "to": "Laplace transform",
+      "tofragment": ""
+    },
+    "James Clerk Maxwell": {
+      "to": "James Clerk Maxwell",
+      "tofragment": ""
+    },
+    "Henry (unit)": {
+      "to": "Henry (unit)",
+      "tofragment": ""
+    },
+    "Induction coil": {
+      "to": "Induction coil",
+      "tofragment": ""
+    },
+    "Dual impedance": {
+      "to": "Dual impedance",
+      "tofragment": ""
+    },
+    "Mm'-type filter": {
+      "to": "Mm'-type filter",
+      "tofragment": ""
+    },
+    "Harmonic oscillator": {
+      "to": "Harmonic oscillator",
+      "tofragment": ""
+    },
+    "Electronic oscillator": {
+      "to": "Electronic oscillator",
+      "tofragment": ""
+    },
+    "Electronic filter": {
+      "to": "Electronic filter",
+      "tofragment": ""
+    },
+    "Optimum \"L\" filter": {
+      "to": "Optimum \"L\" filter",
+      "tofragment": ""
+    },
+    "Guglielmo Marconi": {
+      "to": "Guglielmo Marconi",
+      "tofragment": ""
+    },
+    "Constant k filter": {
+      "to": "Constant k filter",
+      "tofragment": ""
+    },
+    "Musical tone": {
+      "to": "Musical tone",
+      "tofragment": ""
+    },
+    "M-derived filter": {
+      "to": "M-derived filter",
+      "tofragment": ""
+    },
+    "LC circuit": {
+      "to": "LC circuit",
+      "tofragment": ""
+    },
+    "Filter design": {
+      "to": "Filter design",
+      "tofragment": ""
+    },
+    "Ohm": {
+      "to": "Ohm",
+      "tofragment": ""
+    },
+    "Electrical impedance": {
+      "to": "Electrical impedance",
+      "tofragment": ""
+    },
+    "Radio transmitter": {
+      "to": "Transmitter",
+      "tofragment": ""
+    },
+    "Complex frequency": {
+      "to": "Laplace transform",
+      "tofragment": ""
+    },
+    "Overdamped": {
+      "to": "Damping",
+      "tofragment": ""
+    },
+    "Resonance": {
+      "to": "Resonance",
+      "tofragment": ""
+    },
+    "Capacitor": {
+      "to": "Capacitor",
+      "tofragment": ""
+    },
+    "High-pass filter": {
+      "to": "High-pass filter",
+      "tofragment": ""
+    },
+    "Intermediate frequency": {
+      "to": "Intermediate frequency",
+      "tofragment": ""
+    },
+    "Neper": {
+      "to": "Neper",
+      "tofragment": ""
+    },
+    "Oliver Lodge": {
+      "to": "Oliver Lodge",
+      "tofragment": ""
+    },
+    "Berend Wilhelm Feddersen": {
+      "to": "Berend Wilhelm Feddersen",
+      "tofragment": ""
+    },
+    "Q factor": {
+      "to": "Q factor",
+      "tofragment": ""
+    },
+    "Gaussian filter": {
+      "to": "Gaussian filter",
+      "tofragment": ""
+    },
+    "Volt": {
+      "to": "Volt",
+      "tofragment": ""
+    },
+    "Current source": {
+      "to": "Current source",
+      "tofragment": ""
+    }
+  },
+  "image_metadata": {
+    "File:RLC series circuit v1.svg": "RLC series circuit",
+    "File:RLC parallel circuit v1.svg": "RLC parallel circuit",
+    "File:RLC low-pass.svg": "RLC circuit as a low-pass filter.",
+    "File:RLC parallel band-stop.svg": "RLC circuit as a parallel band-stop filter, in series with the line.",
+    "File:RLC series band-stop.svg": "RLC circuit as a series band-stop filter, in shunt with the line.",
+    "File:RLC parallel band-pass.svg": "RLC circuit as a parallel band-pass filter, shunting the line.",
+    "File:RLC series band-pass.svg": "RLC circuit as a series band-pass filter.",
+    "File:RLC high-pass.svg": "RLC circuit as a high-pass filter.",
+    "File:L series RC parallel.svg": "RLC circuit series circuit with R in parallel with C.",
+    "File:RL series C parallel.svg": "RLC circuit with RL in series and C in parallel.",
+    "File:RLC parallel plot.svg": "Frequency response of a parallel RLC circuit.",
+    "File:RLC transient plot.svg": "Transient response plot of a series RLC circuit. Plotted for various values of damping factor. L and C are both normalised to one.",
+    "File:RLC series.png": "Pictorial representation of an RLC circuit.",
+    "File:OOjs UI icon edit-ltr-progressive.svg": "An icon from the OOjs UI MediaWiki lib.",
+    "File:RLC Series Circuit Bode Magnitude Plot.svg": "Bode magnitude plot for the voltage across different elements of an RLC series circuit. Natural frequency = 1 rad/s, damping ratio = 0.4",
+    "File:Tuned circuit of shortwave radio transmitter from 1938.jpg": "Output tank circuit \\([LC circuit, tuned circuit](https://en.wikipedia.org/wiki/tuned_circuit)\\) of [power amplifier](https://en.wikipedia.org/wiki/power_amplifier) of [shortwave](https://en.wikipedia.org/wiki/shortwave) [amateur](https://en.wikipedia.org/wiki/amateur_radio) [radiotelegraph](https://en.wikipedia.org/wiki/radiotelegraph) [transmitter](https://en.wikipedia.org/wiki/transmitter) from 1938. It consists of an [inductor](https://en.wikipedia.org/wiki/inductor) _\\(coil, top\\)_ connected in parallel with a variable [capacitor](https://en.wikipedia.org/wiki/capacitor) _\\(bottom\\)_. It serves as a [bandpass filter](https://en.wikipedia.org/wiki/bandpass_filter), removing any harmonic frequencies from the output so they will not be radiated by the antenna. Since the output power is 1 kilowatt the voltage on the circuit is several thousand volts, so to prevent arcing the capacitor plates are more widely spaced than a low voltage capacitor, and the coil is mounted on standoff insulators. The tuned circuit must have a narrow bandwidth \\(high [Q](https://en.wikipedia.org/wiki/Q)\\) to filter the narrow CW signal, and the coil shows high Q construction: it is made of a single layer winding with turns separated to reduce losses from [proximity effect](https://en.wikipedia.org/wiki/proximity_effect), of thick silver-plated wire to reduce losses from [skin effect](https://en.wikipedia.org/wiki/skin_effect), suspended in air without a coil form to reduce [dielectric losses](https://en.wikipedia.org/wiki/dielectric_loss)."
+  },
+  "name_map_overrides": {}
+}

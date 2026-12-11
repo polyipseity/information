@@ -18,7 +18,7 @@ Dispatch is split into three tiers:
    these depend on CSS classes, not tag names.
 2. **Parameterized** (need extra args): header (``seen_heading_texts``),
    ol/ul/li (``list_stack``), anchor (async).
-3. **Simple tag registry** (``_SIMPLE_TAG_HANDLERS``): 21 tags mapped to
+3. **Simple tag registry** (``_SIMPLE_TAG_HANDLERS``): 22 tags mapped to
    handler method names via a class-level dict lookup.
 
 The converter must not mutate the HTML tree — all mutations belong in
@@ -57,6 +57,8 @@ from .inline_context import (
     _in_inline_context,
     _is_display_formula_dl,
     _is_display_math_only,
+    _is_indented_box_blockquote,
+    _is_indented_dd_row,
 )
 from .latex import LatexConverter
 from .table import (
@@ -122,10 +124,20 @@ _BARE_URL_REGEX = re.compile(r"(?:https?://|www\.)[^\s<>]+")
 _SIDEBAR_TIGHT_WRAPPING_RE = re.compile(r"[ \t]+", re.MULTILINE)
 """Heading tag names (``h1`` through ``h6``)."""
 _HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
-"""Non-breaking-space indent applied to display-math ``<dl>`` rows."""
-_MATH_DL_INDENT = "&nbsp;&nbsp;&nbsp;&nbsp;"
+"""Non-breaking-space indent applied to indented block rows."""
+_DL_INDENT = "&nbsp;&nbsp;&nbsp;&nbsp;"
 """Separator joining the rows of a display-math ``<dl>`` onto one line."""
-_MATH_DL_ROW_SEPARATOR = f" <br/> {_MATH_DL_INDENT} "
+_MATH_DL_ROW_SEPARATOR = f" <br/> {_DL_INDENT} "
+
+
+def _indent_block_lines(strings: str) -> str:
+    """Indent every non-empty line by one definition-list level."""
+    indent = f"{_DL_INDENT} "
+    return "\n".join(
+        f"{indent}{line}" if line.strip() else line for line in strings.split("\n")
+    )
+
+
 """
 Classes whose entire subtree ``convert`` discards before dispatch.
 
@@ -304,6 +316,7 @@ class WikiHtmlConverter:
     """
     _SIMPLE_TAG_HANDLERS: dict[str, str] = {
         "big": "_handle_big",
+        "blockquote": "_handle_blockquote",
         "br": "_handle_br",
         "cite": "_handle_cite",
         "code": "_handle_code",
@@ -500,6 +513,8 @@ class WikiHtmlConverter:
         if config is None:
             config = _HandlerConfig()
 
+        indent_dd = ele.name == "dd" and _is_indented_dd_row(ele)
+
         # Ensure a single blank line separates a single-newline block from a
         # following heading (markdownlint MD022/MD032). Blocks already ending
         # in "\n\n" are left untouched to avoid double blank lines.
@@ -675,6 +690,8 @@ class WikiHtmlConverter:
         if config.full_result:
             return process_strings(strings) or ""
         strings = process_strings(strings)
+        if indent_dd and strings:
+            strings = _indent_block_lines(strings)
         return strings and f"{config.prefix}{strings}{config.suffix}"
 
     async def _dispatch(
@@ -780,6 +797,21 @@ class WikiHtmlConverter:
         return soon_values, list_stack
 
     # --- Tag handlers ---
+
+    def _handle_blockquote(
+        self, ele: Tag, classes: frozenset[str]
+    ) -> _HandlerConfig | None:
+        """Indent a borderless box blockquote; leave other quotes alone.
+
+        A classless ``<blockquote>`` whose inline style suppresses the left
+        border is how Wikipedia draws a theorem or linear-programme box, so
+        its content sits one indentation level in from the surrounding
+        prose.  A classed box keeps the ``>`` prefix, which already indents,
+        and a plain blockquote falls through to generic block handling.
+        """
+        if not _is_indented_box_blockquote(ele):
+            return None
+        return _HandlerConfig(suffix="\n\n", process_strings=_indent_block_lines)
 
     def _handle_br(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig | None:
         """Render a <br> tag as a newline, except Safari's interchange marker.
@@ -1418,6 +1450,50 @@ class WikiHtmlConverter:
             self._wrap_bare_integer_number(ele)
         return prefix
 
+    @staticmethod
+    def _is_math_only_emphasis(ele: Tag) -> bool:
+        """Whether *ele* is emphasis that wraps only math and optional dash.
+
+        Math cannot sit inside Markdown emphasis.  A narrow case (single-letter
+        math plus hyphen/en dash) was previously unwrapped; this generalizes to
+        any emphasis whose non-math text is only whitespace or a bare dash.
+        ``_math_sibling_container`` steps past such wrappers so inline/block
+        classification sees the real prose container.
+        """
+        if ele.name not in {"em", "i"}:
+            return False
+        if ele.find("math") is None:
+            return False
+        for string in ele.find_all(string=True):
+            text = str(string).strip()
+            if not text:
+                continue
+            parent = string.parent
+            if isinstance(parent, Tag):
+                if parent.find_parent("math"):
+                    continue
+                if parent.find_parent(
+                    class_=lambda classes: (
+                        bool(classes)
+                        and any(
+                            token in " ".join(classes).lower()
+                            for token in (
+                                "mwe-math",
+                                "texhtml",
+                                "mjx",
+                                "katex",
+                                "mathjax",
+                            )
+                        )
+                    )
+                ):
+                    continue
+                if parent.name in {"annotation", "script", "style"}:
+                    continue
+            if text not in {"-", "–", "—"}:
+                return False
+        return True
+
     def _handle_bold_italic(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig:
         """Render bold/italic text with Markdown emphasis markers.
 
@@ -1427,6 +1503,8 @@ class WikiHtmlConverter:
         presenter-synthesised ``<b>``), which would otherwise render as the
         meaningless ``____text____``.
         """
+        if self._is_math_only_emphasis(ele):
+            return _HandlerConfig()
         bold = (
             ele.name in {"b", "strong"}
             or _BOLD_FONT_STYLE_REGEX.search(str(ele.get("style", "")))
@@ -1504,9 +1582,20 @@ class WikiHtmlConverter:
             match = _PROCESS_STRINGS_BI_REGEX.match(strings)
             if not match:
                 return _wrap_bare_url(strings)
-            config.prefix = f"{match[1]}{config.prefix}"
-            config.suffix += match[3]
-            return _wrap_bare_url(match[2])
+            leading = match[1]
+            inner = match[2]
+            trailing = match[3]
+            # Move collapsible whitespace (except hair space U+200A) outside the
+            # emphasis markers so boundary spacing doesn't become `_ text_`.
+            while inner and inner[0].isspace() and inner[0] != "\u200a":
+                leading += inner[0]
+                inner = inner[1:]
+            while inner and inner[-1].isspace() and inner[-1] != "\u200a":
+                trailing = inner[-1] + trailing
+                inner = inner[:-1]
+            config.prefix = f"{leading}{config.prefix}"
+            config.suffix += trailing
+            return _wrap_bare_url(inner)
 
         config.process_strings = process
         if ele.name in _TD_OR_TH:
@@ -1599,12 +1688,14 @@ class WikiHtmlConverter:
                 replace_underscores=True,
                 names_map=self._names_map,
             )
-            return _HandlerConfig(
-                full_result=True,
-                prefix="",
-                suffix="",
-                process_strings=lambda _: f'<a id="{anchor_id}"></a> ',
-            )
+
+            def process(strings: str) -> str:
+                text = strings.strip()
+                if text:
+                    return f'<a id="{anchor_id}"></a> {text}'
+                return f'<a id="{anchor_id}"></a> '
+
+            return _HandlerConfig(prefix="", suffix="", process_strings=process)
         return None
 
     @staticmethod
@@ -1846,9 +1937,6 @@ class WikiHtmlConverter:
         """Render ``<figcaption>`` as block-level caption content."""
         return _HandlerConfig(suffix="" if self._in_table_cell(ele) else "\n\n")
 
-    _handle_dd = _handle_block_level
-    _handle_dt = _handle_block_level
-
     def _handle_dl(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig:
         """Render <dl> definition lists, one row per line."""
         # Join sibling rows with "\n" instead of the default "" so that each
@@ -1909,7 +1997,7 @@ class WikiHtmlConverter:
             # "text. <p> continuation").  Display-math-only <dl> keeps its
             # indented block-math prefix.
             if _is_display_formula_dl(ele):
-                prefix = f" <p> {_MATH_DL_INDENT}"
+                prefix = f" <p> {_DL_INDENT}"
             else:
                 sib = ele.previous_sibling
                 while sib is not None:
@@ -1946,13 +2034,13 @@ class WikiHtmlConverter:
                         suffix = " <p>"
                     else:
                         suffix = " <p> "
-                    prefix = f" <p> {_MATH_DL_INDENT}"
+                    prefix = f" <p> {_DL_INDENT}"
             # When a display-math-only <dl> follows a <p>, join inline
             # with <p> separator instead of creating a block break.
             elif _is_display_formula_dl(ele):
                 prev = self._content_sibling(ele, following=False)
                 if prev is not None and prev.name == "p":
-                    prefix = f" <p> {_MATH_DL_INDENT} "
+                    prefix = f" <p> {_DL_INDENT} "
                     # Each <dd> row of a multi-row <dl> is its own equation,
                     # so keep them on separate lines rather than letting the
                     # "\n" joiner collapse them into one soft-wrapped line.
@@ -2135,6 +2223,10 @@ class WikiHtmlConverter:
                 "mwe-math-mathml-a11y" in container.get_attribute_list("class")
             ):
                 container = container.parent
+            while isinstance(
+                container, Tag
+            ) and WikiHtmlConverter._is_math_only_emphasis(container):
+                container = container.parent
             return container if isinstance(container, Tag) else None
         parent: PageElement | None = math_ele.parent
         if not isinstance(parent, Tag):
@@ -2143,6 +2235,10 @@ class WikiHtmlConverter:
             parent = parent.parent
             if not isinstance(parent, Tag):
                 return None
+        while isinstance(parent, Tag) and WikiHtmlConverter._is_math_only_emphasis(
+            parent
+        ):
+            parent = parent.parent
         return parent
 
     @staticmethod
@@ -2293,6 +2389,32 @@ class WikiHtmlConverter:
 
             if inline:
                 alt_text, punct = self._strip_trailing_punctuation(alt_text)
+                if punct:
+                    outer = self._math_outer_span(ele) or ele
+                    boundary: PageElement = outer
+                    a11y = outer.parent
+                    if isinstance(a11y, Tag) and (
+                        "mwe-math-mathml-a11y" in a11y.get_attribute_list("class")
+                    ):
+                        boundary = a11y
+                    next_text = ""
+                    sib: PageElement | None = boundary.next_sibling
+                    while sib is not None:
+                        if isinstance(sib, NavigableString):
+                            next_text = str(sib)
+                            break
+                        if isinstance(sib, Tag):
+                            sib_classes = sib.get_attribute_list("class")
+                            if (
+                                sib.name == "mjx-container"
+                                or "mwe-math-mathml-a11y" in sib_classes
+                            ):
+                                sib = sib.next_sibling
+                                continue
+                        break
+                    first = next_text[:1]
+                    if ("a" <= first.lower() <= "z") or ("0" <= first <= "9"):
+                        punct = f"{punct} "
                 suffix += punct
                 # Prevent trailing \ from escaping closing $ delimiter.
                 # After _strip_trailing_punctuation + rstrip, a trailing
