@@ -586,6 +586,7 @@ class WikiHtmlConverter:
             # style (which otherwise suppresses the div handler).
             config.prefix = f" <br/> {config.prefix}" if config.prefix else " <br/> "
 
+        blockquote_join_blocks = False
         if {"sidebar-navbar", "navbar"} & classes:
             parent = ele.parent
             while parent is not None:
@@ -614,6 +615,7 @@ class WikiHtmlConverter:
             _find_box_title(ele, has_numblk=False)
         )
         if "sistersitebox" in classes:
+            blockquote_join_blocks = False
             original_process = process_strings
 
             def process_strings_sistersitebox(strings: str) -> str:
@@ -629,6 +631,7 @@ class WikiHtmlConverter:
             or _BLOCKQUOTE_CLASSES & classes
             or has_thumb_with_caption
         ):
+            blockquote_join_blocks = True
             original_process = process_strings
 
             def process_strings_blockquote(strings: str) -> str:
@@ -659,6 +662,7 @@ class WikiHtmlConverter:
             config.suffix = "\n\n"
             process_strings = process_strings_blockquote
 
+        children = tuple(ele.children)
         soon_values, list_stack = await self._convert_children(
             ele,
             list_stack=list_stack,
@@ -668,7 +672,19 @@ class WikiHtmlConverter:
             redirect_map=redirect_map,
             seen_heading_texts=seen_heading_texts,
         )
-        strings = joiner.join(sv.value for sv in soon_values)
+        if (
+            blockquote_join_blocks
+            and not self._in_table_cell(ele)
+            and not self._in_list_item(ele)
+        ):
+            parts: list[str] = []
+            for child, sv in zip(children, soon_values, strict=True):
+                if parts and isinstance(child, Tag) and child.name in _BLOCK_TAGS:
+                    parts.append("\n\n")
+                parts.append(sv.value)
+            strings = "".join(parts)
+        else:
+            strings = joiner.join(sv.value for sv in soon_values)
         # When a list (<ul>/<ol>) is followed by a display-math-only <p>,
         # strip the trailing \n from the list output AND reduce the suffix
         # from "\n\n" to "\n" so the <p> prefix (space) can join the

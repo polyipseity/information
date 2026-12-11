@@ -117,7 +117,11 @@ The problem of finding a maximal independent set can be solved in [polynomial ti
 
 ### counting independent sets
 
-> __Unsolved problem in computer science___Is there a fully polynomial-time approximation algorithm for the number of independent sets in bipartite graphs?_[More unsolved problems in computer science](list%20of%20unsolved%20problems%20in%20computer%20science.md)
+> __Unsolved problem in computer science__
+>
+> _Is there a fully polynomial-time approximation algorithm for the number of independent sets in bipartite graphs?_
+>
+> [More unsolved problems in computer science](list%20of%20unsolved%20problems%20in%20computer%20science.md)
 
 The [counting problem](counting%20problem%20(complexity).md) \#IS asks, given an undirected graph, how many independent sets it contains. This problem is intractable, namely, it is [♯P](♯P.md)-complete, already on graphs with maximal [degree](degree%20(graph%20theory).md) three.<sup>[\[23\]](#^ref-23)</sup> It is further known that, assuming that [NP](NP%20(complexity).md) is different from [RP](RP%20(complexity).md), the problem cannot be tractably [approximated](approximation%20algorithm.md) in the sense that it does not have a fully [polynomial-time approximation scheme](polynomial-time%20approximation%20scheme.md) with randomization \(FPRAS\), even on graphs with maximal degree six;<sup>[\[24\]](#^ref-24)</sup> however it does have an fully polynomial-time approximation scheme \(FPTAS\) in the case where the maximal degree is five.<sup>[\[25\]](#^ref-25)</sup> The problem \#BIS, of counting independent sets on [bipartite graphs](bipartite%20graph.md), is also [♯P](♯P.md)-complete, already on graphs with maximal [degree](degree%20(graph%20theory).md) three.<sup>[\[26\]](#^ref-26)</sup> It is not known whether \#BIS admits a FPRAS.<sup>[\[27\]](#^ref-27)</sup>
 
