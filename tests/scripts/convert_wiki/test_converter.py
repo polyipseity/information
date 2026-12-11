@@ -4622,3 +4622,75 @@ class TestIndentedBoxBlockquote:
         """The renamed helper keeps ``<dd>`` row output identical."""
         result = await _convert(converter, "<dl><dd>first row</dd></dl>")
         assert result == "&nbsp;&nbsp;&nbsp;&nbsp; first row\n\n"
+
+
+class TestBlockquoteBlockChildBoundaries:
+    """Block-level children of a blockquote-rendered box are separated."""
+
+    @pytest.mark.anyio
+    async def test_unsolved_three_block_children(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Three block children render as three blockquote paragraphs."""
+        html = (
+            '<div class="unsolved">\n'
+            '  <div><span class="unsolved-label" style="font-weight: bold">'
+            "Unsolved problem in computer science</span></div>\n"
+            '  <div class="unsolved-body" style="font-style: italic">'
+            "Is there a fully polynomial-time approximation algorithm "
+            "for the number of independent sets in bipartite graphs?</div>\n"
+            '  <div class="unsolved-more"><a href="https://en.wikipedia.org/wiki/'
+            'List_of_unsolved_problems_in_computer_science" title="List of '
+            'unsolved problems in computer science">More unsolved problems in '
+            "computer science</a></div>\n"
+            "</div>"
+        )
+        result = await _convert(converter, html)
+        assert result == (
+            "> __Unsolved problem in computer science__\n"
+            ">\n"
+            "> _Is there a fully polynomial-time approximation algorithm "
+            "for the number of independent sets in bipartite graphs?_\n"
+            ">\n"
+            "> [More unsolved problems in computer science]"
+            "(list%20of%20unsolved%20problems%20in%20computer%20science.md)\n"
+            "\n"
+        )
+
+    @pytest.mark.anyio
+    async def test_unsolved_single_block_child(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A single block child renders with no extra blank blockquote line."""
+        html = '<div class="unsolved"><div>Only</div></div>'
+        result = await _convert(converter, html)
+        assert result == "> Only\n\n"
+
+    @pytest.mark.anyio
+    async def test_unsolved_inside_table_cell_keeps_inline_glue(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Regression guard: inside a table cell the block children stay glued (current cell string)."""
+        html = (
+            '<table><tr><td><div class="unsolved">'
+            '<div><span class="unsolved-label" style="font-weight: bold">'
+            "Unsolved problem in computer science</span></div>"
+            '<div class="unsolved-body" style="font-style: italic">'
+            "Is there a question?</div>"
+            '<div class="unsolved-more"><a href="https://example.com/x">More</a></div>'
+            "</div></td></tr></table>"
+        )
+        result = await _convert(converter, html)
+        assert (
+            result
+            == "| > __Unsolved problem in computer science__ <br/> > <br/> > _Is there a question?_[More](https://example.com/x) |\n"
+        )
+
+    @pytest.mark.anyio
+    async def test_box_child_already_paragraph_collapses(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A leading `<p>` child before a `<div>` collapses to one blank line."""
+        html = '<div class="unsolved"><p>first</p><div>second</div></div>'
+        result = await _convert(converter, html)
+        assert result == "> first\n>\n> second\n\n"
