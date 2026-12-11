@@ -1199,15 +1199,15 @@ class TestParagraphHandling:
         assert "\nspaced text\n\n" in result
 
     @pytest.mark.anyio
-    async def test_cell_paragraphs_become_lines(
+    async def test_cell_paragraphs_join_with_p_separator(
         self, converter: WikiHtmlConverter
     ) -> None:
-        """Two prose paragraphs in one cell render as two cell lines."""
+        """Two prose paragraphs in one cell join with the `` <p> `` separator."""
         result = await _convert(
             converter,
             "<table><tr><td><p>alpha</p><p>beta</p></td></tr></table>",
         )
-        assert "| alpha <br/> beta |" in result
+        assert "| alpha <p> beta |" in result
 
     @pytest.mark.anyio
     async def test_cell_block_math_paragraph_joins_above(

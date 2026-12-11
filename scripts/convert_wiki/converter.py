@@ -2086,10 +2086,10 @@ class WikiHtmlConverter:
 
         in_table = self._in_table_cell(ele)
         prefix = "" if in_table else "\n"
-        # A paragraph boundary inside a table cell is a line break, unless a
-        # display-math paragraph owns the line: display math joins the prose
-        # above it instead.  ``process_table_cell`` turns the newline into
-        # ``<br/>``.
+        # A paragraph boundary inside a table cell keeps the source structure:
+        # the two paragraphs join with the `` <p> `` separator, which is what
+        # ``process_table_cell`` already emits between cell lines.  Display
+        # math is the exception: it joins the prose above it with no separator.
         prev_sibling = self._content_sibling(ele, following=False)
         if (
             in_table
@@ -2098,7 +2098,7 @@ class WikiHtmlConverter:
             and _paragraph_has_prose(ele)
             and _paragraph_has_prose(prev_sibling)
         ):
-            prefix = "\n"
+            prefix = " <p> "
         suffix = "" if in_table else "\n\n"
 
         # Bold-only paragraphs (e.g., "See also" category headers) trigger
