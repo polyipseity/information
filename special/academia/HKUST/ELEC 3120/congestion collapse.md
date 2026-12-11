@@ -18,8 +18,8 @@ Congestion collapse is a fall in useful throughput far below what the links coul
 
 Flashcards for this section are as follows:
 
-- congestion collapse: what happens to a network in congestion collapse? ::@:: Retransmissions take up the capacity that fresh data needed, so throughput falls far below what the links can carry.
-- the cost of ordinary congestion: how does ordinary congestion differ from congestion collapse in what each one costs? ::@:: Ordinary congestion costs delay, so the data still arrives, late; congestion collapse costs the data itself, so useful throughput falls.
+- congestion collapse: what happens to a network in congestion collapse? ::@:: Retransmissions take up the capacity that fresh data needed, so throughput falls far below what the links can carry. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the cost of ordinary congestion: how does ordinary congestion differ from congestion collapse in what each one costs? ::@:: Ordinary congestion costs delay, so the data still arrives, late; congestion collapse costs the data itself, so useful throughput falls. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 1986 collapse
 
@@ -31,12 +31,12 @@ With a maximum segment size of 1460 bytes, one segment carries 11,680 bits, and 
 
 Flashcards for this section are as follows:
 
-- the 1986 collapse: which two throughput figures mark the collapse of the National Science Foundation (NSF) network in October 1986? ::@:: From 32 kbit/s down to 40 bit/s.
-- before congestion control: what was the only limit on a sender? ::@:: The receiver's advertised window, which is flow control.
-- the ratio between the rates: the throughput of the National Science Foundation (NSF) network fell from $32\text{ kbit/s}$ to $40\text{ bit/s}$; by what factor did it fall? ::@:: $32{,}000 / 40 = 800$, since $32\text{ kbit/s}$ is $32{,}000\text{ bit/s}$.
-- the segment time: a link runs at $32\text{ kbit/s}$ and sends a segment of $1460$ bytes; how long does that segment take to send? ::@:: About $0.36\text{ s}$: $1460 \times 8 = 11{,}680$ bits, and $11{,}680 / 32{,}000 = 0.365\text{ s}$.
-- the cost of a copy at the collapsed rate: a sender resends a window of ten segments, $116{,}800$ bits, on a link running at $40\text{ bit/s}$; how long does that copy occupy the link? ::@:: About $2{,}920$ seconds, since $116{,}800 / 40 = 2{,}920$.
-- the segment time at the collapsed rate: one segment of $11{,}680$ bits is sent over a link running at the collapsed rate of $40\text{ bit/s}$; how long does that segment take? ::@:: About $292\text{ s}$, nearly five minutes, since $11{,}680 / 40 = 292$.
+- the 1986 collapse: which two throughput figures mark the collapse of the National Science Foundation (NSF) network in October 1986? ::@:: From 32 kbit/s down to 40 bit/s. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- before congestion control: what was the only limit on a sender? ::@:: The receiver's advertised window, which is flow control. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the ratio between the rates: the throughput of the National Science Foundation (NSF) network fell from $32\text{ kbit/s}$ to $40\text{ bit/s}$; by what factor did it fall? ::@:: $32{,}000 / 40 = 800$, since $32\text{ kbit/s}$ is $32{,}000\text{ bit/s}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the segment time: a link runs at $32\text{ kbit/s}$ and sends a segment of $1460$ bytes; how long does that segment take to send? ::@:: About $0.36\text{ s}$: $1460 \times 8 = 11{,}680$ bits, and $11{,}680 / 32{,}000 = 0.365\text{ s}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the cost of a copy at the collapsed rate: a sender resends a window of ten segments, $116{,}800$ bits, on a link running at $40\text{ bit/s}$; how long does that copy occupy the link? ::@:: About $2{,}920$ seconds, since $116{,}800 / 40 = 2{,}920$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the segment time at the collapsed rate: one segment of $11{,}680$ bits is sent over a link running at the collapsed rate of $40\text{ bit/s}$; how long does that segment take? ::@:: About $292\text{ s}$, nearly five minutes, since $11{,}680 / 40 = 292$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## repair in the end hosts
 
@@ -48,10 +48,10 @@ A sender holding a window of 20 segments that lost one packet no longer resends 
 
 Flashcards for this section are as follows:
 
-- who repaired it: which person is credited with the congestion control that ended the collapse? ::@:: Van Jacobson.
-- where the repair went: which devices needed upgrading for the repair to work? ::@:: None: the change went into the sending hosts, so routers and applications stayed as they were.
-- what replaced the fixed window: what did the sender's window become? ::@:: An estimate of the path's capacity, shrinking after a loss and growing while none arrives.
-- the halved window: a sender with a window of $20$ segments loses a packet under the repaired rule; what window does it keep? ::@:: $10$ segments, since $20 / 2 = 10$.
-- the paper: which paper describes the 1986 collapse and the congestion control that followed? ::@:: Van Jacobson's 1988 paper _Congestion Avoidance and Control_.
-- the copies after the repair: a sender with a window of $20$ segments loses a packet on a $32\text{ kbit/s}$ link; how many bits of copies does the repaired rule put on that link? ::@:: $20 \times 11{,}680 = 233{,}600$ bits in a full window, so half is $116{,}800$ bits, which is $116{,}800 / 32{,}000 = 3.65\text{ s}$ instead of $7.3\text{ s}$.
-- the copies before the repair: a sender with a window of $20$ segments of $11{,}680$ bits each resends the whole window on a $32\text{ kbit/s}$ link; how many bits of copies does that put on the link, and for how long? ::@:: $20 \times 11{,}680 = 233{,}600$ bits, which occupies the link for $233{,}600 / 32{,}000 = 7.3\text{ s}$.
+- who repaired it: which person is credited with the congestion control that ended the collapse? ::@:: Van Jacobson. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where the repair went: which devices needed upgrading for the repair to work? ::@:: None: the change went into the sending hosts, so routers and applications stayed as they were. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what replaced the fixed window: what did the sender's window become? ::@:: An estimate of the path's capacity, shrinking after a loss and growing while none arrives. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the halved window: a sender with a window of $20$ segments loses a packet under the repaired rule; what window does it keep? ::@:: $10$ segments, since $20 / 2 = 10$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the paper: which paper describes the 1986 collapse and the congestion control that followed? ::@:: Van Jacobson's 1988 paper _Congestion Avoidance and Control_. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the copies after the repair: a sender with a window of $20$ segments loses a packet on a $32\text{ kbit/s}$ link; how many bits of copies does the repaired rule put on that link? ::@:: $20 \times 11{,}680 = 233{,}600$ bits in a full window, so half is $116{,}800$ bits, which is $116{,}800 / 32{,}000 = 3.65\text{ s}$ instead of $7.3\text{ s}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z-->
+- the copies before the repair: a sender with a window of $20$ segments of $11{,}680$ bits each resends the whole window on a $32\text{ kbit/s}$ link; how many bits of copies does that put on the link, and for how long? ::@:: $20 \times 11{,}680 = 233{,}600$ bits, which occupies the link for $233{,}600 / 32{,}000 = 7.3\text{ s}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

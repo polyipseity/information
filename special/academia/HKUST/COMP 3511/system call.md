@@ -87,11 +87,11 @@ int main(void)
 
 Flashcards for this section are as follows:
 
-- prototype of `open()` ::@:: `int open(const char *path, int flags, ...)`, called as `open("output.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644)`: needs `mode_t` only with `O_CREAT`, and returns a descriptor or `-1` with `errno`.
-- prototype of `read()` ::@:: `ssize_t read(int fd, void *buf, size_t count)`, called as `read(in, buf, sizeof buf)`: fills the buffer and returns the bytes read, `0` at the end of the file, or `-1`.
-- prototype of `write()` ::@:: `ssize_t write(int fd, const void *buf, size_t count)`, called as `write(out, buf + done, (size_t) (n - done))`: writes the bytes still owed from the buffer and returns how many it took, possibly fewer.
-- prototype of `close()` ::@:: `int close(int fd)`, called as `close(out)`: frees the descriptor and returns `0`, or `-1` with `errno` set.
-- what a short count from `read()` or `write()` means ::@:: The `ssize_t` return counts the bytes transferred, so a smaller count means fewer bytes were available or accepted; the caller loops for the rest.
+- prototype of `open()` ::@:: `int open(const char *path, int flags, ...)`, called as `open("output.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644)`: needs `mode_t` only with `O_CREAT`, and returns a descriptor or `-1` with `errno`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `read()` ::@:: `ssize_t read(int fd, void *buf, size_t count)`, called as `read(in, buf, sizeof buf)`: fills the buffer and returns the bytes read, `0` at the end of the file, or `-1`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `write()` ::@:: `ssize_t write(int fd, const void *buf, size_t count)`, called as `write(out, buf + done, (size_t) (n - done))`: writes the bytes still owed from the buffer and returns how many it took, possibly fewer. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `close()` ::@:: `int close(int fd)`, called as `close(out)`: frees the descriptor and returns `0`, or `-1` with `errno` set. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a short count from `read()` or `write()` means ::@:: The `ssize_t` return counts the bytes transferred, so a smaller count means fewer bytes were available or accepted; the caller loops for the rest. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### flags of open()
 
@@ -105,14 +105,14 @@ The rest are optional. `O_CREAT` creates the file when the name is absent, and o
 
 Flashcards for this section are as follows:
 
-- access modes of `open()`, and how many the flags take ::@:: Exactly one of `O_RDONLY`, `O_WRONLY` and `O_RDWR` is required.
-- what `O_CREAT` and `O_EXCL` do together ::@:: `O_CREAT` creates the file when the name is free; `O_EXCL` fails the call when the name exists, so the program claims the name first.
-- what `O_TRUNC` does to a file that exists ::@:: It empties the file, so the next write starts at the beginning.
-- what `O_APPEND` guarantees when writers share a file ::@:: Every write goes to the current end, so appenders cannot overwrite each other's bytes.
-- what `O_NONBLOCK` changes about `open()` ::@:: The call returns instead of waiting, which matters for a FIFO with no partner or a device with no data.
-- descriptor `open()` returns ::@:: The lowest free descriptor; `0`, `1` and `2` already belong to standard input, standard output and standard error.
-- arguments of `read()` ::@:: `fd` names an open descriptor, `buf` the memory to fill, and `count` the most bytes the call may take.
-- arguments of `write()` ::@:: `fd` the open descriptor to send through, `buf` the bytes to send, and `count` how many of them.
+- access modes of `open()`, and how many the flags take ::@:: Exactly one of `O_RDONLY`, `O_WRONLY` and `O_RDWR` is required. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `O_CREAT` and `O_EXCL` do together ::@:: `O_CREAT` creates the file when the name is free; `O_EXCL` fails the call when the name exists, so the program claims the name first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `O_TRUNC` does to a file that exists ::@:: It empties the file, so the next write starts at the beginning. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `O_APPEND` guarantees when writers share a file ::@:: Every write goes to the current end, so appenders cannot overwrite each other's bytes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `O_NONBLOCK` changes about `open()` ::@:: The call returns instead of waiting, which matters for a FIFO with no partner or a device with no data. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- descriptor `open()` returns ::@:: The lowest free descriptor; `0`, `1` and `2` already belong to standard input, standard output and standard error. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- arguments of `read()` ::@:: `fd` names an open descriptor, `buf` the memory to fill, and `count` the most bytes the call may take. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- arguments of `write()` ::@:: `fd` the open descriptor to send through, `buf` the bytes to send, and `count` how many of them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### permission bits
 
@@ -140,17 +140,17 @@ The umask clears the bits it names before the file is created, so `0666` under t
 
 Flashcards for this section are as follows:
 
-- what the third argument of `open()` sets, and when the kernel reads it ::@:: It sets the permissions of a file the call creates, and matters only when the flags contain `O_CREAT`.
-- three permission classes of a file, in the order an octal mode lists them ::@:: The digits list the owner (user), then the group, then others.
-- octal value of read, write and execute inside one class ::@:: Read is 4, write is 2, execute is 1; a class digit adds the three it grants.
-- permissions of `0644`, and the line `ls -l` prints ::@:: The owner reads and writes (6), the group reads (4), others read (4), printed as `-rw-r--r--`.
-- permissions of `0600`, and the line `ls -l` prints ::@:: The owner reads and writes, the group and others get nothing, printed as `-rw-------`.
-- how `0640` reads in words ::@:: The owner reads and writes, the group reads, others get nothing, printed as `-rw-r-----`.
-- how `S_IRUSR | S_IWUSR` compares with `0600` ::@:: The bits are the same: `S_IRUSR` is `0400` and `S_IWUSR` is `0200`, so the OR is `0600`.
-- how a permission constant is built, and what `S_IXOTH` grants ::@:: Each name is `S_I`, then the access `R`, `W` or `X`, then the class `USR`, `GRP` or `OTH`; `S_IXOTH` grants execute to others, octal `0001`.
-- order of the three digits of a mode ::@:: Owner, group, others, the same order the constant names use: `USR`, `GRP`, `OTH`.
-- what a umask does to the mode argument ::@:: It clears the named bits before the file is created, so `0666` under the usual `022` gives `0644`.
-- permissions of a file that already exists when `open()` passes `O_CREAT` ::@:: They stay unchanged, because the mode applies only where the call creates the file.
+- what the third argument of `open()` sets, and when the kernel reads it ::@:: It sets the permissions of a file the call creates, and matters only when the flags contain `O_CREAT`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- three permission classes of a file, in the order an octal mode lists them ::@:: The digits list the owner (user), then the group, then others. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- octal value of read, write and execute inside one class ::@:: Read is 4, write is 2, execute is 1; a class digit adds the three it grants. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- permissions of `0644`, and the line `ls -l` prints ::@:: The owner reads and writes (6), the group reads (4), others read (4), printed as `-rw-r--r--`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- permissions of `0600`, and the line `ls -l` prints ::@:: The owner reads and writes, the group and others get nothing, printed as `-rw-------`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how `0640` reads in words ::@:: The owner reads and writes, the group reads, others get nothing, printed as `-rw-r-----`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how `S_IRUSR | S_IWUSR` compares with `0600` ::@:: The bits are the same: `S_IRUSR` is `0400` and `S_IWUSR` is `0200`, so the OR is `0600`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a permission constant is built, and what `S_IXOTH` grants ::@:: Each name is `S_I`, then the access `R`, `W` or `X`, then the class `USR`, `GRP` or `OTH`; `S_IXOTH` grants execute to others, octal `0001`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- order of the three digits of a mode ::@:: Owner, group, others, the same order the constant names use: `USR`, `GRP`, `OTH`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a umask does to the mode argument ::@:: It clears the named bits before the file is created, so `0666` under the usual `022` gives `0644`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- permissions of a file that already exists when `open()` passes `O_CREAT` ::@:: They stay unchanged, because the mode applies only where the call creates the file. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## system call interface
 
@@ -177,10 +177,10 @@ A trap, or exception, is the third way. It is internal and synchronous, raised b
 
 Flashcards for this section are as follows:
 
-- three ways control returns to the kernel ::@:: A system call, an interrupt, or a trap or exception.
-- whose events a system call, an interrupt and a trap each are ::@:: A system call comes from the process asking for a service; an interrupt is external and asynchronous, from a timer or a device; a trap is internal and synchronous, from the running instruction.
-- why a timer interrupt matters ::@:: It guarantees the kernel regains control, even if a program never issues a system call.
-- how a system call differs from a function call ::@:: A system call looks like one but runs outside the calling process, crossing from user mode to kernel mode and back.
+- three ways control returns to the kernel ::@:: A system call, an interrupt, or a trap or exception. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- whose events a system call, an interrupt and a trap each are ::@:: A system call comes from the process asking for a service; an interrupt is external and asynchronous, from a timer or a device; a trap is internal and synchronous, from the running instruction. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a timer interrupt matters ::@:: It guarantees the kernel regains control, even if a program never issues a system call. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a system call differs from a function call ::@:: A system call looks like one but runs outside the calling process, crossing from user mode to kernel mode and back. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### walkthrough of a read()
 
@@ -196,11 +196,11 @@ The kernel restores the user registers, switches back to user mode and returns t
 
 Flashcards for this section are as follows:
 
-- what a C library call does before the mode transfer ::@:: It puts the system call number in the register the kernel expects and executes a trap instruction.
-- what the trap handler does with the system call number ::@:: It indexes the system call table with the number and calls the kernel's `read` implementation.
-- what happens to a process when `read()` must wait for a device ::@:: The kernel starts the transfer, marks the process waiting and runs the scheduler, so another process takes the processor.
-- how `read()` finishes after a device raises an interrupt ::@:: The interrupt handler copies the bytes into the user's buffer, marks the process ready and records the count; the kernel restores registers, switches to user mode and returns that count.
-- what `read()` returns to the program ::@:: The byte count, `0` at end of file, or `-1` with `errno` on error.
+- what a C library call does before the mode transfer ::@:: It puts the system call number in the register the kernel expects and executes a trap instruction. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the trap handler does with the system call number ::@:: It indexes the system call table with the number and calls the kernel's `read` implementation. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what happens to a process when `read()` must wait for a device ::@:: The kernel starts the transfer, marks the process waiting and runs the scheduler, so another process takes the processor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how `read()` finishes after a device raises an interrupt ::@:: The interrupt handler copies the bytes into the user's buffer, marks the process ready and records the count; the kernel restores registers, switches to user mode and returns that count. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `read()` returns to the program ::@:: The byte count, `0` at end of file, or `-1` with `errno` on error. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## parameter passing
 

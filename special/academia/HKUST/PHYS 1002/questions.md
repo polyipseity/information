@@ -39,7 +39,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. smaller for more distant objects
 > 5. larger for nearer objects
 >
-> - solution: {@{3. the time elapsed between when we detect the light here on Earth and when it was originally emitted by the source}@}
+> - solution: {@{3. the time elapsed between when we detect the light here on Earth and when it was originally emitted by the source}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -52,7 +52,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 3 hundred trillion years
 >
 > - solution: {@{5. 3 hundred trillion years}@}
-> - explanation: Given {@{there are about 10<sup>22</sup> stars}@}, divide it by {@{the number of seconds in a year: $$\frac {10^{22} } {86400 \times 365} \approx 3.17 \times 10^{14}\text{ years}$$}@} to get about {@{300 trillion (300 × 10<sup>12</sup>) years}@}. <!--SR:!2027-09-21,896,330!2028-06-23,1076,310-->
+> - explanation: Given {@{there are about 10<sup>22</sup> stars}@}, divide it by {@{the number of seconds in a year: $$\frac {10^{22} } {86400 \times 365} \approx 3.17 \times 10^{14}\text{ years}$$}@} to get about {@{300 trillion (300 × 10<sup>12</sup>) years}@}. <!--SR:!2027-09-21,896,330!2028-06-23,1076,310!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 2024-06-27
 
@@ -64,7 +64,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. on the prime meridian
 > 5. 1 and 2
 >
-> - solution: {@{3. on the equator}@}
+> - solution: {@{3. on the equator}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -77,7 +77,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 3/2 sidereal days
 >
 > - solution: {@{2. 6/5 sidereal days}@}
-> - explanation: The planet is {@{in prograde motion}@}. Hence, the number of {@{solar days per orbital period is $6 - 1 = 5\text{ solar days}$}@}. Thus each {@{solar day is $\frac {1 / 5} {1 / 6} = \frac 6 5\text{ sidereal days}$}@}. <!--SR:!2030-04-25,1566,317!fsrs,2032-02-11T02:42:11.970Z,2066,2065.88841749,1,2,10,0,0,2026-06-16T02:42:11.970Z-->
+> - explanation: The planet is {@{in prograde motion}@}. Hence, the number of {@{solar days per orbital period is $6 - 1 = 5\text{ solar days}$}@}. Thus each {@{solar day is $\frac {1 / 5} {1 / 6} = \frac 6 5\text{ sidereal days}$}@}. <!--SR:!2030-04-25,1566,317!fsrs,2032-02-11T02:42:11.970Z,2066,2065.88841749,1,2,10,0,0,2026-06-16T02:42:11.970Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -103,7 +103,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 6. 44/43 solar days
 >
 > - solution: {@{3. 42/41 solar days}@}
-> - explanation: The planet is {@{in retrograde motion}@}. Hence, the number of {@{sidereal days per orbital period is $42 - 1 = 41\text{ sidereal days}$}@}. Thus each {@{sidereal day is $\frac {1 / 41} {1 / 42} = \frac {42} {41}\text{ solar days}$}@}. <!--SR:!2028-09-06,1141,317!2028-01-25,888,297-->
+> - explanation: The planet is {@{in retrograde motion}@}. Hence, the number of {@{sidereal days per orbital period is $42 - 1 = 41\text{ sidereal days}$}@}. Thus each {@{sidereal day is $\frac {1 / 41} {1 / 42} = \frac {42} {41}\text{ solar days}$}@}. <!--SR:!2028-09-06,1141,317!2028-01-25,888,297!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 2024-07-02
 
@@ -180,8 +180,8 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. 2 hours
 > 5. 3 hours
 >
-> - solution: {@{3. 1 hour}@} <!--SR:!2027-06-12,828,337-->
-> - explanation: Recall that {@{the moonrise time corresponds to the lunar phase cycle}@}. As the cycle resets {@{every 29.5 days}@}, {@{the moonrise time also resets 29.5 days}@}. A moonrise time "reset" {@{happens when the moon rises later by a cumulative time of 1 day}@}. Thus {@{the answer is: $$\frac {24} {29.5} \approx 0.813\,559\,322 \approx 1\text{ hour}\,.$$}@} <!--SR:!fsrs,2032-10-15T00:00:00.000Z,2268,2268.15206452,1,2,10,0,0,2026-07-31T00:00:00.000Z!2028-09-03,1162,352-->
+> - solution: {@{3. 1 hour}@} 
+> - explanation: Recall that {@{the moonrise time corresponds to the lunar phase cycle}@}. As the cycle resets {@{every 29.5 days}@}, {@{the moonrise time also resets 29.5 days}@}. A moonrise time "reset" {@{happens when the moon rises later by a cumulative time of 1 day}@}. Thus {@{the answer is: $$\frac {24} {29.5} \approx 0.813\,559\,322 \approx 1\text{ hour}\,.$$}@} <!--SR:!2027-06-12,828,337!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -194,7 +194,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 366 days
 >
 > - solution: {@{4. 20 days}@}
-> - explanation: Recall that {@{the eclipse season depends on the line of lunar nodes}@}. Consider that {@{the lunar nodes rotates retrograde (clockwise) once about 18.6 years}@}. The answer is: {@{$$\frac {365.25} {18.6} \approx 19.637\,0967 \approx 20\text{ days}\,.$$}@} <!-- check: ignore-line[answer_formula_alone]: the frame 'The answer is:' names the display result --> <!--SR:!2028-04-28,1062,352!2029-04-07,1221,292-->
+> - explanation: Recall that {@{the eclipse season depends on the line of lunar nodes}@}. Consider that {@{the lunar nodes rotates retrograde (clockwise) once about 18.6 years}@}. The answer is: {@{$$\frac {365.25} {18.6} \approx 19.637\,0967 \approx 20\text{ days}\,.$$}@} <!-- check: ignore-line[answer_formula_alone]: the frame 'The answer is:' names the display result --> <!--SR:!2028-04-28,1062,352!2029-04-07,1221,292!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 2024-07-09
 
@@ -207,7 +207,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. proportional to r
 >
 > - solution: {@{2. proportional to r^(-1/2)}@}
-> - explanation: The orbital period $p$ is {@{proportional to the inverse of angular orbital velocity $1 / \omega$}@}. Further, {@{linear orbital velocity (speed) $v$}@} relates to {@{angular orbital velocity}@} by $v = r \omega \implies \omega = v / r$. Therefore, manipulating proportionality, we have {@{$$p^2 \propto r^3 \implies \omega^{-2} \propto r^3 \implies r^2 / v^2 \propto r^3 \implies r^{-1} \propto v^2 \implies v \propto r^{-1 / 2}\,.$$}@} Therefore the answer is {@{$v \propto r^{-1 / 2}$}@}. <!-- check: ignore-line[answer_formula_alone]: the frame 'Therefore the answer is' names the relation restated above --> <!--SR:!2030-11-20,1751,341!2027-08-08,798,341-->
+> - explanation: The orbital period $p$ is {@{proportional to the inverse of angular orbital velocity $1 / \omega$}@}. Further, {@{linear orbital velocity (speed) $v$}@} relates to {@{angular orbital velocity}@} by $v = r \omega \implies \omega = v / r$. Therefore, manipulating proportionality, we have {@{$$p^2 \propto r^3 \implies \omega^{-2} \propto r^3 \implies r^2 / v^2 \propto r^3 \implies r^{-1} \propto v^2 \implies v \propto r^{-1 / 2}\,.$$}@} Therefore the answer is {@{$v \propto r^{-1 / 2}$}@}. <!-- check: ignore-line[answer_formula_alone]: the frame 'Therefore the answer is' names the relation restated above --> <!--SR:!2030-11-20,1751,341!2027-08-08,798,341!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -220,7 +220,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. proportional to $r^2$
 >
 > - solution: {@{1. proportional to $r^{-2}$}@}
-> - explanation: The orbital period $T$ is {@{proportional to the inverse of angular orbital velocity $1 / \omega$}@}. Further, {@{linear orbital acceleration $A$}@} relates to {@{angular orbital velocity}@} by $A = r \omega^2 \implies \omega^2 = A / r$. Therefore, manipulating proportionality, we have {@{$$T^2 \propto r^3 \implies \omega^{-2} \propto r^3 \implies r / A \propto r^3 \implies r^{-2} \propto A \implies A \propto r^{-2}\,.$$}@} Therefore the answer is {@{$A \propto r^{-2}$}@}. <!-- check: ignore-line[answer_formula_alone]: the frame 'Therefore the answer is' names the relation restated above --> <!--SR:!2027-02-26,721,341!2026-12-21,568,281-->
+> - explanation: The orbital period $T$ is {@{proportional to the inverse of angular orbital velocity $1 / \omega$}@}. Further, {@{linear orbital acceleration $A$}@} relates to {@{angular orbital velocity}@} by $A = r \omega^2 \implies \omega^2 = A / r$. Therefore, manipulating proportionality, we have {@{$$T^2 \propto r^3 \implies \omega^{-2} \propto r^3 \implies r / A \propto r^3 \implies r^{-2} \propto A \implies A \propto r^{-2}\,.$$}@} Therefore the answer is {@{$A \propto r^{-2}$}@}. <!-- check: ignore-line[answer_formula_alone]: the frame 'Therefore the answer is' names the relation restated above --> <!--SR:!2027-02-26,721,341!2026-12-21,568,281!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 2024-07-11
 
@@ -247,8 +247,8 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. 3 g
 > 5. 30 g
 >
-> - solution: {@{2. 0.03 g}@} <!--SR:!2031-11-12,2132,401-->
-> - explanation: {@{Apply Albert Einstein's famous formula: $$E = mc^2 \implies m = \frac E {c^2}$$. Plug in the numbers: $$E = \frac {2.92 \times 10^12} {(3 \times 10^8)^2} \approx 3.24444444 \times 10^{-5}\text{ kg} \approx 0.03\text{ g}$$. Therefore, the answer is 0.03 g.}@} <!--SR:!2027-01-27,697,341!fsrs,2033-02-26T00:00:00.000Z,2284,2284.17695499,1,2,10,0,0,2026-11-26T00:00:00.000Z-->
+> - solution: {@{2. 0.03 g}@} 
+> - explanation: {@{Apply Albert Einstein's famous formula: $$E = mc^2 \implies m = \frac E {c^2}$$. Plug in the numbers: $$E = \frac {2.92 \times 10^12} {(3 \times 10^8)^2} \approx 3.24444444 \times 10^{-5}\text{ kg} \approx 0.03\text{ g}$$. Therefore, the answer is 0.03 g.}@} <!--SR:!2031-11-12,2132,401!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -261,7 +261,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 11 km/s
 >
 > - solution: {@{2. 7.7 km/s}@}
-> - explanation: Recall that {@{the acceleration due to gravity is inversely proportional to the square of distance}@}: $g \propto \frac 1 {r^2}$. Therefore, {@{the acceleration due to gravity 400 km above the surface is: $$g = 9.8 \cdot \frac {6400^2} {6800^2} \approx 8.68096886\text{ m/s}$$}@}. Now, equate {@{circular acceleration}@} to {@{gravitational acceleration: $$a = g \implies \frac {v^2} r = g \implies v^2 = gr \implies v = \sqrt{gr}$$}@}. Plug in {@{the numbers: $$v = \sqrt{\frac {8.68096886} {1000} \cdot 6800} \approx 7.6831366\text{ km/s}$$}@}. Therefore, the answer is {@{7.7 km/s}@}. <!--SR:!2030-01-26,1525,341!2027-11-29,821,301-->
+> - explanation: Recall that {@{the acceleration due to gravity is inversely proportional to the square of distance}@}: $g \propto \frac 1 {r^2}$. Therefore, {@{the acceleration due to gravity 400 km above the surface is: $$g = 9.8 \cdot \frac {6400^2} {6800^2} \approx 8.68096886\text{ m/s}$$}@}. Now, equate {@{circular acceleration}@} to {@{gravitational acceleration: $$a = g \implies \frac {v^2} r = g \implies v^2 = gr \implies v = \sqrt{gr}$$}@}. Plug in {@{the numbers: $$v = \sqrt{\frac {8.68096886} {1000} \cdot 6800} \approx 7.6831366\text{ km/s}$$}@}. Therefore, the answer is {@{7.7 km/s}@}. <!--SR:!2030-01-26,1525,341!2027-11-29,821,301!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -274,7 +274,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 1 trillion years
 >
 > - solution: {@{3. 10 billion years}@}
-> - explanation: Apply {@{Albert Einstein's famous formula: $$E = mc^2$$}@}. Calculate {@{the total emitted energy over the Sun's lifetime: $$E = 2 \times 10^{30} \cdot 0.001 \cdot (3 \times 10^8)^2 = 1.8 \times 10^{44}\text{ J}$$}@}. Then calculate {@{the Sun's lifetime}@} by dividing it by {@{the power of the Sun: $$t = \frac {1.8 \times 10^{44} } {3.8 \times 10^{26} } \approx 4.73684211 \times 10^{17}\text{ s} \approx 1.5010468 \times 10^{10}\text{ yrs} \approx 15\text{ billion years}$$}@}. The estimate lands near {@{15 billion years}@}, and the closest of the listed choices is {@{10 billion years}@}. <!--SR:!2029-09-02,1300,321!2028-02-17,876,301-->
+> - explanation: Apply {@{Albert Einstein's famous formula: $$E = mc^2$$}@}. Calculate {@{the total emitted energy over the Sun's lifetime: $$E = 2 \times 10^{30} \cdot 0.001 \cdot (3 \times 10^8)^2 = 1.8 \times 10^{44}\text{ J}$$}@}. Then calculate {@{the Sun's lifetime}@} by dividing it by {@{the power of the Sun: $$t = \frac {1.8 \times 10^{44} } {3.8 \times 10^{26} } \approx 4.73684211 \times 10^{17}\text{ s} \approx 1.5010468 \times 10^{10}\text{ yrs} \approx 15\text{ billion years}$$}@}. The estimate lands near {@{15 billion years}@}, and the closest of the listed choices is {@{10 billion years}@}. <!--SR:!2029-09-02,1300,321!2028-02-17,876,301!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 2024-07-16
 
@@ -288,7 +288,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. blue in color
 >
 > - solution: {@{2. white in color}@}
-> - explanation: Consider {@{the graph of spectral radiance for that star}@}, which peaks at {@{530 nm}@}. It should look like {@{a hill with somewhat narrow peak}@}. However, {@{the narrow peak}@} should cover {@{the entire visible spectrum}@}. As {@{the spectral radiance is approximately even around the peak}@}, that means it is {@{approximately even over the entire visible spectrum}@}, so the color is {@{white}@}. <!--SR:!2030-03-29,1601,348!2028-02-09,1021,368-->
+> - explanation: Consider {@{the graph of spectral radiance for that star}@}, which peaks at {@{530 nm}@}. It should look like {@{a hill with somewhat narrow peak}@}. However, {@{the narrow peak}@} should cover {@{the entire visible spectrum}@}. As {@{the spectral radiance is approximately even around the peak}@}, that means it is {@{approximately even over the entire visible spectrum}@}, so the color is {@{white}@}. <!--SR:!2030-03-29,1601,348!2028-02-09,1021,368!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -301,7 +301,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. purple (not violet)
 >
 > - solution: {@{5. purple (not violet)}@}
-> - explanation: Purple is {@{the combination of red and blue}@}. However, {@{red and blue are on the two opposite ends of the visible spectrum}@}, so {@{the spectral radiance graph}@} would need to have {@{2 peaks}@}. This is {@{impossible for thermal radiation to produce}@}, as predicted by {@{the Wien approximation}@}. For more, see {@{[Planckian locus](../../../../general/Planckian%20locus.md)}@}. <!--SR:!2031-09-14,2073,388!2030-01-13,1487,368-->
+> - explanation: Purple is {@{the combination of red and blue}@}. However, {@{red and blue are on the two opposite ends of the visible spectrum}@}, so {@{the spectral radiance graph}@} would need to have {@{2 peaks}@}. This is {@{impossible for thermal radiation to produce}@}, as predicted by {@{the Wien approximation}@}. For more, see {@{[Planckian locus](../../../../general/Planckian%20locus.md)}@}. <!--SR:!2031-09-14,2073,388!2030-01-13,1487,368!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 2024-07-18
 
@@ -315,7 +315,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 6. No width broadening but blue-shifted.
 >
 > - solution: {@{1. Broadened (line width increased) but (the center of line) un-shifted.}@}
-> - explanation: First, {@{the star is not moving}@}, so the spectral line should be {@{unshifted}@}. Now consider {@{the surface of a very fast rotating star}@}. In particular, consider {@{the left and right sides of the rotating star}@}. The surface of one side is {@{approaching us very quickly}@}, and that of the other side is {@{moving away from us very quickly as well}@}. This would mean {@{part of the light from the star is blue-shifted}@} and {@{another part is red-shifted}@}. The result is that {@{the spectral line broadens}@}. <!--SR:!2027-09-11,872,348!2031-07-19,2038,388-->
+> - explanation: First, {@{the star is not moving}@}, so the spectral line should be {@{unshifted}@}. Now consider {@{the surface of a very fast rotating star}@}. In particular, consider {@{the left and right sides of the rotating star}@}. The surface of one side is {@{approaching us very quickly}@}, and that of the other side is {@{moving away from us very quickly as well}@}. This would mean {@{part of the light from the star is blue-shifted}@} and {@{another part is red-shifted}@}. The result is that {@{the spectral line broadens}@}. <!--SR:!2027-09-11,872,348!2031-07-19,2038,388!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -329,7 +329,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 6. almost no shift for both stars
 >
 > - solution: {@{6. almost no shift for both stars}@}
-> - explanation: When {@{the system is dimmer than what it normally is}@}, it implies {@{one star is in front of the other star}@}. Consider that {@{both stars are always opposite in their orbits}@}. So the stars must be in {@{the part of the orbit closest to or farthest from Earth}@} ({@{this is true for circular orbits}@}, but {@{gets less true the more elliptic the orbits are}@}). That means {@{both stars are moving mostly transversal to Earth}@}, taking into consideration that {@{the system as a whole is not moving}@}. So there should be {@{almost no Doppler shift}@}. <!--SR:!2027-06-18,805,348!2027-02-24,616,288-->
+> - explanation: When {@{the system is dimmer than what it normally is}@}, it implies {@{one star is in front of the other star}@}. Consider that {@{both stars are always opposite in their orbits}@}. So the stars must be in {@{the part of the orbit closest to or farthest from Earth}@} ({@{this is true for circular orbits}@}, but {@{gets less true the more elliptic the orbits are}@}). That means {@{both stars are moving mostly transversal to Earth}@}, taking into consideration that {@{the system as a whole is not moving}@}. So there should be {@{almost no Doppler shift}@}. <!--SR:!2027-06-18,805,348!2027-02-24,616,288!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 2024-07-23
 
@@ -342,7 +342,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 4.92 W/m^2
 >
 > - solution: {@{2. 0.00316 W/m^2}@}
-> - explanation: Since {@{both magnitudes are apparent}@}, they are {@{already directly describing the power of light per unit area reaching Earth}@}, so we do not need to {@{consider distance}@}. Calculate {@{the factor of the Moon's intensity over the Sun}@} using {@{the definition: $$f = 100^{-(-12.74 - (-26.832)) / 5} = 100^{-14.092 / 5} = 100^{-2.8184} \approx 2.30780973 \times 10^{-6}$$}@}. Then multiply {@{the solar constant by the factor}@} to get {@{the answer: $$I = 1370 \cdot 2.30780973 \times 10^{-6} \approx 0.0031616993~\mathrm{W/m^2}$$}@}. So the answer is {@{0.00316 W/m<sup>2</sup>}@}. <!--SR:!2028-07-23,1148,371!2028-11-24,1073,311-->
+> - explanation: Since {@{both magnitudes are apparent}@}, they are {@{already directly describing the power of light per unit area reaching Earth}@}, so we do not need to {@{consider distance}@}. Calculate {@{the factor of the Moon's intensity over the Sun}@} using {@{the definition: $$f = 100^{-(-12.74 - (-26.832)) / 5} = 100^{-14.092 / 5} = 100^{-2.8184} \approx 2.30780973 \times 10^{-6}$$}@}. Then multiply {@{the solar constant by the factor}@} to get {@{the answer: $$I = 1370 \cdot 2.30780973 \times 10^{-6} \approx 0.0031616993~\mathrm{W/m^2}$$}@}. So the answer is {@{0.00316 W/m<sup>2</sup>}@}. <!--SR:!2028-07-23,1148,371!2028-11-24,1073,311!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -354,8 +354,8 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. 25&nbsp;000 km
 > 5. 2500&nbsp;000 km
 >
-> - solution: {@{2. 25 km}@} <!--SR:!2030-04-12,1658,370-->
-> - explanation: Using {@{the Rayleigh criterion}@}, {@{the angular resolution in radians is $$\theta = 1.22 \frac {500 \times 10^{-9} } {3 \times 10^{-3} } \approx 0.000203333333~\mathrm{rad}$$}@}. Set up {@{a trigonometric equation: $$\tan (\theta / 2) = \frac {5 / 2} d$$}@}, where $d$ is {@{the distance to the Great Wall (in meters)}@}. Since {@{the angle is small}@}, we can use {@{small angle approximation}@} to save {@{work: $$\theta / 2 \approx \frac {5 / 2} d \implies \theta \approx \frac 5 d \implies d \approx \frac 5 \theta = \frac 5 {0.000203333333} \approx 24590.16~\mathrm{m} \approx 24.6~\mathrm{km}$$}@}. So the answer is {@{25 km}@}. <!--SR:!2031-11-25,2145,391!2031-06-12,1869,331-->
+> - solution: {@{2. 25 km}@} 
+> - explanation: Using {@{the Rayleigh criterion}@}, {@{the angular resolution in radians is $$\theta = 1.22 \frac {500 \times 10^{-9} } {3 \times 10^{-3} } \approx 0.000203333333~\mathrm{rad}$$}@}. Set up {@{a trigonometric equation: $$\tan (\theta / 2) = \frac {5 / 2} d$$}@}, where $d$ is {@{the distance to the Great Wall (in meters)}@}. Since {@{the angle is small}@}, we can use {@{small angle approximation}@} to save {@{work: $$\theta / 2 \approx \frac {5 / 2} d \implies \theta \approx \frac 5 d \implies d \approx \frac 5 \theta = \frac 5 {0.000203333333} \approx 24590.16~\mathrm{m} \approx 24.6~\mathrm{km}$$}@}. So the answer is {@{25 km}@}. <!--SR:!2030-04-12,1658,370!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -385,7 +385,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. 24 AU
 >
 > - solution: {@{3. 5.8×10<sup>5</sup> AU}@}
-> - explanation: Find {@{the factor the Sun needs to be dimmer}@} to have {@{an apparent magnitude of 1.98: $$f_B = 100^{-\frac {1.98 - (-26.832)} 5} = 100^{-5.7624} \approx 2.98675776 \times 10^{-12}$$}@}. As {@{the apparent brightness is inversely proportional to the square of distance}@}, {@{the factor the Sun needs to be farther away is $$f_d = 1 / \sqrt{2.98675776 \times 10^{-12} } \approx 578628.74$$}@}. As the Sun is {@{1 AU}@} away, the answer is {@{about 5.8×10<sup>5</sup> AU}@}. <!--SR:!2030-09-15,1565,291!2027-03-22,702,311-->
+> - explanation: Find {@{the factor the Sun needs to be dimmer}@} to have {@{an apparent magnitude of 1.98: $$f_B = 100^{-\frac {1.98 - (-26.832)} 5} = 100^{-5.7624} \approx 2.98675776 \times 10^{-12}$$}@}. As {@{the apparent brightness is inversely proportional to the square of distance}@}, {@{the factor the Sun needs to be farther away is $$f_d = 1 / \sqrt{2.98675776 \times 10^{-12} } \approx 578628.74$$}@}. As the Sun is {@{1 AU}@} away, the answer is {@{about 5.8×10<sup>5</sup> AU}@}. <!--SR:!2030-09-15,1565,291!2027-03-22,702,311!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -400,8 +400,8 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 7. 7.5 m
 > 8. 1.5 m
 >
-> - solution: {@{1. 90 m}@} <!--SR:!2030-04-13,1659,370-->
-> - explanation: To have {@{a maximum error of 0.5 km}@}, {@{the measurement interval is twice that: 1 km}@} ({@{primary school things}@}). Calculate {@{the angular size of 1 km from 1 AU away}@}, using {@{the small angle approximation: $$\theta \approx \frac {1000} {149\,597\,870\,700} \approx 6.68458712 \times 10^{-9}$$}@}. This is {@{the angular resolution required}@}. Calculate {@{the minimum aperture required}@} using {@{the Rayleigh criterion: $$\theta \approx 1.22 \frac \lambda D \implies D \approx 1.22 \frac \lambda \theta = 1.22 \frac {500 \times 10^{-9} } {6.68458712 \times 10^{-9} } \approx 91.254701~\mathrm{m}$$}@}. So {@{the answer is 90 m}@}. That is {@{a giant telescope indeed}@}. <!--SR:!2029-05-16,1383,371!2027-04-29,697,331-->
+> - solution: {@{1. 90 m}@} 
+> - explanation: To have {@{a maximum error of 0.5 km}@}, {@{the measurement interval is twice that: 1 km}@} ({@{primary school things}@}). Calculate {@{the angular size of 1 km from 1 AU away}@}, using {@{the small angle approximation: $$\theta \approx \frac {1000} {149\,597\,870\,700} \approx 6.68458712 \times 10^{-9}$$}@}. This is {@{the angular resolution required}@}. Calculate {@{the minimum aperture required}@} using {@{the Rayleigh criterion: $$\theta \approx 1.22 \frac \lambda D \implies D \approx 1.22 \frac \lambda \theta = 1.22 \frac {500 \times 10^{-9} } {6.68458712 \times 10^{-9} } \approx 91.254701~\mathrm{m}$$}@}. So {@{the answer is 90 m}@}. That is {@{a giant telescope indeed}@}. <!--SR:!2030-04-13,1659,370!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -414,7 +414,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 5400 solar masses
 >
 > - solution: {@{4. 220 solar masses}@}
-> - explanation: Assuming {@{the fuel burnt is proportional to luminosity}@}. Then, {@{the lifetime of a star is: $$\tau = M / L \propto M^{-3}$$}@}. Derive {@{the proportionality between mass and luminosity: $$M / L \propto M^{-3} \implies M^4 \propto L \implies M \propto L^{0.25}$$}@}. So {@{the star mass is predicted to be: $$(2147\,483\,647)^{0.25} \approx 215.269482~\mathrm{solar\ masses}$$}@}. So the answer is {@{220 solar masses}@}. <!--SR:!fsrs,2032-03-10T00:00:00.000Z,2088,2088.41498243,1,2,10,0,0,2026-06-22T00:00:00.000Z!2028-12-03,1083,311-->
+> - explanation: Assuming {@{the fuel burnt is proportional to luminosity}@}. Then, {@{the lifetime of a star is: $$\tau = M / L \propto M^{-3}$$}@}. Derive {@{the proportionality between mass and luminosity: $$M / L \propto M^{-3} \implies M^4 \propto L \implies M \propto L^{0.25}$$}@}. So {@{the star mass is predicted to be: $$(2147\,483\,647)^{0.25} \approx 215.269482~\mathrm{solar\ masses}$$}@}. So the answer is {@{220 solar masses}@}. <!--SR:!fsrs,2032-03-10T00:00:00.000Z,2088,2088.41498243,1,2,10,0,0,2026-06-22T00:00:00.000Z!2028-12-03,1083,311!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 2024-07-25
 
@@ -439,7 +439,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. are no longer forming in the Milky Way galaxy; they only formed very early in the Milky Way galaxy's history
 > 5. they are significantly less luminous after the main sequence stage is over
 >
-> - solution: {@{3. can fuse elements beyond helium in their hot central regions}@}
+> - solution: {@{3. can fuse elements beyond helium in their hot central regions}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -450,7 +450,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 3. It was produced by previous massive stars which expelled some heavy elements during the explosions when they died.
 > 4. It was produced by fission of even heavier elements in the Sun.
 >
-> - solution: {@{3. It was produced by previous massive stars which expelled some heavy elements during the explosions when they died.}@}
+> - solution: {@{3. It was produced by previous massive stars which expelled some heavy elements during the explosions when they died.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 2024-07-30
 
@@ -491,7 +491,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. In the formation of a star, no matter is wasted as all excess material ends up recycled into planets.
 > 5. Life is continuously being spread from star to star in a galaxy.
 >
-> - solution: {@{2. New stars are continuously being formed in a galaxy out of gas that has been ejected from a previous generation of stars.}@}
+> - solution: {@{2. New stars are continuously being formed in a galaxy out of gas that has been ejected from a previous generation of stars.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -503,7 +503,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. In the nuclear bulge
 > 5. The chances of finding a very young star are the same anywhere in the Milky Way galaxy
 >
-> - solution: {@{3. In the disk}@}
+> - solution: {@{3. In the disk}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -516,7 +516,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 10^14 solar masses
 >
 > - solution: {@{4. 10^12 solar masses}@}
-> - explanation: Apply {@{the orbital velocity equation: $$M = \frac {rv^2} G = \frac {100\,000 \cdot 9460\,730\,472\,580\,800 \cdot \left(400 \times 10^{3} \right)^2 } {6.674\,30 \times 10^{-11} } \approx 2.26797848 \times 10^{42}~\mathrm{kg} \approx \frac {2.26797848 \times 10^{42} } {1.9885 \times 10^{30} }~\mathrm{solar\ masses} \approx 1.1405474 \times 10^{12}~\mathrm{solar\ masses}$$}@}. So the answer is {@{10^12 solar masses}@}. Alternatively, {@{one can use the proportionality relation $$M \propto rv^2$$}@}, but one needs to recall that {@{the Sun is ~26&nbsp;000 ly (~8 kpc) away from the center}@} and has {@{a galactic orbital velocity of ~230 km/s}@}. <!--SR:!fsrs,2031-09-13T02:42:13.098Z,1915,1914.57649187,1,2,10,0,0,2026-06-16T02:42:13.098Z!2028-05-16,930,305-->
+> - explanation: Apply {@{the orbital velocity equation: $$M = \frac {rv^2} G = \frac {100\,000 \cdot 9460\,730\,472\,580\,800 \cdot \left(400 \times 10^{3} \right)^2 } {6.674\,30 \times 10^{-11} } \approx 2.26797848 \times 10^{42}~\mathrm{kg} \approx \frac {2.26797848 \times 10^{42} } {1.9885 \times 10^{30} }~\mathrm{solar\ masses} \approx 1.1405474 \times 10^{12}~\mathrm{solar\ masses}$$}@}. So the answer is {@{10^12 solar masses}@}. Alternatively, {@{one can use the proportionality relation $$M \propto rv^2$$}@}, but one needs to recall that {@{the Sun is ~26&nbsp;000 ly (~8 kpc) away from the center}@} and has {@{a galactic orbital velocity of ~230 km/s}@}. <!--SR:!fsrs,2031-09-13T02:42:13.098Z,1915,1914.57649187,1,2,10,0,0,2026-06-16T02:42:13.098Z!2028-05-16,930,305!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -537,7 +537,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 0.001 times
 >
 > - solution: {@{1. 1000 times}@}
-> - explanation: The typical {@{radius of a white dwarf}@} is not given. However, consider {@{the energy exploded: $$E = \frac {GM^2} {10 \times 10^3} - \frac {GM^2} x = GM^2 \left(\frac 1 {10 \times 10^3} - \frac 1 x\right)$$}@}, where $x$ is {@{the typical radius of a white dwarf}@}. One would realize, {@{given that $x \ge 1000 \times 10^3$}@}, {@{since $x \gg 10 \times 10^3$}@}, {@{so $$\frac 1 {10 \times 10^3} - \frac 1 x \approx \frac 1 {10 \times 10^3}$$}@}, which is {@{a good enough approximation for this question}@}. So, {@{using the above approximation}@}, calculate {@{the energy released: $$E = \frac {GM^2} {10 \times 10^3} = \frac {6.674\,30 \times 10^{-11} \cdot \left( 2 \cdot 1.9885 \times 10^{30} \right)^2} {10 \times 10^3} \approx 1.055\,6426 \times 10^{47}~\mathrm{J} \,.$$}@} Then, calculate {@{the energy released by the Sun over its lifetime: $$E_\odot = (3.828 \times 10^{26}) \cdot (10 \times 10^9) \cdot 365.25 \times 86\,400 \approx 1.208\,024\,93 \times 10^{44}~\mathrm{J} \,.$$}@} Now divide {@{the first number by the second number}@} to get {@{the answer: $$\frac E {E_\odot} = \frac {1.055\,6426 \times 10^{47} } {1.208\,024\,93 \times 10^{44} } \approx 873.8583 \,.$$}@} So the answer is {@{1000 times}@}. <!--SR:!2028-03-15,1018,365!2028-09-22,1053,325-->
+> - explanation: The typical {@{radius of a white dwarf}@} is not given. However, consider {@{the energy exploded: $$E = \frac {GM^2} {10 \times 10^3} - \frac {GM^2} x = GM^2 \left(\frac 1 {10 \times 10^3} - \frac 1 x\right)$$}@}, where $x$ is {@{the typical radius of a white dwarf}@}. One would realize, {@{given that $x \ge 1000 \times 10^3$}@}, {@{since $x \gg 10 \times 10^3$}@}, {@{so $$\frac 1 {10 \times 10^3} - \frac 1 x \approx \frac 1 {10 \times 10^3}$$}@}, which is {@{a good enough approximation for this question}@}. So, {@{using the above approximation}@}, calculate {@{the energy released: $$E = \frac {GM^2} {10 \times 10^3} = \frac {6.674\,30 \times 10^{-11} \cdot \left( 2 \cdot 1.9885 \times 10^{30} \right)^2} {10 \times 10^3} \approx 1.055\,6426 \times 10^{47}~\mathrm{J} \,.$$}@} Then, calculate {@{the energy released by the Sun over its lifetime: $$E_\odot = (3.828 \times 10^{26}) \cdot (10 \times 10^9) \cdot 365.25 \times 86\,400 \approx 1.208\,024\,93 \times 10^{44}~\mathrm{J} \,.$$}@} Now divide {@{the first number by the second number}@} to get {@{the answer: $$\frac E {E_\odot} = \frac {1.055\,6426 \times 10^{47} } {1.208\,024\,93 \times 10^{44} } \approx 873.8583 \,.$$}@} So the answer is {@{1000 times}@}. <!--SR:!2028-03-15,1018,365!2028-09-22,1053,325!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## 2024-08-06
 
@@ -549,7 +549,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. (1) and (3)
 > 5. (2) and (3)
 >
-> - solution: {@{5. (2) and (3)}@}
+> - solution: {@{5. (2) and (3)}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -561,8 +561,8 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. 24000 pc
 > 5. 240000 pc
 >
-> - solution: {@{3. 2400 pc}@} <!--SR:!2030-04-20,1642,385-->
-> - explanation: If {@{the period of a Cepheid variable is 10 days}@}, according to {@{the (average) luminosity—period log graph}@}, it has {@{a luminosity of 3000 solar luminosities}@}. Find {@{the absolute magnitude $M$ of the Cepheid variable: $$M = 4.83 - 5 \log_{100} 3000 \approx -3.86280314$$}@}. Then apply {@{the m & M equation}@} to find {@{its distance: $$d = 10^{\frac {m - M + 5} 5} = 10^{\frac {8 - (-3.86280314) + 5} 5} = 10^{3.372560628} \approx 2358.0913~\mathrm{pc}$$}@}. So the answer is {@{2400 pc}@}. <!--SR:!2029-07-25,1346,375!2029-11-29,1446,335-->
+> - solution: {@{3. 2400 pc}@} 
+> - explanation: If {@{the period of a Cepheid variable is 10 days}@}, according to {@{the (average) luminosity—period log graph}@}, it has {@{a luminosity of 3000 solar luminosities}@}. Find {@{the absolute magnitude $M$ of the Cepheid variable: $$M = 4.83 - 5 \log_{100} 3000 \approx -3.86280314$$}@}. Then apply {@{the m & M equation}@} to find {@{its distance: $$d = 10^{\frac {m - M + 5} 5} = 10^{\frac {8 - (-3.86280314) + 5} 5} = 10^{3.372560628} \approx 2358.0913~\mathrm{pc}$$}@}. So the answer is {@{2400 pc}@}. <!--SR:!2030-04-20,1642,385!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -575,7 +575,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 27 Gpc
 >
 > - solution: {@{4. 3.3 Gpc}@}
-> - explanation: 70% {@{the speed of light (~300&nbsp;000 km/s)}@} is {@{approximately 210&nbsp;000 km/s}@}. Divide this by {@{the Hubble's constant: $$\frac {210\,000~\mathrm{km/s} } {64~\mathrm{(km/s)/Mpc} } = 3281.25~\mathrm{Mpc} = 3.28125~\mathrm{Gpc}$$}@}. So the answer is {@{3.3 Gpc}@}. <!--SR:!2027-12-30,880,355!2031-08-28,1946,355-->
+> - explanation: 70% {@{the speed of light (~300&nbsp;000 km/s)}@} is {@{approximately 210&nbsp;000 km/s}@}. Divide this by {@{the Hubble's constant: $$\frac {210\,000~\mathrm{km/s} } {64~\mathrm{(km/s)/Mpc} } = 3281.25~\mathrm{Mpc} = 3.28125~\mathrm{Gpc}$$}@}. So the answer is {@{3.3 Gpc}@}. <!--SR:!2027-12-30,880,355!2031-08-28,1946,355!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -588,7 +588,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. by measuring spectral broadening of hydrogen emission lines
 >
 > - solution: {@{2. by observations of the 21 cm line of atomic hydrogen}@}
-> - note: Finally, a question that everyone (who answered) got correctly! The teacher gave away the answer.
+> - note: Finally, a question that everyone (who answered) got correctly! The teacher gave away the answer. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## student-generated questions
 
@@ -600,8 +600,8 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. 97
 > 5. 100
 >
-> - solution: {@{4. 97}@} <!--SR:!2027-02-26,739,330-->
-> - explanation: {@{Calculate the apparent magnitude of star B: $$m_B = 3 + 5 \log_{100} 15 \approx 5.940\,228\,15$$. Then apply the m & M equation: $$d = 10^{(m_B - M_B + 5) / 5} = 10^{(5.940\,228\,15 - 1 + 5) / 5} = 10^{1.988\,045\,62} \approx 97.28494~\mathrm{pc}$$. So the answer is 97.}@} <!--SR:!2031-05-28,2012,407!2028-12-27,1277,387-->
+> - solution: {@{4. 97}@} 
+> - explanation: {@{Calculate the apparent magnitude of star B: $$m_B = 3 + 5 \log_{100} 15 \approx 5.940\,228\,15$$. Then apply the m & M equation: $$d = 10^{(m_B - M_B + 5) / 5} = 10^{(5.940\,228\,15 - 1 + 5) / 5} = 10^{1.988\,045\,62} \approx 97.28494~\mathrm{pc}$$. So the answer is 97.}@} <!--SR:!2027-02-26,739,330!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -617,8 +617,8 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 4. D
 > 5. E
 >
-> - solution: {@{5. E}@} <!--SR:!2027-05-16,806,337-->
-> - explanation: White dwarfs have {@{very high surface temperature}@} and are {@{very small}@}. So they have {@{low luminosity}@}. E {@{matches this description}@}. So {@{the answer is E}@}. (Note that the graph is {@{similar to a horizontally flipped Hertzsprung-Russell diagram}@}.) <!--SR:!2030-08-16,1739,387!2030-09-23,1768,387-->
+> - solution: {@{5. E}@} 
+> - explanation: White dwarfs have {@{very high surface temperature}@} and are {@{very small}@}. So they have {@{low luminosity}@}. E {@{matches this description}@}. So {@{the answer is E}@}. (Note that the graph is {@{similar to a horizontally flipped Hertzsprung-Russell diagram}@}.) <!--SR:!2027-05-16,806,337!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -631,7 +631,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 1 sidereal day
 >
 > - solution: {@{3. 10/11 sidereal days}@}
-> - explanation: The planet is {@{in retrograde motion}@}. Hence, the number of {@{solar days per orbital period is $10 + 1 = 11~\mathrm{solar\ days}$}@}. Thus each {@{solar day is $\frac {1 / 11} {1 / 10} = \frac {10} {11}~\mathrm{sidereal\ days}$}@}. <!--SR:!2028-10-17,1125,370!2028-10-14,1139,370-->
+> - explanation: The planet is {@{in retrograde motion}@}. Hence, the number of {@{solar days per orbital period is $10 + 1 = 11~\mathrm{solar\ days}$}@}. Thus each {@{solar day is $\frac {1 / 11} {1 / 10} = \frac {10} {11}~\mathrm{sidereal\ days}$}@}. <!--SR:!2028-10-17,1125,370!2028-10-14,1139,370!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -652,7 +652,7 @@ Marking is done as follows. iPRS and MCQ questions are considered separately. Fo
 > 5. 26&nbsp;000 years
 >
 > - solution: {@{3. 1722 days}@}
-> - explanation: This is {@{analogous to a planet orbiting a parent star in retrograde motion}@}. To find {@{the answer: $$\frac 1 {T_{\mathrm{orb} } } + \frac 1 {T_{\mathrm{sid} } } = \frac 1 {T_{\mathrm{sol} } } \implies \frac 1 {T_{\mathrm{orb} } } = \frac 1 {T_{\mathrm{sol} } } - \frac 1 {T_{\mathrm{sid} } } \implies \frac 1 T = \frac 1 {41} - \frac 1 {42} \implies T = \frac 1 {\frac 1 {41} - \frac 1 {42} } = \frac 1 {\frac 1 {1722} } = 1722$$}@}. So the answer is {@{1722 days}@}. For a detailed explanation, see {@{[SGQ on the tropical year § explanation](SGQ%20on%20the%20tropical%20year.md#explanation)}@}. <!--SR:!fsrs,2032-10-03T00:00:00.000Z,2198,2197.83393384,1,2,10,0,0,2026-09-27T00:00:00.000Z!2028-11-28,1214,372-->
+> - explanation: This is {@{analogous to a planet orbiting a parent star in retrograde motion}@}. To find {@{the answer: $$\frac 1 {T_{\mathrm{orb} } } + \frac 1 {T_{\mathrm{sid} } } = \frac 1 {T_{\mathrm{sol} } } \implies \frac 1 {T_{\mathrm{orb} } } = \frac 1 {T_{\mathrm{sol} } } - \frac 1 {T_{\mathrm{sid} } } \implies \frac 1 T = \frac 1 {41} - \frac 1 {42} \implies T = \frac 1 {\frac 1 {41} - \frac 1 {42} } = \frac 1 {\frac 1 {1722} } = 1722$$}@}. So the answer is {@{1722 days}@}. For a detailed explanation, see {@{[SGQ on the tropical year § explanation](SGQ%20on%20the%20tropical%20year.md#explanation)}@}. <!--SR:!fsrs,2032-10-03T00:00:00.000Z,2198,2197.83393384,1,2,10,0,0,2026-09-27T00:00:00.000Z!2028-11-28,1214,372!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## strip sequence questions
 

@@ -20,7 +20,7 @@ Project 7 measures nuclear magnetic resonance in four samples: hydrogen, then so
 
 Flashcards for this section are as follows:
 
-- overview: what project 7 measures for each sample atom, and at how many settings ::@:: For each of four samples (hydrogen, then sodium, carbon-13, and an unknown): the magnetic field at which it absorbs, at each of five radiowave frequencies.
+- overview: what project 7 measures for each sample atom, and at how many settings ::@:: For each of four samples (hydrogen, then sodium, carbon-13, and an unknown): the magnetic field at which it absorbs, at each of five radiowave frequencies. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## the resonance line
 
@@ -30,13 +30,13 @@ Each sample contributes five points. The notations first: $\mu_N = e\hbar/2m_p$ 
 
 Flashcards for this section are as follows:
 
-- what the five frequency-field pairs $(f, B)$ of one sample fall on ::@:: A straight line through the origin, $f = (g_N \mu_N/h) B$, with the absorbed field taken at each radiowave frequency.
-- what the nuclear magneton $\mu_N$ is ::@:: $e\hbar/2m_p$, the natural unit of nuclear magnetism: the Bohr magneton with the proton's mass in place of the electron's, the same size for every nucleus.
-- what the nuclear g-factor $g_N$ is ::@:: A dimensionless number, different for each nucleus: the magnetism built per unit of nuclear spin, telling how many magnetons that nucleus's moment carries.
-- what the product $g_N\mu_N$ in the resonance condition $hf = g_N\mu_N B$ is ::@:: The nucleus's magnetic moment itself: $\mu_N$ supplies the unit, $g_N$ the number of units, and their product sets both the level spacing and the resonance line's slope.
-- what the slope of a sample's resonance line gives ::@:: $g_N \mu_N / h$ for that nucleus, from which its magnetic moment follows. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- how a sample's resonance line of slope $s$ yields its nuclear magnetic moment ::@:: $g_N \mu_N = h s$, and dividing by $\mu_N$ counts the moment in nuclear magnetons.
-- what a steeper resonance line says about the nucleus ::@:: A larger magnetic moment: it needs less field to reach the level spacing, so its frequency climbs faster with the field.
+- what the five frequency-field pairs $(f, B)$ of one sample fall on ::@:: A straight line through the origin, $f = (g_N \mu_N/h) B$, with the absorbed field taken at each radiowave frequency. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the nuclear magneton $\mu_N$ is ::@:: $e\hbar/2m_p$, the natural unit of nuclear magnetism: the Bohr magneton with the proton's mass in place of the electron's, the same size for every nucleus. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the nuclear g-factor $g_N$ is ::@:: A dimensionless number, different for each nucleus: the magnetism built per unit of nuclear spin, telling how many magnetons that nucleus's moment carries. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the product $g_N\mu_N$ in the resonance condition $hf = g_N\mu_N B$ is ::@:: The nucleus's magnetic moment itself: $\mu_N$ supplies the unit, $g_N$ the number of units, and their product sets both the level spacing and the resonance line's slope. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the slope of a sample's resonance line gives ::@:: $g_N \mu_N / h$ for that nucleus, from which its magnetic moment follows. <!-- check: ignore-line[two_sided_calc_warning]: conceptual --> <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a sample's resonance line of slope $s$ yields its nuclear magnetic moment ::@:: $g_N \mu_N = h s$, and dividing by $\mu_N$ counts the moment in nuclear magnetons. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a steeper resonance line says about the nucleus ::@:: A larger magnetic moment: it needs less field to reach the level spacing, so its frequency climbs faster with the field. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## moments and the unknown
 
@@ -48,7 +48,7 @@ The unknown sample is read the same way. Each nucleus has its own g-factor and s
 
 Flashcards for this section are as follows:
 
-- hydrogen's moment $\mu_p$ as its resonance line measures it ::@:: $\mu_p \approx 2.79\,\mu_N$, about $1.5 \times 10^{-3}\,\mu_B$.
-- how the resonance line identifies an unknown sample ::@:: Each nucleus has its own g-factor and slope, so matching the measured slope to a tabulated moment names the isotope.
-- why the proton's g-factor $g_p \approx 5.58$ exceeds the electron's $g \approx 2$ ::@:: The electron is structureless, so $g \approx 2$ is all it carries; the proton's $g$ also counts the motion of charge inside it, so its moment is $2.79$ magnetons rather than one.
-- why hydrogen's measured moment $\mu_p \approx 2.79\,\mu_N$ exceeds one nuclear magneton ::@:: Counting one unit of charge and one unit of spin would give one magneton; the proton carries internal structure, so its moment reflects the motion of charge and spin inside it.
+- hydrogen's moment $\mu_p$ as its resonance line measures it ::@:: $\mu_p \approx 2.79\,\mu_N$, about $1.5 \times 10^{-3}\,\mu_B$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the resonance line identifies an unknown sample ::@:: Each nucleus has its own g-factor and slope, so matching the measured slope to a tabulated moment names the isotope. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the proton's g-factor $g_p \approx 5.58$ exceeds the electron's $g \approx 2$ ::@:: The electron is structureless, so $g \approx 2$ is all it carries; the proton's $g$ also counts the motion of charge inside it, so its moment is $2.79$ magnetons rather than one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why hydrogen's measured moment $\mu_p \approx 2.79\,\mu_N$ exceeds one nuclear magneton ::@:: Counting one unit of charge and one unit of spin would give one magneton; the proton carries internal structure, so its moment reflects the motion of charge and spin inside it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

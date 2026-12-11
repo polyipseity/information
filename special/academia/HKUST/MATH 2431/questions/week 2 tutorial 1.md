@@ -22,7 +22,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{$\binom{n+r-1}{r}=\binom{n+r-1}{n-1}$ non-negative integer solutions}@}
-> - explanation: Use {@{stars-and-bars}@}: model each solution as {@{$r$ stars}@} and {@{$n-1$ separators}@}, note {@{the bijection between arrangements and non-negative integer tuples}@}, then count arrangements by choosing separator (or star) positions among {@{$n+r-1$ slots}@}, giving {@{the count $\binom{n+r-1}{r}=\binom{n+r-1}{n-1}$}@}. Thus {@{counting solutions is equivalent to counting slot arrangements of stars and bars}@}. <!--SR:!fsrs,2027-06-09T00:00:00.000Z,309,308.57643926,1,2,7,0,0,2026-08-04T00:00:00.000Z!fsrs,2027-06-09T00:00:00.000Z,309,308.57643926,1,2,7,0,0,2026-08-04T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-06-03T00:00:00.000Z,304,304.30256839,1,2,7,0,0,2026-08-03T00:00:00.000Z!fsrs,2027-06-03T00:00:00.000Z,304,304.30256839,1,2,7,0,0,2026-08-03T00:00:00.000Z!fsrs,2027-06-24T00:00:00.000Z,321,321.346657,1,2,7,0,0,2026-08-07T00:00:00.000Z!fsrs,2027-05-13T00:00:00.000Z,287,287.11697064,1,2,7,0,0,2026-07-30T00:00:00.000Z-->
+> - explanation: Use {@{stars-and-bars}@}: model each solution as {@{$r$ stars}@} and {@{$n-1$ separators}@}, note {@{the bijection between arrangements and non-negative integer tuples}@}, then count arrangements by choosing separator (or star) positions among {@{$n+r-1$ slots}@}, giving {@{the count $\binom{n+r-1}{r}=\binom{n+r-1}{n-1}$}@}. Thus {@{counting solutions is equivalent to counting slot arrangements of stars and bars}@}. <!--SR:!fsrs,2027-06-09T00:00:00.000Z,309,308.57643926,1,2,7,0,0,2026-08-04T00:00:00.000Z!fsrs,2027-06-09T00:00:00.000Z,309,308.57643926,1,2,7,0,0,2026-08-04T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-06-03T00:00:00.000Z,304,304.30256839,1,2,7,0,0,2026-08-03T00:00:00.000Z!fsrs,2027-06-03T00:00:00.000Z,304,304.30256839,1,2,7,0,0,2026-08-03T00:00:00.000Z!fsrs,2027-06-24T00:00:00.000Z,321,321.346657,1,2,7,0,0,2026-08-07T00:00:00.000Z!fsrs,2027-05-13T00:00:00.000Z,287,287.11697064,1,2,7,0,0,2026-07-30T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -31,7 +31,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{$(x_1+x_2+x_3)^5=\sum_{i+j+k=5}\binom{5}{i,j,k}x_1^ix_2^jx_3^k$}@}
-> - explanation: Apply {@{the multinomial theorem}@}: collect terms by {@{exponent triple $(i,j,k)$}@} with {@{$i,j,k\ge 0$ and $i+j+k=5$}@}, use {@{the coefficient $\binom{5}{i,j,k}=\frac{5!}{i!j!k!}$}@} from {@{counting permutations of repeated factors}@}, and obtain {@{the expansion $(x_1+x_2+x_3)^5=\sum_{i+j+k=5}\binom{5}{i,j,k}x_1^ix_2^jx_3^k$}@}. The key memory aid is that {@{the exponents record how often each variable is chosen among the 5 factors}@}. <!--SR:!fsrs,2027-06-30T00:00:00.000Z,326,325.58679272,1,2,7,0,0,2026-08-08T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-06-03T00:00:00.000Z,304,304.30256839,1,2,7,0,0,2026-08-03T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-05-24T00:00:00.000Z,296,295.72812302,1,2,7,0,0,2026-08-01T00:00:00.000Z!fsrs,2027-06-24T00:00:00.000Z,321,321.346657,1,2,7,0,0,2026-08-07T00:00:00.000Z!fsrs,2027-05-13T00:00:00.000Z,287,287.11697064,1,2,7,0,0,2026-07-30T00:00:00.000Z-->
+> - explanation: Apply {@{the multinomial theorem}@}: collect terms by {@{exponent triple $(i,j,k)$}@} with {@{$i,j,k\ge 0$ and $i+j+k=5$}@}, use {@{the coefficient $\binom{5}{i,j,k}=\frac{5!}{i!j!k!}$}@} from {@{counting permutations of repeated factors}@}, and obtain {@{the expansion $(x_1+x_2+x_3)^5=\sum_{i+j+k=5}\binom{5}{i,j,k}x_1^ix_2^jx_3^k$}@}. The key memory aid is that {@{the exponents record how often each variable is chosen among the 5 factors}@}. <!--SR:!fsrs,2027-06-30T00:00:00.000Z,326,325.58679272,1,2,7,0,0,2026-08-08T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-06-03T00:00:00.000Z,304,304.30256839,1,2,7,0,0,2026-08-03T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-05-24T00:00:00.000Z,296,295.72812302,1,2,7,0,0,2026-08-01T00:00:00.000Z!fsrs,2027-06-24T00:00:00.000Z,321,321.346657,1,2,7,0,0,2026-08-07T00:00:00.000Z!fsrs,2027-05-13T00:00:00.000Z,287,287.11697064,1,2,7,0,0,2026-07-30T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -40,7 +40,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{$\dfrac{11!}{4!4!2!}=\binom{11}{1,4,4,2}$ arrangements}@}
-> - explanation: Treat the word as {@{a multiset permutation problem}@} with {@{$11$ total symbols}@} and repeated counts {@{of $1,4,4,2$}@}. You can count it by {@{direct multinomial reasoning}@}: choose which {@{position is the unique $M$}@}, then choose which {@{$4$ of the remaining 10 positions are $I$}@}, which {@{$4$ positions of what remains are $S$}@}, and {@{the rest are $P$}@}; equivalently, divide $11!$ by {@{factorials of repeated groups}@} to remove overcounting, yielding {@{the count $\dfrac{11!}{4!4!2!}=\binom{11}{1,4,4,2}$}@}. <!--SR:!fsrs,2027-06-14T00:00:00.000Z,313,312.84164192,1,2,7,0,0,2026-08-05T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-05-18T00:00:00.000Z,291,291.42724554,1,2,7,0,0,2026-07-31T00:00:00.000Z!fsrs,2027-04-27T00:00:00.000Z,287,287.11697064,1,2,7,0,0,2026-07-14T00:00:00.000Z!fsrs,2027-04-22T00:00:00.000Z,283,282.79716409,1,2,7,0,0,2026-07-13T00:00:00.000Z!fsrs,2027-04-11T00:00:00.000Z,274,274.1280869,1,2,7,0,0,2026-07-11T00:00:00.000Z!fsrs,2027-06-30T00:00:00.000Z,326,325.58679272,1,2,7,0,0,2026-08-08T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-06-30T00:00:00.000Z,326,325.58679272,1,2,7,0,0,2026-08-08T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z-->
+> - explanation: Treat the word as {@{a multiset permutation problem}@} with {@{$11$ total symbols}@} and repeated counts {@{of $1,4,4,2$}@}. You can count it by {@{direct multinomial reasoning}@}: choose which {@{position is the unique $M$}@}, then choose which {@{$4$ of the remaining 10 positions are $I$}@}, which {@{$4$ positions of what remains are $S$}@}, and {@{the rest are $P$}@}; equivalently, divide $11!$ by {@{factorials of repeated groups}@} to remove overcounting, yielding {@{the count $\dfrac{11!}{4!4!2!}=\binom{11}{1,4,4,2}$}@}. <!--SR:!fsrs,2027-06-14T00:00:00.000Z,313,312.84164192,1,2,7,0,0,2026-08-05T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-05-18T00:00:00.000Z,291,291.42724554,1,2,7,0,0,2026-07-31T00:00:00.000Z!fsrs,2027-04-27T00:00:00.000Z,287,287.11697064,1,2,7,0,0,2026-07-14T00:00:00.000Z!fsrs,2027-04-22T00:00:00.000Z,283,282.79716409,1,2,7,0,0,2026-07-13T00:00:00.000Z!fsrs,2027-04-11T00:00:00.000Z,274,274.1280869,1,2,7,0,0,2026-07-11T00:00:00.000Z!fsrs,2027-06-30T00:00:00.000Z,326,325.58679272,1,2,7,0,0,2026-08-08T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-06-30T00:00:00.000Z,326,325.58679272,1,2,7,0,0,2026-08-08T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -67,7 +67,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{$5!=120$ in a line and $(5-1)!=4!=24$ in a circle}@}
-> - explanation: {@{For a line, use all permutations of 5 distinct people}@}, giving {@{the count $5!=120$}@}; {@{for a circle, identify rotations as equivalent}@}, {@{fix one anchor person}@} to quotient rotations, and {@{count the remaining arrangements as $(5-1)!=4!=24$}@}. <!--SR:!fsrs,2027-06-09T00:00:00.000Z,309,308.57643926,1,2,7,0,0,2026-08-04T00:00:00.000Z!fsrs,2027-05-18T00:00:00.000Z,291,291.42724554,1,2,7,0,0,2026-07-31T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-05-18T00:00:00.000Z,291,291.42724554,1,2,7,0,0,2026-07-31T00:00:00.000Z-->
+> - explanation: {@{For a line, use all permutations of 5 distinct people}@}, giving {@{the count $5!=120$}@}; {@{for a circle, identify rotations as equivalent}@}, {@{fix one anchor person}@} to quotient rotations, and {@{count the remaining arrangements as $(5-1)!=4!=24$}@}. <!--SR:!fsrs,2027-06-09T00:00:00.000Z,309,308.57643926,1,2,7,0,0,2026-08-04T00:00:00.000Z!fsrs,2027-05-18T00:00:00.000Z,291,291.42724554,1,2,7,0,0,2026-07-31T00:00:00.000Z!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-05-18T00:00:00.000Z,291,291.42724554,1,2,7,0,0,2026-07-31T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -75,7 +75,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 >
 > ---
 >
-> - solution: {@{$\binom{10}{5}=252$}@}
+> - solution: {@{$\binom{10}{5}=252$}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -84,7 +84,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{$\binom{9}{4}=126$}@}
-> - explanation: {@{Include the designated person first, then choose 4 of the remaining 9, giving $\binom{9}{4}=126$.}@}
+> - explanation: {@{Include the designated person first, then choose 4 of the remaining 9, giving $\binom{9}{4}=126$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -93,7 +93,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{$\binom{6}{3}\binom{4}{2}=120$}@}
-> - explanation: {@{Exactly 3 men and 2 women gives $\binom{6}{3}\binom{4}{2}=120$.}@}
+> - explanation: {@{Exactly 3 men and 2 women gives $\binom{6}{3}\binom{4}{2}=120$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -111,7 +111,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{$\binom{10+3-1}{3-1}=\binom{12}{2}=66$ distributions}@}
-> - explanation: {@{Let $u_i$ denote}@} {@{pieces on scoop $i$}@} so the constraint is {@{$u_1+u_2+u_3=10$ with $u_i\ge0$}@}; {@{apply stars-and-bars}@} using {@{$10$ stars and $2$ bars}@} {@{to count non-negative solutions, obtaining the count $\binom{10+3-1}{3-1}=\binom{12}{2}=66$}@}. <!--SR:!fsrs,2027-05-02T00:00:00.000Z,291,291.42724554,1,2,7,0,0,2026-07-15T00:00:00.000Z!fsrs,2027-06-19T00:00:00.000Z,317,317.09832588,1,2,7,0,0,2026-08-06T00:00:00.000Z!fsrs,2027-06-19T00:00:00.000Z,317,317.09832588,1,2,7,0,0,2026-08-06T00:00:00.000Z!fsrs,2027-06-14T00:00:00.000Z,313,312.84164192,1,2,7,0,0,2026-08-05T00:00:00.000Z!fsrs,2027-04-16T00:00:00.000Z,278,278.46760619,1,2,7,0,0,2026-07-12T00:00:00.000Z!fsrs,2027-05-02T00:00:00.000Z,291,291.42724554,1,2,7,0,0,2026-07-15T00:00:00.000Z-->
+> - explanation: {@{Let $u_i$ denote}@} {@{pieces on scoop $i$}@} so the constraint is {@{$u_1+u_2+u_3=10$ with $u_i\ge0$}@}; {@{apply stars-and-bars}@} using {@{$10$ stars and $2$ bars}@} {@{to count non-negative solutions, obtaining the count $\binom{10+3-1}{3-1}=\binom{12}{2}=66$}@}. <!--SR:!fsrs,2027-05-02T00:00:00.000Z,291,291.42724554,1,2,7,0,0,2026-07-15T00:00:00.000Z!fsrs,2027-06-19T00:00:00.000Z,317,317.09832588,1,2,7,0,0,2026-08-06T00:00:00.000Z!fsrs,2027-06-19T00:00:00.000Z,317,317.09832588,1,2,7,0,0,2026-08-06T00:00:00.000Z!fsrs,2027-06-14T00:00:00.000Z,313,312.84164192,1,2,7,0,0,2026-08-05T00:00:00.000Z!fsrs,2027-04-16T00:00:00.000Z,278,278.46760619,1,2,7,0,0,2026-07-12T00:00:00.000Z!fsrs,2027-05-02T00:00:00.000Z,291,291.42724554,1,2,7,0,0,2026-07-15T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -120,7 +120,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{$\mathcal{F}$ is not a sigma-algebra}@}
-> - explanation: Although {@{complements are closed}@} (finite $\leftrightarrow$ cofinite), a sigma-algebra also requires {@{countable-union closure}@}: each {@{singleton $\{n\}$}@} is in $\mathcal{F}$, but {@{their union $\bigcup_{n\ge1}\{n\}=\mathbb{N}$}@} is {@{neither finite nor cofinite in $\mathbb{Z}$}@}, so {@{$\mathcal{F}$ is not a sigma-algebra}@}. <!--SR:!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-06-14T00:00:00.000Z,313,312.84164192,1,2,7,0,0,2026-08-05T00:00:00.000Z!fsrs,2027-06-24T00:00:00.000Z,321,321.346657,1,2,7,0,0,2026-08-07T00:00:00.000Z!fsrs,2027-06-03T00:00:00.000Z,304,304.30256839,1,2,7,0,0,2026-08-03T00:00:00.000Z!fsrs,2027-06-24T00:00:00.000Z,321,321.346657,1,2,7,0,0,2026-08-07T00:00:00.000Z!fsrs,2027-06-24T00:00:00.000Z,321,321.346657,1,2,7,0,0,2026-08-07T00:00:00.000Z-->
+> - explanation: Although {@{complements are closed}@} (finite $\leftrightarrow$ cofinite), a sigma-algebra also requires {@{countable-union closure}@}: each {@{singleton $\{n\}$}@} is in $\mathcal{F}$, but {@{their union $\bigcup_{n\ge1}\{n\}=\mathbb{N}$}@} is {@{neither finite nor cofinite in $\mathbb{Z}$}@}, so {@{$\mathcal{F}$ is not a sigma-algebra}@}. <!--SR:!fsrs,2027-07-05T00:00:00.000Z,330,329.81882824,1,2,7,0,0,2026-08-09T00:00:00.000Z!fsrs,2027-06-14T00:00:00.000Z,313,312.84164192,1,2,7,0,0,2026-08-05T00:00:00.000Z!fsrs,2027-06-24T00:00:00.000Z,321,321.346657,1,2,7,0,0,2026-08-07T00:00:00.000Z!fsrs,2027-06-03T00:00:00.000Z,304,304.30256839,1,2,7,0,0,2026-08-03T00:00:00.000Z!fsrs,2027-06-24T00:00:00.000Z,321,321.346657,1,2,7,0,0,2026-08-07T00:00:00.000Z!fsrs,2027-06-24T00:00:00.000Z,321,321.346657,1,2,7,0,0,2026-08-07T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

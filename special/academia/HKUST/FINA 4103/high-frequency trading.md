@@ -30,8 +30,8 @@ Flashcards for this section are as follows:
 - range of speeds at which high-frequency traders operate ::@:: From microseconds, millionths of a second, down to nanoseconds, billionths of a second. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - time light travelling in a vacuum takes from New York to Chicago ::@:: About 5 milliseconds. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - why speed is worth paying for ::@:: A stale quote at one venue can be picked off at another before the rest of the market reacts. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- what a faster connection is worth in a race ::@:: The fall in the probability of losing, multiplied by the loss a lost race carries.
-- what a faster connection changes in a race ::@:: How often the loss is paid, never its size.
+- what a faster connection is worth in a race ::@:: The fall in the probability of losing, multiplied by the loss a lost race carries. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a faster connection changes in a race ::@:: How often the loss is paid, never its size. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## arms race and overinvestment
 
@@ -84,8 +84,8 @@ Exchanges keep electronic records of these attempts. _Message data_ records ever
 
 Flashcards for this section are as follows:
 
-- what limit-order-book (LOB) datasets record ::@:: Every new limit order adding liquidity, every new market order taking liquidity, and every trade, with very precise millisecond timestamps.
-- what conventional limit-order-book (LOB) data misses about a sniping race ::@:: The losers: an immediate-or-cancel (IOC) order that loses the race and is cancelled, and a stale quote whose cancellation arrives too late, leave no trace.
-- what message data records ::@:: Every attempted order, time-stamped at the gateway, so the speed of arrival can be measured accurately.
-- how researchers can request London Stock Exchange (LSE) message data ::@:: Under Section 165 of the Financial Service and Markets Act.
-- research value of the failed messages in message data ::@:: Including them significantly improves knowledge about high-frequency trading.
+- what limit-order-book (LOB) datasets record ::@:: Every new limit order adding liquidity, every new market order taking liquidity, and every trade, with very precise millisecond timestamps. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what conventional limit-order-book (LOB) data misses about a sniping race ::@:: The losers: an immediate-or-cancel (IOC) order that loses the race and is cancelled, and a stale quote whose cancellation arrives too late, leave no trace. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what message data records ::@:: Every attempted order, time-stamped at the gateway, so the speed of arrival can be measured accurately. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how researchers can request London Stock Exchange (LSE) message data ::@:: Under Section 165 of the Financial Service and Markets Act. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- research value of the failed messages in message data ::@:: Including them significantly improves knowledge about high-frequency trading. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

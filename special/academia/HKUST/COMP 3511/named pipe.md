@@ -19,11 +19,11 @@ A named pipe differs from an ordinary pipe in reach and in direction. An ordinar
 
 Flashcards for this section are as follows:
 
-- what a named pipe is ::@:: A pipe with a name in the file system, so two processes with no common ancestor can open the same channel.
-- other name of a named pipe ::@:: First-in first-out (FIFO).
-- what a named pipe lifts that an ordinary pipe requires ::@:: The parent-child relationship: any process that can reach the path may open the pipe.
-- what an ordinary pipe and a named pipe do the same way ::@:: Both carry bytes in written order and discard what a reader has taken.
-- direction of a named pipe against an ordinary pipe ::@:: A named pipe carries data both ways, while an ordinary pipe carries it one way.
+- what a named pipe is ::@:: A pipe with a name in the file system, so two processes with no common ancestor can open the same channel. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- other name of a named pipe ::@:: First-in first-out (FIFO). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a named pipe lifts that an ordinary pipe requires ::@:: The parent-child relationship: any process that can reach the path may open the pipe. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what an ordinary pipe and a named pipe do the same way ::@:: Both carry bytes in written order and discard what a reader has taken. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- direction of a named pipe against an ordinary pipe ::@:: A named pipe carries data both ways, while an ordinary pipe carries it one way. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## creating a named pipe
 
@@ -77,16 +77,16 @@ int main(void)
 
 Flashcards for this section are as follows:
 
-- header that declares `mkfifo()` ::@:: `<sys/stat.h>`.
-- prototype of `mkfifo()`, and the call that creates the pipe ::@:: `int mkfifo(const char *path, mode_t mode)`, called as `mkfifo(FIFO_PATH, 0600)`: creates the named pipe at `path` with owner read and write only, and returns `0` or `-1` with `errno` set.
-- prototype of `access()`, and the call that tests for the name ::@:: `int access(const char *path, int amode)`, called as `access(FIFO_PATH, F_OK)`: `amode` picks the question (`F_OK` for the name), and the call answers `0` or `-1` with `errno`.
-- flag of `access()` that asks only whether the name exists ::@:: `F_OK`, which answers `0` for an existing path, so a second run skips creating the pipe.
-- flags of `access()` that test reading, writing and executing ::@:: `R_OK`, `W_OK` and `X_OK`. They combine with `|` to ask about several kinds of access at once; `F_OK` stands alone because it asks about the name.
-- how a named pipe looks in a directory listing ::@:: Like a file, but with the file type of a first-in first-out (FIFO), which stores no data.
-- when a named pipe's name disappears ::@:: Only when a process deletes it; the name outlives every process that used it.
-- prototype of `open()`, and the call that attaches the writer to the pipe ::@:: `int open(const char *path, int flags, ...)`, called as `open(FIFO_PATH, O_WRONLY)`: `path` names the existing FIFO, `flags` holds one access mode (`O_RDONLY`, `O_WRONLY` or `O_RDWR`), and no `mode_t` is passed because the file exists; it waits for a reader and returns a descriptor, or `-1`.
-- prototype of `write()`, and the call the creating program sends with ::@:: `ssize_t write(int fd, const void *buf, size_t count)`, called as `write(fd, MESSAGE, sizeof MESSAGE - 1)`: `fd` is the open FIFO, `MESSAGE` the string, and `count` its bytes, terminator left out; it returns the count accepted, or `-1`.
-- prototype of `close()`, and the call that ends the program ::@:: `int close(int fd)`, called as `close(fd)`: `fd` names the open FIFO; it releases the descriptor and returns `0`, or `-1` with `errno`, and the program passes that result on.
+- header that declares `mkfifo()` ::@:: `<sys/stat.h>`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `mkfifo()`, and the call that creates the pipe ::@:: `int mkfifo(const char *path, mode_t mode)`, called as `mkfifo(FIFO_PATH, 0600)`: creates the named pipe at `path` with owner read and write only, and returns `0` or `-1` with `errno` set. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `access()`, and the call that tests for the name ::@:: `int access(const char *path, int amode)`, called as `access(FIFO_PATH, F_OK)`: `amode` picks the question (`F_OK` for the name), and the call answers `0` or `-1` with `errno`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- flag of `access()` that asks only whether the name exists ::@:: `F_OK`, which answers `0` for an existing path, so a second run skips creating the pipe. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- flags of `access()` that test reading, writing and executing ::@:: `R_OK`, `W_OK` and `X_OK`. They combine with `|` to ask about several kinds of access at once; `F_OK` stands alone because it asks about the name. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a named pipe looks in a directory listing ::@:: Like a file, but with the file type of a first-in first-out (FIFO), which stores no data. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- when a named pipe's name disappears ::@:: Only when a process deletes it; the name outlives every process that used it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `open()`, and the call that attaches the writer to the pipe ::@:: `int open(const char *path, int flags, ...)`, called as `open(FIFO_PATH, O_WRONLY)`: `path` names the existing FIFO, `flags` holds one access mode (`O_RDONLY`, `O_WRONLY` or `O_RDWR`), and no `mode_t` is passed because the file exists; it waits for a reader and returns a descriptor, or `-1`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `write()`, and the call the creating program sends with ::@:: `ssize_t write(int fd, const void *buf, size_t count)`, called as `write(fd, MESSAGE, sizeof MESSAGE - 1)`: `fd` is the open FIFO, `MESSAGE` the string, and `count` its bytes, terminator left out; it returns the count accepted, or `-1`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `close()`, and the call that ends the program ::@:: `int close(int fd)`, called as `close(fd)`: `fd` names the open FIFO; it releases the descriptor and returns `0`, or `-1` with `errno`, and the program passes that result on. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## blocking open
 
@@ -100,14 +100,14 @@ A writer cannot get ahead of its reader: its `open` returns only once a reader i
 
 Flashcards for this section are as follows:
 
-- why `open` on a named pipe blocks ::@:: Until both ends are open the pipe conveys nothing, so the call waits for the other end.
-- what a process that opens a named pipe for `O_WRONLY` waits for ::@:: A process that opens the same pipe for reading.
-- what a process that opens a named pipe for `O_RDONLY` waits for ::@:: A process that opens the same pipe for writing.
-- why the order in which two programs start does not matter on a named pipe ::@:: Whichever opens first blocks in `open` until the other opens, so neither runs ahead.
-- open flag that stops a named pipe's `open` from blocking ::@:: `O_NONBLOCK`.
-- what a writer gives up by opening a named pipe with `O_NONBLOCK` ::@:: Any word from `open` about whether a reader exists, so it must handle a write that finds none.
-- what a blocking `open` on a named pipe protects a writer from ::@:: Getting ahead of its reader: no message leaves before a reader has the pipe open.
-- cost a blocking `open` on a named pipe puts on a writer ::@:: The writer can do nothing else while it waits for a reader.
+- why `open` on a named pipe blocks ::@:: Until both ends are open the pipe conveys nothing, so the call waits for the other end. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a process that opens a named pipe for `O_WRONLY` waits for ::@:: A process that opens the same pipe for reading. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a process that opens a named pipe for `O_RDONLY` waits for ::@:: A process that opens the same pipe for writing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the order in which two programs start does not matter on a named pipe ::@:: Whichever opens first blocks in `open` until the other opens, so neither runs ahead. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- open flag that stops a named pipe's `open` from blocking ::@:: `O_NONBLOCK`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a writer gives up by opening a named pipe with `O_NONBLOCK` ::@:: Any word from `open` about whether a reader exists, so it must handle a write that finds none. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a blocking `open` on a named pipe protects a writer from ::@:: Getting ahead of its reader: no message leaves before a reader has the pipe open. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- cost a blocking `open` on a named pipe puts on a writer ::@:: The writer can do nothing else while it waits for a reader. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## reading and writing
 
@@ -143,12 +143,12 @@ The data is consumed: a byte one reader has taken is gone. A FIFO queues bytes f
 
 Flashcards for this section are as follows:
 
-- the calls that use a named pipe once both ends are open ::@:: `open`, then `read` and `write` on the descriptor, then `close`.
-- prototype of `read()`, and the call the receiving program makes ::@:: `ssize_t read(int fd, void *buf, size_t count)`, called as `read(fd, message, sizeof message)`: `fd` is the open FIFO, `message` the buffer, and `count` the most bytes to take; it returns the count, `0` at the end of the data, or `-1`.
-- what `read()` returns on a named pipe, and when it returns `0` ::@:: How many bytes it took, possibly fewer than asked for; `0` means nothing is left and no writer holds the pipe open.
-- what `write()` returns on a named pipe, and where the bytes go ::@:: How many bytes it accepted, possibly fewer; the bytes reach the reader at once and are stored nowhere.
-- what happens to data in a named pipe once a reader has taken it ::@:: It is gone, so the pipe serves one consumer and the data cannot be read twice.
-- what `close` does to a named pipe's unread data ::@:: The unread data is discarded once the last descriptor closes.
+- the calls that use a named pipe once both ends are open ::@:: `open`, then `read` and `write` on the descriptor, then `close`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `read()`, and the call the receiving program makes ::@:: `ssize_t read(int fd, void *buf, size_t count)`, called as `read(fd, message, sizeof message)`: `fd` is the open FIFO, `message` the buffer, and `count` the most bytes to take; it returns the count, `0` at the end of the data, or `-1`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `read()` returns on a named pipe, and when it returns `0` ::@:: How many bytes it took, possibly fewer than asked for; `0` means nothing is left and no writer holds the pipe open. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `write()` returns on a named pipe, and where the bytes go ::@:: How many bytes it accepted, possibly fewer; the bytes reach the reader at once and are stored nowhere. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what happens to data in a named pipe once a reader has taken it ::@:: It is gone, so the pipe serves one consumer and the data cannot be read twice. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `close` does to a named pipe's unread data ::@:: The unread data is discarded once the last descriptor closes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## several writers
 
@@ -158,8 +158,8 @@ Several processes may write to one FIFO. An ordinary pipe cannot do that, since 
 
 Flashcards for this section are as follows:
 
-- how many processes may write to one named pipe ::@:: Several, where an ordinary pipe allows only its own family.
-- why a named pipe cannot broadcast one message to several readers ::@:: A `read` consumes the data, so only the reader that takes it gets the message.
+- how many processes may write to one named pipe ::@:: Several, where an ordinary pipe allows only its own family. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a named pipe cannot broadcast one message to several readers ::@:: A `read` consumes the data, so only the reader that takes it gets the message. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### atomic writes and PIPE_BUF
 
@@ -169,10 +169,10 @@ Flashcards for this section are as follows:
 
 Flashcards for this section are as follows:
 
-- what `PIPE_BUF` is, and its two values ::@:: The system's size limit on an atomic pipe write: at least 512 bytes under POSIX, 4096 on Linux.
-- size at which a write to a named pipe stays in one piece ::@:: Up to `PIPE_BUF` bytes, which arrives whole, with no other writer's bytes inside it.
-- what can happen to a write larger than `PIPE_BUF` on a shared named pipe ::@:: It may be split and interleaved with another writer's output.
-- what a write to a named pipe does once `PIPE_BUF` bytes are waiting ::@:: It blocks until a reader takes some.
+- what `PIPE_BUF` is, and its two values ::@:: The system's size limit on an atomic pipe write: at least 512 bytes under POSIX, 4096 on Linux. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- size at which a write to a named pipe stays in one piece ::@:: Up to `PIPE_BUF` bytes, which arrives whole, with no other writer's bytes inside it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what can happen to a write larger than `PIPE_BUF` on a shared named pipe ::@:: It may be split and interleaved with another writer's output. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a write to a named pipe does once `PIPE_BUF` bytes are waiting ::@:: It blocks until a reader takes some. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## placement and permissions
 
@@ -184,8 +184,8 @@ Two habits follow: check the name before creating the pipe, and delete it afterw
 
 Flashcards for this section are as follows:
 
-- why a named pipe is usually created under `/tmp` ::@:: Every user may create a file there, so two processes with no shared directory still reach one path.
-- what decides which processes may open a named pipe ::@:: Its permissions, which the `mode` argument of `mkfifo()` sets.
-- why a predictable name in `/tmp` is risky ::@:: Every user sees the name and can create it first, so the program may find someone else's pipe.
-- why a program checks for a named pipe before creating it ::@:: Creating a name that already exists fails, so a second run reuses the pipe.
-- why a named pipe in `/tmp` should be deleted when it is no longer needed ::@:: It outlives the processes that used it, so the name stays behind run after run.
+- why a named pipe is usually created under `/tmp` ::@:: Every user may create a file there, so two processes with no shared directory still reach one path. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what decides which processes may open a named pipe ::@:: Its permissions, which the `mode` argument of `mkfifo()` sets. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a predictable name in `/tmp` is risky ::@:: Every user sees the name and can create it first, so the program may find someone else's pipe. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a program checks for a named pipe before creating it ::@:: Creating a name that already exists fails, so a second run reuses the pipe. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a named pipe in `/tmp` should be deleted when it is no longer needed ::@:: It outlives the processes that used it, so the name stays behind run after run. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

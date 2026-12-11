@@ -24,7 +24,7 @@ The question blocks on this page summarize the _official practice problems for t
 > - solution: {@{$Q_\lambda$ is a probability measure}@}
 > - explanation: For $\lambda\in[0,1]$ the coefficients are {@{nonnegative and sum to $1$}@}. <br/>
 >     Nonnegativity gives {@{$Q_\lambda[A]\ge0$ for every $A\in\mathcal{F}$}@}, and {@{normalization gives $Q_\lambda[\Omega]=\lambda P_1[\Omega]+(1-\lambda)P_2[\Omega]=1$}@}. <br/>
->     For pairwise disjoint $(A_j)$ {@{countable additivity carries over, since $Q_\lambda[\bigcup_jA_j]=\lambda\sum_jP_1[A_j]+(1-\lambda)\sum_jP_2[A_j]=\sum_jQ_\lambda[A_j]$}@}.
+>     For pairwise disjoint $(A_j)$ {@{countable additivity carries over, since $Q_\lambda[\bigcup_jA_j]=\lambda\sum_jP_1[A_j]+(1-\lambda)\sum_jP_2[A_j]=\sum_jQ_\lambda[A_j]$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -35,7 +35,7 @@ The question blocks on this page summarize the _official practice problems for t
 > - solution: {@{An example exists, so the formula can still define a probability measure}@}
 > - explanation: Take {@{$\Omega=\{0,1\}$, $\mathcal{F}=\mathcal{P}(\Omega)$, and $P_2(\{0\})=P_2(\{1\})=1/2$}@}, and pick any $\varepsilon$ with {@{$0<\varepsilon\le1/(2|\lambda|)$, so the negative coefficient cannot push a singleton mass below $0$}@}. <br/>
 >     Define {@{$P_1(\{0\})=1/2+\varepsilon$ and $P_1(\{1\})=1/2-\varepsilon$}@}. <br/>
->     Then {@{$Q_\lambda(\{0\})=1/2+\lambda\varepsilon$ and $Q_\lambda(\{1\})=1/2-\lambda\varepsilon$}@}, and {@{$|\lambda|\varepsilon\le1/2$ keeps both values inside $[0,1]$}@}.
+>     Then {@{$Q_\lambda(\{0\})=1/2+\lambda\varepsilon$ and $Q_\lambda(\{1\})=1/2-\lambda\varepsilon$}@}, and {@{$|\lambda|\varepsilon\le1/2$ keeps both values inside $[0,1]$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -46,7 +46,7 @@ The question blocks on this page summarize the _official practice problems for t
 > - solution: {@{Both $G_1$ and $G_2$ are cumulative distribution functions}@}
 > - explanation: Each construction preserves {@{monotonicity, right continuity, and the endpoint limits $0$ at $-\infty$ and $1$ at $+\infty$}@}. <br/>
 >     For $G_1$ this is {@{an average of two nondecreasing right-continuous functions, which keeps the three CDF properties}@}. <br/>
->     For $G_2$, the product $F_1F_2$ is {@{nondecreasing because both factors are nondecreasing and lie in $[0,1]$}@}, and {@{multiplying by a nondecreasing factor together with $x\mapsto\sqrt{x}$ keeps right continuity and the endpoint limits}@}.
+>     For $G_2$, the product $F_1F_2$ is {@{nondecreasing because both factors are nondecreasing and lie in $[0,1]$}@}, and {@{multiplying by a nondecreasing factor together with $x\mapsto\sqrt{x}$ keeps right continuity and the endpoint limits}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -67,7 +67,7 @@ The question blocks on this page summarize the _official practice problems for t
 > - solution: {@{No, $g(Y)$ cannot be discrete}@}
 > - explanation: If $g(Y)$ were {@{discrete}@}, some point $k$ {@{would carry positive probability $P(g(Y)=k)>0$}@}. <br/>
 >     Bijectivity makes that event {@{exactly $\{Y=g^{-1}(k)\}$}@}, and continuous $Y$ {@{assigns probability $0$ to every singleton}@}. <br/>
->     {@{So $P(g(Y)=k)=P(Y=g^{-1}(k))=0$}@}, which is {@{a contradiction}@}.
+>     {@{So $P(g(Y)=k)=P(Y=g^{-1}(k))=0$}@}, which is {@{a contradiction}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -79,7 +79,7 @@ The question blocks on this page summarize the _official practice problems for t
 > - explanation: Integrating the density of $Y$ {@{gives $F_Y(y)=0$ for $y\le0$ and $F_Y(y)=\int_0^y\frac{3}{(1+t)^4}\,dt=1-\frac{1}{(1+y)^3}$ for $y>0$}@}. <br/>
 >     Since {@{$Z=(1+Y)^{-1}$ with $Y>0$ gives $0<Z\le1$}@}, the CDF {@{satisfies $F_Z(z)=0$ for $z\le0$ and $F_Z(z)=1$ for $z\ge1$}@}. <br/>
 >     For $0<z<1$ {@{the monotone transformation gives $Z\le z\iff Y\ge z^{-1}-1$, so $F_Z(z)=1-F_Y(z^{-1}-1)=z^3$}@}. <br/>
->     Differentiating {@{gives $f_Z(z)=3z^2$ on $(0,1)$}@}.
+>     Differentiating {@{gives $f_Z(z)=3z^2$ on $(0,1)$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

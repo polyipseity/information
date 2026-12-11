@@ -22,7 +22,7 @@ Computer storage, and most throughput, is counted in bytes. Networks are the exc
 
 Flashcards for this section are as follows:
 
-- bit: what does it hold, and what is built from it? ::@:: The bit holds 0 or 1, and every larger unit of storage is a collection of bits.
+- bit: what does it hold, and what is built from it? ::@:: The bit holds 0 or 1, and every larger unit of storage is a collection of bits. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - byte: how many bits is it, and why is it the smallest unit most computers move? ::@:: A byte is 8 bits and, on most computers, the smallest chunk of storage: there is an instruction for a byte and none for a bit. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - word: what does it name in a given architecture? ::@:: The architecture's native unit of data, one or more bytes wide: a machine with 64-bit registers and addressing usually has 64-bit (8-byte) words and works on one at a time. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - storage in bytes versus networks in bits ::@:: Computer storage and most throughput are counted in bytes. Networks are measured in bits per second, such as Mb/s or Gb/s, because a link carries data a bit at a time. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->

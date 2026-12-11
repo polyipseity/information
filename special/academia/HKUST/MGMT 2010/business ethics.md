@@ -24,8 +24,8 @@ Flashcards for this section are as follows:
 
 - Definition in business context ::@:: The application of ethical reasoning to how business decisions are made and how people are treated. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - Peter Singer's definition of ethics ::@:: "The systematic study of reasoning about how we ought to act." <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- who Peter Singer is, and how he defined ethics ::@:: Peter Singer is an Australian moral philosopher and emeritus professor of bioethics at Princeton University, who defines ethics as the systematic study of reasoning about how we ought to act.
-- ethics ::@:: A branch of philosophy that asks what we ought to do.
+- who Peter Singer is, and how he defined ethics ::@:: Peter Singer is an Australian moral philosopher and emeritus professor of bioethics at Princeton University, who defines ethics as the systematic study of reasoning about how we ought to act. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- ethics ::@:: A branch of philosophy that asks what we ought to do. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## relationship between law and ethics
 
@@ -38,7 +38,7 @@ Legality is the floor, not the ceiling. A decision can be legal and still read a
 Flashcards for this section are as follows:
 
 - Law versus ethics ::@:: Legality sets the minimum; ethics demands more. A decision can be legal yet widely considered unethical, and the reputational cost can match legal penalties. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- stakeholder ::@:: A party a business affects and depends on, such as employees, customers, suppliers, owners, and the surrounding community.
+- stakeholder ::@:: A party a business affects and depends on, such as employees, customers, suppliers, owners, and the surrounding community. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## stated values versus actual behaviour
 
@@ -95,6 +95,6 @@ Flashcards for this section are as follows:
 - Caring ethics ::@:: Focus on relationships. Prioritise those with whom you share personal bonds. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - Egoism ethics ::@:: Focus on self-interest. Assert your own goals. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - Justice ethics ::@:: Focus on fairness. Distribute benefits and burdens equitably. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- an ethical dilemma ::@:: A situation in which every available course of action violates some ethical consideration, so the choice lies between competing goods or harms rather than between a right option and a wrong one.
-- the trolley problem ::@:: A thought experiment in which a runaway trolley will kill several people unless the agent intervenes.
-- the ethical leadership style questionnaire ::@:: An instrument that measures how far a person prefers each of the six ethical perspectives. Preferences differ, and no single perspective is best.
+- an ethical dilemma ::@:: A situation in which every available course of action violates some ethical consideration, so the choice lies between competing goods or harms rather than between a right option and a wrong one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the trolley problem ::@:: A thought experiment in which a runaway trolley will kill several people unless the agent intervenes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the ethical leadership style questionnaire ::@:: An instrument that measures how far a person prefers each of the six ethical perspectives. Preferences differ, and no single perspective is best. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

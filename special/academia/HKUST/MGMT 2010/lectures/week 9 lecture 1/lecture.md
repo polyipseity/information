@@ -18,7 +18,7 @@ An exercise in sorting value cards into the values a person keeps, then joining 
 
 Flashcards for this section are as follows:
 
-- which two stages make up the value card exercise, in order ::@:: Sift the deck down to the values a person keeps, then join the kept cards with arrows.
+- which two stages make up the value card exercise, in order ::@:: Sift the deck down to the values a person keeps, then join the kept cards with arrows. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## value cards
 
@@ -28,9 +28,9 @@ Each card carries one value in English with its Chinese name beside it, as authe
 
 Flashcards for this section are as follows:
 
-- what each card in the value card deck carries ::@:: One value in English with its Chinese name beside it, as authenticity (真我) or community (社群).
-- why a value card carries its Chinese name beside the English ::@:: A person can sort the deck in either language.
-- why a value card carries no definition, rank or category ::@:: The same word means different things to different people, so the exercise sorts the words without settling them.
+- what each card in the value card deck carries ::@:: One value in English with its Chinese name beside it, as authenticity (真我) or community (社群). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a value card carries its Chinese name beside the English ::@:: A person can sort the deck in either language. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a value card carries no definition, rank or category ::@:: The same word means different things to different people, so the exercise sorts the words without settling them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## value map
 
@@ -42,8 +42,8 @@ A completed map claims dependence, not a list of preferences: innovation (創新
 
 Flashcards for this section are as follows:
 
-- what an arrow between two value cards means ::@:: The value it leaves is held for the sake of the value it reaches.
-- how a value map's arrows show which card is an end and which a means ::@:: Arrows running into a card make it an end, and arrows running out make it a means.
-- why happiness (幸福) can head one value map and trail another ::@:: At the top it is what everything else is for, while at the bottom it is one more thing success (成功) brings.
-- what a completed value map claims beyond the values a person prefers ::@:: That one value carries the others: innovation (創新) at the top means the rest are held for it.
-- what drawing a value map tells a person about their own trade-offs ::@:: Which value they hold everything else for, so a trade-off has a price they can name.
+- what an arrow between two value cards means ::@:: The value it leaves is held for the sake of the value it reaches. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a value map's arrows show which card is an end and which a means ::@:: Arrows running into a card make it an end, and arrows running out make it a means. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why happiness (幸福) can head one value map and trail another ::@:: At the top it is what everything else is for, while at the bottom it is one more thing success (成功) brings. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a completed value map claims beyond the values a person prefers ::@:: That one value carries the others: innovation (創新) at the top means the rest are held for it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what drawing a value map tells a person about their own trade-offs ::@:: Which value they hold everything else for, so a trade-off has a price they can name. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

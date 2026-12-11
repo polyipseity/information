@@ -18,8 +18,8 @@ Ten hypothetical ethical dilemmas for a leader, each answered with one of six re
 
 Flashcards for this section are as follows:
 
-- what the questionnaire measures about the person answering it ::@:: Their preference among six response styles, counted across ten dilemmas.
-- how a leader answers an item on the questionnaire ::@:: By choosing the one of six reasons that best describes why they would act.
+- what the questionnaire measures about the person answering it ::@:: Their preference among six response styles, counted across ten dilemmas. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a leader answers an item on the questionnaire ::@:: By choosing the one of six reasons that best describes why they would act. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## response alternatives
 
@@ -36,13 +36,13 @@ The same six reasons answer every situation, word for word:
 
 Flashcards for this section are as follows:
 
-- the six response styles of the questionnaire, and the letter each carries ::@:: Duty (A), utilitarian (B), virtue (C), caring (D), egoism (E), and justice (F).
-- the duty response "I would do what is right" ::@:: Meeting responsibilities, fulfilling obligations, and following organisation policy, explicit or implicit.
-- the utilitarian response "I would do what benefits the most people" ::@:: What helps the most people overall, and the greatest good for the greatest number.
-- the virtue response "I would do what a good person would do" ::@:: Excellence of character: integrity, faithfulness to one's principles, and virtues such as courage, honesty, and loyalty.
-- the caring response "I would do what shows that I care about my close relationships" ::@:: Maintaining caring relationships, meeting the needs of others, and giving special consideration to those one shares a bond with.
-- the egoism response "I would do what benefits me the most" ::@:: Achieving one's goals, succeeding at the assigned task, advancing one's career, and other self-interest.
-- the justice response "I would do what is fair" ::@:: Distributing benefits and burdens to everyone equally, and treating others fairly.
+- the six response styles of the questionnaire, and the letter each carries ::@:: Duty (A), utilitarian (B), virtue (C), caring (D), egoism (E), and justice (F). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the duty response "I would do what is right" ::@:: Meeting responsibilities, fulfilling obligations, and following organisation policy, explicit or implicit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the utilitarian response "I would do what benefits the most people" ::@:: What helps the most people overall, and the greatest good for the greatest number. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the virtue response "I would do what a good person would do" ::@:: Excellence of character: integrity, faithfulness to one's principles, and virtues such as courage, honesty, and loyalty. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the caring response "I would do what shows that I care about my close relationships" ::@:: Maintaining caring relationships, meeting the needs of others, and giving special consideration to those one shares a bond with. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the egoism response "I would do what benefits me the most" ::@:: Achieving one's goals, succeeding at the assigned task, advancing one's career, and other self-interest. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the justice response "I would do what is fair" ::@:: Distributing benefits and burdens to everyone equally, and treating others fairly. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## situations
 
@@ -90,31 +90,31 @@ Duty applies the university's rule to every case of plagiarism; the confession c
 
 Flashcards for this section are as follows:
 
-- a manager whose team falsifies quality results, knowing reporting costs their jobs, the duty answer ::@:: Report it: the rule against falsified results does not bend to the layoffs that follow.
-- a manager whose team falsified quality results, the case for silence ::@:: Several jobs and the company's reputation survive.
-- a manager whose underperforming employee was recommended as solid, and can be passed on ::@:: Passing them on is egoism: the group's quota and one's own standing improve.
-- a manager asked for a reference on an underperformer, what the next employer is owed ::@:: An accurate reference that states the performance problems.
-- a manager whose critical project rests on one employee, who hears of a better job for them, the care answer ::@:: Tell them: the bond with the person outweighs the group's convenience.
-- a manager whose project depends on one employee, the case for withholding a better job ::@:: Withholding it puts the project's delivery first.
-- an employee with a sick child who claimed forty hours for a week of thirty, the justice claim ::@:: One rule applies to everyone who claims unworked hours.
-- an employee with a sick child who claimed forty hours for thirty, the care claim ::@:: A single parent with a sick child needed the money and the hours.
-- a manager whose fast workers finish early and whose slow workers miss the current quota, the utilitarian move ::@:: Raising the quota gains output.
-- fast workers finishing early beside slow ones missing the quota, what silence protects ::@:: A few slow workers, at the group's expense.
-- one quota for fast and slow workers alike, the justice question ::@:: Whether it is fair to workers of different capacities.
-- a chief financial officer urged to exaggerate the financials that hold the share price up, the duty answer ::@:: Report accurately: the rule against misleading investors does not bend to the share price.
-- a chief financial officer holding stock in the firm, the pull of egoism ::@:: The senior team holds the stock and sets the officer's pay.
-- a manager whose two new accounting graduates refuse the month-end overtime, shifting it onto the team ::@:: The resentment is a justice complaint: the workload is no longer shared fairly.
-- two graduates refusing the month-end overtime, the case for requiring it ::@:: The financial reports carry a fixed deadline.
-- a single parent of three caught taking 200 dollars of groceries from the food support shop, who the groceries fed ::@:: Four people: the parent and the three children.
-- a parent taking groceries from a members' food support shop, the shop's own purpose ::@:: It exists to help members such as this one.
-- groceries taken from a members' food support shop, where the loss falls ::@:: It comes out of the other members' food.
-- a food support shop that must ban thieves to stay open, what justice weighs besides the loss ::@:: The rule that keeps the shop open.
-- a manager accused of gender discrimination, weighing a weaker candidate of that gender against a stronger one, the justice answer ::@:: Hire the better qualified: the post is owed the best applicant.
-- a manager accused of discrimination, the egoist reason to hire the weaker candidate ::@:: It answers the accusation and buys reputation in the company.
-- a professor whose student bought an essay and later confessed, the duty answer ::@:: Fail the student: the rule applies to every case of plagiarism.
-- a student who bought an essay and confessed, what the confession changes under duty ::@:: Nothing: the act was plagiarism before it.
-- a confession of a bought essay, what care and utility see in it ::@:: A student who came forward.
-- a plagiarism rule applied to every other student, what mercy asks about it ::@:: Whether a rule everyone else was held to can be waived for one student.
+- a manager whose team falsifies quality results, knowing reporting costs their jobs, the duty answer ::@:: Report it: the rule against falsified results does not bend to the layoffs that follow. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a manager whose team falsified quality results, the case for silence ::@:: Several jobs and the company's reputation survive. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a manager whose underperforming employee was recommended as solid, and can be passed on ::@:: Passing them on is egoism: the group's quota and one's own standing improve. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a manager asked for a reference on an underperformer, what the next employer is owed ::@:: An accurate reference that states the performance problems. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a manager whose critical project rests on one employee, who hears of a better job for them, the care answer ::@:: Tell them: the bond with the person outweighs the group's convenience. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a manager whose project depends on one employee, the case for withholding a better job ::@:: Withholding it puts the project's delivery first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- an employee with a sick child who claimed forty hours for a week of thirty, the justice claim ::@:: One rule applies to everyone who claims unworked hours. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- an employee with a sick child who claimed forty hours for thirty, the care claim ::@:: A single parent with a sick child needed the money and the hours. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a manager whose fast workers finish early and whose slow workers miss the current quota, the utilitarian move ::@:: Raising the quota gains output. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- fast workers finishing early beside slow ones missing the quota, what silence protects ::@:: A few slow workers, at the group's expense. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- one quota for fast and slow workers alike, the justice question ::@:: Whether it is fair to workers of different capacities. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a chief financial officer urged to exaggerate the financials that hold the share price up, the duty answer ::@:: Report accurately: the rule against misleading investors does not bend to the share price. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a chief financial officer holding stock in the firm, the pull of egoism ::@:: The senior team holds the stock and sets the officer's pay. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a manager whose two new accounting graduates refuse the month-end overtime, shifting it onto the team ::@:: The resentment is a justice complaint: the workload is no longer shared fairly. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- two graduates refusing the month-end overtime, the case for requiring it ::@:: The financial reports carry a fixed deadline. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a single parent of three caught taking 200 dollars of groceries from the food support shop, who the groceries fed ::@:: Four people: the parent and the three children. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a parent taking groceries from a members' food support shop, the shop's own purpose ::@:: It exists to help members such as this one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- groceries taken from a members' food support shop, where the loss falls ::@:: It comes out of the other members' food. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a food support shop that must ban thieves to stay open, what justice weighs besides the loss ::@:: The rule that keeps the shop open. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a manager accused of gender discrimination, weighing a weaker candidate of that gender against a stronger one, the justice answer ::@:: Hire the better qualified: the post is owed the best applicant. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a manager accused of discrimination, the egoist reason to hire the weaker candidate ::@:: It answers the accusation and buys reputation in the company. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a professor whose student bought an essay and later confessed, the duty answer ::@:: Fail the student: the rule applies to every case of plagiarism. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a student who bought an essay and confessed, what the confession changes under duty ::@:: Nothing: the act was plagiarism before it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a confession of a bought essay, what care and utility see in it ::@:: A student who came forward. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a plagiarism rule applied to every other student, what mercy asks about it ::@:: Whether a rule everyone else was held to can be waived for one student. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## scoring
 
@@ -124,5 +124,5 @@ Each letter is counted across the ten situations: A duty, B utilitarianism, C vi
 
 Flashcards for this section are as follows:
 
-- how the questionnaire turns the ten answers into a score ::@:: Count the answers letter by letter, and read each count as the preference for that style.
-- why the score is a profile rather than a total ::@:: The six counts measure six different preferences, so no single number ranks them.
+- how the questionnaire turns the ten answers into a score ::@:: Count the answers letter by letter, and read each count as the preference for that style. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the score is a profile rather than a total ::@:: The six counts measure six different preferences, so no single number ranks them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

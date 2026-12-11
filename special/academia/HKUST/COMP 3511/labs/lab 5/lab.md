@@ -24,12 +24,12 @@ Fairness, the fourth, takes no number: every process gets a share of the process
 
 Flashcards for this section are as follows:
 
-- waiting time of a process ::@:: The time a process spends in the ready queue.
-- turnaround time of a process ::@:: Its completion time minus its arrival time.
-- turnaround time of a process with a single central processing unit (CPU) burst ::@:: Its waiting time plus its burst time.
-- response time of a process ::@:: Arrival to the end of the first run; the clock stops when it finishes.
-- which scheduling quantity an interactive program notices most ::@:: Response time, so interactive systems use round robin.
-- what fairness in scheduling requires, and how it conflicts with performance ::@:: Every process gets a share of the processor, so optimising a measure such as turnaround time takes it from some process.
+- waiting time of a process ::@:: The time a process spends in the ready queue. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- turnaround time of a process ::@:: Its completion time minus its arrival time. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- turnaround time of a process with a single central processing unit (CPU) burst ::@:: Its waiting time plus its burst time. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- response time of a process ::@:: Arrival to the end of the first run; the clock stops when it finishes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which scheduling quantity an interactive program notices most ::@:: Response time, so interactive systems use round robin. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what fairness in scheduling requires, and how it conflicts with performance ::@:: Every process gets a share of the processor, so optimising a measure such as turnaround time takes it from some process. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## switch points
 
@@ -47,10 +47,10 @@ A scheduler decides at two kinds of moment. In a non-preemptive decision the run
 
 Flashcards for this section are as follows:
 
-- two events that cause a non-preemptive decision ::@:: The running process blocks for input or output, or it terminates.
-- what moves a process from running to ready ::@:: The round-robin quantum expires, and the timer preempts it.
-- what moves a process from waiting to ready ::@:: Its input or output request completes, and the device makes it runnable again.
-- which arriving process can preempt a running process ::@:: A process with higher priority, as in shortest remaining time first or a multilevel feedback queue.
+- two events that cause a non-preemptive decision ::@:: The running process blocks for input or output, or it terminates. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what moves a process from running to ready ::@:: The round-robin quantum expires, and the timer preempts it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what moves a process from waiting to ready ::@:: Its input or output request completes, and the device makes it runnable again. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which arriving process can preempt a running process ::@:: A process with higher priority, as in shortest remaining time first or a multilevel feedback queue. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## scheduling algorithms
 
@@ -80,13 +80,13 @@ Waiting times are 0, 7, 11 and 12, an average of $(0 + 7 + 11 + 12)/4 = 7.5$.
 
 Flashcards for this section are as follows:
 
-- first-come, first-served (FCFS) scheduling ::@:: The process that arrived first runs first, and nothing preempts it.
-- other name of first-come, first-served scheduling ::@:: First-in, first-out (FIFO).
-- waiting times of P1 to P4, bursts 7, 4, 1 and 4, arriving at 0, under first-come, first-served ::@:: P1 waits 0, P2 waits 7, P3 waits 11 and P4 waits 12, an average of 7.5.
-- why a short process waits long under first-come, first-served ::@:: Nothing preempts the running process, so a short one behind a long one waits out the whole burst.
-- why first-come, first-served is still used ::@:: It is easy to implement and suits bursts of similar length.
-- burst information first-come, first-served (FCFS) scheduling needs ::@:: None: it runs whichever process arrived first.
-- optimality of first-come, first-served (FCFS) scheduling ::@:: None: arrival order fixes the schedule, so the average waiting time is whatever that order produces.
+- first-come, first-served (FCFS) scheduling ::@:: The process that arrived first runs first, and nothing preempts it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- other name of first-come, first-served scheduling ::@:: First-in, first-out (FIFO). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- waiting times of P1 to P4, bursts 7, 4, 1 and 4, arriving at 0, under first-come, first-served ::@:: P1 waits 0, P2 waits 7, P3 waits 11 and P4 waits 12, an average of 7.5. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a short process waits long under first-come, first-served ::@:: Nothing preempts the running process, so a short one behind a long one waits out the whole burst. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why first-come, first-served is still used ::@:: It is easy to implement and suits bursts of similar length. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- burst information first-come, first-served (FCFS) scheduling needs ::@:: None: it runs whichever process arrived first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- optimality of first-come, first-served (FCFS) scheduling ::@:: None: arrival order fixes the schedule, so the average waiting time is whatever that order produces. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### shortest job first
 
@@ -107,12 +107,12 @@ Waiting times are 0, 1, 5 and 9 in the order the processes run, an average of $(
 
 Flashcards for this section are as follows:
 
-- shortest job first (SJF) scheduling ::@:: Each process carries the length of its next central processing unit (CPU) burst; the shortest runs first.
-- what the non-preemptive form of shortest job first does once a process starts ::@:: It keeps the processor until its current burst ends.
-- waiting times of bursts 7, 4, 1 and 4 arriving at 0 under shortest job first ::@:: P3 waits 0, P2 waits 1, P4 waits 5 and P1 waits 9, an average of 3.75.
-- optimality of shortest job first ::@:: Among non-preemptive schedules it gives the smallest average waiting time, when every process is already available; once arrivals stagger, a preemptive schedule can do better.
-- how shortest job first breaks a tie between two processes of equal burst ::@:: By arrival: the process that arrived first runs first.
-- what shortest job first needs that a real system cannot supply ::@:: The length of its next central processing unit (CPU) burst, before it runs.
+- shortest job first (SJF) scheduling ::@:: Each process carries the length of its next central processing unit (CPU) burst; the shortest runs first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the non-preemptive form of shortest job first does once a process starts ::@:: It keeps the processor until its current burst ends. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- waiting times of bursts 7, 4, 1 and 4 arriving at 0 under shortest job first ::@:: P3 waits 0, P2 waits 1, P4 waits 5 and P1 waits 9, an average of 3.75. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- optimality of shortest job first ::@:: Among non-preemptive schedules it gives the smallest average waiting time, when every process is already available; once arrivals stagger, a preemptive schedule can do better. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how shortest job first breaks a tie between two processes of equal burst ::@:: By arrival: the process that arrived first runs first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what shortest job first needs that a real system cannot supply ::@:: The length of its next central processing unit (CPU) burst, before it runs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### shortest remaining time first
 
@@ -140,12 +140,12 @@ Completion times are 5 for P3, 7 for P2, 11 for P4 and 16 for P1, so waiting tim
 
 Flashcards for this section are as follows:
 
-- shortest remaining time first (SRTF) scheduling ::@:: The preemptive form of shortest job first: an arrival with a shorter burst than the running process has left takes the processor.
-- what makes P1 lose the processor at time 2, with bursts 7, 4, 1 and 4 arriving at 0, 2, 4 and 5 ::@:: P2 arrives needing 4 units, fewer than P1's 5 remaining.
-- waiting times of bursts 7, 4, 1 and 4 arriving at 0, 2, 4 and 5 under shortest remaining time first ::@:: P1 waits 9, P2 waits 1, P3 waits 0 and P4 waits 2, an average of 3.
-- completion time of the burst 7 process arriving at 0, when bursts 4, 1 and 4 arrive at 2, 4 and 5 under shortest remaining time first ::@:: 16, after it is preempted at 2 and resumes at 11.
-- average waiting time of the four-process example under shortest remaining time first against the non-preemptive rule ::@:: 3 against 4, because the non-preemptive scheduler runs the first process's whole seven units first.
-- optimality of shortest remaining time first (SRTF) scheduling ::@:: No schedule, preemptive or not, gives a smaller average waiting time here, when a preemption costs nothing.
+- shortest remaining time first (SRTF) scheduling ::@:: The preemptive form of shortest job first: an arrival with a shorter burst than the running process has left takes the processor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what makes P1 lose the processor at time 2, with bursts 7, 4, 1 and 4 arriving at 0, 2, 4 and 5 ::@:: P2 arrives needing 4 units, fewer than P1's 5 remaining. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- waiting times of bursts 7, 4, 1 and 4 arriving at 0, 2, 4 and 5 under shortest remaining time first ::@:: P1 waits 9, P2 waits 1, P3 waits 0 and P4 waits 2, an average of 3. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- completion time of the burst 7 process arriving at 0, when bursts 4, 1 and 4 arrive at 2, 4 and 5 under shortest remaining time first ::@:: 16, after it is preempted at 2 and resumes at 11. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- average waiting time of the four-process example under shortest remaining time first against the non-preemptive rule ::@:: 3 against 4, because the non-preemptive scheduler runs the first process's whole seven units first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- optimality of shortest remaining time first (SRTF) scheduling ::@:: No schedule, preemptive or not, gives a smaller average waiting time here, when a preemption costs nothing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### round robin
 
@@ -176,14 +176,14 @@ A quantum of 8 exceeds every burst, so its row gives the first-come, first-serve
 
 Flashcards for this section are as follows:
 
-- round robin (RR) scheduling ::@:: Each process receives one time quantum, and a process still unfinished when it expires goes to the tail of the ready queue.
-- typical time quantum of round robin (RR) scheduling ::@:: 10 to 100 milliseconds.
-- bound on how long a process waits for the processor under round robin, with $n$ processes queued and a quantum of $q$ ::@:: At most $(n - 1)q$ time units.
-- what a round robin quantum longer than every burst produces ::@:: The first-come, first-served schedule; nothing is ever preempted.
-- what a very small round robin quantum costs ::@:: Context switches take a larger share of the time.
-- waiting times of bursts 7, 4, 1 and 4 arriving at 0 under round robin with a quantum of 2 ::@:: P1 waits 9, P2 waits 7, P3 waits 4 and P4 waits 9, an average of 7.25.
-- optimality of round robin (RR) scheduling ::@:: None: no quantum is best, because the quantum sets only how soon each process gets a first turn, and context switches cost.
-- why a quantum of 8 and one of 4 give the same average waiting time in the four-process example ::@:: Both sets of waiting times, 0, 7, 11, 12 and 9, 4, 8, 9, sum to 30.
+- round robin (RR) scheduling ::@:: Each process receives one time quantum, and a process still unfinished when it expires goes to the tail of the ready queue. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- typical time quantum of round robin (RR) scheduling ::@:: 10 to 100 milliseconds. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- bound on how long a process waits for the processor under round robin, with $n$ processes queued and a quantum of $q$ ::@:: At most $(n - 1)q$ time units. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a round robin quantum longer than every burst produces ::@:: The first-come, first-served schedule; nothing is ever preempted. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z-->
+- what a very small round robin quantum costs ::@:: Context switches take a larger share of the time. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- waiting times of bursts 7, 4, 1 and 4 arriving at 0 under round robin with a quantum of 2 ::@:: P1 waits 9, P2 waits 7, P3 waits 4 and P4 waits 9, an average of 7.25. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- optimality of round robin (RR) scheduling ::@:: None: no quantum is best, because the quantum sets only how soon each process gets a first turn, and context switches cost. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a quantum of 8 and one of 4 give the same average waiting time in the four-process example ::@:: Both sets of waiting times, 0, 7, 11, 12 and 9, 4, 8, 9, sum to 30. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### priority scheduling
 
@@ -213,13 +213,13 @@ A low-priority process can wait forever when the processor keeps going to higher
 
 Flashcards for this section are as follows:
 
-- priority scheduling ::@:: Each process carries an integer priority, and the processor goes to the smallest integer.
-- which process a priority scheduler runs first when the numbers differ ::@:: The one with the smallest integer, the highest priority.
-- waiting times of bursts 7, 4, 1 and 4 with priorities 4, 1, 2 and 3 arriving at 0 under non-preemptive priority scheduling ::@:: 9, 0, 4 and 5, an average of 4.5.
-- how priority scheduling orders two processes of equal priority ::@:: In arrival order, first-come, first-served.
-- which scheduling algorithms are special cases of priority scheduling, and how each sets its priorities ::@:: Shortest job first, whose priority is the predicted next central processing unit (CPU) burst, so a short burst outranks a long one; and shortest remaining time first, whose priority is the inverse of what remains, in the preemptive form.
-- optimality of priority scheduling ::@:: None of its own: the average waiting time follows from the priorities, and reaches the minimum only in the shortest-job case.
-- whether priority scheduling preempts a running process ::@:: Either: the preemptive form takes the processor when a higher-priority process arrives, and the non-preemptive form leaves it running.
+- priority scheduling ::@:: Each process carries an integer priority, and the processor goes to the smallest integer. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which process a priority scheduler runs first when the numbers differ ::@:: The one with the smallest integer, the highest priority. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- waiting times of bursts 7, 4, 1 and 4 with priorities 4, 1, 2 and 3 arriving at 0 under non-preemptive priority scheduling ::@:: 9, 0, 4 and 5, an average of 4.5. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how priority scheduling orders two processes of equal priority ::@:: In arrival order, first-come, first-served. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which scheduling algorithms are special cases of priority scheduling, and how each sets its priorities ::@:: Shortest job first, whose priority is the predicted next central processing unit (CPU) burst, so a short burst outranks a long one; and shortest remaining time first, whose priority is the inverse of what remains, in the preemptive form. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- optimality of priority scheduling ::@:: None of its own: the average waiting time follows from the priorities, and reaches the minimum only in the shortest-job case. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- whether priority scheduling preempts a running process ::@:: Either: the preemptive form takes the processor when a higher-priority process arrives, and the non-preemptive form leaves it running. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## multilevel feedback queue
 
@@ -270,17 +270,17 @@ Completion times are 12, 3, 5 and 11. Subtracting arrival and burst gives waitin
 
 Flashcards for this section are as follows:
 
-- multilevel feedback queue (MLFQ) ::@:: Several ready queues of different priority, between which a process moves as it runs: one that uses little processor time stays high, one that uses a lot sinks.
-- rules that define a multilevel feedback queue ::@:: The number of queues, each queue's algorithm, the demotion rule, the promotion rule, and where a new process enters.
-- when a lower queue of a multilevel feedback queue (MLFQ) gets the processor ::@:: Only while every queue above it is empty.
-- where a new process enters a multilevel feedback queue, and what that arrival preempts ::@:: The top queue; a process already running in a lower queue is preempted.
-- whether an arrival preempts a process already running in the same queue of a multilevel feedback queue (MLFQ) ::@:: It does not; the new process joins the tail of that queue and the running one keeps the processor.
-- what happens to a process that uses its whole quantum in a multilevel feedback queue ::@:: It drops to the tail of the next queue down.
-- what a preempted process in a lower queue does with the rest of its quantum ::@:: It keeps the rest, so it resumes with the time left instead of a fresh quantum.
-- waiting times of bursts 7, 1, 1 and 3 arriving at 0, 1, 4 and 6, with queues of 2 and 4 milliseconds and first-come, first-served ::@:: P1 waits 5, P2 waits 1, P3 waits 0 and P4 waits 2, an average of 2.
-- why P1, burst 7 arriving at 0, finishes last despite starting first ::@:: Every arrival preempts it, and each finishes inside a quantum, so it resumes repeatedly and completes at 12.
-- which process in the four-process example reaches the bottom queue, and why ::@:: P1, the only one whose burst exceeds the 2 and 4 milliseconds the upper queues give.
-- optimality of a multilevel feedback queue (MLFQ) ::@:: None guaranteed: the schedule follows from the quanta and the demotion and promotion rules, and other settings suit other workloads.
+- multilevel feedback queue (MLFQ) ::@:: Several ready queues of different priority, between which a process moves as it runs: one that uses little processor time stays high, one that uses a lot sinks. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- rules that define a multilevel feedback queue ::@:: The number of queues, each queue's algorithm, the demotion rule, the promotion rule, and where a new process enters. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- when a lower queue of a multilevel feedback queue (MLFQ) gets the processor ::@:: Only while every queue above it is empty. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where a new process enters a multilevel feedback queue, and what that arrival preempts ::@:: The top queue; a process already running in a lower queue is preempted. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- whether an arrival preempts a process already running in the same queue of a multilevel feedback queue (MLFQ) ::@:: It does not; the new process joins the tail of that queue and the running one keeps the processor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what happens to a process that uses its whole quantum in a multilevel feedback queue ::@:: It drops to the tail of the next queue down. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a preempted process in a lower queue does with the rest of its quantum ::@:: It keeps the rest, so it resumes with the time left instead of a fresh quantum. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- waiting times of bursts 7, 1, 1 and 3 arriving at 0, 1, 4 and 6, with queues of 2 and 4 milliseconds and first-come, first-served ::@:: P1 waits 5, P2 waits 1, P3 waits 0 and P4 waits 2, an average of 2. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why P1, burst 7 arriving at 0, finishes last despite starting first ::@:: Every arrival preempts it, and each finishes inside a quantum, so it resumes repeatedly and completes at 12. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which process in the four-process example reaches the bottom queue, and why ::@:: P1, the only one whose burst exceeds the 2 and 4 milliseconds the upper queues give. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- optimality of a multilevel feedback queue (MLFQ) ::@:: None guaranteed: the schedule follows from the quanta and the demotion and promotion rules, and other settings suit other workloads. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### program specification
 
@@ -304,13 +304,13 @@ The `--suppress-common-lines` option hides the lines the two files share, so a c
 
 Flashcards for this section are as follows:
 
-- number of queues a multilevel feedback queue program has to support, and the algorithm of the last one ::@:: One to four queues, with the last running first-come, first-served.
-- most processes one run of the multilevel feedback queue program handles ::@:: Ten.
-- assumptions about the arrival times in the input table of the multilevel feedback queue program ::@:: The table is already sorted by arrival time, the first process arrives at time 0, and no two arrive together.
-- why the multilevel feedback queue program sorts nothing ::@:: The input table already arrives in arrival order.
-- how a test case reaches the multilevel feedback queue program, and where its result goes ::@:: Through standard input and standard output, as in `./mlfq < input.txt > output.txt`.
-- two kinds of input line the multilevel feedback queue program ignores ::@:: Blank lines and lines that start with `#`.
-- largest number of steps the Gantt chart of the multilevel feedback queue program holds ::@:: 300.
-- command that compares a run against a sample output, and the option that hides shared lines ::@:: `diff --side-by-side your-out1.txt sample-out1.txt`, with `--suppress-common-lines` to print only the differences.
-- what a preempted process must not lose in the multilevel feedback queue program ::@:: The unused part of its quantum, which it resumes with.
-- order of the two parts of the output of the multilevel feedback queue (MLFQ) program ::@:: The parsed values, then the final Gantt chart.
+- number of queues a multilevel feedback queue program has to support, and the algorithm of the last one ::@:: One to four queues, with the last running first-come, first-served. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- most processes one run of the multilevel feedback queue program handles ::@:: Ten. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- assumptions about the arrival times in the input table of the multilevel feedback queue program ::@:: The table is already sorted by arrival time, the first process arrives at time 0, and no two arrive together. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the multilevel feedback queue program sorts nothing ::@:: The input table already arrives in arrival order. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a test case reaches the multilevel feedback queue program, and where its result goes ::@:: Through standard input and standard output, as in `./mlfq < input.txt > output.txt`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- two kinds of input line the multilevel feedback queue program ignores ::@:: Blank lines and lines that start with `#`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- largest number of steps the Gantt chart of the multilevel feedback queue program holds ::@:: 300. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- command that compares a run against a sample output, and the option that hides shared lines ::@:: `diff --side-by-side your-out1.txt sample-out1.txt`, with `--suppress-common-lines` to print only the differences. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a preempted process must not lose in the multilevel feedback queue program ::@:: The unused part of its quantum, which it resumes with. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- order of the two parts of the output of the multilevel feedback queue (MLFQ) program ::@:: The parsed values, then the final Gantt chart. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

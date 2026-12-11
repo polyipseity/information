@@ -16,8 +16,8 @@ Project management is the work of getting a team to a fixed deadline with a fini
 
 Flashcards for this section are as follows:
 
-- the work of turning a brief into owned, dated, and ordered tasks ::@:: Project management, which gets a team to a fixed deadline with a finished product.
-- what project management coordinates ::@:: Tasks rather than the work itself: who owns each one, when it is due, and what waits on it.
+- the work of turning a brief into owned, dated, and ordered tasks ::@:: Project management, which gets a team to a fixed deadline with a finished product. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what project management coordinates ::@:: Tasks rather than the work itself: who owns each one, when it is due, and what waits on it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## coordination
 
@@ -27,7 +27,7 @@ Ability answers whether the work can be done. Coordination answers who does each
 
 Flashcards for this section are as follows:
 
-- what coordination answers that ability does not ::@:: Who does each task, and by when.
+- what coordination answers that ability does not ::@:: Who does each task, and by when. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### shared work and missing owners
 
@@ -37,8 +37,8 @@ Eight people can share one document, each assuming the rest will handle what the
 
 Flashcards for this section are as follows:
 
-- why an able group can still miss a deadline ::@:: No task had an owner, so nobody was named to format the document, check the references, rehearse the role play, or submit.
-- what sinks a task shared by the whole group ::@:: It is left to everyone, so no one notices it is not being done.
+- why an able group can still miss a deadline ::@:: No task had an owner, so nobody was named to format the document, check the references, rehearse the role play, or submit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what sinks a task shared by the whole group ::@:: It is left to everyone, so no one notices it is not being done. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### ownership, timing, and dependency
 
@@ -48,8 +48,8 @@ Every task answers three questions: who owns it, when it is due, and who depends
 
 Flashcards for this section are as follows:
 
-- coordination ::@:: Everyone knowing what they own, when it is due, and who depends on it, rather than everyone doing everything.
-- the three answers every task must carry ::@:: What one owns, when it is due, and who depends on it.
+- coordination ::@:: Everyone knowing what they own, when it is due, and who depends on it, rather than everyone doing everything. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the three answers every task must carry ::@:: What one owns, when it is due, and who depends on it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## planning the work
 
@@ -59,8 +59,8 @@ A plan starts from the brief, which states what must be delivered and in what fo
 
 Flashcards for this section are as follows:
 
-- where a project plan starts ::@:: From the brief, because it states what must be delivered and in what form.
-- what a stated limit in the brief becomes in a plan ::@:: A row of its own, such as the word count, the reference minimum, the performance length, or the file to submit.
+- where a project plan starts ::@:: From the brief, because it states what must be delivered and in what form. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a stated limit in the brief becomes in a plan ::@:: A row of its own, such as the word count, the reference minimum, the performance length, or the file to submit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### requirements
 
@@ -70,9 +70,9 @@ Each row of a requirements table carries the item, the person who writes it, the
 
 Flashcards for this section are as follows:
 
-- what a requirements table holds per row ::@:: The item to produce, the person who writes it, the person who checks it, and the date.
-- when a requirement counts as planned ::@:: When a writer and a checker are both named and a date sits against it.
-- why the writer does not check their own work ::@:: An author is a poor judge of their own word count, references, or formatting.
+- what a requirements table holds per row ::@:: The item to produce, the person who writes it, the person who checks it, and the date. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- when a requirement counts as planned ::@:: When a writer and a checker are both named and a date sits against it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the writer does not check their own work ::@:: An author is a poor judge of their own word count, references, or formatting. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### team roles
 
@@ -93,15 +93,15 @@ No role may be left blank: an unfilled role fails as an unowned task does.
 
 Flashcards for this section are as follows:
 
-- project coordinator ::@:: Keeps the team on schedule, chairs meetings, tracks actions, and submits the final document.
-- ethics lead ::@:: Keeps the ethical principle stated plainly and tied to the simulation.
-- scenario designer ::@:: Develops the setting, conflict, characters, and possible outcomes.
-- research lead ::@:: Finds and checks the real-world case and the academic references.
-- writing lead ::@:: Drafts and edits the written document.
-- rehearsal director ::@:: Organises rehearsals, timing, transitions, and audience engagement.
-- role-play lead ::@:: Casts the performers, writes the dialogue, and checks enough people take part.
-- quality checker ::@:: Checks formatting, word count, references, plagiarism and AI rules, and submission requirements.
-- what a role names ::@:: A responsibility rather than a person, so one person can hold two roles on a small team.
+- project coordinator ::@:: Keeps the team on schedule, chairs meetings, tracks actions, and submits the final document. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- ethics lead ::@:: Keeps the ethical principle stated plainly and tied to the simulation. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- scenario designer ::@:: Develops the setting, conflict, characters, and possible outcomes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- research lead ::@:: Finds and checks the real-world case and the academic references. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- writing lead ::@:: Drafts and edits the written document. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- rehearsal director ::@:: Organises rehearsals, timing, transitions, and audience engagement. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- role-play lead ::@:: Casts the performers, writes the dialogue, and checks enough people take part. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- quality checker ::@:: Checks formatting, word count, references, plagiarism and AI rules, and submission requirements. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a role names ::@:: A responsibility rather than a person, so one person can hold two roles on a small team. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### team charter
 
@@ -113,9 +113,9 @@ A charter's second half fixes who decides: routine decisions, important creative
 
 Flashcards for this section are as follows:
 
-- what a team charter fixes ::@:: The channel, the expected response time, the meeting day and time, where files live, who calls an emergency meeting, and what happens when a member misses a deadline.
-- what the decision rules of a charter assign ::@:: Who makes routine decisions, who makes creative ones, how a tie is broken, who approves the final version, and who submits.
-- why the rules are settled in advance ::@:: The argument they prevent would otherwise happen at the deadline.
+- what a team charter fixes ::@:: The channel, the expected response time, the meeting day and time, where files live, who calls an emergency meeting, and what happens when a member misses a deadline. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the decision rules of a charter assign ::@:: Who makes routine decisions, who makes creative ones, how a tie is broken, who approves the final version, and who submits. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the rules are settled in advance ::@:: The argument they prevent would otherwise happen at the deadline. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## ordering and risk
 
@@ -125,7 +125,7 @@ Tasks are not independent. The references constrain the writing, the writing con
 
 Flashcards for this section are as follows:
 
-- why a list of tasks is not a schedule ::@:: The tasks depend on each other, and a list never states which one waits on which.
+- why a list of tasks is not a schedule ::@:: The tasks depend on each other, and a list never states which one waits on which. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### dependencies and schedule
 
@@ -135,9 +135,9 @@ The performance date is fixed. Working backwards from it sets every other date, 
 
 Flashcards for this section are as follows:
 
-- what a schedule states that a to-do list does not ::@:: Which task cannot start until another one finishes.
-- the chain that runs through a project ::@:: The references constrain the writing, the writing constrains the rehearsal, and the rehearsal constrains the performance.
-- how the dates of a project are set ::@:: Backwards from the fixed deadline, so each stage sits before the stage that needs it.
+- what a schedule states that a to-do list does not ::@:: Which task cannot start until another one finishes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the chain that runs through a project ::@:: The references constrain the writing, the writing constrains the rehearsal, and the rehearsal constrains the performance. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the dates of a project are set ::@:: Backwards from the fixed deadline, so each stage sits before the stage that needs it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### risk register
 
@@ -147,8 +147,8 @@ A risk register records what could go wrong, how likely and costly it would be, 
 
 Flashcards for this section are as follows:
 
-- what a risk register records ::@:: What could go wrong, how likely and how costly it would be, who watches it, and what the team does if it happens.
-- the risks that most often end a team project ::@:: An unequal workload, roles nobody filled, a thin ethical analysis, and a rehearsal that never took place.
+- what a risk register records ::@:: What could go wrong, how likely and how costly it would be, who watches it, and what the team does if it happens. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the risks that most often end a team project ::@:: An unequal workload, roles nobody filled, a thin ethical analysis, and a rehearsal that never took place. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### testing a plan
 
@@ -158,10 +158,10 @@ A plan is tested by the questions it answers before the week it matters. What ge
 
 Flashcards for this section are as follows:
 
-- how to test a plan against a fixed limit ::@:: Name what gets cut first if the rehearsal runs long, before the week it matters.
-- the question that tests whether a simulation is too complex ::@:: Whether an employee could understand it in two minutes.
-- the question that tests whether the document and the performance agree ::@:: How the role play demonstrates the principle the written analysis explains.
-- how to test whether submission has an owner ::@:: Name who presses submit, and by when.
+- how to test a plan against a fixed limit ::@:: Name what gets cut first if the rehearsal runs long, before the week it matters. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the question that tests whether a simulation is too complex ::@:: Whether an employee could understand it in two minutes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the question that tests whether the document and the performance agree ::@:: How the role play demonstrates the principle the written analysis explains. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how to test whether submission has an owner ::@:: Name who presses submit, and by when. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## documentation and accountability
 
@@ -173,6 +173,6 @@ Documentation also restrains conduct. A person with something to hide would rath
 
 Flashcards for this section are as follows:
 
-- why a written plan restrains conduct ::@:: It records who agreed to what, so a decision taken badly has a person to answer for it.
-- the comparison that shows what a written record does to conduct ::@:: A person with something to hide leaves no trail, so a bank robber carries no list of the jobs.
-- accountability ::@:: Answering for what a decision causes, to the people it falls on.
+- why a written plan restrains conduct ::@:: It records who agreed to what, so a decision taken badly has a person to answer for it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the comparison that shows what a written record does to conduct ::@:: A person with something to hide leaves no trail, so a bank robber carries no list of the jobs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- accountability ::@:: Answering for what a decision causes, to the people it falls on. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

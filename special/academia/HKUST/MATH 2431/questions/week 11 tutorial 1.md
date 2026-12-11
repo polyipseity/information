@@ -22,7 +22,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{It is simply Markov's inequality applied to the nonnegative variable $g(X)$}@}
-> - explanation: Since {@{the variable $g(X)\ge 0$}@}, it {@{itself is a nonnegative random variable}@}. With this view, the above is {@{simply the Markov inequality (not to be confused with the generalized Markov inequality below)}@}. <!--SR:!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z-->
+> - explanation: Since {@{the variable $g(X)\ge 0$}@}, it {@{itself is a nonnegative random variable}@}. With this view, the above is {@{simply the Markov inequality (not to be confused with the generalized Markov inequality below)}@}. <!--SR:!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -31,7 +31,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{Chebyshev gives $P(400\le X\le 600)\ge99/100$}@}
-> - explanation: Markov gives {@{the bound $P(X\ge 1000)\le E[X]/1000=1/2$}@}. If $\operatorname{Var}(X)=100$, then Chebyshev yields {@{the bound $$P(|X-500|\ge 100)\le \frac{100}{100^2}=\frac{1}{100},$$}@} so {@{the remaining mass satisfies $P(400\le X\le 600)\ge 99/100$}@}. The mean controls only {@{a one-sided tail, while the variance yields concentration around the center}@}. <!--SR:!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z-->
+> - explanation: Markov gives {@{the bound $P(X\ge 1000)\le E[X]/1000=1/2$}@}. If $\operatorname{Var}(X)=100$, then Chebyshev yields {@{the bound $$P(|X-500|\ge 100)\le \frac{100}{100^2}=\frac{1}{100},$$}@} so {@{the remaining mass satisfies $P(400\le X\le 600)\ge 99/100$}@}. The mean controls only {@{a one-sided tail, while the variance yields concentration around the center}@}. <!--SR:!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -72,7 +72,7 @@ The questions on this page summarize the _official tutorial materials_ for week 
 > ---
 >
 > - solution: {@{Markov applied to $g(X)$ gives $P(X\ge t)\le E[g(X)]/g(t)$ for non-decreasing $g$}@}
-> - explanation: Since $g$ is {@{non-decreasing, $\{X\ge t\}\subseteq\{g(X)\ge g(t)\}$}@}. Applying {@{the Markov inequality to $g(X)$}@} gives {@{the chain $$P(X\ge t)\le P(g(X)\ge g(t))\le\frac{E[g(X)]}{g(t)}.$$}@} This is {@{Markov's inequality with a non-decreasing transform (generalized Markov inequality)}@}, extending {@{the standard version beyond the identity function}@}. <!--SR:!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z-->
+> - explanation: Since $g$ is {@{non-decreasing, $\{X\ge t\}\subseteq\{g(X)\ge g(t)\}$}@}. Applying {@{the Markov inequality to $g(X)$}@} gives {@{the chain $$P(X\ge t)\le P(g(X)\ge g(t))\le\frac{E[g(X)]}{g(t)}.$$}@} This is {@{Markov's inequality with a non-decreasing transform (generalized Markov inequality)}@}, extending {@{the standard version beyond the identity function}@}. <!--SR:!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

@@ -21,10 +21,10 @@ Google's Project Aristotle found it the single strongest predictor of effective 
 
 Flashcards for this section are as follows:
 
-- what psychological safety is ::@:: A team's shared belief that a member can ask a question, admit a mistake, or challenge an idea without being punished or humiliated.
-- what Google's Project Aristotle found about psychological safety ::@:: That it is the single strongest predictor of effective teams.
-- how psychological safety differs from comfort ::@:: Safety is the freedom to be candid; a candid remark can still be uncomfortable to make.
-- what speaking up means in a team ::@:: Raising a doubt, a mistake, or an objection aloud rather than keeping it.
+- what psychological safety is ::@:: A team's shared belief that a member can ask a question, admit a mistake, or challenge an idea without being punished or humiliated. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what Google's Project Aristotle found about psychological safety ::@:: That it is the single strongest predictor of effective teams. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how psychological safety differs from comfort ::@:: Safety is the freedom to be candid; a candid remark can still be uncomfortable to make. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what speaking up means in a team ::@:: Raising a doubt, a mistake, or an objection aloud rather than keeping it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## groupthink
 
@@ -34,9 +34,9 @@ Groupthink is what a group does when harmony and consensus matter more than test
 
 Flashcards for this section are as follows:
 
-- what groupthink is ::@:: Valuing harmony and consensus over testing the group's own ideas.
-- in a group suffering groupthink, whose view becomes the decision ::@:: The loudest or most senior member's view.
-- what groupthink does with doubts ::@:: Doubts go unspoken.
+- what groupthink is ::@:: Valuing harmony and consensus over testing the group's own ideas. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- in a group suffering groupthink, whose view becomes the decision ::@:: The loudest or most senior member's view. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what groupthink does with doubts ::@:: Doubts go unspoken. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### warning signs
 
@@ -51,11 +51,11 @@ Groupthink shows four warning signs:
 
 Flashcards for this section are as follows:
 
-- the four warning signs of groupthink ::@:: Illusion of unanimity, self-censorship, pressure on dissenters, and a belief that the group cannot be wrong.
-- the groupthink warning sign in which no one objects and the group takes the silence for agreement ::@:: The illusion of unanimity.
-- the groupthink warning sign in which a member keeps a doubt unspoken ::@:: Self-censorship.
-- the groupthink warning sign in which whoever speaks against the group is pushed back ::@:: Pressure on dissenters.
-- the groupthink warning sign in which the conclusion is treated as beyond question ::@:: The belief that the group cannot be wrong.
+- the four warning signs of groupthink ::@:: Illusion of unanimity, self-censorship, pressure on dissenters, and a belief that the group cannot be wrong. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the groupthink warning sign in which no one objects and the group takes the silence for agreement ::@:: The illusion of unanimity. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the groupthink warning sign in which a member keeps a doubt unspoken ::@:: Self-censorship. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the groupthink warning sign in which whoever speaks against the group is pushed back ::@:: Pressure on dissenters. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the groupthink warning sign in which the conclusion is treated as beyond question ::@:: The belief that the group cannot be wrong. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## low and high safety
 
@@ -65,12 +65,12 @@ A team with low psychological safety reads a question as ignorance, hides its mi
 
 Flashcards for this section are as follows:
 
-- in a team with low psychological safety, how a question is read ::@:: As ignorance.
-- what a team with low psychological safety does with its mistakes ::@:: Hides them.
-- what happens to bias in a team with low psychological safety ::@:: It goes unchallenged.
-- in a team with high psychological safety, how a question is read ::@:: As curiosity.
-- what a team with high psychological safety does with its errors ::@:: Surfaces them early.
-- what a team with high psychological safety does with a difference of view ::@:: It gets voiced.
+- in a team with low psychological safety, how a question is read ::@:: As ignorance. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a team with low psychological safety does with its mistakes ::@:: Hides them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what happens to bias in a team with low psychological safety ::@:: It goes unchallenged. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- in a team with high psychological safety, how a question is read ::@:: As curiosity. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a team with high psychological safety does with its errors ::@:: Surfaces them early. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a team with high psychological safety does with a difference of view ::@:: It gets voiced. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## trust
 
@@ -82,14 +82,14 @@ Bias, a leaning for or against a person that their work does not justify, erodes
 
 Flashcards for this section are as follows:
 
-- what psychological safety is built on ::@:: Trust.
-- the three components of trust ::@:: Consistency, competence, and care.
-- consistency as a component of trust ::@:: Words and actions match, repeatedly and predictably.
-- competence as a component of trust ::@:: People believe a person can do what they say.
-- care as a component of trust ::@:: Intentions are read as good, even when the feedback is hard.
-- how bias erodes trust ::@:: Quietly, through unequal credit, uneven feedback, and invitations that never arrive.
-- what trust is in a team ::@:: The confidence that a teammate's words, ability, and intentions will hold.
-- what bias against a teammate is ::@:: A leaning for or against a person that their work does not justify.
+- what psychological safety is built on ::@:: Trust. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the three components of trust ::@:: Consistency, competence, and care. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- consistency as a component of trust ::@:: Words and actions match, repeatedly and predictably. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- competence as a component of trust ::@:: People believe a person can do what they say. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- care as a component of trust ::@:: Intentions are read as good, even when the feedback is hard. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how bias erodes trust ::@:: Quietly, through unequal credit, uneven feedback, and invitations that never arrive. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what trust is in a team ::@:: The confidence that a teammate's words, ability, and intentions will hold. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what bias against a teammate is ::@:: A leaning for or against a person that their work does not justify. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## inclusion
 
@@ -106,13 +106,13 @@ A devil's advocate argues the case against the option the group is about to acce
 
 Flashcards for this section are as follows:
 
-- how inclusion differs from diversity ::@:: Diversity is who is in the room, while inclusion is who gets heard in it.
-- the four inclusion practices ::@:: Rotating the voice, slowing the decision, structuring judgment, and crediting precisely.
-- what rotating the voice means as an inclusion practice ::@:: Asking the quietest person first and going round the table.
-- what slowing the decision means as an inclusion practice ::@:: Naming one dissenting view before agreeing, and assigning a devil's advocate.
-- what structuring judgment means as an inclusion practice ::@:: Putting the same questions and criteria to everyone, written down first.
-- what crediting precisely means as an inclusion practice ::@:: Naming who had the idea, and interrupting the interruption.
-- what a devil's advocate does in a decision ::@:: Argues the case against the option the group is about to accept, so its weaknesses surface while the group can still change course.
+- how inclusion differs from diversity ::@:: Diversity is who is in the room, while inclusion is who gets heard in it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the four inclusion practices ::@:: Rotating the voice, slowing the decision, structuring judgment, and crediting precisely. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what rotating the voice means as an inclusion practice ::@:: Asking the quietest person first and going round the table. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what slowing the decision means as an inclusion practice ::@:: Naming one dissenting view before agreeing, and assigning a devil's advocate. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what structuring judgment means as an inclusion practice ::@:: Putting the same questions and criteria to everyone, written down first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what crediting precisely means as an inclusion practice ::@:: Naming who had the idea, and interrupting the interruption. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a devil's advocate does in a decision ::@:: Argues the case against the option the group is about to accept, so its weaknesses surface while the group can still change course. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## chain from trust to inclusion
 
@@ -122,7 +122,7 @@ Dissent is a view spoken against what the group leans toward. Each step rests on
 
 Flashcards for this section are as follows:
 
-- the chain from trust to inclusion ::@:: Trust is the foundation, psychological safety lets people speak, dissent breaks groupthink, and inclusion improves decisions.
-- what dissent breaks in the chain from trust to inclusion ::@:: Groupthink.
-- what inclusion improves in the chain from trust to inclusion ::@:: Decisions.
-- what dissent is ::@:: A view spoken against what the group is leaning toward.
+- the chain from trust to inclusion ::@:: Trust is the foundation, psychological safety lets people speak, dissent breaks groupthink, and inclusion improves decisions. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what dissent breaks in the chain from trust to inclusion ::@:: Groupthink. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what inclusion improves in the chain from trust to inclusion ::@:: Decisions. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what dissent is ::@:: A view spoken against what the group is leaning toward. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

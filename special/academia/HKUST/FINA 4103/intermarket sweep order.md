@@ -91,8 +91,8 @@ Whoever sends the sweep pays for the speed it buys, and will not pay more than t
 
 Flashcards for this section are as follows:
 
-- what bounds the fee a broker can charge for an intermarket sweep order (ISO) ::@:: The front-running loss the sweep avoids, spread over the shares in the order.
-- how that bound is computed ::@:: Shares at each venue times the probability a rival reaches them first times the profit per share, summed over the venues and divided by the order size.
+- what bounds the fee a broker can charge for an intermarket sweep order (ISO) ::@:: The front-running loss the sweep avoids, spread over the shares in the order. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how that bound is computed ::@:: Shares at each venue times the probability a rival reaches them first times the profit per share, summed over the venues and divided by the order size. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## observed order sizes
 
@@ -104,4 +104,4 @@ Flashcards for this section are as follows:
 
 - average sizes of an intermarket sweep order, a plain immediate-or-cancel order, and a plain market order ::@:: 244 shares, 268 shares, and 278 shares respectively. <!--SR:!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z-->
 - comparison of observed intermarket sweep order sizes with what the instrument was designed for ::@:: The sweep has the smallest average of the three, so it is not being sent for the blocks it was designed to split. <!--SR:!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z-->
-- which study's order-type data give the average sizes of an intermarket sweep order, a plain immediate-or-cancel order, and a plain market order? ::@:: Sida Li, Mao Ye and Miles Zheng, 2022, Journal of Financial Economics (JFE), "Refusing the best price?".
+- which study's order-type data give the average sizes of an intermarket sweep order, a plain immediate-or-cancel order, and a plain market order? ::@:: Sida Li, Mao Ye and Miles Zheng, 2022, Journal of Financial Economics (JFE), "Refusing the best price?". <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

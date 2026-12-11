@@ -19,7 +19,7 @@ Plan mode makes an agent agree a plan before it changes any code. A plan can be 
 
 Flashcards for this section are as follows:
 
-- what does plan mode make an agent do before it edits code? ::@:: Agree a plan before editing any code.
+- what does plan mode make an agent do before it edits code? ::@:: Agree a plan before editing any code. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## scope review
 
@@ -29,8 +29,8 @@ Before writing the plan, the agent asks questions to uncover missing requirement
 
 Flashcards for this section are as follows:
 
-- plan mode: what does the agent do before it writes the plan? ::@:: It asks questions to find missing requirements, reads the existing code, and compares the options it could take.
-- what does reviewing the plan prevent? ::@:: A wrong assumption spreading through generated code.
+- plan mode: what does the agent do before it writes the plan? ::@:: It asks questions to find missing requirements, reads the existing code, and compares the options it could take. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what does reviewing the plan prevent? ::@:: A wrong assumption spreading through generated code. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## planning threshold
 
@@ -40,4 +40,4 @@ An unclear task, or one spanning several files, needs a plan because its require
 
 Flashcards for this section are as follows:
 
-- which tasks need a plan, and which do not? ::@:: An unclear task or one spanning several files; a simple edit needs none.
+- which tasks need a plan, and which do not? ::@:: An unclear task or one spanning several files; a simple edit needs none. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

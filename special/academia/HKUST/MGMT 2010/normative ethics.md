@@ -19,8 +19,8 @@ Normative ethics is the branch of ethics that asks how one ought to act. It sets
 
 Flashcards for this section are as follows:
 
-- the branch of ethics that asks how one ought to act ::@:: Normative ethics, which sets a standard for right and wrong action.
-- why normative ethics is sometimes called prescriptive ethics ::@:: Because it tells a person what to do rather than reporting what people believe.
+- the branch of ethics that asks how one ought to act ::@:: Normative ethics, which sets a standard for right and wrong action. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why normative ethics is sometimes called prescriptive ethics ::@:: Because it tells a person what to do rather than reporting what people believe. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## branches of ethics
 
@@ -30,10 +30,10 @@ Ethics divides into four lines of inquiry, and only one sets a standard. Metaeth
 
 Flashcards for this section are as follows:
 
-- what metaethics studies ::@:: The meaning of moral language and the metaphysics of moral facts.
-- what applied ethics takes up ::@:: One particular issue, such as whether or when abortion is acceptable, rather than standards for action in general.
-- what descriptive ethics studies ::@:: People's moral beliefs, as an empirical matter, asking what they in fact hold.
-- how normative ethics differs from descriptive ethics ::@:: Normative ethics sets a standard for how one ought to act, and descriptive ethics reports the beliefs people actually hold.
+- what metaethics studies ::@:: The meaning of moral language and the metaphysics of moral facts. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what applied ethics takes up ::@:: One particular issue, such as whether or when abortion is acceptable, rather than standards for action in general. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what descriptive ethics studies ::@:: People's moral beliefs, as an empirical matter, asking what they in fact hold. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how normative ethics differs from descriptive ethics ::@:: Normative ethics sets a standard for how one ought to act, and descriptive ethics reports the beliefs people actually hold. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## families of normative theory
 
@@ -43,7 +43,7 @@ A normative theory says what makes an act right. The three families divide by wh
 
 Flashcards for this section are as follows:
 
-- the three bearers of moral worth that divide the families of normative theory ::@:: The character of the person acting, the act or the rule the person follows, and the outcome the act brings about.
+- the three bearers of moral worth that divide the families of normative theory ::@:: The character of the person acting, the act or the rule the person follows, and the outcome the act brings about. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### virtue ethics
 
@@ -53,9 +53,9 @@ Flashcards for this section are as follows:
 
 Flashcards for this section are as follows:
 
-- what virtue ethics centres on ::@:: The character of the person acting, so an act is right when it is what a virtuous person would do in the same circumstances.
-- the ancient philosopher who set out the classical form of virtue ethics ::@:: Aristotle.
-- the four philosophers who brought virtue ethics back after the 1950s ::@:: G. E. M. Anscombe, Philippa Foot, Alasdair MacIntyre, and Rosalind Hursthouse.
+- what virtue ethics centres on ::@:: The character of the person acting, so an act is right when it is what a virtuous person would do in the same circumstances. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the ancient philosopher who set out the classical form of virtue ethics ::@:: Aristotle. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the four philosophers who brought virtue ethics back after the 1950s ::@:: G. E. M. Anscombe, Philippa Foot, Alasdair MacIntyre, and Rosalind Hursthouse. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### deontological ethics
 
@@ -65,10 +65,10 @@ Flashcards for this section are as follows:
 
 Flashcards for this section are as follows:
 
-- what deontological ethics centres on ::@:: Duties and rights, so the act or the rule itself rather than what follows from it.
-- Immanuel Kant's categorical imperative ::@:: The best-known form of deontological ethics, which tests an act against a law that could hold for everyone.
-- how John Rawls builds the rules of a society, and what the veil of ignorance hides ::@:: John Rawls builds them from an agreement made behind a veil of ignorance, where nobody knows what place they will hold.
-- what the natural rights theories of John Locke and Robert Nozick start from ::@:: Rights a person holds before any law is made.
+- what deontological ethics centres on ::@:: Duties and rights, so the act or the rule itself rather than what follows from it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- Immanuel Kant's categorical imperative ::@:: The best-known form of deontological ethics, which tests an act against a law that could hold for everyone. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how John Rawls builds the rules of a society, and what the veil of ignorance hides ::@:: John Rawls builds them from an agreement made behind a veil of ignorance, where nobody knows what place they will hold. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the natural rights theories of John Locke and Robert Nozick start from ::@:: Rights a person holds before any law is made. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### consequentialism
 
@@ -78,10 +78,10 @@ Consequentialism centres on the outcome, and calls an act right when it brings t
 
 Flashcards for this section are as follows:
 
-- what consequentialism centres on ::@:: The outcome, so an act is right when it brings the best result.
-- the best-known form of consequentialism ::@:: Utilitarianism.
-- the theories that sit beside utilitarianism inside consequentialism ::@:: Preference utilitarianism, which counts satisfied preferences rather than happiness; state consequentialism, which measures the good of a state; situational ethics, which judges each situation on its own; and welfarism, which judges an outcome by the welfare it holds.
-- who coined the word consequentialism, and what the family was called before ::@:: G. E. M. Anscombe coined it in 1958, and utilitarianism had been the generic word for the family before that.
+- what consequentialism centres on ::@:: The outcome, so an act is right when it brings the best result. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the best-known form of consequentialism ::@:: Utilitarianism. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the theories that sit beside utilitarianism inside consequentialism ::@:: Preference utilitarianism, which counts satisfied preferences rather than happiness; state consequentialism, which measures the good of a state; situational ethics, which judges each situation on its own; and welfarism, which judges an outcome by the welfare it holds. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who coined the word consequentialism, and what the family was called before ::@:: G. E. M. Anscombe coined it in 1958, and utilitarianism had been the generic word for the family before that. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## comparison of the families
 
@@ -91,9 +91,9 @@ Each family asks a different question about the same case: what kind of person s
 
 Flashcards for this section are as follows:
 
-- the question each family of normative theory asks about a case ::@:: Virtue ethics asks what kind of person to be, deontological ethics what rule binds, and consequentialism what result to bring about.
-- the unit of moral worth in each of the three families of normative theory ::@:: A character trait in virtue ethics, a duty or a right in deontological ethics, and a state of affairs in consequentialism.
-- what each family does with a case where the answers collide ::@:: The deontologist keeps the rule and accepts the worse outcome, the consequentialist takes the better outcome and breaks the rule, and the virtue ethicist asks what a person of good character would do here.
+- the question each family of normative theory asks about a case ::@:: Virtue ethics asks what kind of person to be, deontological ethics what rule binds, and consequentialism what result to bring about. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the unit of moral worth in each of the three families of normative theory ::@:: A character trait in virtue ethics, a duty or a right in deontological ethics, and a state of affairs in consequentialism. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what each family does with a case where the answers collide ::@:: The deontologist keeps the rule and accepts the worse outcome, the consequentialist takes the better outcome and breaks the rule, and the virtue ethicist asks what a person of good character would do here. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## common ground
 
@@ -103,8 +103,8 @@ Each family is normative. It sets a standard to argue for and then apply, and it
 
 Flashcards for this section are as follows:
 
-- what the three families of normative theory share ::@:: Each is normative: none merely describes what people believe, and each sets a standard that can be argued for and applied to the same case.
-- what reading one case through all three families shows ::@:: Where the families part, since the readings can disagree.
+- what the three families of normative theory share ::@:: Each is normative: none merely describes what people believe, and each sets a standard that can be argued for and applied to the same case. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what reading one case through all three families shows ::@:: Where the families part, since the readings can disagree. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## hybrid and overlapping theories
 
@@ -114,12 +114,12 @@ Few theories sit inside one family. Rule utilitarianism applies the happiness st
 
 Flashcards for this section are as follows:
 
-- rule utilitarianism ::@:: A theory that applies the happiness standard to rules rather than to single acts, asking which rule produces the most good when it is widely followed.
-- Rossian pluralism, named after William David Ross ::@:: A theory that keeps several _prima facie_ duties with no ranking among them, so it is deontological in shape while refusing one master rule.
-- the fourth family that grows out of feminist theory, and the two philosophers behind it ::@:: Ethics of care, through Carol Gilligan and Nel Noddings.
-- how ethics of care overlaps virtue ethics and deontological ethics ::@:: It matches virtue ethics on character and deontology on the obligation to particular people.
-- role ethics ::@:: A family that builds on family roles and stays close to Confucian ethics.
-- the theories that sit partly inside or beside the three families ::@:: Contractarianism and contractualism, natural rights theories, pragmatic ethics, and situational ethics.
+- rule utilitarianism ::@:: A theory that applies the happiness standard to rules rather than to single acts, asking which rule produces the most good when it is widely followed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- Rossian pluralism, named after William David Ross ::@:: A theory that keeps several _prima facie_ duties with no ranking among them, so it is deontological in shape while refusing one master rule. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the fourth family that grows out of feminist theory, and the two philosophers behind it ::@:: Ethics of care, through Carol Gilligan and Nel Noddings. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how ethics of care overlaps virtue ethics and deontological ethics ::@:: It matches virtue ethics on character and deontology on the obligation to particular people. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- role ethics ::@:: A family that builds on family roles and stays close to Confucian ethics. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the theories that sit partly inside or beside the three families ::@:: Contractarianism and contractualism, natural rights theories, pragmatic ethics, and situational ethics. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## using the frameworks
 
@@ -129,6 +129,6 @@ The frameworks are lenses on one case rather than rivals. None of them is the on
 
 Flashcards for this section are as follows:
 
-- which of the three families of normative theory is the true one ::@:: None of them: the frameworks are lenses on one case rather than rivals.
-- what competence with the frameworks consists in ::@:: Switching between the lenses, rather than looking for the one true theory.
-- what each framework makes visible on a case ::@:: What the other frameworks pass over: a character to build, a duty that holds whatever follows, an outcome that can be weighed.
+- which of the three families of normative theory is the true one ::@:: None of them: the frameworks are lenses on one case rather than rivals. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what competence with the frameworks consists in ::@:: Switching between the lenses, rather than looking for the one true theory. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what each framework makes visible on a case ::@:: What the other frameworks pass over: a character to build, a duty that holds whatever follows, an outcome that can be weighed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

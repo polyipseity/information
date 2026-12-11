@@ -24,7 +24,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - solution: {@{Yes, switching wins with probability $2/3$ and is optimal}@}
 > - explanation: Fix {@{the original choice as $D_1$}@}, so there are {@{three equally likely car locations}@}. <br/>
 >     If {@{the car is behind $D_1$}@} then {@{switching loses}@}, while if {@{the car is behind $D_2$ or $D_3$}@} the host is {@{forced to open the only other goat door, so switching wins}@}. <br/>
->     The switch strategy therefore wins exactly when {@{the initial choice was wrong}@}, which gives {@{the winning probability $2/3$}@}, so {@{switching is optimal in the standard game}@}.
+>     The switch strategy therefore wins exactly when {@{the initial choice was wrong}@}, which gives {@{the winning probability $2/3$}@}, so {@{switching is optimal in the standard game}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -36,7 +36,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - explanation: Keep the setup with {@{the original pick $D_1$, Bill behind $D_2$, and Nan behind $D_3$}@}, and suppose {@{Bill was shown}@}. <br/>
 >     If {@{the car is behind $D_1$}@} then {@{Bill is shown with probability $b$}@}, and if {@{the car is behind $D_3$}@} then {@{Bill is shown with probability $1$, since the host has no choice}@}; the car cannot be {@{behind $D_2$, because Bill is a goat}@}. <br/>
 >     Bayes therefore gives {@{the posterior $P(D_3=\text{car}\mid D_2=\text{Bill})=\dfrac{(1/3)\cdot1}{(1/3)\cdot b+(1/3)\cdot1}=\dfrac{1}{b+1}$}@}. <br/>
->     Switching {@{wins exactly when the car is behind $D_3$}@}, so it succeeds with {@{probability $1/(b+1)$ after Bill is shown}@}, and {@{the host's preference changes the posterior odds}@}.
+>     Switching {@{wins exactly when the car is behind $D_3$}@}, so it succeeds with {@{probability $1/(b+1)$ after Bill is shown}@}, and {@{the host's preference changes the posterior odds}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -48,7 +48,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - explanation: Now the host opens {@{one of the two unchosen doors uniformly at random}@} and it {@{happens to reveal a goat}@}, so the analysis conditions {@{on that event}@}. <br/>
 >     If the car is {@{behind the original door}@} the event occurs with {@{probability $1$}@}, while if the car is {@{behind either other door}@} it occurs with {@{probability $1/2$, because the host might reveal the car instead}@}. <br/>
 >     The posterior weights are therefore proportional to {@{the three weights $1/3$, $1/6$, and $1/6$}@}, so after {@{normalizing, staying has probability $1/2$ and switching has probability $1/2$}@}. <br/>
->     Hence {@{switching and staying are equally good in the random-host variant}@}.
+>     Hence {@{switching and staying are equally good in the random-host variant}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -67,7 +67,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >     The proof pattern is that, given {@{two expressions to be proven equal}@}, one shows {@{each is bounded above by the other}@}, which implies {@{they are equal}@}. <br/>
 >     For each direction, {@{the lesser expression}@} is {@{a supremum over a smaller family of finite subsums}@}. <br/>
 >     Proving that every {@{finite subsum in the lesser family is bounded by the greater expression}@} implies {@{the supremum over the lesser family is bounded by the greater expression}@}, and then {@{reversing the roles of the two expressions gives the opposite inequality}@}. <br/>
->     In this case, {@{the definitions of the countable sum and of the limit of partial sums}@} are already both {@{suprema over finite subsums}@}.
+>     In this case, {@{the definitions of the countable sum and of the limit of partial sums}@} are already both {@{suprema over finite subsums}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -95,7 +95,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The probability is $P(T>9)=(5/6)^9\approx0.1938$}@}
 > - explanation: {@{The waiting time for the first six}@} is {@{geometric with success probability $1/6$}@}, so {@{the answer is $P(T>9)=(1-1/6)^9=(5/6)^9\approx0.1938$}@}. <br/>
->     In words, this is the probability of {@{nine consecutive non-six outcomes before the first six appears}@}.
+>     In words, this is the probability of {@{nine consecutive non-six outcomes before the first six appears}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -105,7 +105,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The exact probability is $P(X\ge2)=1-0.99^{100}-100(0.01)0.99^{99}\approx0.2642$, which the Poisson approximation matches}@}
 > - explanation: The defect count is {@{the binomial law $\mathrm{Bin}(100,0.01)$, so $P(X\ge2)=1-0.99^{100}-100(0.01)0.99^{99}\approx0.2642$}@}. <br/>
->     For comparison, {@{the Poisson approximation}@} uses {@{the rate $\lambda=np=1$, giving $P(Y\ge2)=1-2/e\approx0.2642$}@}, so the two values {@{agree to three decimals}@}.
+>     For comparison, {@{the Poisson approximation}@} uses {@{the rate $\lambda=np=1$, giving $P(Y\ge2)=1-2/e\approx0.2642$}@}, so the two values {@{agree to three decimals}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -116,7 +116,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - solution: {@{The hypergeometric pmf converges to the binomial pmf once the sampling fraction is negligible}@}
 > - explanation: Start from {@{the exact probability $P(X=k)=\dfrac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}$}@}, and rewrite it as {@{the ratio $\binom{n}{k}\dfrac{M(M-1)\cdots(M-k+1)\,(N-M)(N-M-1)\cdots(N-M-n+k+1)}{N(N-1)\cdots(N-n+1)}$}@}. <br/>
 >     For fixed {@{$n,k$ and $N,M\to\infty$ with $M/N\to p$}@}, each {@{success ratio tends to $p$, each failure ratio tends to $1-p$}@}, and finite {@{denominator corrections tend to $1$}@}. <br/>
->     Hence {@{the limit $P(X=k)\to\binom{n}{k}p^k(1-p)^{n-k}$}@}, so {@{the hypergeometric pmf converges to the binomial pmf when the sampling fraction is negligible}@}.
+>     Hence {@{the limit $P(X=k)\to\binom{n}{k}p^k(1-p)^{n-k}$}@}, so {@{the hypergeometric pmf converges to the binomial pmf when the sampling fraction is negligible}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -138,7 +138,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The count is $|\Omega_n|=2^n$, one path per increment sequence}@}
 > - explanation: Every path is determined by {@{its $n$ increments in $\{-1,+1\}$}@}, so there is {@{a bijection between $\Omega_n$ and $\{-1,+1\}^n$}@}. <br/>
->     Hence {@{the count is $|\Omega_n|=2^n$, one path for each length-$n$ increment sequence of a simple random walk starting at $0$}@}.
+>     Hence {@{the count is $|\Omega_n|=2^n$, one path for each length-$n$ increment sequence of a simple random walk starting at $0$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -148,7 +148,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{$P_0(A_k)=0$ when $n$ and $k$ have different parity, and $P_0(A_k)=2^{-n}\binom{n}{(n+k)/2}$ otherwise}@}
 > - explanation: To {@{end at level $k$}@}, the walk must have {@{$(n+k)/2$ up-steps and $(n-k)/2$ down-steps}@}, so {@{parity is necessary}@}. <br/>
->     Therefore {@{the probability is $P_0(A_k)=0$ when $n$ and $k$ have different parity, and $P_0(A_k)=2^{-n}\binom{n}{(n+k)/2}$ otherwise}@}.
+>     Therefore {@{the probability is $P_0(A_k)=0$ when $n$ and $k$ have different parity, and $P_0(A_k)=2^{-n}\binom{n}{(n+k)/2}$ otherwise}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -163,4 +163,4 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >     For {@{good paths}@}, deleting {@{the first forced up-step}@} gives {@{paths from $(0,0)$ to $(n-1,k-1)$, of which there are $\binom{n-1}{(n+k-2)/2}$}@}. <br/>
 >     {@{Bad paths among these}@} are {@{exactly those that hit $-1$}@}; by {@{reflection at the first hit, these correspond bijectively to paths from $(0,0)$ to $(n-1,-k-1)$}@}, counted by {@{the number $\binom{n-1}{(n-k-2)/2}$}@}. <br/>
 >     Hence good paths equal {@{the difference $\binom{n-1}{(n+k-2)/2}-\binom{n-1}{(n-k-2)/2}$}@}, and dividing by {@{the total terminal-$k$ paths}@} gives {@{the ratio $P_0(\omega_j>0\ \forall j\mid A_k)=k/n$}@}. <br/>
->     In words, {@{the ballot theorem}@} says {@{the conditional chance of always leading equals the final margin ratio $k/n$}@}.
+>     In words, {@{the ballot theorem}@} says {@{the conditional chance of always leading equals the final margin ratio $k/n$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

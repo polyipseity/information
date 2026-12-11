@@ -55,11 +55,11 @@ Beyond the kernel, a shipped operating system carries other software. __Middlewa
 
 Flashcards for this section are as follows:
 
-- definition of an operating system ::@:: No definition is universally accepted.
+- definition of an operating system ::@:: No definition is universally accepted. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - vendor approximation ::@:: "Everything a vendor ships when you order an operating system" is a good approximation, though what ships varies. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - kernel ::@:: The one program always running on a computer, which supplies the core functions. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - middleware ::@:: Middleware is a software framework giving application developers extra services such as databases, multimedia and graphics; it is common on mobile systems such as Apple's iOS and Google's Android. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- what ships beyond the kernel ::@:: A shipped operating system also carries middleware, system programs and application programs. System programs ship outside the kernel, and application programs are no part of the system.
+- what ships beyond the kernel ::@:: A shipped operating system also carries middleware, system programs and application programs. System programs ship outside the kernel, and application programs are no part of the system. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### system programs
 
@@ -115,15 +115,15 @@ Two modes are the minimum. Several processors offer more. Intel processors carry
 
 Flashcards for this section are as follows:
 
-- dual-mode operation ::@:: Keeping user code and kernel code in separate hardware modes, so the operating system and the hardware stay protected from user programs and user programs from one another.
-- what the mode bit says ::@:: Whose code runs: 1 for user code, 0 for kernel code.
-- privileged instruction ::@:: An instruction only kernel mode may issue, such as input/output control, timer management or interrupt management.
-- why writing the mode bit is privileged ::@:: User code that could change it would enter kernel mode at will.
-- what happens when user code issues a privileged instruction ::@:: The hardware treats it as illegal and traps to the operating system.
-- trap or exception ::@:: A software-generated interrupt, raised by an error such as an arithmetic fault or by a request such as a system call.
-- Intel protection rings ::@:: Four rings, ring 0 for the kernel and ring 3 for user code; rings 1 and 2 could hold operating-system services but rarely do.
-- ARMv8 privilege modes ::@:: Seven modes, against Intel's four protection rings.
-- privilege of the virtual machine manager's own mode ::@:: More than a user process and less than the kernel.
+- dual-mode operation ::@:: Keeping user code and kernel code in separate hardware modes, so the operating system and the hardware stay protected from user programs and user programs from one another. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the mode bit says ::@:: Whose code runs: 1 for user code, 0 for kernel code. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- privileged instruction ::@:: An instruction only kernel mode may issue, such as input/output control, timer management or interrupt management. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why writing the mode bit is privileged ::@:: User code that could change it would enter kernel mode at will. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what happens when user code issues a privileged instruction ::@:: The hardware treats it as illegal and traps to the operating system. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- trap or exception ::@:: A software-generated interrupt, raised by an error such as an arithmetic fault or by a request such as a system call. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- Intel protection rings ::@:: Four rings, ring 0 for the kernel and ring 3 for user code; rings 1 and 2 could hold operating-system services but rarely do. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- ARMv8 privilege modes ::@:: Seven modes, against Intel's four protection rings. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- privilege of the virtual machine manager's own mode ::@:: More than a user process and less than the kernel. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## services
 

@@ -242,7 +242,7 @@ Representative example (presentation only):
 >
 > ---
 >
-> - explanation: The {@{60&nbsp;000}@} maturing within 12 months is {@{presented as current}@}; the remaining {@{840&nbsp;000 is non-current}@}. {@{No reclassification journal entry is needed}@}; this is {@{a presentation split made at the reporting date}@}. <!--SR:!fsrs,2027-10-25T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-28T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2027-03-12T00:00:00.000Z,235,234.68777777,1,2,3,0,0,2026-07-20T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2027-10-25T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-28T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z-->
+> - explanation: The {@{60&nbsp;000}@} maturing within 12 months is {@{presented as current}@}; the remaining {@{840&nbsp;000 is non-current}@}. {@{No reclassification journal entry is needed}@}; this is {@{a presentation split made at the reporting date}@}. <!--SR:!fsrs,2027-10-25T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-28T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2027-03-12T00:00:00.000Z,235,234.68777777,1,2,3,0,0,2026-07-20T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2027-10-25T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-28T00:00:00.000Z!fsrs,2027-10-24T00:00:00.000Z,423,422.58314543,1,2,3,0,0,2026-08-27T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ---
 
@@ -389,7 +389,7 @@ If employees do __not__ use all of the vacation already accrued, the company doe
 >
 > ---
 >
-> - explanation: The entity {@{keeps the liability for the unused vested vacation}@} and {@{updates it to the amount expected to be paid}@}. {@{That is the missing step}@} when a question says the vacation was {@{earned but not yet fully used}@} by year-end. <!--SR:!fsrs,2027-08-04T00:00:00.000Z,374,374.10938219,1,2,7,0,0,2026-07-26T00:00:00.000Z!fsrs,2027-05-30T00:00:00.000Z,317,317.25254381,1,2,7,0,0,2026-07-17T00:00:00.000Z!fsrs,2029-06-08T00:00:00.000Z,916,916.26027972,1,2,6,0,0,2026-12-05T00:00:00.000Z!fsrs,2027-08-05T00:00:00.000Z,374,374.10938219,1,2,7,0,0,2026-07-27T00:00:00.000Z!fsrs,2027-07-24T00:00:00.000Z,365,364.93826912,1,2,7,0,0,2026-07-24T00:00:00.000Z!fsrs,2027-07-30T00:00:00.000Z,370,369.52810833,1,2,7,0,0,2026-07-25T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z-->
+> - explanation: The entity {@{keeps the liability for the unused vested vacation}@} and {@{updates it to the amount expected to be paid}@}. {@{That is the missing step}@} when a question says the vacation was {@{earned but not yet fully used}@} by year-end. <!--SR:!fsrs,2027-08-04T00:00:00.000Z,374,374.10938219,1,2,7,0,0,2026-07-26T00:00:00.000Z!fsrs,2027-05-30T00:00:00.000Z,317,317.25254381,1,2,7,0,0,2026-07-17T00:00:00.000Z!fsrs,2029-06-08T00:00:00.000Z,916,916.26027972,1,2,6,0,0,2026-12-05T00:00:00.000Z!fsrs,2027-08-05T00:00:00.000Z,374,374.10938219,1,2,7,0,0,2026-07-27T00:00:00.000Z!fsrs,2027-07-24T00:00:00.000Z,365,364.93826912,1,2,7,0,0,2026-07-24T00:00:00.000Z!fsrs,2027-07-30T00:00:00.000Z,370,369.52810833,1,2,7,0,0,2026-07-25T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-01-14T00:00:00.000Z,469,468.69043243,1,2,3,0,0,2026-10-02T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -587,7 +587,7 @@ _This exercise tests the rule that non-vested employees are excluded from the ye
 >
 > In 2026, the {@{12 vested employees take their 54 days when the daily pay rate has risen to 700}@}.
 >
-> _Required._ (a) Journal entry at 31 December 2025 to recognise the leave liability. (b) Journal entry when the leave is paid in 2026.
+> _Required._ (a) Journal entry at 31 December 2025 to recognise the leave liability. (b) Journal entry when the leave is paid in 2026. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

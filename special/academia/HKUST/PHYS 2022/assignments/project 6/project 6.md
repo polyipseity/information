@@ -20,7 +20,7 @@ Project 6 measures how an electron's transmission probability through a rectangu
 
 Flashcards for this section are as follows:
 
-- overview: what project 6 sweeps, and what it measures at each setting ::@:: Three quantities of an electron at a rectangular barrier: the barrier height, the barrier width, and the total energy, each across five values with the other two fixed; at each setting the transmission probability.
+- overview: what project 6 sweeps, and what it measures at each setting ::@:: Three quantities of an electron at a rectangular barrier: the barrier height, the barrier width, and the total energy, each across five values with the other two fixed; at each setting the transmission probability. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## transmission against barrier width
 
@@ -32,11 +32,11 @@ The exact probability is $T = \left[1 + \frac{V_0^2\sinh^2(\kappa L)}{4E(V_0 - E
 
 Flashcards for this section are as follows:
 
-- at fixed barrier height $V_0$ and energy $E < V_0$, how the transmission probability $T$ depends on the barrier width $L$ ::@:: $T$ falls exponentially with $L$, as $e^{-2\kappa L}$: doubling the width squares the transmission.
-- why the width dependence of $T$ is exponential rather than algebraic ::@:: The wave decays as $e^{-\kappa x}$ inside the barrier, so crossing the width $L$ multiplies the amplitude by $e^{-\kappa L}$ and the probability, its square, by $e^{-2\kappa L}$.
-- the exact transmission probability of a rectangular barrier of height $V_0$ and width $L$ at energy $E < V_0$ ::@:: $T = \left[1 + \frac{V_0^2\sinh^2(\kappa L)}{4E(V_0 - E)}\right]^{-1}$ with $\kappa = \sqrt{2m(V_0-E)}/\hbar$.
-- where the decay constant $\kappa = \sqrt{2m(V_0-E)}/\hbar$ inside the barrier comes from ::@:: Energy conservation $E = p^2/2m + V_0$ with $E < V_0$ forces $p = i\hbar\kappa$, so the wave stops oscillating and decays as $e^{-\kappa x}$.
-- how the thick-barrier formula $T \approx 16(E/V_0)(1 - E/V_0)e^{-2\kappa L}$ follows from the exact one ::@:: For $\kappa L \gg 1$, $\sinh^2(\kappa L)$ grows as $e^{2\kappa L}/4$, the bracket is overtaken by $\frac{V_0^2}{16E(V_0-E)}e^{2\kappa L}$, and inverting drops the hyperbolic sine to the exponential.
+- at fixed barrier height $V_0$ and energy $E < V_0$, how the transmission probability $T$ depends on the barrier width $L$ ::@:: $T$ falls exponentially with $L$, as $e^{-2\kappa L}$: doubling the width squares the transmission. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z-->
+- why the width dependence of $T$ is exponential rather than algebraic ::@:: The wave decays as $e^{-\kappa x}$ inside the barrier, so crossing the width $L$ multiplies the amplitude by $e^{-\kappa L}$ and the probability, its square, by $e^{-2\kappa L}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the exact transmission probability of a rectangular barrier of height $V_0$ and width $L$ at energy $E < V_0$ ::@:: $T = \left[1 + \frac{V_0^2\sinh^2(\kappa L)}{4E(V_0 - E)}\right]^{-1}$ with $\kappa = \sqrt{2m(V_0-E)}/\hbar$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where the decay constant $\kappa = \sqrt{2m(V_0-E)}/\hbar$ inside the barrier comes from ::@:: Energy conservation $E = p^2/2m + V_0$ with $E < V_0$ forces $p = i\hbar\kappa$, so the wave stops oscillating and decays as $e^{-\kappa x}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the thick-barrier formula $T \approx 16(E/V_0)(1 - E/V_0)e^{-2\kappa L}$ follows from the exact one ::@:: For $\kappa L \gg 1$, $\sinh^2(\kappa L)$ grows as $e^{2\kappa L}/4$, the bracket is overtaken by $\frac{V_0^2}{16E(V_0-E)}e^{2\kappa L}$, and inverting drops the hyperbolic sine to the exponential. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## transmission against barrier height
 
@@ -46,9 +46,9 @@ At fixed width $L$ and fixed energy $E$, the height $V_0$ acts only through the 
 
 Flashcards for this section are as follows:
 
-- at fixed width $L$ and energy $E$, what raising the barrier height $V_0$ does to the transmission probability ::@:: It lowers $T$: the deficit $V_0 - E$ grows, $\kappa = \sqrt{2m(V_0 - E)}/\hbar$ grows with it, and the exponent $2\kappa L$ suppresses the transmission.
-- whether $T$ is more sensitive to the barrier height $V_0$ or the barrier width $L$, and why ::@:: The width: $L$ sits directly in the exponent $2\kappa L$ while the height enters only through the square root inside $\kappa = \sqrt{2m(V_0 - E)}/\hbar$.
-- the transmission probability as the barrier height $V_0$ drops towards the electron's energy $E$ ::@:: It climbs steeply but stops short of one: the deficit $V_0 - E$ collapses and the exponential dies, yet a barrier at the electron's own height still reflects part of the wave.
+- at fixed width $L$ and energy $E$, what raising the barrier height $V_0$ does to the transmission probability ::@:: It lowers $T$: the deficit $V_0 - E$ grows, $\kappa = \sqrt{2m(V_0 - E)}/\hbar$ grows with it, and the exponent $2\kappa L$ suppresses the transmission. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- whether $T$ is more sensitive to the barrier height $V_0$ or the barrier width $L$, and why ::@:: The width: $L$ sits directly in the exponent $2\kappa L$ while the height enters only through the square root inside $\kappa = \sqrt{2m(V_0 - E)}/\hbar$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the transmission probability as the barrier height $V_0$ drops towards the electron's energy $E$ ::@:: It climbs steeply but stops short of one: the deficit $V_0 - E$ collapses and the exponential dies, yet a barrier at the electron's own height still reflects part of the wave. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## transmission against total energy
 
@@ -58,11 +58,11 @@ At fixed height $V_0$ and fixed width $L$, raising the total energy $E$ shrinks 
 
 Flashcards for this section are as follows:
 
-- at fixed barrier height $V_0$ and width $L$, how raising the total energy $E$ below the barrier top changes $T$ ::@:: $T$ rises steeply, since the deficit $V_0 - E$ shrinks, the exponent $2\kappa L$ collapses, and the exponential suppression dies away.
-- the transmission probability in the limit $E \to V_0$ from below, at barrier height $V_0$ and width $L$ ::@:: $T = \left[1 + \frac{m V_0 L^2}{2\hbar^2}\right]^{-1}$: no exponential suppression remains, and only the barrier's size sets the fraction.
-- how the limit $T = \left[1 + \frac{m V_0 L^2}{2\hbar^2}\right]^{-1}$ follows from the exact expression ::@:: Let $\kappa \to 0$, so $\sinh(\kappa L) \to \kappa L$ and the second term reads $\frac{V_0^2\kappa^2L^2}{4E(V_0-E)}$; then $\kappa^2 = 2m(V_0-E)/\hbar^2$ cancels the $V_0 - E$ in the denominator and leaves $\frac{mV_0^2L^2}{2E\hbar^2}$, which at $E = V_0$ is $\frac{mV_0L^2}{2\hbar^2}$.
-- why the $E \to V_0$ limit of the bracket's second term stays finite ::@:: The numerator's $\kappa^2 = 2m(V_0-E)/\hbar^2$ vanishes exactly like the denominator's $V_0 - E$: the two deficits cancel, so the apparent $0/0$ resolves into $\frac{mV_0^2L^2}{2E\hbar^2}$ instead of diverging.
-- what the size term $\frac{mV_0L^2}{2\hbar^2}$ counts ::@:: The barrier width in reduced wavelengths at the barrier height, $\frac{1}{2}(L/\bar{\lambda})^2$ with $\bar{\lambda} = \hbar/\sqrt{2mV_0}$: a barrier several wavelengths wide still reflects.
+- at fixed barrier height $V_0$ and width $L$, how raising the total energy $E$ below the barrier top changes $T$ ::@:: $T$ rises steeply, since the deficit $V_0 - E$ shrinks, the exponent $2\kappa L$ collapses, and the exponential suppression dies away. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the transmission probability in the limit $E \to V_0$ from below, at barrier height $V_0$ and width $L$ ::@:: $T = \left[1 + \frac{m V_0 L^2}{2\hbar^2}\right]^{-1}$: no exponential suppression remains, and only the barrier's size sets the fraction. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the limit $T = \left[1 + \frac{m V_0 L^2}{2\hbar^2}\right]^{-1}$ follows from the exact expression ::@:: Let $\kappa \to 0$, so $\sinh(\kappa L) \to \kappa L$ and the second term reads $\frac{V_0^2\kappa^2L^2}{4E(V_0-E)}$; then $\kappa^2 = 2m(V_0-E)/\hbar^2$ cancels the $V_0 - E$ in the denominator and leaves $\frac{mV_0^2L^2}{2E\hbar^2}$, which at $E = V_0$ is $\frac{mV_0L^2}{2\hbar^2}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the $E \to V_0$ limit of the bracket's second term stays finite ::@:: The numerator's $\kappa^2 = 2m(V_0-E)/\hbar^2$ vanishes exactly like the denominator's $V_0 - E$: the two deficits cancel, so the apparent $0/0$ resolves into $\frac{mV_0^2L^2}{2E\hbar^2}$ instead of diverging. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the size term $\frac{mV_0L^2}{2\hbar^2}$ counts ::@:: The barrier width in reduced wavelengths at the barrier height, $\frac{1}{2}(L/\bar{\lambda})^2$ with $\bar{\lambda} = \hbar/\sqrt{2mV_0}$: a barrier several wavelengths wide still reflects. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## the three sweeps as one formula
 
@@ -72,6 +72,6 @@ All three sweeps are read off one formula, $T \approx 16\frac{E}{V_0}\left(1 - \
 
 Flashcards for this section are as follows:
 
-- the thick-barrier transmission probability of a rectangular barrier in terms of $V_0$, $L$, and $E$ ::@:: $T \approx 16\frac{E}{V_0}\left(1 - \frac{E}{V_0}\right)e^{-2\kappa L}$ with $\kappa = \sqrt{2m(V_0 - E)}/\hbar$.
-- where the exponent and the prefactor of the thick-barrier formula get their $V_0$ and $E$ ::@:: The exponent $2\kappa L$ takes them only through the difference $V_0 - E$ inside $\kappa = \sqrt{2m(V_0 - E)}/\hbar$; the prefactor $16(E/V_0)(1 - E/V_0)$ takes them only through the ratio $E/V_0$.
-- the unit the exponent $2\kappa L$ counts ::@:: The probability's decay length $1/(2\kappa)$: the exponent is $L/(1/2\kappa)$, the number of those units the barrier spans, and each unit costs one factor $e$ in $T$.
+- the thick-barrier transmission probability of a rectangular barrier in terms of $V_0$, $L$, and $E$ ::@:: $T \approx 16\frac{E}{V_0}\left(1 - \frac{E}{V_0}\right)e^{-2\kappa L}$ with $\kappa = \sqrt{2m(V_0 - E)}/\hbar$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where the exponent and the prefactor of the thick-barrier formula get their $V_0$ and $E$ ::@:: The exponent $2\kappa L$ takes them only through the difference $V_0 - E$ inside $\kappa = \sqrt{2m(V_0 - E)}/\hbar$; the prefactor $16(E/V_0)(1 - E/V_0)$ takes them only through the ratio $E/V_0$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the unit the exponent $2\kappa L$ counts ::@:: The probability's decay length $1/(2\kappa)$: the exponent is $L/(1/2\kappa)$, the number of those units the barrier spans, and each unit costs one factor $e$ in $T$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

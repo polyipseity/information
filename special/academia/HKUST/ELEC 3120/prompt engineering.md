@@ -21,8 +21,8 @@ A prompt is the instruction, question, or discussion topic typed into a generati
 
 Flashcards for this section are as follows:
 
-- what is prompt engineering? ::@:: Structuring the instruction given to a generative model so that its response is the one wanted.
-- what is a prompt? ::@:: The instruction, question, or discussion topic typed into a generative AI tool.
+- what is prompt engineering? ::@:: Structuring the instruction given to a generative model so that its response is the one wanted. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what is a prompt? ::@:: The instruction, question, or discussion topic typed into a generative AI tool. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## specificity
 
@@ -32,7 +32,7 @@ Clear, specific wording ties the response to the task. A prompt naming only its 
 
 Flashcards for this section are as follows:
 
-- what makes a prompt return a relevant response? ::@:: Clear, specific wording that names the task.
+- what makes a prompt return a relevant response? ::@:: Clear, specific wording that names the task. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## layered task prompt
 
@@ -50,6 +50,6 @@ The requirements line comes first because it settles what counts as done. Eviden
 
 Flashcards for this section are as follows:
 
-- how is a task too big for one sentence written as a prompt? ::@:: One job per line, each with the evidence that shows the job is done.
-- in the layered checkpoint prompt, which two lines put the code where the work happens? ::@:: The line that pulls the code into the working directory, and the line that builds and tests it inside the vagrant virtual machine.
-- which line of the layered checkpoint prompt asks for evidence that the change works? ::@:: The line that reviews the final diff and summarises what changed and what was tested.
+- how is a task too big for one sentence written as a prompt? ::@:: One job per line, each with the evidence that shows the job is done. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- in the layered checkpoint prompt, which two lines put the code where the work happens? ::@:: The line that pulls the code into the working directory, and the line that builds and tests it inside the vagrant virtual machine. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which line of the layered checkpoint prompt asks for evidence that the change works? ::@:: The line that reviews the final diff and summarises what changed and what was tested. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

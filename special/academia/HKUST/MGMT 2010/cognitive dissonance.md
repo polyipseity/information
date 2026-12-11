@@ -17,13 +17,13 @@ Cognitive dissonance is the discomfort of holding an attitude and a behaviour th
 
 Flashcards for this section are as follows:
 
-- the subject of cognitive dissonance theory ::@:: The effects of inconsistency between a person's attitudes and behaviours.
-- the social psychologist who developed cognitive dissonance theory ::@:: Leon Festinger.
-- the author of the entry on cognitive dissonance theory ::@:: Kenneth G. DeBono.
-- what cognitive dissonance theory became ::@:: A theory of attitude change, not only an account of discomfort.
-- the three influences on attitudes that the theory covers ::@:: Reward, punishment, and choice.
-- what cognitive dissonance names ::@:: The discomfort of holding an attitude and a behaviour that disagree.
-- the two theories that Leon Festinger, an American social psychologist, originated ::@:: Cognitive dissonance theory and social comparison theory.
+- the subject of cognitive dissonance theory ::@:: The effects of inconsistency between a person's attitudes and behaviours. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the social psychologist who developed cognitive dissonance theory ::@:: Leon Festinger. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the author of the entry on cognitive dissonance theory ::@:: Kenneth G. DeBono. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what cognitive dissonance theory became ::@:: A theory of attitude change, not only an account of discomfort. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the three influences on attitudes that the theory covers ::@:: Reward, punishment, and choice. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what cognitive dissonance names ::@:: The discomfort of holding an attitude and a behaviour that disagree. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the two theories that Leon Festinger, an American social psychologist, originated ::@:: Cognitive dissonance theory and social comparison theory. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## dissonance and consonance
 
@@ -35,11 +35,11 @@ The conflict produces __dissonance__, an uncomfortable state of physiological an
 
 Flashcards for this section are as follows:
 
-- cognition ::@:: What a person knows about their own attitudes and behaviours.
-- attitude ::@:: A positive or negative evaluation of a person, place, or thing.
-- dissonance ::@:: An uncomfortable state of physiological and psychological tension, produced when a person's cognitions conflict.
-- consonance ::@:: The psychological state in which cognitions are not in conflict.
-- what a person who feels dissonance is motivated to do ::@:: End the discomfort by restoring consistency among the cognitions.
+- cognition ::@:: What a person knows about their own attitudes and behaviours. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- attitude ::@:: A positive or negative evaluation of a person, place, or thing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- dissonance ::@:: An uncomfortable state of physiological and psychological tension, produced when a person's cognitions conflict. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- consonance ::@:: The psychological state in which cognitions are not in conflict. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a person who feels dissonance is motivated to do ::@:: End the discomfort by restoring consistency among the cognitions. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## restoring consonance
 
@@ -49,11 +49,11 @@ Dissonance reduction works in three ways: reduce the importance of the conflicti
 
 Flashcards for this section are as follows:
 
-- the three routes to restoring consonance ::@:: Reduce the importance of the conflicting cognitions, add consonant cognitions, or change a discrepant cognition.
-- what the amount of dissonance depends on ::@:: How important the conflicting cognitions are to the person.
-- ![A red dissonance box for two cognitions that conflict sends three numbered arrows to the routes that restore consonance](attachments/dissonance_routes.svg) ::@:: Three routes out of the dissonance of two cognitions that conflict, numbered in this order: 1. reduce the importance of the conflicting cognitions; 2. add consonant cognitions; 3. change a discrepant cognition.
-- the three numbered routes out of cognitive dissonance ::@:: Three arrows leave one point on the dissonance of two cognitions that conflict, numbered 1. reduce the importance of the conflicting cognitions, 2. add consonant cognitions, 3. change a discrepant cognition. <p> ![A red dissonance box for two cognitions that conflict sends three numbered arrows to the routes that restore consonance](attachments/dissonance_routes.svg)
-- dissonance reduction ::@:: The restoration of consonance, so that the conflicting cognitions no longer produce discomfort.
+- the three routes to restoring consonance ::@:: Reduce the importance of the conflicting cognitions, add consonant cognitions, or change a discrepant cognition. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the amount of dissonance depends on ::@:: How important the conflicting cognitions are to the person. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- ![A red dissonance box for two cognitions that conflict sends three numbered arrows to the routes that restore consonance](attachments/dissonance_routes.svg) ::@:: Three routes out of the dissonance of two cognitions that conflict, numbered in this order: 1. reduce the importance of the conflicting cognitions; 2. add consonant cognitions; 3. change a discrepant cognition. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the three numbered routes out of cognitive dissonance ::@:: Three arrows leave one point on the dissonance of two cognitions that conflict, numbered 1. reduce the importance of the conflicting cognitions, 2. add consonant cognitions, 3. change a discrepant cognition. <p> ![A red dissonance box for two cognitions that conflict sends three numbered arrows to the routes that restore consonance](attachments/dissonance_routes.svg) <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- dissonance reduction ::@:: The restoration of consonance, so that the conflicting cognitions no longer produce discomfort. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### reducing the importance of the conflicting cognitions
 
@@ -63,7 +63,7 @@ A person who wants a suntan knows that tanning raises the risk of skin cancer, w
 
 Flashcards for this section are as follows:
 
-- how a suntanner reduces the importance of the conflicting cognitions ::@:: By deciding that a shorter life full of enjoyable things is worth more than a longer, quieter one.
+- how a suntanner reduces the importance of the conflicting cognitions ::@:: By deciding that a shorter life full of enjoyable things is worth more than a longer, quieter one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### adding consonant cognitions
 
@@ -73,8 +73,8 @@ A second route piles up consonant cognitions, and the discrepancy looks smaller 
 
 Flashcards for this section are as follows:
 
-- how a suntanner adds consonant cognitions ::@:: Friends all have tans, so a tan earns social acceptance; tanning looks healthier and more attractive, and may promote health.
-- a consonant cognition ::@:: A cognition that agrees with the behaviour, so that piling several of them up makes a discrepancy look smaller.
+- how a suntanner adds consonant cognitions ::@:: Friends all have tans, so a tan earns social acceptance; tanning looks healthier and more attractive, and may promote health. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a consonant cognition ::@:: A cognition that agrees with the behaviour, so that piling several of them up makes a discrepancy look smaller. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### changing a discrepant cognition
 
@@ -86,11 +86,11 @@ A person who wants a friend to favour a candidate takes the friend to a rally fo
 
 Flashcards for this section are as follows:
 
-- how a suntanner changes a discrepant cognition ::@:: Stop tanning, or decide that tanning carries no extra risk of skin cancer.
-- why changing a discrepant cognition makes behaviour a source of attitude ::@:: An attitude can move to match a behaviour already performed, so acting against a belief can change the belief.
-- the setting of the rally case in which an attitude follows a behaviour ::@:: A person who wants a friend to favour a candidate takes the friend to a rally for a candidate the friend opposes.
-- how the friend in the rally case resolves the dissonance ::@:: By convincing themselves that the candidate is not so bad and does have some good points.
-- a discrepant cognition ::@:: One of two cognitions that conflict with each other, which a person changes to end the inconsistency between them.
+- how a suntanner changes a discrepant cognition ::@:: Stop tanning, or decide that tanning carries no extra risk of skin cancer. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why changing a discrepant cognition makes behaviour a source of attitude ::@:: An attitude can move to match a behaviour already performed, so acting against a belief can change the belief. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the setting of the rally case in which an attitude follows a behaviour ::@:: A person who wants a friend to favour a candidate takes the friend to a rally for a candidate the friend opposes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the friend in the rally case resolves the dissonance ::@:: By convincing themselves that the candidate is not so bad and does have some good points. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a discrepant cognition ::@:: One of two cognitions that conflict with each other, which a person changes to end the inconsistency between them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## conditions for dissonance-induced attitude change
 
@@ -106,11 +106,11 @@ The third is a foreseeable negative consequence. A person who knew every attende
 
 Flashcards for this section are as follows:
 
-- dissonance-induced attitude change ::@:: The adjustment of an attitude so that it is consistent with a behaviour already performed.
-- when a behaviour changes an attitude ::@:: When the behaviour has no external justification, the person feels personally responsible for it, and a negative consequence was foreseeable.
-- external justification ::@:: An environmental cause that could explain the behaviour, such as a payment or a promised dinner. With one, no dissonance arises.
-- personal responsibility for a behaviour ::@:: The sense that the behaviour was a person's own free choice. Without it, as when someone is taken along without being told, no dissonance arises.
-- foreseeable negative consequence ::@:: A known bad result of the behaviour, as when a rally attendee knows that every attendee must donate or hand out pamphlets. It makes dissonance more likely.
+- dissonance-induced attitude change ::@:: The adjustment of an attitude so that it is consistent with a behaviour already performed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- when a behaviour changes an attitude ::@:: When the behaviour has no external justification, the person feels personally responsible for it, and a negative consequence was foreseeable. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- external justification ::@:: An environmental cause that could explain the behaviour, such as a payment or a promised dinner. With one, no dissonance arises. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- personal responsibility for a behaviour ::@:: The sense that the behaviour was a person's own free choice. Without it, as when someone is taken along without being told, no dissonance arises. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- foreseeable negative consequence ::@:: A known bad result of the behaviour, as when a rally attendee knows that every attendee must donate or hand out pamphlets. It makes dissonance more likely. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## insufficient justification
 
@@ -120,11 +120,11 @@ Reward is the most researched application of the theory: what it does to the att
 
 Flashcards for this section are as follows:
 
-- the most researched application of cognitive dissonance theory ::@:: What happens to an attitude when a person is rewarded for doing something they do not believe in.
-- why a large reward stops attitude change ::@:: It is enough external justification for the behaviour, so no dissonance arises.
-- how the size of an inducement relates to attitude change ::@:: The smaller the inducement, the less of the behaviour it explains, so the more the attitude moves.
-- induced compliance ::@:: Doing something a person does not believe in under a reward or a threat, after which the attitude may move to match the act.
-- insufficient justification ::@:: An inducement too small to explain the behaviour, so the attitude moves to close the gap between what the person did and what they believe.
+- the most researched application of cognitive dissonance theory ::@:: What happens to an attitude when a person is rewarded for doing something they do not believe in. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a large reward stops attitude change ::@:: It is enough external justification for the behaviour, so no dissonance arises. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the size of an inducement relates to attitude change ::@:: The smaller the inducement, the less of the behaviour it explains, so the more the attitude moves. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- induced compliance ::@:: Doing something a person does not believe in under a reward or a threat, after which the attitude may move to match the act. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- insufficient justification ::@:: An inducement too small to explain the behaviour, so the attitude moves to close the gap between what the person did and what they believe. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### reward for a boring task
 
@@ -136,11 +136,11 @@ Twenty dollars justified the lie, so those students felt no dissonance. A dollar
 
 Flashcards for this section are as follows:
 
-- the procedure in Leon Festinger and J. M. Carlsmith's reward study ::@:: Turning screws for an hour, a deliberately dull task.
-- what the students in Leon Festinger and J. M. Carlsmith's reward study told the waiting student ::@:: That the screw-turning task was very interesting, which was a lie.
-- what the twenty-dollar and one-dollar groups said about the screw-turning task ::@:: The twenty-dollar group called it quite boring; the one-dollar group called it interesting and enjoyable.
-- why the twenty-dollar students felt no dissonance ::@:: Twenty dollars was enough external justification for the lie, so nothing needed resolving.
-- why the one-dollar students changed their attitude ::@:: A dollar is not enough justification for telling a lie, so they resolved the dissonance by deciding the task was enjoyable.
+- the procedure in Leon Festinger and J. M. Carlsmith's reward study ::@:: Turning screws for an hour, a deliberately dull task. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the students in Leon Festinger and J. M. Carlsmith's reward study told the waiting student ::@:: That the screw-turning task was very interesting, which was a lie. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the twenty-dollar and one-dollar groups said about the screw-turning task ::@:: The twenty-dollar group called it quite boring; the one-dollar group called it interesting and enjoyable. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the twenty-dollar students felt no dissonance ::@:: Twenty dollars was enough external justification for the lie, so nothing needed resolving. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the one-dollar students changed their attitude ::@:: A dollar is not enough justification for telling a lie, so they resolved the dissonance by deciding the task was enjoyable. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### threat against a forbidden toy
 
@@ -152,11 +152,11 @@ The second rating left the toy as attractive for the severely threatened childre
 
 Flashcards for this section are as follows:
 
-- the procedure in Elliot Aronson and Carlsmith's punishment study ::@:: Preschool children rated toys for attractiveness, then were told not to play with the toy they had rated most attractive.
-- the mild and the severe threat in Elliot Aronson and Carlsmith's study ::@:: Mild: the researcher would be upset. Severe: he would be angry, pack up the toys, and consider the child a baby.
-- how the two threats affected play ::@:: No child played with the forbidden toy under either threat.
-- how the severely threatened children re-rated the forbidden toy ::@:: Still quite attractive, because a severe threat justified leaving it alone.
-- how the mildly threatened children re-rated the forbidden toy ::@:: Much less attractive, because they resolved the unexplained restraint by deciding the toy was not so attractive.
+- the procedure in Elliot Aronson and Carlsmith's punishment study ::@:: Preschool children rated toys for attractiveness, then were told not to play with the toy they had rated most attractive. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the mild and the severe threat in Elliot Aronson and Carlsmith's study ::@:: Mild: the researcher would be upset. Severe: he would be angry, pack up the toys, and consider the child a baby. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the two threats affected play ::@:: No child played with the forbidden toy under either threat. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the severely threatened children re-rated the forbidden toy ::@:: Still quite attractive, because a severe threat justified leaving it alone. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the mildly threatened children re-rated the forbidden toy ::@:: Much less attractive, because they resolved the unexplained restraint by deciding the toy was not so attractive. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## post-decision rationalisation
 
@@ -166,10 +166,10 @@ A decision between two attractive alternatives creates its own dissonance, calle
 
 Flashcards for this section are as follows:
 
-- the two conflicting cognitions that follow a decision ::@:: The chosen alternative has unattractive qualities, and the unchosen one had attractive qualities.
-- how people resolve the dissonance of a decision ::@:: They convince themselves that the chosen alternative is clearly superior to the unchosen one.
-- what a decision does to two equally attractive alternatives ::@:: The chosen one is seen as much more attractive after the decision than before it.
-- post-decision dissonance ::@:: The dissonance a decision creates on its own.
+- the two conflicting cognitions that follow a decision ::@:: The chosen alternative has unattractive qualities, and the unchosen one had attractive qualities. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how people resolve the dissonance of a decision ::@:: They convince themselves that the chosen alternative is clearly superior to the unchosen one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a decision does to two equally attractive alternatives ::@:: The chosen one is seen as much more attractive after the decision than before it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- post-decision dissonance ::@:: The dissonance a decision creates on its own. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### racetrack bettors
 
@@ -179,9 +179,9 @@ Robert Knox and James Inkster asked bettors at a racetrack how confident they we
 
 Flashcards for this section are as follows:
 
-- what Robert Knox and James Inkster measured at the racetrack ::@:: How confident bettors were that their horse would win, among people waiting to bet and people who had just bet.
-- the racetrack finding about confidence ::@:: Bettors were much more confident after placing their bet than before.
-- why placing a bet raises confidence in the chosen horse ::@:: Backing one horse and passing over the others creates dissonance, and confidence in the chosen horse resolves it.
+- what Robert Knox and James Inkster measured at the racetrack ::@:: How confident bettors were that their horse would win, among people waiting to bet and people who had just bet. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the racetrack finding about confidence ::@:: Bettors were much more confident after placing their bet than before. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why placing a bet raises confidence in the chosen horse ::@:: Backing one horse and passing over the others creates dissonance, and confidence in the chosen horse resolves it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## prominence in social psychology
 
@@ -191,9 +191,9 @@ Cognitive dissonance theory appeared in 1957, when interest in the motives behin
 
 Flashcards for this section are as follows:
 
-- when cognitive dissonance theory was introduced ::@:: In 1957, when interest in the motives behind attitudes and behaviour was at its peak.
-- cognitive consistency theories ::@:: The family of theories holding that people are motivated to seek consistency among thoughts, feelings, and behaviours.
-- how cognitive dissonance theory ranks among social psychology theories ::@:: Perhaps the best known of them all.
+- when cognitive dissonance theory was introduced ::@:: In 1957, when interest in the motives behind attitudes and behaviour was at its peak. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- cognitive consistency theories ::@:: The family of theories holding that people are motivated to seek consistency among thoughts, feelings, and behaviours. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how cognitive dissonance theory ranks among social psychology theories ::@:: Perhaps the best known of them all. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### contrast with learning theory
 
@@ -203,8 +203,8 @@ Psychology at the time took behaviour to be a function of its consequences: peop
 
 Flashcards for this section are as follows:
 
-- learning theory's account of behaviour ::@:: Behaviour is a function of its consequences: people do what is rewarded and drop what is not.
-- the prediction that set cognitive dissonance theory against learning theory ::@:: That sometimes less reward or incentive produces more change, not more.
+- learning theory's account of behaviour ::@:: Behaviour is a function of its consequences: people do what is rewarded and drop what is not. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prediction that set cognitive dissonance theory against learning theory ::@:: That sometimes less reward or incentive produces more change, not more. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### shift from groups to the individual
 
@@ -214,5 +214,5 @@ Social psychology had been the study of groups and intergroup relations. Dissona
 
 Flashcards for this section are as follows:
 
-- what social psychology studied before cognitive dissonance theory ::@:: Groups and intergroup relations.
-- what cognitive dissonance theory moved to the centre of social psychology ::@:: The cognitive processes within the individual, at the expense of the study of groups.
+- what social psychology studied before cognitive dissonance theory ::@:: Groups and intergroup relations. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what cognitive dissonance theory moved to the centre of social psychology ::@:: The cognitive processes within the individual, at the expense of the study of groups. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

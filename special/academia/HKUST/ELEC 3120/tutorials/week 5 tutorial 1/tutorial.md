@@ -22,8 +22,8 @@ Codex, a coding agent, reviews its own change. It compares the diff with the int
 
 Flashcards for this section are as follows:
 
-- how does an agent's code review differ from a static analysis tool? ::@:: It matches the stated intent of the change against the diff, reads the codebase and its dependencies, and runs the code and its tests.
-- what does the agent compare the diff against? ::@:: The intent stated in the pull request.
+- how does an agent's code review differ from a static analysis tool? ::@:: It matches the stated intent of the change against the diff, reads the codebase and its dependencies, and runs the code and its tests. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what does the agent compare the diff against? ::@:: The intent stated in the pull request. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## packet capture
 
@@ -33,8 +33,8 @@ Flashcards for this section are as follows:
 
 Flashcards for this section are as follows:
 
-- `capture_packets.sh`: which subcommand starts a capture, and which one opens it for analysis? ::@:: `start <name>.pcap` starts it, and `analyze <name>.pcap` opens it in Wireshark.
-- in a captured transfer, which protocol does Wireshark report, and where does the project's header sit? ::@:: User Datagram Protocol between the two virtual machines; the project's own header sits inside the payload.
+- `capture_packets.sh`: which subcommand starts a capture, and which one opens it for analysis? ::@:: `start <name>.pcap` starts it, and `analyze <name>.pcap` opens it in Wireshark. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- in a captured transfer, which protocol does Wireshark report, and where does the project's header sit? ::@:: User Datagram Protocol between the two virtual machines; the project's own header sits inside the payload. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## protocol dissector
 
@@ -44,8 +44,8 @@ Wireshark reads the project's header through a Lua dissector, `tcp.lua`. It decl
 
 Flashcards for this section are as follows:
 
-- what does a Lua dissector such as `tcp.lua` give Wireshark? ::@:: The protocol's name and one field per header item, so a payload of bytes is shown as named rows and values.
-- name the project's header fields in order, as the dissector declares them. ::@:: An identifier, a source port, a destination port, a sequence number, an acknowledgement number, a header length, a packet length, flags, an advertised window, an extension length, and the extension data.
+- what does a Lua dissector such as `tcp.lua` give Wireshark? ::@:: The protocol's name and one field per header item, so a payload of bytes is shown as named rows and values. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- name the project's header fields in order, as the dissector declares them. ::@:: An identifier, a source port, a destination port, a sequence number, an acknowledgement number, a header length, a packet length, flags, an advertised window, an extension length, and the extension data. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## validation tests
 
@@ -55,5 +55,5 @@ Two tests check the implementation from outside, over loopback sockets, and read
 
 Flashcards for this section are as follows:
 
-- how do the tests read what the implementation sent? ::@:: They drive it over loopback sockets and read the packets.
-- flow control test: what does it vary, and what does it check about the sender? ::@:: The advertised window and the packet limit; the sender stops at the window and adapts when the window changes.
+- how do the tests read what the implementation sent? ::@:: They drive it over loopback sockets and read the packets. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- flow control test: what does it vary, and what does it check about the sender? ::@:: The advertised window and the packet limit; the sender stops at the window and adapts when the window changes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

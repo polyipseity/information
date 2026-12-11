@@ -19,12 +19,12 @@ Deep reading is sustained, generous attention to the interior life of another mi
 
 Flashcards for this section are as follows:
 
-- what deep reading is ::@:: Sustained, generous attention to the interior life of another mind.
-- what picking up a text amounts to when reading is a moral act ::@:: A willing submission to another's voice and to another's world.
-- what a moral act is ::@:: An act that answers a claim another mind makes on the reader, whose worth lies in how it treats that mind.
-- who Iris Murdoch was ::@:: An Irish and British novelist and philosopher who wrote on attention and the moral life.
-- what Iris Murdoch called love ::@:: The extremely difficult realisation that something other than oneself is real.
-- what reading became once it stopped being an encounter with otherness ::@:: A hyper-consumption of sameness.
+- what deep reading is ::@:: Sustained, generous attention to the interior life of another mind. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what picking up a text amounts to when reading is a moral act ::@:: A willing submission to another's voice and to another's world. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a moral act is ::@:: An act that answers a claim another mind makes on the reader, whose worth lies in how it treats that mind. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who Iris Murdoch was ::@:: An Irish and British novelist and philosopher who wrote on attention and the moral life. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what Iris Murdoch called love ::@:: The extremely difficult realisation that something other than oneself is real. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what reading became once it stopped being an encounter with otherness ::@:: A hyper-consumption of sameness. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## moral act of reading
 
@@ -34,11 +34,11 @@ Deep reading changes the reader. Four years of two or three books a week, each w
 
 Flashcards for this section are as follows:
 
-- what four years of reading two or three books a week and writing about them did to that reader ::@:: It shaped who the reader became and made them a better person.
-- what the four years of reading two or three books a week were ::@:: An undergraduate and a master's degree in literature, and the greatest intellectual flowering of that reader's life.
-- what two books that reader recalls from those four years ::@:: A work by William Faulkner and Mary Shelley's Frankenstein, the second read in two days.
-- what the setting of those four years lacked ::@:: A mobile phone, Netflix, and an internet that had not yet become the attentional black hole it is today.
-- what humility in reading recognises about a reader's own instincts ::@:: That they are not final.
+- what four years of reading two or three books a week and writing about them did to that reader ::@:: It shaped who the reader became and made them a better person. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the four years of reading two or three books a week were ::@:: An undergraduate and a master's degree in literature, and the greatest intellectual flowering of that reader's life. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what two books that reader recalls from those four years ::@:: A work by William Faulkner and Mary Shelley's Frankenstein, the second read in two days. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the setting of those four years lacked ::@:: A mobile phone, Netflix, and an internet that had not yet become the attentional black hole it is today. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what humility in reading recognises about a reader's own instincts ::@:: That they are not final. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## ethical attention
 
@@ -50,13 +50,13 @@ A reader holds back the impulse to reply, to judge, or to scroll away, and empat
 
 Flashcards for this section are as follows:
 
-- what David Foster Wallace called the really important kind of freedom in 2005 at Kenyon College ::@:: One that involves attention, awareness, discipline, and the ability to truly care about other people.
-- what attention is when reading is an ethical practice ::@:: The deliberate giving of a reader's mind to another mind's interior life for as long as the text takes.
-- what careful reading of another mind's interior life affirms about that mind ::@:: That its words and its complexity matter, even when its thought is difficult.
-- what careful reading holds back ::@:: The impulse to reply, to judge, and to scroll away.
-- what presence is in reading ::@:: A reader staying with a text for as long as its thought takes.
-- what separates reading from content consumption ::@:: Reading demands presence, while consumption rewards speed.
-- why sustained, generous attention to another's interior life has become countercultural ::@:: It runs against a culture built on frictionless information and engineered virality.
+- what David Foster Wallace called the really important kind of freedom in 2005 at Kenyon College ::@:: One that involves attention, awareness, discipline, and the ability to truly care about other people. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what attention is when reading is an ethical practice ::@:: The deliberate giving of a reader's mind to another mind's interior life for as long as the text takes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what careful reading of another mind's interior life affirms about that mind ::@:: That its words and its complexity matter, even when its thought is difficult. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what careful reading holds back ::@:: The impulse to reply, to judge, and to scroll away. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what presence is in reading ::@:: A reader staying with a text for as long as its thought takes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what separates reading from content consumption ::@:: Reading demands presence, while consumption rewards speed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why sustained, generous attention to another's interior life has become countercultural ::@:: It runs against a culture built on frictionless information and engineered virality. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## moral imagination
 
@@ -66,12 +66,12 @@ The moral imagination is a reader's reach past their own concerns to how things 
 
 Flashcards for this section are as follows:
 
-- what the moral imagination is ::@:: A reader's reach past their own concerns to how things stand with a mind other than their own.
-- what stretches the moral imagination in deep reading ::@:: Inhabiting an unfamiliar mind, holding conflicting ideas at once, and staying with discomfort instead of resolving it early.
-- what stretches the boundaries of a reader's moral imagination ::@:: Voices wiser and more complex than the reader's own.
-- the manner in which voices wiser and more complex than the reader's own stretch the moral imagination ::@:: Gently but insistently.
-- what deep reading asks of a reader who meets discomfort ::@:: To sit with it rather than resolve it early.
-- what deep reading does to a reader's sense of themselves ::@:: It leaves them unmoored from themselves and from the orbit of their own concerns.
+- what the moral imagination is ::@:: A reader's reach past their own concerns to how things stand with a mind other than their own. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what stretches the moral imagination in deep reading ::@:: Inhabiting an unfamiliar mind, holding conflicting ideas at once, and staying with discomfort instead of resolving it early. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what stretches the boundaries of a reader's moral imagination ::@:: Voices wiser and more complex than the reader's own. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the manner in which voices wiser and more complex than the reader's own stretch the moral imagination ::@:: Gently but insistently. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what deep reading asks of a reader who meets discomfort ::@:: To sit with it rather than resolve it early. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what deep reading does to a reader's sense of themselves ::@:: It leaves them unmoored from themselves and from the orbit of their own concerns. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## otherness and sameness
 
@@ -81,9 +81,9 @@ An encounter with otherness brings a mind that is not the reader's own. Feeding 
 
 Flashcards for this section are as follows:
 
-- what otherness is in a text ::@:: The presence of a mind that is not the reader's own.
-- what an encounter with otherness brings, against what a hyper-consumption of sameness returns ::@:: A mind that is not the reader's own, against the familiar fed back.
-- what feeding on the familiar does to a reader's tolerance for the foreign ::@:: It makes the foreign unpalatable.
+- what otherness is in a text ::@:: The presence of a mind that is not the reader's own. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what an encounter with otherness brings, against what a hyper-consumption of sameness returns ::@:: A mind that is not the reader's own, against the familiar fed back. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what feeding on the familiar does to a reader's tolerance for the foreign ::@:: It makes the foreign unpalatable. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### algorithmic sameness
 
@@ -93,9 +93,9 @@ Personalised recommendation turns reading inward. Content chosen to match what a
 
 Flashcards for this section are as follows:
 
-- what personalised recommendation keeps a reader inside ::@:: The contours of what they already know, believe, and prefer.
-- what a hall of mirrors says a recommendation feed returns ::@:: Content that flatters and never confronts.
-- what thinking itself feels like at the end of a loop of curated sameness ::@:: Like friction.
+- what personalised recommendation keeps a reader inside ::@:: The contours of what they already know, believe, and prefer. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a hall of mirrors says a recommendation feed returns ::@:: Content that flatters and never confronts. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what thinking itself feels like at the end of a loop of curated sameness ::@:: Like friction. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## conditions of attention
 
@@ -107,10 +107,10 @@ Slow reading is deep reading named for its pace, since attention to another mind
 
 Flashcards for this section are as follows:
 
-- what three conditions deep reading once rested on, and what became of them ::@:: Solitude, slowness, and sustained attention, which have stopped being default states and become acts of resistance.
-- what the shortage behind the loss of deep reading is ::@:: A shortage of conditions, not of books.
-- what slow reading is ::@:: Deep reading named for its pace, since attention to another mind moves no faster than that mind's thought arrives.
-- what an attentional black hole is ::@:: An environment that takes attention continuously and returns nothing worth giving it to.
+- what three conditions deep reading once rested on, and what became of them ::@:: Solitude, slowness, and sustained attention, which have stopped being default states and become acts of resistance. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the shortage behind the loss of deep reading is ::@:: A shortage of conditions, not of books. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what slow reading is ::@:: Deep reading named for its pace, since attention to another mind moves no faster than that mind's thought arrives. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what an attentional black hole is ::@:: An environment that takes attention continuously and returns nothing worth giving it to. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### words as units of utility
 
@@ -120,12 +120,12 @@ Click-through is a platform's measure of a word by whether a reader clicks it, n
 
 Flashcards for this section are as follows:
 
-- what click-through measures a word by ::@:: Whether a reader clicks it, not whether a reader understands it.
-- what platform logic does to the words it carries ::@:: It optimises and shortens them for the click rather than for comprehension.
-- what click-through logic decides besides how a word is cut ::@:: Whether the word appears to a reader at all.
-- what a reader on a platform built for click-through is trained to treat words as ::@:: Units of utility.
-- how a reader comes to treat words as units of utility ::@:: Implicitly, not explicitly.
-- what reading loses when it is flattened ::@:: Its reciprocity, its effort, and its deliberateness.
+- what click-through measures a word by ::@:: Whether a reader clicks it, not whether a reader understands it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what platform logic does to the words it carries ::@:: It optimises and shortens them for the click rather than for comprehension. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what click-through logic decides besides how a word is cut ::@:: Whether the word appears to a reader at all. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a reader on a platform built for click-through is trained to treat words as ::@:: Units of utility. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a reader comes to treat words as units of utility ::@:: Implicitly, not explicitly. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what reading loses when it is flattened ::@:: Its reciprocity, its effort, and its deliberateness. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## compression
 
@@ -137,16 +137,16 @@ Moral life does not compress: it is ambiguous, contradictory, and unresolved. A 
 
 Flashcards for this section are as follows:
 
-- what compression is ::@:: The trimming of an idea to the shape a feed carries.
-- what the edited self is ::@:: The version of a person cut to fit the shape a feed carries.
-- what the edited self becomes when people read and write as machines ::@:: A mode of perception, not only a mode of presentation.
-- what happens to an idea that cannot fit a headline, a carousel, or an extractable quote ::@:: It risks being ignored.
-- why moral life resists compression ::@:: It is ambiguous, contradictory, and unresolved, which a feed cannot hold.
-- what a Leo Tolstoy novel and a James Baldwin essay ask of a reader ::@:: Patience, context, and a second reading.
-- what a work that asks for patience, context, and a second reading does for the reader who grants it ::@:: It asks them to become more than they are.
-- what wrestling with a difficult work asks a reader to do ::@:: Wrestle with injustice, sit with ambiguity, and see the world through eyes not their own.
-- what the algorithm tracks in place of meaning ::@:: Movement, refining preferences rather than deepening perception.
-- what the reading algorithm risks doing to a person's inner life ::@:: Making it as shallow as the content it serves.
+- what compression is ::@:: The trimming of an idea to the shape a feed carries. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the edited self is ::@:: The version of a person cut to fit the shape a feed carries. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the edited self becomes when people read and write as machines ::@:: A mode of perception, not only a mode of presentation. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what happens to an idea that cannot fit a headline, a carousel, or an extractable quote ::@:: It risks being ignored. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why moral life resists compression ::@:: It is ambiguous, contradictory, and unresolved, which a feed cannot hold. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a Leo Tolstoy novel and a James Baldwin essay ask of a reader ::@:: Patience, context, and a second reading. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a work that asks for patience, context, and a second reading does for the reader who grants it ::@:: It asks them to become more than they are. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what wrestling with a difficult work asks a reader to do ::@:: Wrestle with injustice, sit with ambiguity, and see the world through eyes not their own. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the algorithm tracks in place of meaning ::@:: Movement, refining preferences rather than deepening perception. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the reading algorithm risks doing to a person's inner life ::@:: Making it as shallow as the content it serves. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## civic stake
 
@@ -156,10 +156,10 @@ The loss reaches past the reader. A reader who cannot dwell in difference, engag
 
 Flashcards for this section are as follows:
 
-- what a public loses when its readers cannot dwell in difference or follow a thread longer than 280 characters ::@:: Empathy, nuance, and deliberation.
-- what deep reading rehearses for public life ::@:: Attention, imagination, and restraint.
-- what staying with a difficult text practises ::@:: The patience another person requires, understanding before judging, and listening before reacting.
-- what deep reading is for a pluralistic, tolerant society ::@:: A survival skill, not a virtue.
+- what a public loses when its readers cannot dwell in difference or follow a thread longer than 280 characters ::@:: Empathy, nuance, and deliberation. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what deep reading rehearses for public life ::@:: Attention, imagination, and restraint. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what staying with a difficult text practises ::@:: The patience another person requires, understanding before judging, and listening before reacting. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what deep reading is for a pluralistic, tolerant society ::@:: A survival skill, not a virtue. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## reading as faith
 
@@ -169,7 +169,7 @@ Reading is an act of faith: it bets that other minds matter, that complexity des
 
 Flashcards for this section are as follows:
 
-- what reading as an act of faith bets on ::@:: That other minds matter, that complexity deserves patience, and that truth comes from confrontation with difference rather than confirmation.
-- what time with a voice that challenges a reader does to them ::@:: It leaves them more than they were.
-- what an age that measures everything by engagement and efficiency makes of reading as faith ::@:: It finds that bet quaint, and the quaintness is what makes it revolutionary.
-- why wisdom, empathy, and the expansion of understanding cannot be optimised ::@:: They can only be experienced.
+- what reading as an act of faith bets on ::@:: That other minds matter, that complexity deserves patience, and that truth comes from confrontation with difference rather than confirmation. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what time with a voice that challenges a reader does to them ::@:: It leaves them more than they were. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what an age that measures everything by engagement and efficiency makes of reading as faith ::@:: It finds that bet quaint, and the quaintness is what makes it revolutionary. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why wisdom, empathy, and the expansion of understanding cannot be optimised ::@:: They can only be experienced. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

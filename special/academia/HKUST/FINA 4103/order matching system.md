@@ -20,13 +20,13 @@ Most exchanges keep the details of their systems to themselves; the London Stock
 
 Flashcards for this section are as follows:
 
-- what an order matching system does at an exchange ::@:: It is the core of the exchange system: it matches buy and sell orders by running the limit-order book protocol.
-- the hard part of running an exchange platform ::@:: Processing a large volume of time-varying messages with extremely low latency and zero system downtime.
-- why the limit-order book protocol is easy while running it is hard ::@:: The protocol is a short list of comparisons on a price-ordered book; the difficulty is showing every participant the same arrival order and the same book without stopping, since a late match or a stale book makes priority arbitrary.
-- the steps an order message goes through ::@:: It enters the exchange's matching engine, is matched with counterparty orders and executed or cancelled, and is then settled, including delivery and storage.
-- exchanges that make their system details public ::@:: The London Stock Exchange (LSE), Deutsche Börse, and the Chicago Mercantile Exchange (CME).
-- the route an order message travels at the London Stock Exchange (LSE) ::@:: Traders send it through a firewall into the gateways, a gateway passes it to the sequencer, the sequencer fixes the message order for the matching engine, and the engine's outcome messages go to the distribution server and on to the market data processor.
-- the study whose description of the London Stock Exchange (LSE) infrastructure supplies the gateway, sequencer, engine, and data-feed circuit of a matching system ::@:: Aquilina et al., 2020.
+- what an order matching system does at an exchange ::@:: It is the core of the exchange system: it matches buy and sell orders by running the limit-order book protocol. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the hard part of running an exchange platform ::@:: Processing a large volume of time-varying messages with extremely low latency and zero system downtime. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the limit-order book protocol is easy while running it is hard ::@:: The protocol is a short list of comparisons on a price-ordered book; the difficulty is showing every participant the same arrival order and the same book without stopping, since a late match or a stale book makes priority arbitrary. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the steps an order message goes through ::@:: It enters the exchange's matching engine, is matched with counterparty orders and executed or cancelled, and is then settled, including delivery and storage. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- exchanges that make their system details public ::@:: The London Stock Exchange (LSE), Deutsche Börse, and the Chicago Mercantile Exchange (CME). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the route an order message travels at the London Stock Exchange (LSE) ::@:: Traders send it through a firewall into the gateways, a gateway passes it to the sequencer, the sequencer fixes the message order for the matching engine, and the engine's outcome messages go to the distribution server and on to the market data processor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the study whose description of the London Stock Exchange (LSE) infrastructure supplies the gateway, sequencer, engine, and data-feed circuit of a matching system ::@:: Aquilina et al., 2020. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## gateways and validation
 
@@ -36,8 +36,8 @@ Market participants do not interact with the matching engine directly. Every mes
 
 Flashcards for this section are as follows:
 
-- where a trader's message enters the exchange ::@:: Through the firewall and then the gateways; market participants never hand orders to the matching engine directly.
-- what the gateways check before a message moves on ::@:: That all required information is included, such as a limit price for a limit order, and that the message violates no exchange rule.
+- where a trader's message enters the exchange ::@:: Through the firewall and then the gateways; market participants never hand orders to the matching engine directly. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the gateways check before a message moves on ::@:: That all required information is included, such as a limit price for a limit order, and that the message violates no exchange rule. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## arrival order and the sequencer
 
@@ -51,12 +51,12 @@ Rotation decides which message the engine sees first, so a trader cannot buy pri
 
 Flashcards for this section are as follows:
 
-- what the sequencer does with input from the gateways ::@:: It determines the order of the messages and passes a single sequence of information to the matching engine.
-- how round-robin processing serves the gateways ::@:: One after another in rotation, so the engine receives one agreed order of arrival; the exchange's schedule, not a trader's speed at a gateway, decides which message comes first.
-- why arriving first at a gateway does not ensure executing first ::@:: The sequencer's rotation decides the order the engine sees, so a trader's lead on the way to a gateway can be reversed before the two orders are ever compared.
-- how a trader reduces the risk of unlucky gateway sequencing ::@:: By subscribing to multiple gateways; by default a trader can place orders at only one gateway.
-- the share of jumbled orders observed at the London Stock Exchange (LSE) ::@:: About 6% of orders arrive at the gateways faster than some competing order but are processed or executed after the competing order.
-- what that 6% means for a fast trader ::@:: The race is settled by the exchange's rotation rather than by the trader, so speed can be wasted and a high-frequency trading (HFT) strategy carries a risk it cannot spend away.
+- what the sequencer does with input from the gateways ::@:: It determines the order of the messages and passes a single sequence of information to the matching engine. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how round-robin processing serves the gateways ::@:: One after another in rotation, so the engine receives one agreed order of arrival; the exchange's schedule, not a trader's speed at a gateway, decides which message comes first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why arriving first at a gateway does not ensure executing first ::@:: The sequencer's rotation decides the order the engine sees, so a trader's lead on the way to a gateway can be reversed before the two orders are ever compared. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a trader reduces the risk of unlucky gateway sequencing ::@:: By subscribing to multiple gateways; by default a trader can place orders at only one gateway. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the share of jumbled orders observed at the London Stock Exchange (LSE) ::@:: About 6% of orders arrive at the gateways faster than some competing order but are processed or executed after the competing order. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what that 6% means for a fast trader ::@:: The race is settled by the exchange's rotation rather than by the trader, so speed can be wasted and a high-frequency trading (HFT) strategy carries a risk it cannot spend away. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## matching engine
 
@@ -68,13 +68,13 @@ Which standing order an incoming order trades against is settled by price-time p
 
 Flashcards for this section are as follows:
 
-- the routine an incoming limit order follows in the matching engine ::@:: The engine checks whether it trades immediately against the existing limit orders; if so it is matched and executed, if not it joins the limit-order book, and the result and updated book are disseminated either way.
-- how the matching engine processes messages ::@:: Serially, in the order it receives them.
-- the rule that decides which standing order an incoming order trades against ::@:: Price-time priority: better prices execute first, and among same-priced orders the first to arrive is served first.
-- where an incoming buy limit order of 100 units at 100 dollars lands on a book with standing sell orders of 100 units at 101 dollars and 100 units at 100 dollars and a standing buy order of 200 units at 99 dollars ::@:: It executes against the 100 units at 100 dollars, the better-priced sell order, before the one at 101 dollars.
-- which standing order in that book is worse for the incoming buyer, and why ::@:: The 100 units at 101 dollars, dearer by a dollar per unit than the offer at 100 dollars; the engine takes the cheaper offer first and leaves the dearer one resting.
-- why better price beats earlier arrival ::@:: Price is compared before time, so an order quoting a better price is served ahead of the whole queue at a worse one, and arrival order separates only orders at the same price.
-- what price-time priority costs a trader who is early ::@:: Priority within their own price only: an order that arrived later but quotes one tick better jumps the entire queue, so the wait is protected against same-price rivals and against nothing else.
+- the routine an incoming limit order follows in the matching engine ::@:: The engine checks whether it trades immediately against the existing limit orders; if so it is matched and executed, if not it joins the limit-order book, and the result and updated book are disseminated either way. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the matching engine processes messages ::@:: Serially, in the order it receives them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the rule that decides which standing order an incoming order trades against ::@:: Price-time priority: better prices execute first, and among same-priced orders the first to arrive is served first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where an incoming buy limit order of 100 units at 100 dollars lands on a book with standing sell orders of 100 units at 101 dollars and 100 units at 100 dollars and a standing buy order of 200 units at 99 dollars ::@:: It executes against the 100 units at 100 dollars, the better-priced sell order, before the one at 101 dollars. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which standing order in that book is worse for the incoming buyer, and why ::@:: The 100 units at 101 dollars, dearer by a dollar per unit than the offer at 100 dollars; the engine takes the cheaper offer first and leaves the dearer one resting. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why better price beats earlier arrival ::@:: Price is compared before time, so an order quoting a better price is served ahead of the whole queue at a worse one, and arrival order separates only orders at the same price. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what price-time priority costs a trader who is early ::@:: Priority within their own price only: an order that arrived later but quotes one tick better jumps the entire queue, so the wait is protected against same-price rivals and against nothing else. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## market data dissemination
 
@@ -84,9 +84,9 @@ The matching engine passes its outcome messages to the distribution server and t
 
 Flashcards for this section are as follows:
 
-- the two destinations of the matching engine's outcome messages ::@:: The distribution server and the market data processor.
-- how the dissemination process affects traders ::@:: It delays their reaction to the engine's outcomes.
-- how direct data feeds differ from processed market data ::@:: Direct data feeds provide the raw data without going through the market data processor.
+- the two destinations of the matching engine's outcome messages ::@:: The distribution server and the market data processor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the dissemination process affects traders ::@:: It delays their reaction to the engine's outcomes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how direct data feeds differ from processed market data ::@:: Direct data feeds provide the raw data without going through the market data processor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## value of speed
 
@@ -98,8 +98,8 @@ How traders increase their speed, whether through reaction time, data processing
 
 Flashcards for this section are as follows:
 
-- why price-time priority makes speed valuable ::@:: Among same-priced orders the first to arrive at the engine is served first, so processing order turns milliseconds into priority.
-- the sniping race for a stale quote: a standing limit sell order rests at 100 dollars and new information says the stock value should be 101 dollars ::@:: The 100-dollar quote is now stale; takers rush to take the stale limit order and makers rush to cancel it, and latency rather than price decides the race.
-- what the stale 100-dollar quote against a 101-dollar value guarantees, and to whom ::@:: A loss to whoever is slow: the taker who arrives first buys a dollar per unit below value, and the maker who has not cancelled sells a dollar per unit below value.
-- what speed bumps are ::@:: Measures by which an exchange tries to slow down incoming orders while still providing speed services, such as a direct data feed.
-- open questions about speed and exchange structure ::@:: How traders increase speed, through reaction time, data processing time, or order entry time; what speed services exchange platforms provide; and whether a fast exchange structure improves market quality.
+- why price-time priority makes speed valuable ::@:: Among same-priced orders the first to arrive at the engine is served first, so processing order turns milliseconds into priority. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the sniping race for a stale quote: a standing limit sell order rests at 100 dollars and new information says the stock value should be 101 dollars ::@:: The 100-dollar quote is now stale; takers rush to take the stale limit order and makers rush to cancel it, and latency rather than price decides the race. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the stale 100-dollar quote against a 101-dollar value guarantees, and to whom ::@:: A loss to whoever is slow: the taker who arrives first buys a dollar per unit below value, and the maker who has not cancelled sells a dollar per unit below value. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what speed bumps are ::@:: Measures by which an exchange tries to slow down incoming orders while still providing speed services, such as a direct data feed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- open questions about speed and exchange structure ::@:: How traders increase speed, through reaction time, data processing time, or order entry time; what speed services exchange platforms provide; and whether a fast exchange structure improves market quality. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

@@ -38,7 +38,7 @@ Flashcards for this section are as follows:
 - what the consolidated quotation carries ::@:: The limit-order book data: what orders and quotes are available anywhere. <!--SR:!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z-->
 - what the consolidated tape carries ::@:: The executed trades, with price and quantity. <!--SR:!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z-->
 - what a fragmented market is quoted against ::@:: The National Best Bid and Offer, not any single venue's book. <!--SR:!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z-->
-- what double counting on the consolidated tape is ::@:: A trade whose buy-side broker and sell-side broker each report the volume, so the data counts it twice and contaminates the information about trading volume.
+- what double counting on the consolidated tape is ::@:: A trade whose buy-side broker and sell-side broker each report the volume, so the data counts it twice and contaminates the information about trading volume. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## direct data feeds
 

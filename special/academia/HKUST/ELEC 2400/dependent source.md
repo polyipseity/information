@@ -107,8 +107,8 @@ The controlling quantity is fixed by the same current that runs the loop, $V_3 =
 
 Flashcards for this section are as follows:
 
-- loop equation with a dependent source: a loop holds a $24\text{ V}$ source, a $6\ \Omega$ resistor, a $2\ \Omega$ resistor, and a dependent voltage source of value $3V_3$ with $V_3$ marked across the $2\ \Omega$, all carrying $I_1$; write the voltage law round the loop. ::@:: $\{3V_3 - 0\} + (-I_1)(6) + (-I_1)(2) = 0$.
-- controlling relation: in that loop, what is $V_3$ in terms of $I_1$, and what does substituting it achieve? ::@:: $V_3 = (-I_1)(2)$, and substituting it leaves the loop equation with $I_1$ as its only unknown.
+- loop equation with a dependent source: a loop holds a $24\text{ V}$ source, a $6\ \Omega$ resistor, a $2\ \Omega$ resistor, and a dependent voltage source of value $3V_3$ with $V_3$ marked across the $2\ \Omega$, all carrying $I_1$; write the voltage law round the loop. ::@:: $\{3V_3 - 0\} + (-I_1)(6) + (-I_1)(2) = 0$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- controlling relation: in that loop, what is $V_3$ in terms of $I_1$, and what does substituting it achieve? ::@:: $V_3 = (-I_1)(2)$, and substituting it leaves the loop equation with $I_1$ as its only unknown. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## phasor-domain dependent sources
 
@@ -118,5 +118,5 @@ A dependent source keeps its controlling relation in the phasor domain once the 
 
 Flashcards for this section are follows:
 
-- phasor-domain controlling relation: a circuit driven at one sinusoidal frequency holds a current-controlled voltage source whose controlling current is the phasor $\mathbf{I}_1$; what does the source's value become, and what algebra solves the network? ::@:: The value becomes the phasor expression $\mathbf{V} = r\,\mathbf{I}_1$, and nodal or mesh analysis solves the network with complex algebra as before.
-- single-frequency scope: on what does the phasor-domain equivalent of a dependent source hold? ::@:: It holds at that single driving frequency alone.
+- phasor-domain controlling relation: a circuit driven at one sinusoidal frequency holds a current-controlled voltage source whose controlling current is the phasor $\mathbf{I}_1$; what does the source's value become, and what algebra solves the network? ::@:: The value becomes the phasor expression $\mathbf{V} = r\,\mathbf{I}_1$, and nodal or mesh analysis solves the network with complex algebra as before. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- single-frequency scope: on what does the phasor-domain equivalent of a dependent source hold? ::@:: It holds at that single driving frequency alone. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

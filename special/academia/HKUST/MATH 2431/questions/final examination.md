@@ -64,7 +64,7 @@ This page summarizes the written questions from the official final examination m
 >     Take $Y$ with {@{density $f_Y(y)=2y^{-3}\mathbf 1_{[1,\infty)}(y)$}@}; then {@{$\mathbb E[Y]=2<\infty$ but $\mathbb E[Y^2]=\infty$}@}. <br/>
 >     If {@{$P(X\ge2)>0$, independence gives $\mathbb E[Y^X]\ge\mathbb E[Y^2]\cdot P(X\ge2)=\infty$}@}. <br/>
 >     Hence any $X$ with {@{mass at $2$ or above works}@} — the simplest is {@{$X\equiv2$ (deterministic, trivially satisfies $E[e^{tX}]<\infty$)}@}. <br/>
->     Other examples include {@{Bernoulli on $\{1,2\}$, Uniform on $[1,3]$, or shifted Poisson}@}.
+>     Other examples include {@{Bernoulli on $\{1,2\}$, Uniform on $[1,3]$, or shifted Poisson}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -131,7 +131,7 @@ This page summarizes the written questions from the official final examination m
 > ---
 >
 > - solution: {@{$\mathbb E[(X-a)^2]\ge\sigma^2$ for every $a$, with no maximum attained}@}
-> - explanation: {@{The function $f(a)=\mathbb E[(X-a)^2]=\mathbb E[X^2]-2a\mathbb E[X]+a^2$ is minimized at $a=\mathbb E[X]$, giving $f(\mathbb E[X])=\sigma^2$, and the maximum is not attained since $f(a)\to\infty$ as $|a|\to\infty$.}@}
+> - explanation: {@{The function $f(a)=\mathbb E[(X-a)^2]=\mathbb E[X^2]-2a\mathbb E[X]+a^2$ is minimized at $a=\mathbb E[X]$, giving $f(\mathbb E[X])=\sigma^2$, and the maximum is not attained since $f(a)\to\infty$ as $|a|\to\infty$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -140,7 +140,7 @@ This page summarizes the written questions from the official final examination m
 > ---
 >
 > - solution: {@{$Y=\mathbb E[Y]$ a.s., so $P[Y=y]=1$ for $y=\mathbb E[Y]$}@}
-> - explanation: {@{By Chebyshev, $P[|Y-\mathbb E[Y]|>\varepsilon]\le0$ for any $\varepsilon>0$. A union bound over $\varepsilon=1/M$ gives $\bigcap_{M\ge1}\{|Y-\mathbb E[Y]|\le1/M\}$ probability $1$, so $Y=\mathbb E[Y]$ a.s.}@}
+> - explanation: {@{By Chebyshev, $P[|Y-\mathbb E[Y]|>\varepsilon]\le0$ for any $\varepsilon>0$. A union bound over $\varepsilon=1/M$ gives $\bigcap_{M\ge1}\{|Y-\mathbb E[Y]|\le1/M\}$ probability $1$, so $Y=\mathbb E[Y]$ a.s.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -150,7 +150,7 @@ This page summarizes the written questions from the official final examination m
 > ---
 >
 > - solution: {@{both bounds hold: $\frac{\mathbb E[Z]^2}{\mathbb E[Z^2]}\le P[Z>0]\le\mathbb E[Z]$}@}
-> - explanation: {@{For the left inequality, use Cauchy-Schwarz: $\mathbb E[Z]=\mathbb E[Z\mathbf 1_{\{Z>0\}}]\le\sqrt{\mathbb E[Z^2]}\sqrt{P[Z>0]}$. For the right, use Markov: $P[Z>0]=P[Z\ge1]\le\mathbb E[Z]$.}@}
+> - explanation: {@{For the left inequality, use Cauchy-Schwarz: $\mathbb E[Z]=\mathbb E[Z\mathbf 1_{\{Z>0\}}]\le\sqrt{\mathbb E[Z^2]}\sqrt{P[Z>0]}$. For the right, use Markov: $P[Z>0]=P[Z\ge1]\le\mathbb E[Z]$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -174,7 +174,7 @@ This page summarizes the written questions from the official final examination m
 >     Hence {@{the joint density $f_{U,V}(u,v)=f_{X,Y}(uv,v(1-u))\cdot v = \lambda^2 v e^{-\lambda v}\mathbf 1_{[0,1]}(u)\mathbf 1_{[0,\infty)}(v)$}@}, which {@{factorizes, so $U\perp V$}@}. <br/>
 >     {@{Marginalizing over $u$ gives $$f_U(u)=\int_0^\infty\lambda^2 v e^{-\lambda v}\,dv = 1,\;u\in[0,1],$$}@} so {@{the marginal is uniform, $U\sim U([0,1])$ with $f_U(u)=\mathbf 1_{[0,1]}(u)$}@}. <br/>
 >     {@{Similarly $f_V(v) = \lambda^2 v e^{-\lambda v}\mathbf 1_{[0,\infty)}(v)$}@}, so {@{the sum is $V\sim\mathrm{Gamma}(2,\lambda)$}@}. <br/>
->     {@{Integrating by parts gives $$F_V(v)=\int_0^v\lambda^2 t e^{-\lambda t}\,dt \overset{\text{by parts}}{=} \bigl[-\lambda t e^{-\lambda t}-e^{-\lambda t}\bigr]_{0}^{v} = 1-e^{-\lambda v}-\lambda v e^{-\lambda v},\;v\ge0,$$}@} so {@{the CDF is $F_V(v)=1-e^{-\lambda v}-\lambda v e^{-\lambda v}$}@}.
+>     {@{Integrating by parts gives $$F_V(v)=\int_0^v\lambda^2 t e^{-\lambda t}\,dt \overset{\text{by parts}}{=} \bigl[-\lambda t e^{-\lambda t}-e^{-\lambda t}\bigr]_{0}^{v} = 1-e^{-\lambda v}-\lambda v e^{-\lambda v},\;v\ge0,$$}@} so {@{the CDF is $F_V(v)=1-e^{-\lambda v}-\lambda v e^{-\lambda v}$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -186,7 +186,7 @@ This page summarizes the written questions from the official final examination m
 > - explanation: {@{The system works}@} iff {@{$(A\text{ and }B)$ or $(C\text{ and }D)$ works}@}, so {@{it fails only after both pairs have failed}@}. <br/>
 >     {@{Pair $(A,B)$}@} fails at {@{the smaller lifetime $\min\{T_A,T_B\}$}@}, and similarly for {@{the pair $(C,D)$}@}, so {@{the system lifetime is $T=\max\{\min\{T_A,T_B\},\min\{T_C,T_D\}\}$}@}. <br/>
 >     {@{For exponential lifetimes $$P[\min\{T_A,T_B\}>t]=e^{-\lambda t}e^{-\lambda t}=e^{-2\lambda t},$$}@} so {@{each minimum is $\min\{T_A,T_B\}\sim\mathcal E(2\lambda)$}@}. <br/>
->     Since {@{the two minima are independent}@}, {@{the maximum has $$F_T(t)=P[\max\{M_1,M_2\}\le t]=\bigl(1-e^{-2\lambda t}\bigr)^2,\;t\ge0,$$}@} so {@{the CDF is $F_T(t)=(1-e^{-2\lambda t})^2$ on $t\ge0$}@}.
+>     Since {@{the two minima are independent}@}, {@{the maximum has $$F_T(t)=P[\max\{M_1,M_2\}\le t]=\bigl(1-e^{-2\lambda t}\bigr)^2,\;t\ge0,$$}@} so {@{the CDF is $F_T(t)=(1-e^{-2\lambda t})^2$ on $t\ge0$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -195,7 +195,7 @@ This page summarizes the written questions from the official final examination m
 > ---
 >
 > - solution: {@{$\mathbb E[S_{n+1}\mid S_n]=S_n$, $\mathbb E[S_{n+1}^2\mid S_n]=S_n^2+1$, and $\mathbb E[e^{\lambda S_{n+1}}\mid S_n]=\cosh(\lambda)e^{\lambda S_n}$}@}
-> - explanation: {@{Write $S_{n+1}=S_n+\xi_{n+1}$. Since $\xi_{n+1}$ is independent of $S_n$ with $\mathbb E[\xi_{n+1}]=0$, $\mathbb E[S_{n+1}\mid S_n]=S_n$. For the square, $\mathbb E[S_{n+1}^2\mid S_n]=S_n^2+2S_n\mathbb E[\xi_{n+1}\mid S_n]+\mathbb E[\xi_{n+1}^2\mid S_n]=S_n^2+1$. For the MGF, $\mathbb E[e^{\lambda S_{n+1}}\mid S_n]=e^{\lambda S_n}\mathbb E[e^{\lambda\xi_{n+1}}]=\cosh(\lambda)e^{\lambda S_n}$.}@}
+> - explanation: {@{Write $S_{n+1}=S_n+\xi_{n+1}$. Since $\xi_{n+1}$ is independent of $S_n$ with $\mathbb E[\xi_{n+1}]=0$, $\mathbb E[S_{n+1}\mid S_n]=S_n$. For the square, $\mathbb E[S_{n+1}^2\mid S_n]=S_n^2+2S_n\mathbb E[\xi_{n+1}\mid S_n]+\mathbb E[\xi_{n+1}^2\mid S_n]=S_n^2+1$. For the MGF, $\mathbb E[e^{\lambda S_{n+1}}\mid S_n]=e^{\lambda S_n}\mathbb E[e^{\lambda\xi_{n+1}}]=\cosh(\lambda)e^{\lambda S_n}$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -204,7 +204,7 @@ This page summarizes the written questions from the official final examination m
 > ---
 >
 > - solution: {@{$\mathbb E[S]=7/4$}@}
-> - explanation: {@{The number of heads is $S=\sum_{i=1}^N X_i$ where $X_i\overset{\text{i.i.d.}}{\sim}\mathrm{Ber}(1/2)$. Then $\mathbb E[S\mid N]=N/2$, so $\mathbb E[S]=\mathbb E[\mathbb E[S\mid N]]=\mathbb E[N/2]=7/4$.}@}
+> - explanation: {@{The number of heads is $S=\sum_{i=1}^N X_i$ where $X_i\overset{\text{i.i.d.}}{\sim}\mathrm{Ber}(1/2)$. Then $\mathbb E[S\mid N]=N/2$, so $\mathbb E[S]=\mathbb E[\mathbb E[S\mid N]]=\mathbb E[N/2]=7/4$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -230,7 +230,7 @@ This page summarizes the written questions from the official final examination m
 > - explanation: {@{Convergence in probability}@} means {@{$Z_n\xrightarrow{P}Z$ iff $\forall\varepsilon>0:\lim_{n\to\infty}P[|Z_n-Z|>\varepsilon]=0$}@}, and {@{almost sure convergence means $P[\lim_{n\to\infty}Z_n=Z]=1$}@}. <br/>
 >     For {@{any $\varepsilon>0$, eventually $n^\alpha>\varepsilon$, so $P[|X_n|>\varepsilon]=1/n^2\to0$}@}, hence {@{$X_n\xrightarrow{P}0$ holds}@}. <br/>
 >     {@{The moment is $\mathbb E[X_n^r]=n^{\alpha r-2}$}@}, which tends to $0$ iff {@{the exponent satisfies $\alpha r-2<0$, i.e., $r<2/\alpha$}@}. <br/>
->     {@{The sum $\sum_{n=1}^\infty P[|X_n|>1/M]\le\sum1/n^2<\infty$}@}, so {@{Borel-Cantelli gives $P[|X_n|>1/M\text{ i.o.}]=0$}@}; hence {@{a.s. $|X_n|\le1/M$ for all large $n$}@}, and letting {@{$M\to\infty$ yields $X_n\to0$ a.s.}@}.
+>     {@{The sum $\sum_{n=1}^\infty P[|X_n|>1/M]\le\sum1/n^2<\infty$}@}, so {@{Borel-Cantelli gives $P[|X_n|>1/M\text{ i.o.}]=0$}@}; hence {@{a.s. $|X_n|\le1/M$ for all large $n$}@}, and letting {@{$M\to\infty$ yields $X_n\to0$ a.s.}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

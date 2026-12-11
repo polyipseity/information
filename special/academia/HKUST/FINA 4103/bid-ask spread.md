@@ -29,9 +29,9 @@ Several prices are quoted for the same asset at once. A stock ticker tape usuall
 Flashcards for this section are as follows:
 
 - definition of the bid-ask spread ::@:: The difference between the best ask and the best bid on the limit-order book. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- why a round trip pays the spread once rather than once per order ::@:: Buying takes the ask and selling takes the bid, so the trader enters at the higher price and leaves at the lower one; the difference is handed over once, to the maker who stood on the other side of both trades.
+- why a round trip pays the spread once rather than once per order ::@:: Buying takes the ask and selling takes the bid, so the trader enters at the higher price and leaves at the lower one; the difference is handed over once, to the maker who stood on the other side of both trades. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - what the spread costs a round-trip trader ::@:: The difference between the two prices, on one unit bought then sold, or sold then bought. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- what the spread implies about how often a trader can afford to trade ::@:: Every round trip starts down by the spread, so a strategy pays only if its expected gain per trip beats it; frequent trading needs a large edge on each trip, while a narrow spread lets a small edge be collected repeatedly.
+- what the spread implies about how often a trader can afford to trade ::@:: Every round trip starts down by the spread, so a strategy pays only if its expected gain per trip beats it; frequent trading needs a large edge on each trip, while a narrow spread lets a small edge be collected repeatedly. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - what the spread measures ::@:: Market liquidity: a small spread means a trader can enter and leave close to the fair price, and can trade often. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 
 ## best bid and offer
@@ -56,8 +56,8 @@ The three are not rival estimates of one number: each answers a different questi
 
 Flashcards for this section are as follows:
 
-- the three explanations for why a quote carries a spread ::@:: The price of immediacy, inventory cost, and information friction.
-- why the three explanations of the spread are hard to separate in data ::@:: They answer different questions about one quote: what the market maker is paid for, what it risks while holding the position the quote forces on it, and what it loses to a better-informed counterparty.
+- the three explanations for why a quote carries a spread ::@:: The price of immediacy, inventory cost, and information friction. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the three explanations of the spread are hard to separate in data ::@:: They answer different questions about one quote: what the market maker is paid for, what it risks while holding the position the quote forces on it, and what it loses to a better-informed counterparty. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### immediacy
 
@@ -67,10 +67,10 @@ Demsetz (1968, Quarterly Journal of Economics (QJE)) prices the spread as _immed
 
 Flashcards for this section are as follows:
 
-- what the spread compensates a market maker for under the immediacy explanation ::@:: Providing immediate trading services.
-- who pays the spread under the immediacy explanation ::@:: The trader who wants to trade now, paying for the wait that a resting order would have had to sit through.
-- what the spread reflects about a market maker under the immediacy explanation ::@:: The market maker's order-processing cost and time value.
-- which explanation of the spread treats it as a fee for immediate execution, traced to order-processing cost and time value? ::@:: Harold Demsetz, 1968, Quarterly Journal of Economics (QJE).
+- what the spread compensates a market maker for under the immediacy explanation ::@:: Providing immediate trading services. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who pays the spread under the immediacy explanation ::@:: The trader who wants to trade now, paying for the wait that a resting order would have had to sit through. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the spread reflects about a market maker under the immediacy explanation ::@:: The market maker's order-processing cost and time value. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which explanation of the spread treats it as a fee for immediate execution, traced to order-processing cost and time value? ::@:: Harold Demsetz, 1968, Quarterly Journal of Economics (QJE). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### inventory cost
 
@@ -80,10 +80,10 @@ Smidt (1971, Financial Analysts Journal (FAJ)) and Stoll (1978, Journal of Finan
 
 Flashcards for this section are as follows:
 
-- what serving as a market maker forces a dealer to do under the inventory-cost explanation ::@:: Take a position.
-- what risk a dealer's inventory carries under the inventory-cost explanation ::@:: Price risk.
-- which paper sources the spread in the position a dealer must take by standing ready to trade? ::@:: Seymour Smidt, 1971, Financial Analysts Journal (FAJ).
-- which paper sources the spread in the price risk of the inventory that position leaves a dealer holding? ::@:: Hans R. Stoll, 1978, Journal of Finance (JF).
+- what serving as a market maker forces a dealer to do under the inventory-cost explanation ::@:: Take a position. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what risk a dealer's inventory carries under the inventory-cost explanation ::@:: Price risk. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which paper sources the spread in the position a dealer must take by standing ready to trade? ::@:: Seymour Smidt, 1971, Financial Analysts Journal (FAJ). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which paper sources the spread in the price risk of the inventory that position leaves a dealer holding? ::@:: Hans R. Stoll, 1978, Journal of Finance (JF). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### information
 
@@ -93,11 +93,11 @@ Glosten and Milgrom (1985, Journal of Financial Economics (JFE)) name informatio
 
 Flashcards for this section are as follows:
 
-- the source of the spread under its information explanation ::@:: Information friction.
-- the model in which the spread's information friction is developed ::@:: The Glosten–Milgrom model.
-- why the information explanation of the spread needs neither an order-processing cost nor an inventory position ::@:: The Glosten–Milgrom model carries neither, so the spread it derives comes from the asymmetric information alone: the loss to a better-informed counterparty is enough by itself.
-- how the information explanation recovers the market maker's loss ::@:: The maker cannot tell an informed trade from an uninformed one, so the spread has to be wide enough that the loss on informed trades is recovered from the uninformed ones; an uninformed trader pays for the informed traders' presence.
-- which paper sources the spread in the market maker's loss to a counterparty who knows more about the value? ::@:: Lawrence R. Glosten and Paul Milgrom, 1985, Journal of Financial Economics (JFE).
+- the source of the spread under its information explanation ::@:: Information friction. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the model in which the spread's information friction is developed ::@:: The Glosten–Milgrom model. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the information explanation of the spread needs neither an order-processing cost nor an inventory position ::@:: The Glosten–Milgrom model carries neither, so the spread it derives comes from the asymmetric information alone: the loss to a better-informed counterparty is enough by itself. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the information explanation recovers the market maker's loss ::@:: The maker cannot tell an informed trade from an uninformed one, so the spread has to be wide enough that the loss on informed trades is recovered from the uninformed ones; an uninformed trader pays for the informed traders' presence. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which paper sources the spread in the market maker's loss to a counterparty who knows more about the value? ::@:: Lawrence R. Glosten and Paul Milgrom, 1985, Journal of Financial Economics (JFE). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## mid-point quote
 
@@ -108,9 +108,9 @@ The _mid-point quote_ (mid price) is the average of the best ask and the best bi
 Flashcards for this section are as follows:
 
 - formula for the mid-point quote ::@:: The average of the best ask and the best bid. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- why the mid-point quote is not a transaction price ::@:: Both inputs are quotes that someone is willing to trade at, one on each side, so the mid records where the two sides sit rather than what anyone paid.
+- why the mid-point quote is not a transaction price ::@:: Both inputs are quotes that someone is willing to trade at, one on each side, so the mid records where the two sides sit rather than what anyone paid. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - what the mid-point quote represents ::@:: A "fair" price of the asset, used to mark a position. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- how far a trade sits from the mid-point quote ::@:: Half the spread away: a buyer pays the ask above the mid, and a seller receives the bid below it.
+- how far a trade sits from the mid-point quote ::@:: Half the spread away: a buyer pays the ask above the mid, and a seller receives the bid below it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - what the mid-point quote is in a multi-exchange market ::@:: The midpoint of the national best bid and offer (NBBO), not of a single venue's quote. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 
 ## near side and far side
@@ -125,8 +125,8 @@ Flashcards for this section are as follows:
 - far side for a buyer ::@:: The best ask. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - near side for a seller ::@:: The best ask. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - far side for a seller ::@:: The best bid. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- which side of the spread a trader actually trades at ::@:: The far side: a buyer pays the best ask and a seller receives the best bid, so each crosses away from the side where their own order would rest.
-- what decides how much of the spread a trader gives up ::@:: The distance from the mid to the quote they cross, which is half the spread when the quotes sit evenly around the mid.
+- which side of the spread a trader actually trades at ::@:: The far side: a buyer pays the best ask and a seller receives the best bid, so each crosses away from the side where their own order would rest. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what decides how much of the spread a trader gives up ::@:: The distance from the mid to the quote they cross, which is half the spread when the quotes sit evenly around the mid. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## locked and crossed markets
 
@@ -142,8 +142,8 @@ Flashcards for this section are as follows:
 
 - when a market is locked ::@:: When the best bid equals the best ask. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - when a market is crossed ::@:: When the best bid exceeds the best ask. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- what a locked quote says about the book ::@:: The best bid equals the best ask, so no spread is left and nobody is paid to stand between a buyer and a seller; the next order on either side trades at once.
-- why a crossed market is a failure of the tape or the routing rather than a bargain ::@:: A buyer willing to pay more than a seller asks would already have traded on a single book, so a cross means the quotes come from venues that have not met, or from data recorded before the match, and no free profit waits there.
+- what a locked quote says about the book ::@:: The best bid equals the best ask, so no spread is left and nobody is paid to stand between a buyer and a seller; the next order on either side trades at once. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a crossed market is a failure of the tape or the routing rather than a bargain ::@:: A buyer willing to pay more than a seller asks would already have traded on a single book, so a cross means the quotes come from venues that have not met, or from data recorded before the match, and no free profit waits there. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - whether locked or crossed markets exist in a single-exchange environment ::@:: No; they are relevant only in multi-exchange markets and in limit-order book (LOB) data. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - which rule forbids a locked or crossed market across exchanges ::@:: Rule 610, the access rule. <!--SR:!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z-->
 - what a venue must do with a limit order that would lock or cross another venue's market ::@:: Route it to the venue holding that price. <!--SR:!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z-->
@@ -158,9 +158,9 @@ Trades do not always execute at the quoted prices. A buy that fills below the be
 
 Flashcards for this section are as follows:
 
-- how a trade executes inside the spread ::@:: A buy fills at a price lower than the best ask, or a sell at a price higher than the best bid.
-- how a trade executes outside the spread ::@:: A buy fills at a price higher than the best ask, or a sell at a price lower than the best bid.
-- why trade prices in data are not confined to the quotes ::@:: Trades execute inside and outside the best bid and offer (BBO), so an execution price cannot be computed from National Best Bid and Offer (NBBO) data alone.
+- how a trade executes inside the spread ::@:: A buy fills at a price lower than the best ask, or a sell at a price higher than the best bid. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a trade executes outside the spread ::@:: A buy fills at a price higher than the best ask, or a sell at a price lower than the best bid. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why trade prices in data are not confined to the quotes ::@:: Trades execute inside and outside the best bid and offer (BBO), so an execution price cannot be computed from National Best Bid and Offer (NBBO) data alone. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### inside the spread
 
@@ -172,10 +172,10 @@ An execution inside the spread is _price improvement_: the taker pays less than 
 
 Flashcards for this section are as follows:
 
-- three mechanisms that execute trades inside the spread ::@:: Broker-dealer internalization of incoming orders, which must comply with Regulation National Market System (NMS); hidden orders resting inside the spread; and midpoint peg orders executing at the midpoint of the national quotes.
-- why inside-spread executions do not follow the best quote data ::@:: The terms they execute on are available but not on the limit-order book (LOB) data, so the recorded quotes do not show where they traded.
-- what price improvement is, and who gives it up ::@:: An execution inside the spread, where the taker pays less than the ask or receives more than the bid; the difference is the part of the spread a liquidity provider gives up to win the trade.
-- what a hidden order gains by resting inside the spread ::@:: A price better than the displayed quote on its side, so an incoming order reaches it first, while its size stays hidden.
+- three mechanisms that execute trades inside the spread ::@:: Broker-dealer internalization of incoming orders, which must comply with Regulation National Market System (NMS); hidden orders resting inside the spread; and midpoint peg orders executing at the midpoint of the national quotes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why inside-spread executions do not follow the best quote data ::@:: The terms they execute on are available but not on the limit-order book (LOB) data, so the recorded quotes do not show where they traded. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what price improvement is, and who gives it up ::@:: An execution inside the spread, where the taker pays less than the ask or receives more than the bid; the difference is the part of the spread a liquidity provider gives up to win the trade. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a hidden order gains by resting inside the spread ::@:: A price better than the displayed quote on its side, so an incoming order reaches it first, while its size stays hidden. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### outside the spread
 
@@ -189,10 +189,10 @@ Price data records execution prices but often misses the trade data: the side of
 
 Flashcards for this section are as follows:
 
-- how an intermarket sweep order (ISO) executes outside the quotes ::@:: At its local exchange it can trade at worse prices than the National Best Bid and Offer (NBBO), and the securities information processor (SIP) records the execution.
-- where a negotiated block trade executes and who can reach it ::@:: Off the continuous limit-order book, between a negotiated buyer and seller; regular traders cannot reach it, so it is called "inaccessible liquidity".
-- what an undisplayed negotiated block trade still must comply with ::@:: Reporting regulation, despite never appearing on the continuous limit-order book.
-- what prices far from the National Best Bid and Offer (NBBO) in negotiated block trades incorporate ::@:: Potential liquidity, adverse selection, and price impact, among other things.
-- what the "upstair" (upstairs) market is, in the New York Stock Exchange block-trading sense ::@:: The brokered market off the exchange floor, where a desk takes a block order and finds the other side through dealers and phone calls instead of resting it on the public book, so specialists arrange trades that the book could not absorb without moving the price.
-- why a block trade arranged upstairs prints away from the NBBO rather than at the quotes ::@:: The public book cannot absorb the size without a price move, so the trade is negotiated at a price that compensates whoever takes the other side, which puts it outside the quoted market.
-- how a block sell order's execution can be misread in trade data ::@:: Executed at 3:30pm at the volume weighted average price (VWAP) after negotiation, it prints above the best ask at 3:30pm, which looks like a buy order crossing the quote while the order was in fact selling.
+- how an intermarket sweep order (ISO) executes outside the quotes ::@:: At its local exchange it can trade at worse prices than the National Best Bid and Offer (NBBO), and the securities information processor (SIP) records the execution. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where a negotiated block trade executes and who can reach it ::@:: Off the continuous limit-order book, between a negotiated buyer and seller; regular traders cannot reach it, so it is called "inaccessible liquidity". <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what an undisplayed negotiated block trade still must comply with ::@:: Reporting regulation, despite never appearing on the continuous limit-order book. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what prices far from the National Best Bid and Offer (NBBO) in negotiated block trades incorporate ::@:: Potential liquidity, adverse selection, and price impact, among other things. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the "upstair" (upstairs) market is, in the New York Stock Exchange block-trading sense ::@:: The brokered market off the exchange floor, where a desk takes a block order and finds the other side through dealers and phone calls instead of resting it on the public book, so specialists arrange trades that the book could not absorb without moving the price. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a block trade arranged upstairs prints away from the NBBO rather than at the quotes ::@:: The public book cannot absorb the size without a price move, so the trade is negotiated at a price that compensates whoever takes the other side, which puts it outside the quoted market. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a block sell order's execution can be misread in trade data ::@:: Executed at 3:30pm at the volume weighted average price (VWAP) after negotiation, it prints above the best ask at 3:30pm, which looks like a buy order crossing the quote while the order was in fact selling. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

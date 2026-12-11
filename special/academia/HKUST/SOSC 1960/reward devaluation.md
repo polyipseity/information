@@ -18,7 +18,7 @@ Flashcards for this section are as follows:
 
 - reinforcer devaluation effect ::@:: A consequence loses its worth to a subject while the behaviour that earns it goes on untouched. <!--SR:!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z-->
 - what devaluation changes and what it leaves alone ::@:: Only the value the subject gives the outcome changes. <!--SR:!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z!fsrs,2027-01-23T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-18T00:00:00.000Z-->
-- the devaluation test, and what each result means ::@:: Devalue the outcome and watch the behaviour. One that stops was goal-directed, and one that carries on is a habit.
+- the devaluation test, and what each result means ::@:: Devalue the outcome and watch the behaviour. One that stops was goal-directed, and one that carries on is a habit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## ways a reinforcer weakens
 

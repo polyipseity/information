@@ -24,7 +24,7 @@ These questions are practical variants based on the lab-exam preparation materia
 > ---
 >
 > - solution: {@{Confirm the rails, then the reference node, the mode, and the leads before probing}@}
-> - explanation: {@{Confirm the power and ground rails}@}, identify {@{the circuit reference node}@}, set {@{the DMM to voltage mode}@}, connect {@{the negative lead to the reference node}@}, and then touch {@{the positive lead to the midpoint}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: {@{Confirm the power and ground rails}@}, identify {@{the circuit reference node}@}, set {@{the DMM to voltage mode}@}, connect {@{the negative lead to the reference node}@}, and then touch {@{the positive lead to the midpoint}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -49,7 +49,7 @@ These questions are practical variants based on the lab-exam preparation materia
 > ---
 >
 > - solution: {@{The meter sits in parallel, which shorts the source}@}
-> - explanation: The current input behaves like {@{a near-short and must be inserted in series, not in parallel}@}, so the student has {@{effectively shorted the source}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: The current input behaves like {@{a near-short and must be inserted in series, not in parallel}@}, so the student has {@{effectively shorted the source}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -66,7 +66,7 @@ These questions are practical variants based on the lab-exam preparation materia
 > ---
 >
 > - solution: {@{Excessive power dissipation; switch the supply off first}@}
-> - explanation: One reason is {@{excessive power dissipation}@} from {@{a large input-output voltage drop or heavy load current}@}. {@{A safe response}@} is to {@{turn off the supply, re-check the wiring and load current}@}, and only then {@{power the circuit again}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: One reason is {@{excessive power dissipation}@} from {@{a large input-output voltage drop or heavy load current}@}. {@{A safe response}@} is to {@{turn off the supply, re-check the wiring and load current}@}, and only then {@{power the circuit again}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -83,7 +83,7 @@ These questions are practical variants based on the lab-exam preparation materia
 > ---
 >
 > - solution: {@{No, a small residual is normal}@}
-> - explanation: First compare {@{the mismatch with expected meter, lead, and rounding error}@}; {@{small residuals are normal in real measurements}@}, so {@{the KVL result is still valid}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: First compare {@{the mismatch with expected meter, lead, and rounding error}@}; {@{small residuals are normal in real measurements}@}, so {@{the KVL result is still valid}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## extra challenging items
 
@@ -92,7 +92,7 @@ These questions are practical variants based on the lab-exam preparation materia
 > ---
 >
 > - solution: {@{The motor supply sags under load}@}
-> - explanation: {@{Hardware-side, the motor supply or wiring}@} may be {@{dropping voltage under load}@}. {@{Software-side, the direction logic or enable path}@} may be {@{incorrect so the full PWM command is not reaching the motor driver}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: {@{Hardware-side, the motor supply or wiring}@} may be {@{dropping voltage under load}@}. {@{Software-side, the direction logic or enable path}@} may be {@{incorrect so the full PWM command is not reaching the motor driver}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

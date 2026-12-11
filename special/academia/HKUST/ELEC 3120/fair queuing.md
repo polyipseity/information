@@ -21,9 +21,9 @@ Fair queuing is how a router enforces a fair division of its output link. A plai
 
 Flashcards for this section are as follows:
 
-- fair queuing: what does fair queuing enforce at a router? ::@:: A fair division of the output link among competing flows.
-- the problem it solves: what does a single first-come first-served queue do to shares? ::@:: It serves in arrival order, so a sender that sends more packets receives proportionally more of the link.
-- device-level fairness: fair queuing is the device-level form of which fairness rule? ::@:: Max-min fairness.
+- fair queuing: what does fair queuing enforce at a router? ::@:: A fair division of the output link among competing flows. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the problem it solves: what does a single first-come first-served queue do to shares? ::@:: It serves in arrival order, so a sender that sends more packets receives proportionally more of the link. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- device-level fairness: fair queuing is the device-level form of which fairness rule? ::@:: Max-min fairness. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## per-flow queues
 
@@ -35,12 +35,12 @@ A packet that arrives for a full queue is dropped. The router stays work-conserv
 
 Flashcards for this section are as follows:
 
-- queue per flow: how many queues does a fair queuing router keep? ::@:: One per flow.
-- round robin: how does the scheduler choose among the queues? ::@:: It serves them in turn, one after another.
-- full queue: what happens to a packet that arrives for a queue with no room? ::@:: It is dropped, as in any other queue.
-- weighted queues, drawn: ![three coloured flows arriving at a router funnel, each into its own queue weighted w1, w2 or w3, with each queue served at rate R1, R2 or R3 into one link of rate R](../../../../archives/Wikimedia%20Commons/QoS%20weighted%20fair%20queuing.svg) ::@:: One queue per flow, a weight on each queue, each queue served at its own reserved rate into the one shared link.
-- drawing the router: how is a fair queuing router drawn, from the arriving flows to the one link of rate $R$? ::@:: A funnel taking the flows, one queue per flow with its weight above it, a reserved rate out of each queue, and the one shared link. <p> ![three coloured flows arriving at a router funnel, each into its own queue weighted w1, w2 or w3, with each queue served at rate R1, R2 or R3 into one link of rate R](../../../../archives/Wikimedia%20Commons/QoS%20weighted%20fair%20queuing.svg)
-- work conserving: with one queue per flow, when is the link idle? ::@:: Only when every queue is empty, so a busy flow fills the gaps an idle one leaves.
+- queue per flow: how many queues does a fair queuing router keep? ::@:: One per flow. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z-->
+- round robin: how does the scheduler choose among the queues? ::@:: It serves them in turn, one after another. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- full queue: what happens to a packet that arrives for a queue with no room? ::@:: It is dropped, as in any other queue. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- weighted queues, drawn: ![three coloured flows arriving at a router funnel, each into its own queue weighted w1, w2 or w3, with each queue served at rate R1, R2 or R3 into one link of rate R](../../../../archives/Wikimedia%20Commons/QoS%20weighted%20fair%20queuing.svg) ::@:: One queue per flow, a weight on each queue, each queue served at its own reserved rate into the one shared link. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- drawing the router: how is a fair queuing router drawn, from the arriving flows to the one link of rate $R$? ::@:: A funnel taking the flows, one queue per flow with its weight above it, a reserved rate out of each queue, and the one shared link. <p> ![three coloured flows arriving at a router funnel, each into its own queue weighted w1, w2 or w3, with each queue served at rate R1, R2 or R3 into one link of rate R](../../../../archives/Wikimedia%20Commons/QoS%20weighted%20fair%20queuing.svg) <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- work conserving: with one queue per flow, when is the link idle? ::@:: Only when every queue is empty, so a busy flow fills the gaps an idle one leaves. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## packet sizes
 
@@ -54,12 +54,12 @@ On a 100 Mbps link with three active flows, each flow ends up with about 33 Mbps
 
 Flashcards for this section are as follows:
 
-- why round robin fails: what makes round robin unfair between flows? ::@:: Packet sizes differ, so a flow with large packets carries more bits in the same number of turns.
-- turn duration: a packet of $1500$ bytes crosses a link of rate $R$; how long does it occupy the link? ::@:: $1500 \times 8 = 12000$ bits, so $12000/R$ seconds; at $R = 100\text{ Mbps}$ that is $12000/10^8 = 120\ \mu s$.
-- bit-by-bit round robin: what does the ideal schedule hand out in each turn? ::@:: One bit of link time, switching to the next flow after every bit.
-- why it is imaginary: why can a real router not serve bit by bit? ::@:: Once a packet starts, the router cannot pause it and resume later.
-- unequal packet sizes: two flows share one link and send packets of $1500\text{ bytes}$ and $500\text{ bytes}$; how many bits does each put on the wire in one turn of round robin? ::@:: $1500 \times 8 = 12000$ bits and $500 \times 8 = 4000$ bits, so the flow with the larger packets takes $12000/4000 = 3$ times the service.
-- what packet size changes: two flows have the same reserved rate but different packet sizes; what does the size change, and what does it leave alone? ::@:: It changes the order in which the packets leave the router, not the share of bits each flow receives over a second.
+- why round robin fails: what makes round robin unfair between flows? ::@:: Packet sizes differ, so a flow with large packets carries more bits in the same number of turns. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- turn duration: a packet of $1500$ bytes crosses a link of rate $R$; how long does it occupy the link? ::@:: $1500 \times 8 = 12000$ bits, so $12000/R$ seconds; at $R = 100\text{ Mbps}$ that is $12000/10^8 = 120\ \mu s$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- bit-by-bit round robin: what does the ideal schedule hand out in each turn? ::@:: One bit of link time, switching to the next flow after every bit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why it is imaginary: why can a real router not serve bit by bit? ::@:: Once a packet starts, the router cannot pause it and resume later. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- unequal packet sizes: two flows share one link and send packets of $1500\text{ bytes}$ and $500\text{ bytes}$; how many bits does each put on the wire in one turn of round robin? ::@:: $1500 \times 8 = 12000$ bits and $500 \times 8 = 4000$ bits, so the flow with the larger packets takes $12000/4000 = 3$ times the service. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what packet size changes: two flows have the same reserved rate but different packet sizes; what does the size change, and what does it leave alone? ::@:: It changes the order in which the packets leave the router, not the share of bits each flow receives over a second. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## virtual time
 
@@ -69,9 +69,9 @@ The ideal is generalized processor sharing: every flow is served at the same tim
 
 Flashcards for this section are as follows:
 
-- generalized processor sharing: how does the ideal behind fair queuing serve the flows? ::@:: Every flow is served at the same time, each at a fixed fraction of the link.
-- one packet at a time: what stops a router from serving the flows as the ideal does? ::@:: The link carries one packet at a time, so the router serves the flows in turn.
-- what the rule needs: what does the turn rule need so that the turns divide the link as the ideal does? ::@:: A clock that all the flows share, which is the virtual clock.
+- generalized processor sharing: how does the ideal behind fair queuing serve the flows? ::@:: Every flow is served at the same time, each at a fixed fraction of the link. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- one packet at a time: what stops a router from serving the flows as the ideal does? ::@:: The link carries one packet at a time, so the router serves the flows in turn. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the rule needs: what does the turn rule need so that the turns divide the link as the ideal does? ::@:: A clock that all the flows share, which is the virtual clock. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### virtual clock
 
@@ -83,9 +83,9 @@ A packet of $p_{q,i}$ bits occupies its flow's share for $p_{q,i}/r_q$ seconds o
 
 Flashcards for this section are as follows:
 
-- virtual clock: what does the link's virtual clock $V(t)$ measure, and when does it advance? ::@:: The time the link has spent transmitting: it advances while the link is busy and stops when the link idles.
-- reserved rate: how is a flow's reserved rate $r_q$ set on a link of rate $R$ with $n$ equal flows, and with weights $w_q$? ::@:: $r_q = R/n$ for equal flows, and $r_q = R w_q/\sum_q w_q$ with weights.
-- finish time: for packet $i$ of flow $q$, with $p_{q,i}$ bits at reserved rate $r_q$, previous finish time $F_{q,i-1}$ and link clock $V(t)$, how is its finish time $F_{q,i}$ computed? ::@:: $F_{q,i} = \max(V(t), F_{q,i-1}) + p_{q,i}/r_q$, the later of the two times plus $p_{q,i}/r_q$.
+- virtual clock: what does the link's virtual clock $V(t)$ measure, and when does it advance? ::@:: The time the link has spent transmitting: it advances while the link is busy and stops when the link idles. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- reserved rate: how is a flow's reserved rate $r_q$ set on a link of rate $R$ with $n$ equal flows, and with weights $w_q$? ::@:: $r_q = R/n$ for equal flows, and $r_q = R w_q/\sum_q w_q$ with weights. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- finish time: for packet $i$ of flow $q$, with $p_{q,i}$ bits at reserved rate $r_q$, previous finish time $F_{q,i-1}$ and link clock $V(t)$, how is its finish time $F_{q,i}$ computed? ::@:: $F_{q,i} = \max(V(t), F_{q,i-1}) + p_{q,i}/r_q$, the later of the two times plus $p_{q,i}/r_q$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### earliest finish time
 
@@ -97,12 +97,12 @@ A 1 Gbps link with three equal flows reserves about 333 Mbps each. A 1500-byte p
 
 Flashcards for this section are as follows:
 
-- scheduling order: the packets waiting at a fair queuing router carry finish times $F_{q,i}$; which does it send next? ::@:: The one whose finish time is earliest, which is the smallest tag, since every tag is a time on the same clock.
-- why the earliest finish time: what does the smallest tag say about the flow that holds it? ::@:: That flow has received the least service relative to its reserved rate, so it goes next.
-- tag advance: by how much does a flow's tag grow when one of its packets of $p_{q,i}$ bits is served at reserved rate $r_q$? ::@:: By $p_{q,i}/r_q$, the time that packet takes out of the flow's share.
-- tags on a 1 Gbps link: on a $1\text{ Gbps}$ link with three equal flows, how long does a $1500$-byte packet occupy its flow's share, and a $500$-byte packet? ::@:: The share is $r_q = 10^9/3 \approx 333{,}333{,}333$ bits per second, so $1500 \times 8 = 12000$ bits take $12000/333{,}333{,}333 \approx 36\ \mu s$ and $500 \times 8 = 4000$ bits take $4000/333{,}333{,}333 \approx 12\ \mu s$.
-- the long-run share: under smallest-tag scheduling, what does the flow whose reserved rate is $r_q$ receive over time? ::@:: Its reserved rate $r_q$.
-- the 1 Gbps reservation: a $1\text{ Gbps}$ link carries three equal flows; what rate does each flow reserve? ::@:: $1\text{ Gbps} = 1000\text{ Mbps}$, so $1000/3 \approx 333\text{ Mbps}$ each.
+- scheduling order: the packets waiting at a fair queuing router carry finish times $F_{q,i}$; which does it send next? ::@:: The one whose finish time is earliest, which is the smallest tag, since every tag is a time on the same clock. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the earliest finish time: what does the smallest tag say about the flow that holds it? ::@:: That flow has received the least service relative to its reserved rate, so it goes next. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- tag advance: by how much does a flow's tag grow when one of its packets of $p_{q,i}$ bits is served at reserved rate $r_q$? ::@:: By $p_{q,i}/r_q$, the time that packet takes out of the flow's share. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- tags on a 1 Gbps link: on a $1\text{ Gbps}$ link with three equal flows, how long does a $1500$-byte packet occupy its flow's share, and a $500$-byte packet? ::@:: The share is $r_q = 10^9/3 \approx 333{,}333{,}333$ bits per second, so $1500 \times 8 = 12000$ bits take $12000/333{,}333{,}333 \approx 36\ \mu s$ and $500 \times 8 = 4000$ bits take $4000/333{,}333{,}333 \approx 12\ \mu s$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the long-run share: under smallest-tag scheduling, what does the flow whose reserved rate is $r_q$ receive over time? ::@:: Its reserved rate $r_q$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the 1 Gbps reservation: a $1\text{ Gbps}$ link carries three equal flows; what rate does each flow reserve? ::@:: $1\text{ Gbps} = 1000\text{ Mbps}$, so $1000/3 \approx 333\text{ Mbps}$ each. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### comparison with CPU scheduling
 
@@ -112,8 +112,8 @@ The scheme is processor sharing in an operating system, and its practical form i
 
 Flashcards for this section are as follows:
 
-- the operating-system analogue: which central processing unit (CPU) scheduling rule does fair queuing reproduce, and which practical form of it? ::@:: Processor sharing, whose practical form is stride scheduling.
-- stride scheduling: in stride scheduling, which process runs next, and how does its virtual runtime change after the run? ::@:: The process with the smallest virtual runtime runs, and its runtime then grows by its stride, the inverse of its weight.
+- the operating-system analogue: which central processing unit (CPU) scheduling rule does fair queuing reproduce, and which practical form of it? ::@:: Processor sharing, whose practical form is stride scheduling. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- stride scheduling: in stride scheduling, which process runs next, and how does its virtual runtime change after the run? ::@:: The process with the smallest virtual runtime runs, and its runtime then grows by its stride, the inverse of its weight. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## approximation
 
@@ -123,9 +123,9 @@ Transmission is not preemptive, so the schedule is approximate: if a packet is a
 
 Flashcards for this section are as follows:
 
-- non-preemptive: which property of a real link makes the fair schedule approximate? ::@:: Transmission cannot be interrupted, so a packet already on the wire must finish.
-- size of the error: how long can the approximation be wrong at a time? ::@:: For at most the transmission time of one packet.
-- the error bound: a $1500$-byte packet crosses a $1\text{ Gbps}$ link; how long is it on the wire? ::@:: $1500 \times 8 = 12000$ bits, and $10^9$ bits pass each second, so $12000/10^9 = 12\ \mu s$, which bounds how long the order can be wrong.
+- non-preemptive: which property of a real link makes the fair schedule approximate? ::@:: Transmission cannot be interrupted, so a packet already on the wire must finish. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- size of the error: how long can the approximation be wrong at a time? ::@:: For at most the transmission time of one packet. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the error bound: a $1500$-byte packet crosses a $1\text{ Gbps}$ link; how long is it on the wire? ::@:: $1500 \times 8 = 12000$ bits, and $10^9$ bits pass each second, so $12000/10^9 = 12\ \mu s$, which bounds how long the order can be wrong. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## weights
 
@@ -135,8 +135,8 @@ Weighted fair queuing gives each queue a weight $w_q$, so its reserved rate is $
 
 Flashcards for this section are as follows:
 
-- weight: in weighted fair queuing, what does a queue's weight $w_q$ set? ::@:: Its reserved rate $r_q = R w_q/\sum_q w_q$, and so its share of the link.
-- weighted tag: on a link of rate $R$ with weights $w_q$, what is the tag of packet $i$ of flow $q$? ::@:: $F_{q,i} = \max(V(t), F_{q,i-1}) + p_{q,i}/r_q$ with $r_q = R w_q/\sum_q w_q$.
-- why a heavier weight wins: what does a heavier weight do to the queue's virtual time, and what follows for scheduling? ::@:: It divides the tag's advance, so the queue's virtual time runs slower, its tags stay smaller, and it is chosen more often.
-- weight against weight one: a queue carries weight $N$ and another weight $1$; how fast does the first one's virtual time run against the second, and what rate does it get? ::@:: $N$ times slower, since the advance is divided by the weight, so it is served $N$ times as often and receives $N$ times the rate.
-- weighted plan: three houses share a $1\text{ Gbps}$ link with weights $4$, $2$, and $10$; which link rates do they get? ::@:: $4 + 2 + 10 = 16$ and $r_q = R w_q/\sum_q w_q$, so $1000 \times 4/16 = 250\text{ Mbps}$, $1000 \times 2/16 = 125\text{ Mbps}$, and $1000 \times 10/16 = 625\text{ Mbps}$.
+- weight: in weighted fair queuing, what does a queue's weight $w_q$ set? ::@:: Its reserved rate $r_q = R w_q/\sum_q w_q$, and so its share of the link. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- weighted tag: on a link of rate $R$ with weights $w_q$, what is the tag of packet $i$ of flow $q$? ::@:: $F_{q,i} = \max(V(t), F_{q,i-1}) + p_{q,i}/r_q$ with $r_q = R w_q/\sum_q w_q$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a heavier weight wins: what does a heavier weight do to the queue's virtual time, and what follows for scheduling? ::@:: It divides the tag's advance, so the queue's virtual time runs slower, its tags stay smaller, and it is chosen more often. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- weight against weight one: a queue carries weight $N$ and another weight $1$; how fast does the first one's virtual time run against the second, and what rate does it get? ::@:: $N$ times slower, since the advance is divided by the weight, so it is served $N$ times as often and receives $N$ times the rate. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- weighted plan: three houses share a $1\text{ Gbps}$ link with weights $4$, $2$, and $10$; which link rates do they get? ::@:: $4 + 2 + 10 = 16$ and $r_q = R w_q/\sum_q w_q$, so $1000 \times 4/16 = 250\text{ Mbps}$, $1000 \times 2/16 = 125\text{ Mbps}$, and $1000 \times 10/16 = 625\text{ Mbps}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

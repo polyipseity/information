@@ -26,9 +26,9 @@ A worked circuit feeds resistors of $10\ \Omega$, $12\ \Omega$, $2\ \Omega$, and
 
 Flashcards for this section are as follows:
 
-- setting sources to zero: in a linear circuit with several independent sources, what does each unused source become while one contribution is computed? ::@:: A current source becomes an open and a voltage source becomes a short.
-- adding the contributions: how are the single-source partial outputs combined into $V_{\text{out}}$? ::@:: By direct addition, $V_{\text{out}} = V_{1\text{out}} + V_{2\text{out}}$.
-- worked superposition: a $3\text{ V}$ source and a $5\text{ A}$ current source drive resistors of $10\ \Omega$, $12\ \Omega$, $2\ \Omega$, and $5\ \Omega$; how is $V_{\text{out}}$ obtained? ::@:: Take the $3\text{ V}$ contribution with the current source opened and the $5\text{ A}$ contribution with the voltage source shorted, then add them, $V_{\text{out}} = V_{1\text{out}} + V_{2\text{out}}$.
+- setting sources to zero: in a linear circuit with several independent sources, what does each unused source become while one contribution is computed? ::@:: A current source becomes an open and a voltage source becomes a short. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- adding the contributions: how are the single-source partial outputs combined into $V_{\text{out}}$? ::@:: By direct addition, $V_{\text{out}} = V_{1\text{out}} + V_{2\text{out}}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- worked superposition: a $3\text{ V}$ source and a $5\text{ A}$ current source drive resistors of $10\ \Omega$, $12\ \Omega$, $2\ \Omega$, and $5\ \Omega$; how is $V_{\text{out}}$ obtained? ::@:: Take the $3\text{ V}$ contribution with the current source opened and the $5\text{ A}$ contribution with the voltage source shorted, then add them, $V_{\text{out}} = V_{1\text{out}} + V_{2\text{out}}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## voltage law with a dependent voltage source
 
@@ -40,8 +40,8 @@ The controlling quantity is fixed by the same current that runs the loop, $V_3 =
 
 Flashcards for this section are as follows:
 
-- loop equation with a dependent source: a loop holds a $24\text{ V}$ source, a $6\ \Omega$ resistor, a $2\ \Omega$ resistor, and a dependent voltage source of value $3V_3$ with $V_3$ marked across the $2\ \Omega$, all carrying $I_1$; write the voltage law round the loop. ::@:: $\{3V_3 - 0\} + (-I_1)(6) + (-I_1)(2) = 0$.
-- controlling relation: in that loop, what is $V_3$ in terms of $I_1$, and what does substituting it achieve? ::@:: $V_3 = (-I_1)(2)$, and substituting it leaves the loop equation with $I_1$ as its only unknown.
+- loop equation with a dependent source: a loop holds a $24\text{ V}$ source, a $6\ \Omega$ resistor, a $2\ \Omega$ resistor, and a dependent voltage source of value $3V_3$ with $V_3$ marked across the $2\ \Omega$, all carrying $I_1$; write the voltage law round the loop. ::@:: $\{3V_3 - 0\} + (-I_1)(6) + (-I_1)(2) = 0$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- controlling relation: in that loop, what is $V_3$ in terms of $I_1$, and what does substituting it achieve? ::@:: $V_3 = (-I_1)(2)$, and substituting it leaves the loop equation with $I_1$ as its only unknown. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## source transformation
 
@@ -51,8 +51,8 @@ A voltage source in series with a resistor and a current source in parallel with
 
 Flashcards for this section are as follows:
 
-- series to parallel: what current source replaces a $5\text{ V}$ source in series with $10\ \Omega$? ::@:: $0.5\text{ A}$ in parallel with the same $10\ \Omega$, since $\frac{5\text{ V}}{10\ \Omega} = 0.5\text{ A}$.
-- parallel to series: what voltage source replaces a $0.5\text{ A}$ source in parallel with $10\ \Omega$? ::@:: $5\text{ V}$ in series with the same $10\ \Omega$, since $0.5\text{ A} \times 10\ \Omega = 5\text{ V}$.
+- series to parallel: what current source replaces a $5\text{ V}$ source in series with $10\ \Omega$? ::@:: $0.5\text{ A}$ in parallel with the same $10\ \Omega$, since $\frac{5\text{ V}}{10\ \Omega} = 0.5\text{ A}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- parallel to series: what voltage source replaces a $0.5\text{ A}$ source in parallel with $10\ \Omega$? ::@:: $5\text{ V}$ in series with the same $10\ \Omega$, since $0.5\text{ A} \times 10\ \Omega = 5\text{ V}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## reducing a network by source transformation
 
@@ -64,5 +64,5 @@ The current law at node $A$ then reads $\frac{640 - V_A}{5} + \frac{0 - V_A}{50}
 
 Flashcards for this section are as follows:
 
-- the transformation: what does a $12.8\text{ A}$ current source drawing down across a $5\ \Omega$ shunt convert to, and how does the branch continue? ::@:: A $64\text{ V}$ source with its minus on top in series with the $5\ \Omega$, since $12.8\text{ A} \times 5\ \Omega = 64\text{ V}$; that $5\ \Omega$ adds to the $5\ \Omega$ already in series for $10\ \Omega$.
-- the node equation: node $A$ is fed by a $640\text{ V}$ source behind a $5\ \Omega$ series resistor, carries a $50\ \Omega$ to ground, and also receives the transformed branch of $10\ \Omega$ in series with a $64\text{ V}$ source whose minus faces the node; write the current law at $A$ and solve for $V_1$, the voltage across the $50\ \Omega$. ::@:: $\frac{640 - V_A}{5} + \frac{0 - V_A}{50} + \frac{(-64) - V_A}{10} = 0$ gives $V_A = 380\text{ V}$, so $V_1 = V_A = 380\text{ V}$.
+- the transformation: what does a $12.8\text{ A}$ current source drawing down across a $5\ \Omega$ shunt convert to, and how does the branch continue? ::@:: A $64\text{ V}$ source with its minus on top in series with the $5\ \Omega$, since $12.8\text{ A} \times 5\ \Omega = 64\text{ V}$; that $5\ \Omega$ adds to the $5\ \Omega$ already in series for $10\ \Omega$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the node equation: node $A$ is fed by a $640\text{ V}$ source behind a $5\ \Omega$ series resistor, carries a $50\ \Omega$ to ground, and also receives the transformed branch of $10\ \Omega$ in series with a $64\text{ V}$ source whose minus faces the node; write the current law at $A$ and solve for $V_1$, the voltage across the $50\ \Omega$. ::@:: $\frac{640 - V_A}{5} + \frac{0 - V_A}{50} + \frac{(-64) - V_A}{10} = 0$ gives $V_A = 380\text{ V}$, so $V_1 = V_A = 380\text{ V}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z-->

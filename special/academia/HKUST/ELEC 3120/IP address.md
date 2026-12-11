@@ -21,9 +21,9 @@ An Internet Protocol address names a host on an internetwork. Each network may a
 
 Flashcards for this section are as follows:
 
-- IP address: what does an Internet Protocol (IP) address identify? ::@:: A host on the internetwork.
-- why a common form is needed: what does an internetwork need before its member networks can exchange packets? ::@:: An address for each host that means the same thing on every network.
-- what the address does not say: which part of a host does an Internet Protocol (IP) address not identify? ::@:: The application process; the port number identifies that.
+- IP address: what does an Internet Protocol (IP) address identify? ::@:: A host on the internetwork. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a common form is needed: what does an internetwork need before its member networks can exchange packets? ::@:: An address for each host that means the same thing on every network. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the address does not say: which part of a host does an Internet Protocol (IP) address not identify? ::@:: The application process; the port number identifies that. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- check: ignore-next-line[header_style]: IPv4 is a protocol name -->
 ## IPv4
@@ -40,17 +40,17 @@ Three blocks are reserved for private use and are never routed on the public Int
 
 Flashcards for this section are as follows:
 
-- IPv4 size: how many bits does an Internet Protocol version 4 address have? ::@:: 32 bits.
-- IPv4 notation: how is an Internet Protocol version 4 address written? ::@:: Four decimal octets separated by dots, such as `128.2.42.10`.
-- an octet: an octet holds $8$ bits; which decimals does that allow? ::@:: $2^8 = 256$ values, running 0 to 255.
-- size of the space: an address field is $32$ bits wide; how many addresses does that hold? ::@:: $2^{32} = 4{,}294{,}967{,}296$, a little over four billion.
-- classful first octets: which first-octet ranges gave classes A, B and C, and which mask did each carry? ::@:: 1 to 126 for class A at /8, 128 to 191 for class B at /16, and 192 to 223 for class C at /24.
-- class sizes: a class A block has a $/8$ mask, a class B one $/16$ and a class C one $/24$; how many addresses does each hold? ::@:: $2^{24} = 16{,}777{,}216$, $2^{16} = 65{,}536$, and $2^8 = 256$.
-- multicast: which first-octet range marks a multicast group, and which address reaches every host on the local link? ::@:: 224 to 239, with 224.0.0.1 reaching every host of the local link.
-- loopback: which addresses mean the host itself, and which one is used? ::@:: The 127 block, of which 127.0.0.1 is the usual one.
-- private blocks: which three Internet Protocol version 4 blocks are reserved for private networks? ::@:: 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16.
-- private space size: the three private blocks are $/8$, $/12$ and $/16$; how many addresses do they hold together? ::@:: $2^{24} + 2^{20} + 2^{16} = 16{,}777{,}216 + 1{,}048{,}576 + 65{,}536 = 17{,}891{,}328$.
-- limited broadcast: which Internet Protocol version 4 address reaches every host of the local network? ::@:: 255.255.255.255.
+- IPv4 size: how many bits does an Internet Protocol version 4 address have? ::@:: 32 bits. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- IPv4 notation: how is an Internet Protocol version 4 address written? ::@:: Four decimal octets separated by dots, such as `128.2.42.10`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- an octet: an octet holds $8$ bits; which decimals does that allow? ::@:: $2^8 = 256$ values, running 0 to 255. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- size of the space: an address field is $32$ bits wide; how many addresses does that hold? ::@:: $2^{32} = 4{,}294{,}967{,}296$, a little over four billion. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- classful first octets: which first-octet ranges gave classes A, B and C, and which mask did each carry? ::@:: 1 to 126 for class A at /8, 128 to 191 for class B at /16, and 192 to 223 for class C at /24. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- class sizes: a class A block has a $/8$ mask, a class B one $/16$ and a class C one $/24$; how many addresses does each hold? ::@:: $2^{24} = 16{,}777{,}216$, $2^{16} = 65{,}536$, and $2^8 = 256$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- multicast: which first-octet range marks a multicast group, and which address reaches every host on the local link? ::@:: 224 to 239, with 224.0.0.1 reaching every host of the local link. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- loopback: which addresses mean the host itself, and which one is used? ::@:: The 127 block, of which 127.0.0.1 is the usual one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- private blocks: which three Internet Protocol version 4 blocks are reserved for private networks? ::@:: 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- private space size: the three private blocks are $/8$, $/12$ and $/16$; how many addresses do they hold together? ::@:: $2^{24} + 2^{20} + 2^{16} = 16{,}777{,}216 + 1{,}048{,}576 + 65{,}536 = 17{,}891{,}328$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- limited broadcast: which Internet Protocol version 4 address reaches every host of the local network? ::@:: 255.255.255.255. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## masks
 
@@ -76,19 +76,19 @@ A router may hold several masks that match one destination, and the longest wins
 
 Flashcards for this section are as follows:
 
-- mask: what does the mask of an Internet Protocol version 4 (IPv4) address say? ::@:: Where the network part of the address ends and the host part begins.
-- two forms: which two forms name the mask /26? ::@:: 255.255.255.192 and /26, the number of leading 1 bits.
-- mask shape: which bit patterns can a mask hold? ::@:: A run of 1 bits followed by a run of 0 bits, never a 0 between 1s.
-- and-ing: how does a host find the network address of a block? ::@:: By and-ing the address with its mask, which clears the host bits.
-- worked mask: which network address does $192.168.1.130$ fall in under the mask $255.255.255.192$, and why? ::@:: $192.168.1.128$, because the last octet $130$ is `10000010` and the mask keeps the top two bits `10`, worth $2 \times 64 = 128$.
-- block size: a prefix of length $n$ covers how many addresses? ::@:: $2^{32-n}$; a $/26$ leaves $32 - 26 = 6$ host bits, so $2^6 = 64$ addresses.
-- usable hosts: how many usable hosts do a $/24$ block and a $/26$ block offer? ::@:: $2^8 - 2 = 256 - 2 = 254$ and $2^6 - 2 = 64 - 2 = 62$, since the network address and the broadcast address are taken in each.
-- subnet arithmetic: a $/24$ block is split into blocks of $/27$; how many subnets does that give, and how many addresses each? ::@:: $2^3 = 8$ subnets of $2^5 = 32$ addresses, $32 - 2 = 30$ usable.
-- on-link decision: how does a host decide whether a destination is on its own subnet? ::@:: It ands both its own address and the destination with its mask; equal results mean on-link, unequal mean the gateway.
-- worked on-link: a host is 192.168.1.130/26; is 192.168.1.150 on its subnet, and is 192.168.1.200? ::@:: 192.168.1.150 is, since both are in 192.168.1.128/26; 192.168.1.200 is not, since it is in 192.168.1.192/26.
-- longest prefix: a router holds 192.168.0.0/16 and 192.168.1.0/24 and a packet names 192.168.1.5; which route wins? ::@:: The /24, because the longer prefix is the more specific match.
-- binary mask: how is the $/26$ mask written as four binary octets, and which dotted decimal is that? ::@:: `11111111.11111111.11111111.11000000`, which is 255.255.255.192.
-- point-to-point and single host: how many usable ends do a $/31$ and a $/32$ offer? ::@:: A $/31$ on a point-to-point link has two usable ends, and a $/32$ is a single host.
+- mask: what does the mask of an Internet Protocol version 4 (IPv4) address say? ::@:: Where the network part of the address ends and the host part begins. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- two forms: which two forms name the mask /26? ::@:: 255.255.255.192 and /26, the number of leading 1 bits. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- mask shape: which bit patterns can a mask hold? ::@:: A run of 1 bits followed by a run of 0 bits, never a 0 between 1s. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- and-ing: how does a host find the network address of a block? ::@:: By and-ing the address with its mask, which clears the host bits. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- worked mask: which network address does $192.168.1.130$ fall in under the mask $255.255.255.192$, and why? ::@:: $192.168.1.128$, because the last octet $130$ is `10000010` and the mask keeps the top two bits `10`, worth $2 \times 64 = 128$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- block size: a prefix of length $n$ covers how many addresses? ::@:: $2^{32-n}$; a $/26$ leaves $32 - 26 = 6$ host bits, so $2^6 = 64$ addresses. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- usable hosts: how many usable hosts do a $/24$ block and a $/26$ block offer? ::@:: $2^8 - 2 = 256 - 2 = 254$ and $2^6 - 2 = 64 - 2 = 62$, since the network address and the broadcast address are taken in each. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- subnet arithmetic: a $/24$ block is split into blocks of $/27$; how many subnets does that give, and how many addresses each? ::@:: $2^3 = 8$ subnets of $2^5 = 32$ addresses, $32 - 2 = 30$ usable. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- on-link decision: how does a host decide whether a destination is on its own subnet? ::@:: It ands both its own address and the destination with its mask; equal results mean on-link, unequal mean the gateway. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- worked on-link: a host is 192.168.1.130/26; is 192.168.1.150 on its subnet, and is 192.168.1.200? ::@:: 192.168.1.150 is, since both are in 192.168.1.128/26; 192.168.1.200 is not, since it is in 192.168.1.192/26. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- longest prefix: a router holds 192.168.0.0/16 and 192.168.1.0/24 and a packet names 192.168.1.5; which route wins? ::@:: The /24, because the longer prefix is the more specific match. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- binary mask: how is the $/26$ mask written as four binary octets, and which dotted decimal is that? ::@:: `11111111.11111111.11111111.11000000`, which is 255.255.255.192. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- point-to-point and single host: how many usable ends do a $/31$ and a $/32$ offer? ::@:: A $/31$ on a point-to-point link has two usable ends, and a $/32$ is a single host. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- check: ignore-next-line[header_style]: IPv6 is a protocol name -->
 ## IPv6
@@ -109,21 +109,21 @@ Roughly two in five Internet users reach the network over it.
 
 Flashcards for this section are as follows:
 
-- IPv6 size: how many bits does an Internet Protocol version 6 address have? ::@:: 128 bits.
-- IPv6 notation: how is an Internet Protocol version 6 address written? ::@:: Eight groups of four hexadecimal digits separated by colons.
-- bits per group: one colon-separated group holds four hex digits of $4$ bits each; how many bits does the group hold? ::@:: $4 \times 4 = 16$ bits.
-- size of the space: an address field is $128$ bits wide; how many addresses does that hold? ::@:: $2^{128} \approx 3.4 \times 10^{38}$, which is $2^{128-32} = 2^{96}$ times the Internet Protocol version 4 space.
-- first rule: what does the first shortening rule of Internet Protocol version 6 do to each group? ::@:: It drops leading zeros inside the group, so `0db8` becomes `db8` and `0000` becomes `0`.
-- second rule: what does the second shortening rule replace, and with what? ::@:: The longest run of consecutive all-zero groups, replaced by a double colon.
-- shortened form: how may the Internet Protocol version 6 address 2001:0db8:85a3:0000:0000:8a2e:0370:7334 be written in full shortened form? ::@:: `2001:db8:85a3::8a2e:370:7334`.
-- loopback: which full form does the loopback address `::1` come from, and which rule leaves one group? ::@:: `0000:0000:0000:0000:0000:0000:0000:0001`, where the seven zero groups collapse to `::` and the final `0001` becomes `1`.
-- unspecified address: which Internet Protocol version 6 address means no address at all? ::@:: `::`, the all-zero address.
-- one double colon: why may an address not hold two double colons? ::@:: The reader could not tell how many zero groups each stands for, so `1::2::3` is not an address.
-- embedded IPv4: how is an Internet Protocol version 4 address carried inside an Internet Protocol version 6 one? ::@:: As a dotted quad in the last 32 bits, such as `::ffff:192.0.2.1`.
-- subnet prefix: a $/64$ prefix leaves which number of addresses for hosts, and why is that the usual choice? ::@:: $128 - 64 = 64$ host bits, so $2^{64} \approx 1.8 \times 10^{19}$, since the low 64 bits are the interface identifier.
-- link-local: which prefix marks a link-local Internet Protocol version 6 address, and where does that address reach? ::@:: `fe80::/10`, which reaches only the local link.
-- one zero group: what happens to a run of exactly one all-zero group? ::@:: It stays written as `0`, since the double colon covers a run of two or more.
-- interface identifier: which bits of an Internet Protocol version 6 address form the interface identifier, and where do they come from? ::@:: The low 64 bits, taken from the hardware address or generated at random.
+- IPv6 size: how many bits does an Internet Protocol version 6 address have? ::@:: 128 bits. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- IPv6 notation: how is an Internet Protocol version 6 address written? ::@:: Eight groups of four hexadecimal digits separated by colons. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- bits per group: one colon-separated group holds four hex digits of $4$ bits each; how many bits does the group hold? ::@:: $4 \times 4 = 16$ bits. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- size of the space: an address field is $128$ bits wide; how many addresses does that hold? ::@:: $2^{128} \approx 3.4 \times 10^{38}$, which is $2^{128-32} = 2^{96}$ times the Internet Protocol version 4 space. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- first rule: what does the first shortening rule of Internet Protocol version 6 do to each group? ::@:: It drops leading zeros inside the group, so `0db8` becomes `db8` and `0000` becomes `0`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- second rule: what does the second shortening rule replace, and with what? ::@:: The longest run of consecutive all-zero groups, replaced by a double colon. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- shortened form: how may the Internet Protocol version 6 address 2001:0db8:85a3:0000:0000:8a2e:0370:7334 be written in full shortened form? ::@:: `2001:db8:85a3::8a2e:370:7334`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- loopback: which full form does the loopback address `::1` come from, and which rule leaves one group? ::@:: `0000:0000:0000:0000:0000:0000:0000:0001`, where the seven zero groups collapse to `::` and the final `0001` becomes `1`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- unspecified address: which Internet Protocol version 6 address means no address at all? ::@:: `::`, the all-zero address. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- one double colon: why may an address not hold two double colons? ::@:: The reader could not tell how many zero groups each stands for, so `1::2::3` is not an address. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- embedded IPv4: how is an Internet Protocol version 4 address carried inside an Internet Protocol version 6 one? ::@:: As a dotted quad in the last 32 bits, such as `::ffff:192.0.2.1`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- subnet prefix: a $/64$ prefix leaves which number of addresses for hosts, and why is that the usual choice? ::@:: $128 - 64 = 64$ host bits, so $2^{64} \approx 1.8 \times 10^{19}$, since the low 64 bits are the interface identifier. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- link-local: which prefix marks a link-local Internet Protocol version 6 address, and where does that address reach? ::@:: `fe80::/10`, which reaches only the local link. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- one zero group: what happens to a run of exactly one all-zero group? ::@:: It stays written as `0`, since the double colon covers a run of two or more. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- interface identifier: which bits of an Internet Protocol version 6 address form the interface identifier, and where do they come from? ::@:: The low 64 bits, taken from the hardware address or generated at random. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## obtaining an address
 
@@ -135,7 +135,7 @@ The exchange takes four steps. The host broadcasts a discover message, the serve
 
 Flashcards for this section are as follows:
 
-- how a host gets an address: which protocol gives a joining host its Internet Protocol (IP) address? ::@:: The Dynamic Host Configuration Protocol (DHCP).
-- what else DHCP supplies: which two other settings does the Dynamic Host Configuration Protocol (DHCP) hand out with the address? ::@:: The gateway and the address of a local name server.
-- why not fixed: why is a fixed address unusual for an ordinary host? ::@:: It asks the network for one on joining, so the network can reuse addresses as machines come and go.
-- the four messages: which four messages does the Dynamic Host Configuration Protocol (DHCP) exchange use? ::@:: Discover, Offer, Request, and Acknowledge.
+- how a host gets an address: which protocol gives a joining host its Internet Protocol (IP) address? ::@:: The Dynamic Host Configuration Protocol (DHCP). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what else DHCP supplies: which two other settings does the Dynamic Host Configuration Protocol (DHCP) hand out with the address? ::@:: The gateway and the address of a local name server. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why not fixed: why is a fixed address unusual for an ordinary host? ::@:: It asks the network for one on joining, so the network can reuse addresses as machines come and go. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the four messages: which four messages does the Dynamic Host Configuration Protocol (DHCP) exchange use? ::@:: Discover, Offer, Request, and Acknowledge. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

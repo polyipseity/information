@@ -32,7 +32,7 @@ This file repackages the written-exam review deck into public practice questions
 > ---
 >
 > - solution: {@{The diode is OFF, not ON}@}
-> - explanation: The ON assumption is {@{inconsistent with the circuit conditions}@}, so {@{the diode}@} should instead be {@{treated as OFF and the circuit solved again}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: The ON assumption is {@{inconsistent with the circuit conditions}@}, so {@{the diode}@} should instead be {@{treated as OFF and the circuit solved again}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -41,7 +41,7 @@ This file repackages the written-exam review deck into public practice questions
 > ---
 >
 > - solution: {@{One top PNP and the diagonally opposite bottom NPN}@}
-> - explanation: {@{One top PNP and the diagonally opposite bottom NPN}@} must be active so current {@{flows through the motor rather than shorting the supply}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: {@{One top PNP and the diagonally opposite bottom NPN}@} must be active so current {@{flows through the motor rather than shorting the supply}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -99,4 +99,4 @@ This file repackages the written-exam review deck into public practice questions
 > ---
 >
 > - solution: {@{It is missing stored state}@}
-> - explanation: The design is {@{missing stored state, such as a counter or memory bit}@}, so it cannot {@{distinguish identical present inputs that occur in different stages of the run}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: The design is {@{missing stored state, such as a counter or memory bit}@}, so it cannot {@{distinguish identical present inputs that occur in different stages of the run}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

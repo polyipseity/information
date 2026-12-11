@@ -22,10 +22,10 @@ A policy may use only what it knows: arrival order, next burst length, priority,
 
 Flashcards for this section are as follows:
 
-- what CPU scheduling decides ::@:: Central processing unit (CPU) scheduling picks which ready process runs next, and so divides processor time among the waiting work.
-- why multiprogramming needs a scheduler ::@:: Multiprogramming keeps some process running at all times to maximize central processing unit (CPU) utilization, so when the CPU goes idle something must choose the next ready process.
-- names for the component that picks a ready process ::@:: The central processing unit (CPU) scheduler, also called the process scheduler or the short-term scheduler.
-- what a scheduling policy decides from ::@:: Only what it is allowed to know: arrival order, next burst length, priority, or queue membership. The criteria that judge the choice disagree, so no single policy is best in general.
+- what CPU scheduling decides ::@:: Central processing unit (CPU) scheduling picks which ready process runs next, and so divides processor time among the waiting work. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why multiprogramming needs a scheduler ::@:: Multiprogramming keeps some process running at all times to maximize central processing unit (CPU) utilization, so when the CPU goes idle something must choose the next ready process. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- names for the component that picks a ready process ::@:: The central processing unit (CPU) scheduler, also called the process scheduler or the short-term scheduler. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a scheduling policy decides from ::@:: Only what it is allowed to know: arrival order, next burst length, priority, or queue membership. The criteria that judge the choice disagree, so no single policy is best in general. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## scheduling basics
 
@@ -42,11 +42,11 @@ The shape decides which policy pays off. One tuned for many short bursts behaves
 
 Flashcards for this section are as follows:
 
-- what a CPU burst and an I/O burst are ::@:: A central processing unit (CPU) burst is a stretch of execution on the processor. An input/output (I/O) burst waits for a device request to finish, and a process alternates between the two.
-- what measured CPU burst lengths look like ::@:: Many short bursts and a few very long ones, a distribution with a long tail. The frequency curve keeps that shape wherever burst lengths are measured.
-- CPU-bound process burst pattern ::@:: A few long central processing unit (CPU) bursts, because the process computes rather than waits.
-- I/O-bound process burst pattern ::@:: Many short central processing unit (CPU) bursts, because the process spends most of its time waiting for input/output (I/O).
-- why burst distribution shapes policy choice ::@:: A policy tuned for many short bursts behaves badly when a few long bursts set the pace.
+- what a CPU burst and an I/O burst are ::@:: A central processing unit (CPU) burst is a stretch of execution on the processor. An input/output (I/O) burst waits for a device request to finish, and a process alternates between the two. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what measured CPU burst lengths look like ::@:: Many short bursts and a few very long ones, a distribution with a long tail. The frequency curve keeps that shape wherever burst lengths are measured. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- CPU-bound process burst pattern ::@:: A few long central processing unit (CPU) bursts, because the process computes rather than waits. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- I/O-bound process burst pattern ::@:: Many short central processing unit (CPU) bursts, because the process spends most of its time waiting for input/output (I/O). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why burst distribution shapes policy choice ::@:: A policy tuned for many short bursts behaves badly when a few long bursts set the pace. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### scheduling criteria
 
@@ -62,15 +62,15 @@ Fairness asks that each job gets an adequate share of the processor. It pulls ag
 
 Flashcards for this section are as follows:
 
-- CPU utilization as a criterion ::@:: The fraction of time that the central processing unit (CPU) is busy.
-- throughput as a criterion ::@:: The number of processes completed per unit time. It favours short processes.
-- turnaround time with a single CPU burst ::@:: Completion time minus arrival time in the ready queue. It equals waiting time plus the central processing unit (CPU) burst time.
-- waiting time from turnaround time ::@:: The time a process spends on the ready queue. With one central processing unit (CPU) burst it is turnaround time minus burst time.
-- response time ::@:: The time from arrival to the first response, which under a scheduling algorithm is the end of the process's first run rather than when that run starts.
-- response time of a process that waits until time $10$ and then runs for $3$ ::@:: $13$, not $10$. The clock runs until the first run ends, because only then does the process respond.
-- when turnaround and response time differ ::@:: Only when a process runs more than once. A single burst ends both at the same moment, and each further run lengthens turnaround while response stays fixed.
-- fairness against performance ::@:: Fairness gives each job an adequate share of the central processing unit (CPU). Optimizing performance can leave one job waiting far longer than another, so the two measures disagree.
-- a process arrives at time $3$, waits, and completes its only burst of $9$ time units at time $17$: turnaround time and waiting time? ::@:: Turnaround time is $17 - 3 = 14$ time units. Waiting time is $14 - 9 = 5$ time units.
+- CPU utilization as a criterion ::@:: The fraction of time that the central processing unit (CPU) is busy. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- throughput as a criterion ::@:: The number of processes completed per unit time. It favours short processes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- turnaround time with a single CPU burst ::@:: Completion time minus arrival time in the ready queue. It equals waiting time plus the central processing unit (CPU) burst time. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- waiting time from turnaround time ::@:: The time a process spends on the ready queue. With one central processing unit (CPU) burst it is turnaround time minus burst time. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- response time ::@:: The time from arrival to the first response, which under a scheduling algorithm is the end of the process's first run rather than when that run starts. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- response time of a process that waits until time $10$ and then runs for $3$ ::@:: $13$, not $10$. The clock runs until the first run ends, because only then does the process respond. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- when turnaround and response time differ ::@:: Only when a process runs more than once. A single burst ends both at the same moment, and each further run lengthens turnaround while response stays fixed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- fairness against performance ::@:: Fairness gives each job an adequate share of the central processing unit (CPU). Optimizing performance can leave one job waiting far longer than another, so the two measures disagree. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a process arrives at time $3$, waits, and completes its only burst of $9$ time units at time $17$: turnaround time and waiting time? ::@:: Turnaround time is $17 - 3 = 14$ time units. Waiting time is $14 - 9 = 5$ time units. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### dispatcher and dispatch latency
 
@@ -82,9 +82,9 @@ Dispatch latency is the time the dispatcher takes to stop one process and start 
 
 Flashcards for this section are as follows:
 
-- what the dispatcher does ::@:: Hands the processor to the process the scheduler chose. It switches context, switches to user mode, and jumps to the right place in the chosen program.
-- dispatch latency ::@:: The time the dispatcher takes to stop one process and start another. It is overhead, because no useful work happens during it.
-- where to count context switches on Linux ::@:: vmstat reports them, and a busy machine shows hundreds of context switches per second.
+- what the dispatcher does ::@:: Hands the processor to the process the scheduler chose. It switches context, switches to user mode, and jumps to the right place in the chosen program. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- dispatch latency ::@:: The time the dispatcher takes to stop one process and start another. It is overhead, because no useful work happens during it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where to count context switches on Linux ::@:: vmstat reports them, and a busy machine shows hundreds of context switches per second. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### preemptive and non-preemptive scheduling
 
@@ -100,10 +100,10 @@ A preempted process keeps every resource it holds. [No preemption](deadlock%20(c
 
 Flashcards for this section are as follows:
 
-- four occasions that invoke CPU scheduling ::@:: Running to waiting, for an input/output (I/O) request. Termination. Running to ready, for an interrupt. Waiting to ready, when input/output completes or a higher-priority process arrives.
-- non-preemptive scheduling ::@:: The running process gives up the central processing unit (CPU) by itself, on an input/output (I/O) request or on termination. The scheduler never takes the processor away.
-- preemptive scheduling ::@:: The central processing unit (CPU) is taken from a running process without its cooperation, when it moves to ready or a higher-priority process arrives.
-- what preemption complicates ::@:: A process may be stopped while updating shared data, while inside the kernel, or while the kernel is in the middle of an activity that must not be interrupted.
+- four occasions that invoke CPU scheduling ::@:: Running to waiting, for an input/output (I/O) request. Termination. Running to ready, for an interrupt. Waiting to ready, when input/output completes or a higher-priority process arrives. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- non-preemptive scheduling ::@:: The running process gives up the central processing unit (CPU) by itself, on an input/output (I/O) request or on termination. The scheduler never takes the processor away. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- preemptive scheduling ::@:: The central processing unit (CPU) is taken from a running process without its cooperation, when it moves to ready or a higher-priority process arrives. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what preemption complicates ::@:: A process may be stopped while updating shared data, while inside the kernel, or while the kernel is in the middle of an activity that must not be interrupted. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### long-term, medium-term and short-term schedulers
 
@@ -113,14 +113,14 @@ Three schedulers work on three timescales. The short-term scheduler, also the CP
 
 Flashcards for this section are as follows:
 
-- short-term scheduler ::@:: The central processing unit (CPU) scheduler, which picks among processes already in the ready queue.
-- long-term scheduler ::@:: The long-term scheduler decides which jobs are admitted to the system, so it fixes how many processes compete for the processor.
-- medium-term scheduler ::@:: The medium-term scheduler moves a process out of memory and later back in, which changes how many processes are ready without admitting new work.
-- other name for the long-term scheduler ::@:: The job scheduler.
-- how often the short-term scheduler runs, against the long-term one ::@:: The short-term scheduler runs every few milliseconds and must be fast, while the long-term scheduler runs every few seconds or minutes and may be slow.
-- what the medium-term scheduler does to memory ::@:: It swaps a process out to disk and later brings it back, so the count in memory falls without new work admitted.
-- what the long-term scheduler looks for on a mainframe ::@:: A good process mix of input/output (I/O)-bound and central processing unit (CPU)-bound jobs.
-- which scheduler runs most often ::@:: The short-term scheduler, on nearly every switch between processes.
+- short-term scheduler ::@:: The central processing unit (CPU) scheduler, which picks among processes already in the ready queue. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- long-term scheduler ::@:: The long-term scheduler decides which jobs are admitted to the system, so it fixes how many processes compete for the processor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- medium-term scheduler ::@:: The medium-term scheduler moves a process out of memory and later back in, which changes how many processes are ready without admitting new work. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- other name for the long-term scheduler ::@:: The job scheduler. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how often the short-term scheduler runs, against the long-term one ::@:: The short-term scheduler runs every few milliseconds and must be fast, while the long-term scheduler runs every few seconds or minutes and may be slow. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the medium-term scheduler does to memory ::@:: It swaps a process out to disk and later brings it back, so the count in memory falls without new work admitted. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the long-term scheduler looks for on a mainframe ::@:: A good process mix of input/output (I/O)-bound and central processing unit (CPU)-bound jobs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which scheduler runs most often ::@:: The short-term scheduler, on nearly every switch between processes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## scheduling algorithms
 
@@ -136,13 +136,13 @@ A short process stuck behind a long one suffers the convoy effect. That is what 
 
 Flashcards for this section are as follows:
 
-- first-come, first-served rule ::@:: Processes run in arrival order and are never preempted. A process keeps the processor until its current central processing unit (CPU) burst ends.
-- another name for first-come, first-served ::@:: First-in, first-out (FIFO), because the queue is served in the order processes joined it.
-- first-come, first-served with bursts $24$, $3$ and $3$, all arriving at time $0$, served as $P_1, P_2, P_3$: average waiting time and average turnaround time? ::@:: Waiting times $0$, $24$ and $27$, average $(0 + 24 + 27)/3 = 17$. Completions at $24$, $27$ and $30$, so turnarounds average $(24 + 27 + 30)/3 = 27$.
-- first-come, first-served with bursts $24$, $3$ and $3$, all arriving at time $0$, served as $P_2, P_3, P_1$: average waiting time and average turnaround time? ::@:: Waiting times $0$, $3$ and $6$, average $(0 + 3 + 6)/3 = 3$. Completions at $3$, $6$ and $30$, so turnarounds average $(3 + 6 + 30)/3 = 13$.
-- convoy effect ::@:: A short process stuck behind a long one, waiting for the long burst to end. It makes first-come, first-served bad for short jobs and for interactive use.
-- first-come, first-served with one CPU-bound process and many I/O-bound processes ::@:: The central processing unit (CPU)-bound process holds the processor while the input/output (I/O)-bound ones queue behind it, so the devices stay idle and device utilization falls.
-- why first-come, first-served is poor for interactive use ::@:: First-come, first-served never preempts, so a process holds the processor until its burst ends. An interactive job cannot count on a share at regular intervals.
+- first-come, first-served rule ::@:: Processes run in arrival order and are never preempted. A process keeps the processor until its current central processing unit (CPU) burst ends. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- another name for first-come, first-served ::@:: First-in, first-out (FIFO), because the queue is served in the order processes joined it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- first-come, first-served with bursts $24$, $3$ and $3$, all arriving at time $0$, served as $P_1, P_2, P_3$: average waiting time and average turnaround time? ::@:: Waiting times $0$, $24$ and $27$, average $(0 + 24 + 27)/3 = 17$. Completions at $24$, $27$ and $30$, so turnarounds average $(24 + 27 + 30)/3 = 27$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- first-come, first-served with bursts $24$, $3$ and $3$, all arriving at time $0$, served as $P_2, P_3, P_1$: average waiting time and average turnaround time? ::@:: Waiting times $0$, $3$ and $6$, average $(0 + 3 + 6)/3 = 3$. Completions at $3$, $6$ and $30$, so turnarounds average $(3 + 6 + 30)/3 = 13$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- convoy effect ::@:: A short process stuck behind a long one, waiting for the long burst to end. It makes first-come, first-served bad for short jobs and for interactive use. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- first-come, first-served with one CPU-bound process and many I/O-bound processes ::@:: The central processing unit (CPU)-bound process holds the processor while the input/output (I/O)-bound ones queue behind it, so the devices stay idle and device utilization falls. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why first-come, first-served is poor for interactive use ::@:: First-come, first-served never preempts, so a process holds the processor until its burst ends. An interactive job cannot count on a share at regular intervals. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### shortest job first scheduling
 
@@ -156,12 +156,12 @@ The next burst length is unknown when the decision is made. Processes $P_1$ to $
 
 Flashcards for this section are as follows:
 
-- shortest job first rule ::@:: Each process is associated with the length of its next central processing unit (CPU) burst, and the shortest runs next. It does not preempt.
-- why shortest job first is optimal ::@:: Shortest job first yields the smallest average waiting time of any non-preemptive schedule when every process is already available; once arrivals stagger, a preemptive schedule can do better.
-- argument for shortest job first optimality ::@:: Moving a short process ahead of a long one shortens the short one's wait by more than it lengthens the long one's wait, so the average falls.
-- main weakness of shortest job first ::@:: The length of the next central processing unit (CPU) burst is unknown when the decision is made, so it must be predicted.
-- shortest job first with $P_1$ arriving at $0$ needing $6$, $P_2$ at $2$ needing $8$, $P_3$ at $4$ needing $7$, $P_4$ at $5$ needing $3$: the run order and the average waiting time? ::@:: $P_1$ runs $0$ to $6$, $P_4$ runs $6$ to $9$, $P_3$ runs $9$ to $16$, $P_2$ runs $16$ to $24$. Waiting times are $0$, $14$, $5$ and $1$, so $(0 + 14 + 5 + 1)/4 = 5$.
-- when shortest job first matches first-come, first-served ::@:: When every process has the same central processing unit (CPU) burst length, since no ordering can then improve the average.
+- shortest job first rule ::@:: Each process is associated with the length of its next central processing unit (CPU) burst, and the shortest runs next. It does not preempt. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why shortest job first is optimal ::@:: Shortest job first yields the smallest average waiting time of any non-preemptive schedule when every process is already available; once arrivals stagger, a preemptive schedule can do better. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- argument for shortest job first optimality ::@:: Moving a short process ahead of a long one shortens the short one's wait by more than it lengthens the long one's wait, so the average falls. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- main weakness of shortest job first ::@:: The length of the next central processing unit (CPU) burst is unknown when the decision is made, so it must be predicted. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- shortest job first with $P_1$ arriving at $0$ needing $6$, $P_2$ at $2$ needing $8$, $P_3$ at $4$ needing $7$, $P_4$ at $5$ needing $3$: the run order and the average waiting time? ::@:: $P_1$ runs $0$ to $6$, $P_4$ runs $6$ to $9$, $P_3$ runs $9$ to $16$, $P_2$ runs $16$ to $24$. Waiting times are $0$, $14$, $5$ and $1$, so $(0 + 14 + 5 + 1)/4 = 5$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- when shortest job first matches first-come, first-served ::@:: When every process has the same central processing unit (CPU) burst length, since no ordering can then improve the average. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### shortest remaining time first scheduling
 
@@ -175,10 +175,10 @@ Four processes of burst 8, 4, 9 and 5, arriving at 0, 1, 2 and 3, run as $P_1$ f
 
 Flashcards for this section are as follows:
 
-- shortest remaining time first rule ::@:: Shortest remaining time first is preemptive shortest job first: a new arrival whose burst is shorter than the remaining time of the running process takes the central processing unit (CPU).
-- shortest remaining time first against shortest job first ::@:: Shortest remaining time first is never worse on average waiting time, and it is optimal: no schedule, preemptive or not, beats it when a preemption costs nothing.
-- starvation under shortest remaining time first ::@:: A steady supply of short arrivals can hold a long process off indefinitely, since it never becomes the shortest remaining burst.
-- shortest remaining time first with $P_1$ arriving at $0$ needing $8$, $P_2$ at $1$ needing $4$, $P_3$ at $2$ needing $9$, $P_4$ at $3$ needing $5$: the average waiting time? ::@:: $P_1$ runs $0$ to $1$, $P_2$ $1$ to $5$, $P_4$ $5$ to $10$, $P_1$ $10$ to $17$, $P_3$ $17$ to $26$. Waiting times are $9$, $0$, $15$ and $2$, so $(9 + 0 + 15 + 2)/4 = 6.5$.
+- shortest remaining time first rule ::@:: Shortest remaining time first is preemptive shortest job first: a new arrival whose burst is shorter than the remaining time of the running process takes the central processing unit (CPU). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- shortest remaining time first against shortest job first ::@:: Shortest remaining time first is never worse on average waiting time, and it is optimal: no schedule, preemptive or not, beats it when a preemption costs nothing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- starvation under shortest remaining time first ::@:: A steady supply of short arrivals can hold a long process off indefinitely, since it never becomes the shortest remaining burst. <!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- shortest remaining time first with $P_1$ arriving at $0$ needing $8$, $P_2$ at $1$ needing $4$, $P_3$ at $2$ needing $9$, $P_4$ at $3$ needing $5$: the average waiting time? ::@:: $P_1$ runs $0$ to $1$, $P_2$ $1$ to $5$, $P_4$ $5$ to $10$, $P_1$ $10$ to $17$, $P_3$ $17$ to $26$. Waiting times are $9$, $0$, $15$ and $2$, so $(9 + 0 + 15 + 2)/4 = 6.5$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### round-robin scheduling
 
@@ -194,15 +194,15 @@ RR is not always better than FCFS. Ten jobs that all arrive at 0 and each need 1
 
 Flashcards for this section are as follows:
 
-- round-robin rule with a quantum $q$ for each process ::@:: Each process gets at most one time quantum $q$ of the central processing unit (CPU), usually 10 to 100 milliseconds. A process whose quantum expires goes to the end of the ready queue, exactly as in first-come, first-served.
-- longest wait under round-robin with $n$ ready processes and a quantum $q$ ::@:: No process waits more than $(n-1)q$ time units.
-- round-robin with a quantum $q$ larger than every burst ::@:: Round-robin then becomes first-come, first-served.
-- round-robin with a quantum $q$ small against every burst, among $n$ ready processes ::@:: The processes interleave until the schedule resembles processor sharing, where each of the $n$ processes looks like it owns a processor running at $1/n$ speed.
-- quantum against context switch time ::@:: The quantum must stay large against the context switch time, or the switches consume the time they divide.
-- rule of thumb for choosing a quantum ::@:: About 80 percent of central processing unit (CPU) bursts should be shorter than the quantum, because average turnaround improves when most processes finish inside one quantum.
-- round-robin with bursts $24$, $3$ and $3$ all arriving at $0$ and a quantum of $4$: average waiting time, average turnaround time and average response time? ::@:: Waiting times $6$, $4$ and $7$, average $(6 + 4 + 7)/3 = 5.67$. Completions at $30$, $7$ and $10$, turnarounds averaging $(30 + 7 + 10)/3 = 15.67$. First runs end at $4$, $7$ and $10$, so response averages $(4 + 7 + 10)/3 = 7$.
-- round-robin against first-come, first-served for ten jobs arriving at $0$, each needing $100$ time units, with a quantum of $1$ ::@:: Completions run $991$ to $1000$, averaging $995.5$, against $100$, $200$, …, $1000$ averaging $550$. Response falls from $550$ to $5.5$ over the same change, so turnaround gets worse while response gets better.
-- why round-robin suits interactive systems ::@:: Round-robin preempts on a timer, so each process gets a share at regular intervals and the first response comes quickly.
+- round-robin rule with a quantum $q$ for each process ::@:: Each process gets at most one time quantum $q$ of the central processing unit (CPU), usually 10 to 100 milliseconds. A process whose quantum expires goes to the end of the ready queue, exactly as in first-come, first-served. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- longest wait under round-robin with $n$ ready processes and a quantum $q$ ::@:: No process waits more than $(n-1)q$ time units. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- round-robin with a quantum $q$ larger than every burst ::@:: Round-robin then becomes first-come, first-served. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- round-robin with a quantum $q$ small against every burst, among $n$ ready processes ::@:: The processes interleave until the schedule resembles processor sharing, where each of the $n$ processes looks like it owns a processor running at $1/n$ speed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- quantum against context switch time ::@:: The quantum must stay large against the context switch time, or the switches consume the time they divide. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- rule of thumb for choosing a quantum ::@:: About 80 percent of central processing unit (CPU) bursts should be shorter than the quantum, because average turnaround improves when most processes finish inside one quantum. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- round-robin with bursts $24$, $3$ and $3$ all arriving at $0$ and a quantum of $4$: average waiting time, average turnaround time and average response time? ::@:: Waiting times $6$, $4$ and $7$, average $(6 + 4 + 7)/3 = 5.67$. Completions at $30$, $7$ and $10$, turnarounds averaging $(30 + 7 + 10)/3 = 15.67$. First runs end at $4$, $7$ and $10$, so response averages $(4 + 7 + 10)/3 = 7$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- round-robin against first-come, first-served for ten jobs arriving at $0$, each needing $100$ time units, with a quantum of $1$ ::@:: Completions run $991$ to $1000$, averaging $995.5$, against $100$, $200$, …, $1000$ averaging $550$. Response falls from $550$ to $5.5$ over the same change, so turnaround gets worse while response gets better. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why round-robin suits interactive systems ::@:: Round-robin preempts on a timer, so each process gets a share at regular intervals and the first response comes quickly. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### priority scheduling
 
@@ -222,18 +222,18 @@ Priorities can also order queues instead of single processes, with round-robin i
 
 Flashcards for this section are as follows:
 
-- priority scheduling rule ::@:: Each process carries a priority number and the highest priority runs, with equal priorities served in first-come, first-served order.
-- priority convention when priority $1$ and priority $5$ are compared ::@:: The smallest integer is the highest priority, so $1$ outranks $5$, and equal priorities are served in first-come, first-served order.
-- which end of a priority range such as $-20$ to $19$ is the high end ::@:: UNIX and Linux take the smaller value as higher, so nice $-20$ outranks nice $19$. Windows takes the larger number as higher.
-- when shortest job first becomes priority scheduling ::@:: Where smaller is higher, priority equal to the predicted next burst is non-preemptive shortest job first, and priority equal to the time remaining is shortest remaining time first.
-- why the shortest-job priority is sometimes written $1/t$ ::@:: That spelling assumes the convention where a larger number wins, so $1/t$ puts the shortest burst on top. Under smaller-is-higher the same rule is priority equal to $t$.
-- preemptive and non-preemptive priority scheduling ::@:: Either an arriving process of higher priority preempts the running one, or the running process keeps the central processing unit (CPU) until it leaves.
-- shortest job first as a case of priority scheduling ::@:: Where a smaller number wins, its priority is the predicted next central processing unit (CPU) burst, since a short burst then outranks a long one. The same rule on the time that remains, in the preemptive form, is shortest remaining time first.
-- starvation under priority scheduling ::@:: A low-priority process may never run while higher-priority work keeps arriving.
-- aging as a remedy for starvation ::@:: The priority of a waiting process rises as time passes, so it eventually outranks the work ahead of it. In practice a timer starts whenever the process joins the ready queue.
-- priority scheduling with bursts $10$, $1$, $2$, $1$ and $5$ and priorities $3$, $1$, $4$, $5$ and $2$, all arriving at $0$: the run order and the average waiting time? ::@:: $P_2$, then $P_5$, then $P_1$, then $P_3$, then $P_4$, because the smallest priority number runs first. Waiting times are $0$, $1$, $6$, $16$ and $18$, average $8.2$.
-- priority scheduling with round-robin inside each priority: bursts $4$, $5$, $8$, $7$ and $3$ with priorities $3$, $2$, $2$, $1$ and $3$, all arriving at $0$, quantum $2$: the average waiting time? ::@:: $P_4$ runs $0$ to $7$. $P_2$ and $P_3$ alternate to finish at $16$ and $20$. $P_1$ and $P_5$ alternate to finish at $26$ and $27$. Waiting times are $22$, $11$, $12$, $0$ and $24$, so $(22 + 11 + 12 + 0 + 24)/5 = 13.8$.
-- remaining quantum of a preempted process ::@:: A preempted process keeps the quantum it had left and resumes with that, rather than starting a fresh slice, so the timer counts only central processing unit (CPU) time actually used.
+- priority scheduling rule ::@:: Each process carries a priority number and the highest priority runs, with equal priorities served in first-come, first-served order. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- priority convention when priority $1$ and priority $5$ are compared ::@:: The smallest integer is the highest priority, so $1$ outranks $5$, and equal priorities are served in first-come, first-served order. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which end of a priority range such as $-20$ to $19$ is the high end ::@:: UNIX and Linux take the smaller value as higher, so nice $-20$ outranks nice $19$. Windows takes the larger number as higher. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- when shortest job first becomes priority scheduling ::@:: Where smaller is higher, priority equal to the predicted next burst is non-preemptive shortest job first, and priority equal to the time remaining is shortest remaining time first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the shortest-job priority is sometimes written $1/t$ ::@:: That spelling assumes the convention where a larger number wins, so $1/t$ puts the shortest burst on top. Under smaller-is-higher the same rule is priority equal to $t$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- preemptive and non-preemptive priority scheduling ::@:: Either an arriving process of higher priority preempts the running one, or the running process keeps the central processing unit (CPU) until it leaves. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- shortest job first as a case of priority scheduling ::@:: Where a smaller number wins, its priority is the predicted next central processing unit (CPU) burst, since a short burst then outranks a long one. The same rule on the time that remains, in the preemptive form, is shortest remaining time first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- starvation under priority scheduling ::@:: A low-priority process may never run while higher-priority work keeps arriving. <!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- aging as a remedy for starvation ::@:: The priority of a waiting process rises as time passes, so it eventually outranks the work ahead of it. In practice a timer starts whenever the process joins the ready queue. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- priority scheduling with bursts $10$, $1$, $2$, $1$ and $5$ and priorities $3$, $1$, $4$, $5$ and $2$, all arriving at $0$: the run order and the average waiting time? ::@:: $P_2$, then $P_5$, then $P_1$, then $P_3$, then $P_4$, because the smallest priority number runs first. Waiting times are $0$, $1$, $6$, $16$ and $18$, average $8.2$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- priority scheduling with round-robin inside each priority: bursts $4$, $5$, $8$, $7$ and $3$ with priorities $3$, $2$, $2$, $1$ and $3$, all arriving at $0$, quantum $2$: the average waiting time? ::@:: $P_4$ runs $0$ to $7$. $P_2$ and $P_3$ alternate to finish at $16$ and $20$. $P_1$ and $P_5$ alternate to finish at $26$ and $27$. Waiting times are $22$, $11$, $12$, $0$ and $24$, so $(22 + 11 + 12 + 0 + 24)/5 = 13.8$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- remaining quantum of a preempted process ::@:: A preempted process keeps the quantum it had left and resumes with that, rather than starting a fresh slice, so the timer counts only central processing unit (CPU) time actually used. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### next CPU burst estimation
 
@@ -249,15 +249,15 @@ Starting from $\tau_0 = 10$ with bursts 6, 4, 6, 4, 13, 13 and 13, the first pre
 
 Flashcards for this section are as follows:
 
-- exponential averaging with $t_n$ the actual $n$-th central processing unit (CPU) burst, $\tau_n$ its prediction and $0 \le \alpha \le 1$ ::@:: The next prediction is $\tau_{n+1} = \alpha t_n + (1-\alpha)\tau_n$.
-- what the expanded form of $\tau_{n+1}$ shows ::@:: Every past burst and the initial guess $\tau_0$ contribute, and each older burst counts a factor $(1-\alpha)$ less than the burst after it.
-- what $\alpha$ measures in exponential averaging ::@:: The sensitivity to the newest burst. A larger $\alpha$ follows the last measurement more closely and forgets history faster; a smaller $\alpha$ smooths the series.
-- weight $0$ in exponential averaging ::@:: The prediction never moves from the initial guess $\tau_0$, since recent history carries no weight.
-- weight $1$ in exponential averaging ::@:: Only the most recent burst counts, so the prediction is the last measured burst.
-- how fast history fades at $\alpha = 1/2$ ::@:: The initial guess carries a weight of $(1/2)^{10} = 1/1024$ after ten rounds, small enough to ignore.
-- prediction series from $\tau_0 = 10$ with bursts $6$, $4$, $6$, $4$, $13$, $13$ and $13$ ::@:: $(1/2)(6) + (1/2)(10) = 8$, then $(1/2)(4) + (1/2)(8) = 6$, and then $6$, $5$, $9$, $11$ and $12$.
-- with $\tau_1 = 8$ as the prediction for a burst and a second burst $t_1 = 4$, both under $\alpha = 1/2$: the prediction $\tau_2$ for the third burst? ::@:: $\tau_2 = (1/2)(4) + (1/2)(8) = 6$.
-- why shortest job first needs a prediction ::@:: The policy compares next burst lengths, and those lengths are unknown when the decision is made, so it must estimate them from earlier bursts.
+- exponential averaging with $t_n$ the actual $n$-th central processing unit (CPU) burst, $\tau_n$ its prediction and $0 \le \alpha \le 1$ ::@:: The next prediction is $\tau_{n+1} = \alpha t_n + (1-\alpha)\tau_n$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the expanded form of $\tau_{n+1}$ shows ::@:: Every past burst and the initial guess $\tau_0$ contribute, and each older burst counts a factor $(1-\alpha)$ less than the burst after it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what $\alpha$ measures in exponential averaging ::@:: The sensitivity to the newest burst. A larger $\alpha$ follows the last measurement more closely and forgets history faster; a smaller $\alpha$ smooths the series. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- weight $0$ in exponential averaging ::@:: The prediction never moves from the initial guess $\tau_0$, since recent history carries no weight. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- weight $1$ in exponential averaging ::@:: Only the most recent burst counts, so the prediction is the last measured burst. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how fast history fades at $\alpha = 1/2$ ::@:: The initial guess carries a weight of $(1/2)^{10} = 1/1024$ after ten rounds, small enough to ignore. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prediction series from $\tau_0 = 10$ with bursts $6$, $4$, $6$, $4$, $13$, $13$ and $13$ ::@:: $(1/2)(6) + (1/2)(10) = 8$, then $(1/2)(4) + (1/2)(8) = 6$, and then $6$, $5$, $9$, $11$ and $12$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- with $\tau_1 = 8$ as the prediction for a burst and a second burst $t_1 = 4$, both under $\alpha = 1/2$: the prediction $\tau_2$ for the third burst? ::@:: $\tau_2 = (1/2)(4) + (1/2)(8) = 6$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why shortest job first needs a prediction ::@:: The policy compares next burst lengths, and those lengths are unknown when the decision is made, so it must estimate them from earlier bursts. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## queue-based scheduling
 
@@ -273,11 +273,11 @@ Two queues show the fixed-priority case: a foreground queue running round-robin 
 
 Flashcards for this section are as follows:
 
-- multilevel queue scheduling ::@:: Processes are partitioned into separate queues by type, each queue runs its own algorithm, and a process keeps its queue for its whole life.
-- how the queues themselves are served ::@:: Either by fixed priority, where a higher queue preempts a lower one, or by a time slice, for example 60, 20, 10 and 10 percent of the processor.
-- why multilevel queue assignment is inflexible ::@:: A process is assigned to a queue once and stays there, so a compute-heavy process that starts in a background queue never moves up.
-- two queues in fixed priority, the foreground one round-robin with quantum $2$, the background one first-come, first-served: $A$ of burst $5$ arriving at $0$ and $B$ of burst $3$ arriving at $1$ are foreground, $C$ of burst $4$ arriving at $2$ is background: the average waiting time? ::@:: $A$ runs $0$ to $2$, $B$ to $4$, $A$ to $6$, $B$ to $7$, $A$ to $8$, then $C$ to $12$. Waiting times are $3$, $3$ and $6$, so $(3 + 3 + 6)/3 = 4$.
-- starvation under multilevel queue scheduling ::@:: Under fixed priority a busy higher queue keeps every lower queue waiting, and a process cannot leave its queue, so waiting does not help it.
+- multilevel queue scheduling ::@:: Processes are partitioned into separate queues by type, each queue runs its own algorithm, and a process keeps its queue for its whole life. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the queues themselves are served ::@:: Either by fixed priority, where a higher queue preempts a lower one, or by a time slice, for example 60, 20, 10 and 10 percent of the processor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why multilevel queue assignment is inflexible ::@:: A process is assigned to a queue once and stays there, so a compute-heavy process that starts in a background queue never moves up. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- two queues in fixed priority, the foreground one round-robin with quantum $2$, the background one first-come, first-served: $A$ of burst $5$ arriving at $0$ and $B$ of burst $3$ arriving at $1$ are foreground, $C$ of burst $4$ arriving at $2$ is background: the average waiting time? ::@:: $A$ runs $0$ to $2$, $B$ to $4$, $A$ to $6$, $B$ to $7$, $A$ to $8$, then $C$ to $12$. Waiting times are $3$, $3$ and $6$, so $(3 + 3 + 6)/3 = 4$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- starvation under multilevel queue scheduling ::@:: Under fixed priority a busy higher queue keeps every lower queue waiting, and a process cannot leave its queue, so waiting does not help it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### multilevel feedback queue scheduling
 
@@ -291,14 +291,14 @@ The arrangement approximates shortest remaining time first without knowing a bur
 
 Flashcards for this section are as follows:
 
-- multilevel feedback queue scheduling ::@:: A multilevel queue that lets a process move between queues, so a new process enters the top queue and sinks as it exhausts its quanta.
-- defining parameters of a multilevel feedback queue ::@:: The number of queues, the algorithm each queue runs, the demotion rule, the promotion rule, and the queue a process enters when it needs service.
-- how a multilevel feedback queue approximates shortest remaining time first ::@:: A short job finishes inside one quantum at the top, and a central processing unit (CPU)-heavy job sinks to the bottom, so the upper queues stay available to short work without any burst length being known in advance.
-- systems that use a multilevel feedback queue ::@:: BSD Unix, Solaris, and Windows NT and later.
-- why a multilevel feedback queue needs no burst prediction ::@:: Demotion by exhausted quantum measures how much processor time a job has taken, so behaviour is observed rather than predicted.
-- where a multilevel feedback queue takes its preemptions from ::@:: An arrival in the top queue. A process already waiting in a lower queue does not preempt anything.
-- which algorithm the bottom queue of a multilevel feedback queue usually runs ::@:: First-come, first-served.
-- how a multilevel feedback queue avoids starving the jobs it demoted ::@:: A periodic reshuffle moves every job back to the top queue, so a CPU-bound job that sank still gets served.
+- multilevel feedback queue scheduling ::@:: A multilevel queue that lets a process move between queues, so a new process enters the top queue and sinks as it exhausts its quanta. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- defining parameters of a multilevel feedback queue ::@:: The number of queues, the algorithm each queue runs, the demotion rule, the promotion rule, and the queue a process enters when it needs service. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a multilevel feedback queue approximates shortest remaining time first ::@:: A short job finishes inside one quantum at the top, and a central processing unit (CPU)-heavy job sinks to the bottom, so the upper queues stay available to short work without any burst length being known in advance. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- systems that use a multilevel feedback queue ::@:: BSD Unix, Solaris, and Windows NT and later. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a multilevel feedback queue needs no burst prediction ::@:: Demotion by exhausted quantum measures how much processor time a job has taken, so behaviour is observed rather than predicted. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where a multilevel feedback queue takes its preemptions from ::@:: An arrival in the top queue. A process already waiting in a lower queue does not preempt anything. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which algorithm the bottom queue of a multilevel feedback queue usually runs ::@:: First-come, first-served. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a multilevel feedback queue avoids starving the jobs it demoted ::@:: A periodic reshuffle moves every job back to the top queue, so a CPU-bound job that sank still gets served. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## thread and multiprocessor scheduling
 
@@ -314,12 +314,12 @@ Which kernel thread runs on a processor is system-contention scope (SCS), and th
 
 Flashcards for this section are as follows:
 
-- process-contention scope ::@:: The thread library chooses which user-level thread runs on an available lightweight process (LWP). Competition is inside one process, and the choice normally follows priorities the programmer set.
-- system-contention scope ::@:: The operating system chooses which kernel thread runs on a processor, competing among every thread in the system. This is central processing unit (CPU) scheduling.
-- who sets priority under process-contention scope ::@:: The programmer, through the thread library, which cannot adjust the priority itself.
-- scope used by one-to-one threading systems ::@:: System-contention scope alone, since Windows, Linux and Solaris map every user thread to a kernel thread and leave no user-level scheduling to do.
-- what a modern operating system schedules ::@:: Kernel-level threads rather than processes, since user-level threads belong to a thread library, which maps them onto kernel-level threads.
-- what preempts a running user thread under process-contention scope ::@:: A higher-priority user-level thread in the same process. The thread library makes that choice, so the operating system is not involved.
+- process-contention scope ::@:: The thread library chooses which user-level thread runs on an available lightweight process (LWP). Competition is inside one process, and the choice normally follows priorities the programmer set. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- system-contention scope ::@:: The operating system chooses which kernel thread runs on a processor, competing among every thread in the system. This is central processing unit (CPU) scheduling. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who sets priority under process-contention scope ::@:: The programmer, through the thread library, which cannot adjust the priority itself. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- scope used by one-to-one threading systems ::@:: System-contention scope alone, since Windows, Linux and Solaris map every user thread to a kernel thread and leave no user-level scheduling to do. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a modern operating system schedules ::@:: Kernel-level threads rather than processes, since user-level threads belong to a thread library, which maps them onto kernel-level threads. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what preempts a running user thread under process-contention scope ::@:: A higher-priority user-level thread in the same process. The thread library makes that choice, so the operating system is not involved. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### symmetric and asymmetric multiprocessing scheduling
 
@@ -331,9 +331,9 @@ In symmetric multiprocessing (SMP) each processor schedules itself. The ready qu
 
 Flashcards for this section are as follows:
 
-- advantage and cost of asymmetric multiprocessing ::@:: Only one processor touches the kernel data structures, so they need no sharing. The master processor can become a bottleneck.
-- risk of a common ready queue in symmetric multiprocessing ::@:: Two processors can choose the same thread unless the choice is made safely.
-- which systems schedule with symmetric multiprocessing ::@:: Every modern system, including Linux, Windows, macOS, Android and iOS.
+- advantage and cost of asymmetric multiprocessing ::@:: Only one processor touches the kernel data structures, so they need no sharing. The master processor can become a bottleneck. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- risk of a common ready queue in symmetric multiprocessing ::@:: Two processors can choose the same thread unless the choice is made safely. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which systems schedule with symmetric multiprocessing ::@:: Every modern system, including Linux, Windows, macOS, Android and iOS. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### load balancing and processor affinity
 
@@ -347,15 +347,15 @@ Load balancing and affinity pull against each other. On a [non-uniform memory ac
 
 Flashcards for this section are as follows:
 
-- push migration ::@:: A periodic check on each processor that moves tasks from an overloaded processor to an idle or less busy one.
-- pull migration ::@:: An idle processor takes a waiting task from a busy processor.
-- which load balancing techniques the Linux completely fair scheduler (CFS) uses ::@:: Both push migration and pull migration.
-- processor affinity ::@:: A thread's tendency to keep running on the processor it ran on before, because that processor's cache holds what the thread has touched.
-- cost of migrating a thread ::@:: The cache of the old processor is invalidated and the new one repopulated, so memory access slows down afterwards.
-- soft affinity against hard affinity ::@:: Soft affinity means the operating system tries to keep a thread on the same processor without promising it. Hard affinity lets a process restrict itself to a set of processors, which the Linux system call `sched_setaffinity()` does.
-- why private ready queues give affinity for free ::@:: A thread stays on the processor whose queue it joined, so it keeps running where its cache contents are, with no affinity mechanism at all.
-- tension between load balancing and affinity ::@:: Evening out the work moves threads between processors, and every move throws away the cache state that affinity was protecting.
-- why non-uniform memory access (NUMA) complicates affinity ::@:: A processor reaches some parts of main memory faster than others, so a thread can be tied to a processor, to a part of memory, or to both.
+- push migration ::@:: A periodic check on each processor that moves tasks from an overloaded processor to an idle or less busy one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- pull migration ::@:: An idle processor takes a waiting task from a busy processor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which load balancing techniques the Linux completely fair scheduler (CFS) uses ::@:: Both push migration and pull migration. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- processor affinity ::@:: A thread's tendency to keep running on the processor it ran on before, because that processor's cache holds what the thread has touched. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- cost of migrating a thread ::@:: The cache of the old processor is invalidated and the new one repopulated, so memory access slows down afterwards. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- soft affinity against hard affinity ::@:: Soft affinity means the operating system tries to keep a thread on the same processor without promising it. Hard affinity lets a process restrict itself to a set of processors, which the Linux system call `sched_setaffinity()` does. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why private ready queues give affinity for free ::@:: A thread stays on the processor whose queue it joined, so it keeps running where its cache contents are, with no affinity mechanism at all. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- tension between load balancing and affinity ::@:: Evening out the work moves threads between processors, and every move throws away the cache state that affinity was protecting. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why non-uniform memory access (NUMA) complicates affinity ::@:: A processor reaches some parts of main memory faster than others, so a thread can be tied to a processor, to a part of memory, or to both. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### multicore scheduling
 
@@ -369,12 +369,12 @@ Scheduling then splits into two levels. The operating system decides which softw
 
 Flashcards for this section are as follows:
 
-- memory stall ::@:: Time a processor spends waiting for data from memory or cache, mostly after a cache miss. The core sits idle meanwhile, because the processor runs far faster than memory.
-- chip multithreading ::@:: One core carries several hardware threads, each with its own program counter and registers, and each appears to the operating system as a logical processor. Intel calls it hyperthreading.
-- logical processors presented by a dual-core chip with $2$ hardware threads per core, and by the UltraSPARC T3 with $16$ cores of $8$ hardware threads ::@:: The chip presents $4$ logical processors. The UltraSPARC T3 presents $128$.
-- two levels of scheduling on a multithreaded multicore chip ::@:: The operating system picks a software thread, a kernel thread, for each logical processor, and each core picks which hardware thread runs next on the physical core.
-- who chooses among hardware threads on a core ::@:: The core itself, typically by round-robin, without the operating system's involvement.
-- why chip multithreading helps a stalled core ::@:: When one hardware thread stalls waiting for memory, the core switches to another and makes progress instead of idling.
+- memory stall ::@:: Time a processor spends waiting for data from memory or cache, mostly after a cache miss. The core sits idle meanwhile, because the processor runs far faster than memory. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- chip multithreading ::@:: One core carries several hardware threads, each with its own program counter and registers, and each appears to the operating system as a logical processor. Intel calls it hyperthreading. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- logical processors presented by a dual-core chip with $2$ hardware threads per core, and by the UltraSPARC T3 with $16$ cores of $8$ hardware threads ::@:: The chip presents $4$ logical processors. The UltraSPARC T3 presents $128$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- two levels of scheduling on a multithreaded multicore chip ::@:: The operating system picks a software thread, a kernel thread, for each logical processor, and each core picks which hardware thread runs next on the physical core. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who chooses among hardware threads on a core ::@:: The core itself, typically by round-robin, without the operating system's involvement. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why chip multithreading helps a stalled core ::@:: When one hardware thread stalls waiting for memory, the core switches to another and makes progress instead of idling. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## real-time scheduling
 
@@ -386,12 +386,12 @@ The tasks are usually periodic, needing the processor at fixed intervals. A task
 
 Flashcards for this section are as follows:
 
-- hard real-time scheduling ::@:: Every task must be serviced by its deadline, and service after the deadline is worth as much as no service at all.
-- soft real-time scheduling ::@:: Soft real-time scheduling guarantees only that a critical real-time process is preferred over non-critical ones, so a deadline may still be missed.
-- why a preemptive priority scheduler gives only soft real-time behaviour ::@:: Priority decides the order of service but cannot guarantee a completion time, and only a guarantee serves a hard deadline.
-- parameters of a periodic task with processing time $t$, deadline $d$ and period $p$ ::@:: They satisfy $0 \le t \le d \le p$. The rate is $1/p$, and the task's share of the processor is $t/p$.
-- admission control in real-time scheduling ::@:: A process announces its deadline when it becomes runnable, and the scheduler admits it only if it can guarantee the deadline, refusing the process otherwise.
-- a periodic task needs $20$ milliseconds of processing in each period of $50$ milliseconds: its rate and its share of the processor? ::@:: Rate $1/p = 1/50$ per millisecond. Share $t/p = 20/50 = 0.4$, so 40 percent of the processor.
+- hard real-time scheduling ::@:: Every task must be serviced by its deadline, and service after the deadline is worth as much as no service at all. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- soft real-time scheduling ::@:: Soft real-time scheduling guarantees only that a critical real-time process is preferred over non-critical ones, so a deadline may still be missed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a preemptive priority scheduler gives only soft real-time behaviour ::@:: Priority decides the order of service but cannot guarantee a completion time, and only a guarantee serves a hard deadline. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- parameters of a periodic task with processing time $t$, deadline $d$ and period $p$ ::@:: They satisfy $0 \le t \le d \le p$. The rate is $1/p$, and the task's share of the processor is $t/p$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- admission control in real-time scheduling ::@:: A process announces its deadline when it becomes runnable, and the scheduler admits it only if it can guarantee the deadline, refusing the process otherwise. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a periodic task needs $20$ milliseconds of processing in each period of $50$ milliseconds: its rate and its share of the processor? ::@:: Rate $1/p = 1/50$ per millisecond. Share $t/p = 20/50 = 0.4$, so 40 percent of the processor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### rate-monotonic scheduling
 
@@ -407,15 +407,15 @@ Raising the load breaks it. With processing times 25 and 35 and periods 50 and 8
 
 Flashcards for this section are as follows:
 
-- rate-monotonic scheduling rule ::@:: Static priority from the period: the shorter the period, the higher the priority, and a task needing the processor more often wins.
-- why rate-monotonic scheduling is called optimal ::@:: If a task set cannot be scheduled by it, no other algorithm that assigns static priorities can schedule that set either.
-- what rate-monotonic optimality leaves out ::@:: Algorithms that change priority at run time, such as earliest deadline first, which schedule some sets that rate-monotonic scheduling fails on.
-- utilisation bound of rate-monotonic scheduling for $n$ tasks ::@:: $n(2^{1/n} - 1)$, which is $0.828$ for two tasks and falls toward $0.693$ as $n$ grows. A set under it is certainly schedulable.
-- whether the rate-monotonic bound is necessary ::@:: No, it is sufficient. A set above it may still meet every deadline, so a failure there proves only that the bound says nothing.
-- why rate-monotonic scheduling can miss deadlines below 100 percent utilisation ::@:: Its priorities come from the periods alone, so utilisation under 1 does not imply a schedule; the spare capacity may sit in a gap no priority order can use.
-- rate-monotonic scheduling on tasks of processing time $20$ and $35$ with periods $50$ and $100$ ::@:: Shares are $20/50 = 0.4$ and $35/100 = 0.35$, $75$ percent together. The schedule runs $0$ to $20$, $20$ to $50$, $50$ to $70$, then finishes the second task at $75$, so every deadline is met.
-- rate-monotonic scheduling on tasks of processing time $25$ and $35$ with periods $50$ and $80$ ::@:: Shares are $25/50 = 0.5$ and $35/80 = 0.4375$, so $0.9375$ together, under $1$ but over the two-task bound of $0.828$. The second task finishes at $85$ and misses its deadline at $80$.
-- which task wins under rate-monotonic scheduling ::@:: The task with the shortest period, which is the task with the highest rate of processor requests, regardless of how much processor time it needs.
+- rate-monotonic scheduling rule ::@:: Static priority from the period: the shorter the period, the higher the priority, and a task needing the processor more often wins. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why rate-monotonic scheduling is called optimal ::@:: If a task set cannot be scheduled by it, no other algorithm that assigns static priorities can schedule that set either. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what rate-monotonic optimality leaves out ::@:: Algorithms that change priority at run time, such as earliest deadline first, which schedule some sets that rate-monotonic scheduling fails on. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- utilisation bound of rate-monotonic scheduling for $n$ tasks ::@:: $n(2^{1/n} - 1)$, which is $0.828$ for two tasks and falls toward $0.693$ as $n$ grows. A set under it is certainly schedulable. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- whether the rate-monotonic bound is necessary ::@:: No, it is sufficient. A set above it may still meet every deadline, so a failure there proves only that the bound says nothing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why rate-monotonic scheduling can miss deadlines below 100 percent utilisation ::@:: Its priorities come from the periods alone, so utilisation under 1 does not imply a schedule; the spare capacity may sit in a gap no priority order can use. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- rate-monotonic scheduling on tasks of processing time $20$ and $35$ with periods $50$ and $100$ ::@:: Shares are $20/50 = 0.4$ and $35/100 = 0.35$, $75$ percent together. The schedule runs $0$ to $20$, $20$ to $50$, $50$ to $70$, then finishes the second task at $75$, so every deadline is met. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- rate-monotonic scheduling on tasks of processing time $25$ and $35$ with periods $50$ and $80$ ::@:: Shares are $25/50 = 0.5$ and $35/80 = 0.4375$, so $0.9375$ together, under $1$ but over the two-task bound of $0.828$. The second task finishes at $85$ and misses its deadline at $80$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which task wins under rate-monotonic scheduling ::@:: The task with the shortest period, which is the task with the highest rate of processor requests, regardless of how much processor time it needs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### earliest deadline first
 
@@ -429,13 +429,13 @@ On the same two tasks, of processing time 25 and 35 with periods 50 and 80, the 
 
 Flashcards for this section are as follows:
 
-- earliest deadline first rule ::@:: Priority is dynamic: at each decision the ready task with the earliest deadline runs, and a newly runnable task can preempt.
-- what earliest deadline first requires of a task ::@:: Only that the task announce its deadline when it becomes runnable. The tasks need not be periodic and need not use a constant burst length.
-- theoretical utilization bound of earliest deadline first ::@:: Any task set whose total utilization is at most 100 percent meets every deadline, and no tighter bound exists. That makes earliest deadline first optimal among dynamic-priority algorithms.
-- why earliest deadline first beats rate-monotonic scheduling on two tasks using $0.9375$ of the processor ::@:: Both tasks together use $0.9375$ of the processor, under 1 but over the rate-monotonic bound of $0.828$. Rate-monotonic scheduling misses a deadline, and earliest deadline first meets every one.
-- why the earliest deadline first bound is unreachable in practice ::@:: Context switches and interrupt handling consume processor time, so some capacity is lost before any task runs.
-- earliest deadline first on tasks of processing time $25$ and $35$ with periods $50$ and $80$ ::@:: The schedule runs $0$ to $25$, $25$ to $60$, $60$ to $85$, then $85$ to $120$ for the second task's next period, so every deadline is met.
-- how earliest deadline first differs from rate-monotonic scheduling ::@:: Rate-monotonic scheduling fixes a static priority from the period, while earliest deadline first recomputes priority from the deadline at each decision.
+- earliest deadline first rule ::@:: Priority is dynamic: at each decision the ready task with the earliest deadline runs, and a newly runnable task can preempt. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what earliest deadline first requires of a task ::@:: Only that the task announce its deadline when it becomes runnable. The tasks need not be periodic and need not use a constant burst length. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- theoretical utilization bound of earliest deadline first ::@:: Any task set whose total utilization is at most 100 percent meets every deadline, and no tighter bound exists. That makes earliest deadline first optimal among dynamic-priority algorithms. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why earliest deadline first beats rate-monotonic scheduling on two tasks using $0.9375$ of the processor ::@:: Both tasks together use $0.9375$ of the processor, under 1 but over the rate-monotonic bound of $0.828$. Rate-monotonic scheduling misses a deadline, and earliest deadline first meets every one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the earliest deadline first bound is unreachable in practice ::@:: Context switches and interrupt handling consume processor time, so some capacity is lost before any task runs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- earliest deadline first on tasks of processing time $25$ and $35$ with periods $50$ and $80$ ::@:: The schedule runs $0$ to $25$, $25$ to $60$, $60$ to $85$, then $85$ to $120$ for the second task's next period, so every deadline is met. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how earliest deadline first differs from rate-monotonic scheduling ::@:: Rate-monotonic scheduling fixes a static priority from the period, while earliest deadline first recomputes priority from the deadline at each decision. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## starvation and fairness
 
@@ -445,7 +445,7 @@ Starvation is a process waiting while others keep going ahead of it, for as long
 
 Flashcards for this section are as follows:
 
-- starvation ::@:: A process waiting indefinitely while other work keeps taking the processor ahead of it, a property of the scheduling policy rather than of one schedule.
+- starvation ::@:: A process waiting indefinitely while other work keeps taking the processor ahead of it, a property of the scheduling policy rather than of one schedule. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### starvation by policy
 
@@ -465,9 +465,9 @@ Flashcards for this section are as follows:
 
 Flashcards for this section are as follows:
 
-- policies that cannot starve a process ::@:: First-come, first-served and round-robin, since each serves every ready process after a bounded number of turns.
-- policies that can starve a process ::@:: Shortest job first, shortest remaining time first, priority scheduling, fixed-priority multilevel queue, multilevel feedback queue without a boost, and rate-monotonic scheduling past its utilisation bound.
-- why round-robin cannot starve a process ::@:: The queue rotates after each quantum, so a process waits at most one quantum for each ready process ahead of it, whatever the other processes do.
+- policies that cannot starve a process ::@:: First-come, first-served and round-robin, since each serves every ready process after a bounded number of turns. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- policies that can starve a process ::@:: Shortest job first, shortest remaining time first, priority scheduling, fixed-priority multilevel queue, multilevel feedback queue without a boost, and rate-monotonic scheduling past its utilisation bound. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why round-robin cannot starve a process ::@:: The queue rotates after each quantum, so a process waits at most one quantum for each ready process ahead of it, whatever the other processes do. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### removing starvation
 
@@ -479,7 +479,7 @@ Being optimal and being fair are separate. Shortest remaining time first gives t
 
 Flashcards for this section are as follows:
 
-- why shortest remaining time first can be optimal and still unfair ::@:: Shortest remaining time first gives the lowest average waiting time of the policies here, and it holds a long burst off for as long as short work keeps arriving.
+- why shortest remaining time first can be optimal and still unfair ::@:: Shortest remaining time first gives the lowest average waiting time of the policies here, and it holds a long burst off for as long as short work keeps arriving. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## algorithm evaluation
 
@@ -501,19 +501,19 @@ Implementation runs the candidate policy on real work. It is the most general ap
 
 Flashcards for this section are as follows:
 
-- first step in choosing a policy toward maximum central processing unit (CPU) utilization under a $300$ millisecond response time ::@:: Fixing the criteria: one measure optimized under a constraint on another.
-- deterministic modeling ::@:: Applying a policy to one fixed workload and reporting exact figures for it, such as average waiting time.
-- five processes arriving at time $0$ with bursts $10$, $29$, $3$, $7$ and $12$: average waiting time under first-come, first-served, under shortest job first, and under round-robin with a quantum of $10$? ::@:: Waiting times $0$, $10$, $39$, $42$ and $49$ under first-come, first-served, averaging $140/5 = 28$. $0$, $3$, $10$, $20$ and $32$ under shortest job first, averaging $65/5 = 13$. $0$, $32$, $20$, $23$ and $40$ under round-robin, averaging $115/5 = 23$.
-- limits of deterministic modeling ::@:: Deterministic modeling needs exact inputs and describes only those inputs, and no single fixed workload stands for a real system, whose work changes.
-- queueing model of a computer system ::@:: A network of servers, each with a queue of waiting processes: the processor with its ready queue and the input/output (I/O) system with its device queues. Arrival and service rates give utilization, average queue length and average wait.
-- Little's law for average queue length $n$, average arrival rate $\lambda$ and average time $W$ in the counted set ::@:: $n = \lambda W$ in steady state. It holds for any scheduling policy and any arrival distribution.
-- what $W$ becomes in Little's law when the ready queue alone is counted ::@:: The waiting-time criterion: the time a process spends queued and not running, which is what CPU scheduling calls waiting time.
-- what $W$ becomes in Little's law when every process in the system is counted ::@:: The turnaround time, waiting plus service, because the running process adds one to the counted length.
-- why Little's law does not directly give response time ::@:: Response time ends at the first run and depends on how the policy slices the work, while the law only relates a counted length to the time jobs spend in that set.
-- $7$ processes arrive per second and $14$ wait in the ready queue, the running one excluded: the average waiting time from Little's law? ::@:: $W = n/\lambda = 14/7 = 2$ seconds of waiting. Had the 14 counted every process in the system, the same calculation would give the turnaround time instead.
-- limits of queueing models ::@:: Only a few distributions stay mathematically tractable, and the assumptions that make the models solvable are often unrealistic.
-- simulation as an evaluation method ::@:: A program models the machine and advances a clock, collecting performance statistics as device, process and scheduler state change.
-- two sources of simulation workload ::@:: A random number generator over a chosen probability distribution, or a trace file recording the events of a real system.
-- implementation as an evaluation method ::@:: The candidate policy runs on real work in a real system. It is the most flexible and general method, and it costs the effort of writing a scheduler and the risk of new bugs.
-- how real systems avoid replacing the scheduler ::@:: They expose tunable parameters, and interfaces such as the Portable Operating System Interface (POSIX), Java and Windows let a program set the priority of a process or thread, which helps that program rather than the system as a whole.
-- simulation against a queueing model and against implementation ::@:: Simulation is more accurate than a queueing model and safer than experimenting on a running machine.
+- first step in choosing a policy toward maximum central processing unit (CPU) utilization under a $300$ millisecond response time ::@:: Fixing the criteria: one measure optimized under a constraint on another. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- deterministic modeling ::@:: Applying a policy to one fixed workload and reporting exact figures for it, such as average waiting time. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- five processes arriving at time $0$ with bursts $10$, $29$, $3$, $7$ and $12$: average waiting time under first-come, first-served, under shortest job first, and under round-robin with a quantum of $10$? ::@:: Waiting times $0$, $10$, $39$, $42$ and $49$ under first-come, first-served, averaging $140/5 = 28$. $0$, $3$, $10$, $20$ and $32$ under shortest job first, averaging $65/5 = 13$. $0$, $32$, $20$, $23$ and $40$ under round-robin, averaging $115/5 = 23$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- limits of deterministic modeling ::@:: Deterministic modeling needs exact inputs and describes only those inputs, and no single fixed workload stands for a real system, whose work changes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- queueing model of a computer system ::@:: A network of servers, each with a queue of waiting processes: the processor with its ready queue and the input/output (I/O) system with its device queues. Arrival and service rates give utilization, average queue length and average wait. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- Little's law for average queue length $n$, average arrival rate $\lambda$ and average time $W$ in the counted set ::@:: $n = \lambda W$ in steady state. It holds for any scheduling policy and any arrival distribution. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what $W$ becomes in Little's law when the ready queue alone is counted ::@:: The waiting-time criterion: the time a process spends queued and not running, which is what CPU scheduling calls waiting time. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what $W$ becomes in Little's law when every process in the system is counted ::@:: The turnaround time, waiting plus service, because the running process adds one to the counted length. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z-->
+- why Little's law does not directly give response time ::@:: Response time ends at the first run and depends on how the policy slices the work, while the law only relates a counted length to the time jobs spend in that set. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- $7$ processes arrive per second and $14$ wait in the ready queue, the running one excluded: the average waiting time from Little's law? ::@:: $W = n/\lambda = 14/7 = 2$ seconds of waiting. Had the 14 counted every process in the system, the same calculation would give the turnaround time instead. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- limits of queueing models ::@:: Only a few distributions stay mathematically tractable, and the assumptions that make the models solvable are often unrealistic. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- simulation as an evaluation method ::@:: A program models the machine and advances a clock, collecting performance statistics as device, process and scheduler state change. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- two sources of simulation workload ::@:: A random number generator over a chosen probability distribution, or a trace file recording the events of a real system. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- implementation as an evaluation method ::@:: The candidate policy runs on real work in a real system. It is the most flexible and general method, and it costs the effort of writing a scheduler and the risk of new bugs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how real systems avoid replacing the scheduler ::@:: They expose tunable parameters, and interfaces such as the Portable Operating System Interface (POSIX), Java and Windows let a program set the priority of a process or thread, which helps that program rather than the system as a whole. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- simulation against a queueing model and against implementation ::@:: Simulation is more accurate than a queueing model and safer than experimenting on a running machine. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

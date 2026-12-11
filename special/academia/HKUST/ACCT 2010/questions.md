@@ -37,7 +37,7 @@ tags:
 > 3. They have passed professional examinations.
 >
 > - solution: {@{3. They have passed professional examinations.}@}
-> - explanation: One essential property of professions is {@{that there are barriers to entry}@}. {@{3 is a barrier to entry}@}, while {@{1 and 2 are consequences of 3}@}. <!--SR:!2029-03-10,1269,350!2028-07-06,1074,350-->
+> - explanation: One essential property of professions is {@{that there are barriers to entry}@}. {@{3 is a barrier to entry}@}, while {@{1 and 2 are consequences of 3}@}. <!--SR:!2029-03-10,1269,350!2028-07-06,1074,350!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -97,8 +97,8 @@ tags:
 > 2. balance sheet
 > 3. statement of cash flow
 >
-> - solution: {@{3. statement of cash flow}@} <!--SR:!fsrs,2032-03-21T00:00:00.000Z,2094,2093.57484669,1,2,10,0,0,2026-06-27T00:00:00.000Z-->
-> - explanation: {@{Most investing activities involve an instantaneous transfer of cash}@} <!--SR:!2029-08-24,1300,310-->
+> - solution: {@{3. statement of cash flow}@} 
+> - explanation: {@{Most investing activities involve an instantaneous transfer of cash}@} <!--SR:!fsrs,2032-03-21T00:00:00.000Z,2094,2093.57484669,1,2,10,0,0,2026-06-27T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -118,8 +118,8 @@ tags:
 > 2. balance sheet
 > 3. statement of cash flow
 >
-> - solution: {@{3. statement of cash flow}@} <!--SR:!2032-07-02,2226,401-->
-> - explanation: {@{Most procurements involve an instantaneous transfer of cash}@} <!--SR:!fsrs,2032-03-14T00:00:00.000Z,2016,2015.83279071,1,2,10,0,0,2026-09-06T00:00:00.000Z-->
+> - solution: {@{3. statement of cash flow}@} 
+> - explanation: {@{Most procurements involve an instantaneous transfer of cash}@} <!--SR:!2032-07-02,2226,401!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -130,7 +130,7 @@ tags:
 > 3. statement of cash flow
 >
 > - solution: {@{1. income statement and 3. statement of cash flow}@}
-> - explanation: {@{The revenues earned also reach the statement of cash flow when they involve an instantaneous transfer of cash}@} <!--SR:!2029-04-15,1298,350-->
+> - explanation: {@{The revenues earned also reach the statement of cash flow when they involve an instantaneous transfer of cash}@} <!--SR:!2029-04-15,1298,350!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -141,7 +141,7 @@ tags:
 > 3. statement of cash flow
 >
 > - solution: {@{2. balance sheet and 3. statement of cash flow}@}
-> - explanation: {@{The unearned revenues also reach the statement of cash flow when they involve an instantaneous transfer of cash}@} <!--SR:!2027-06-27,723,330-->
+> - explanation: {@{The unearned revenues also reach the statement of cash flow when they involve an instantaneous transfer of cash}@} <!--SR:!2027-06-27,723,330!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -152,7 +152,7 @@ tags:
 > 3. statement of cash flow
 >
 > - solution: {@{2. balance sheet and 3. statement of cash flow}@}
-> - explanation: {@{1 is not included in the answer}@} because {@{lending money from others is neither a revenue nor an expense}@}, so it is {@{definitely not included in the income statement}@}. <!--SR:!2028-07-20,1083,350!2028-02-09,960,350-->
+> - explanation: {@{1 is not included in the answer}@} because {@{lending money from others is neither a revenue nor an expense}@}, so it is {@{definitely not included in the income statement}@}. <!--SR:!2028-07-20,1083,350!2028-02-09,960,350!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -173,7 +173,7 @@ tags:
 > 3. separate entity
 >
 > - solution: {@{2. faithful representation of underlying transaction}@}
-> - explanation: 1 is important, but {@{not satisfying it only changes the accounting basis}@}. 3 is also important, but {@{not satisfying it only makes the financial statement improper}@}. 2 is the most important one, as {@{not satisfying it means financial statements can be deceptive, misleading others in their decision making}@}. <!--SR:!2030-04-11,1588,362!2030-03-08,1562,362-->
+> - explanation: 1 is important, but {@{not satisfying it only changes the accounting basis}@}. 3 is also important, but {@{not satisfying it only makes the financial statement improper}@}. 2 is the most important one, as {@{not satisfying it means financial statements can be deceptive, misleading others in their decision making}@}. <!--SR:!2030-04-11,1588,362!2030-03-08,1562,362!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -183,8 +183,8 @@ tags:
 > 2. liquidity preference
 > 3. alphabetical order of asset captions
 >
-> - solution: {@{2. liquidity preference}@} <!--SR:!fsrs,2032-01-05T02:06:01.570Z,2037,2036.92992657,1,2,10,0,0,2026-06-08T02:06:01.570Z-->
-> - explanation: The standards {@{require it}@}. Note that {@{GAAP generally requires decreasing liquidity for both assets and liabilities}@}, while {@{IFRS requires increasing liquidity for both assets and liabilities}@}. <!--SR:!2030-03-15,1568,362!2029-04-14,1308,362-->
+> - solution: {@{2. liquidity preference}@} 
+> - explanation: The standards {@{require it}@}. Note that {@{GAAP generally requires decreasing liquidity for both assets and liabilities}@}, while {@{IFRS requires increasing liquidity for both assets and liabilities}@}. <!--SR:!fsrs,2032-01-05T02:06:01.570Z,2037,2036.92992657,1,2,10,0,0,2026-06-08T02:06:01.570Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -194,8 +194,8 @@ tags:
 > 2. alphabetical order of liability account captions
 > 3. maturity preference
 >
-> - solution: {@{3. maturity preference}@} <!--SR:!fsrs,2032-01-30T10:15:18.623Z,2056,2055.74852146,1,2,10,0,0,2026-06-14T10:15:18.623Z-->
-> - explanation: The standards {@{require it}@}. Maturity is {@{a measure of how soon the liability is due}@}, analogous to {@{how mature crops are then harvested}@}. <!--SR:!2029-10-04,1444,362!2030-05-30,1628,362-->
+> - solution: {@{3. maturity preference}@} 
+> - explanation: The standards {@{require it}@}. Maturity is {@{a measure of how soon the liability is due}@}, analogous to {@{how mature crops are then harvested}@}. <!--SR:!fsrs,2032-01-30T10:15:18.623Z,2056,2055.74852146,1,2,10,0,0,2026-06-14T10:15:18.623Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -205,7 +205,7 @@ tags:
 > 2. Asset + Liabilities = Stockholders' Equity
 > 3. Asset - Liabilities = Stockholders' Equity
 >
-> - solution: {@{2. Asset + Liabilities = Stockholders' Equity}@}
+> - solution: {@{2. Asset + Liabilities = Stockholders' Equity}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -216,7 +216,7 @@ tags:
 > 3. transaction analysis → add journal entries → posting to the ledger
 >
 > - solution: {@{3. transaction analysis → add journal entries → posting to the ledger}@}
-> - explanation: Note that for 2, {@{adjusting the accounts is only done at the end of a reporting period}@}, but {@{an accounting cycle is simply recording the transactions after a much shorter period}@}. <!--SR:!2027-09-22,773,322!2029-08-12,1345,322-->
+> - explanation: Note that for 2, {@{adjusting the accounts is only done at the end of a reporting period}@}, but {@{an accounting cycle is simply recording the transactions after a much shorter period}@}. <!--SR:!2027-09-22,773,322!2029-08-12,1345,322!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -247,8 +247,8 @@ tags:
 > 2. interest from money lent to debtors
 > 3. income from peripheral activities
 >
-> - solution: {@{3. income from peripheral activities}@} <!--SR:!fsrs,2032-04-15T00:00:00.000Z,2114,2113.75154719,1,2,10,0,0,2026-07-02T00:00:00.000Z-->
-> - explanation: {@{The other 2 are included in 3 already.}@} <!--SR:!fsrs,2032-01-01T02:05:52.775Z,2033,2032.87519052,1,2,10,0,0,2026-06-08T02:05:52.775Z!2032-07-22,2242,401-->
+> - solution: {@{3. income from peripheral activities}@} 
+> - explanation: {@{The other 2 are included in 3 already.}@} <!--SR:!fsrs,2032-04-15T00:00:00.000Z,2114,2113.75154719,1,2,10,0,0,2026-07-02T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -268,7 +268,7 @@ tags:
 > 2. Seller discharged all the obligations under contract
 > 3. Seller received the cash from customers
 >
-> - solution: {@{2. Seller discharged all the obligations under contract}@}
+> - solution: {@{2. Seller discharged all the obligations under contract}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -278,7 +278,7 @@ tags:
 > 2. Buyer of goods acknowledged receipt of merchandise or consumed fully the underlying services
 > 3. At the moment the entity paid out the cash
 >
-> - solution: {@{2. Buyer of goods acknowledged receipt of merchandise or consumed fully the underlying services}@}
+> - solution: {@{2. Buyer of goods acknowledged receipt of merchandise or consumed fully the underlying services}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -289,7 +289,7 @@ tags:
 > 3. Normally, the smaller the better
 >
 > - solution: {@{2. Normally, the bigger the better and expresses as a fraction}@}
-> - explanation: For 1, it is {@{extremely difficult for income from other activities to increase the net income}@} so much that {@{the net profit margin is at least 1}@}... <!--SR:!fsrs,2032-01-24T10:15:15.224Z,2050,2049.97605758,1,2,10,0,0,2026-06-14T10:15:15.224Z!fsrs,2032-04-25T00:00:00.000Z,2122,2121.81441071,1,2,10,0,0,2026-07-04T00:00:00.000Z-->
+> - explanation: For 1, it is {@{extremely difficult for income from other activities to increase the net income}@} so much that {@{the net profit margin is at least 1}@}... <!--SR:!fsrs,2032-01-24T10:15:15.224Z,2050,2049.97605758,1,2,10,0,0,2026-06-14T10:15:15.224Z!fsrs,2032-04-25T00:00:00.000Z,2122,2121.81441071,1,2,10,0,0,2026-07-04T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## week 4 review
 
@@ -321,8 +321,8 @@ tags:
 > 2. deferred revenue
 > 3. contractual liability
 >
-> - solution: {@{1. accrued revenue}@} <!--SR:!2030-03-02,1511,381-->
-> - explanation: {@{Trade receivables are receivables that are related to the principal business activities.}@} <!--SR:!fsrs,2032-03-31T00:00:00.000Z,2102,2101.64891634,1,2,10,0,0,2026-06-29T00:00:00.000Z!2030-08-08,1624,381-->
+> - solution: {@{1. accrued revenue}@} 
+> - explanation: {@{Trade receivables are receivables that are related to the principal business activities.}@} <!--SR:!2030-03-02,1511,381!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -352,7 +352,7 @@ tags:
 > 2. denotes how much net asset value is associated with one unit of common stock of a company
 > 3. represents the pre-tax income of a company
 >
-> - solution: {@{1. measures the operating performance and profitability of a company}@}
+> - solution: {@{1. measures the operating performance and profitability of a company}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -372,7 +372,7 @@ tags:
 > 2. when seller discharged its obligations under contracts
 > 3. when goods have been loaded on vessel under FOB destination shipping terms
 >
-> - solution: {@{2. when seller discharged its obligations under contracts}@}
+> - solution: {@{2. when seller discharged its obligations under contracts}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -382,8 +382,8 @@ tags:
 > 2. Cost of Goods Sold
 > 3. Sales discounts
 >
-> - solution: {@{2. Cost of Goods Sold}@} <!--SR:!2032-07-28,2247,401-->
-> - explanation: {@{It is not even in the equation...}@} <!--SR:!fsrs,2032-03-21T00:00:00.000Z,2094,2093.57484669,1,2,10,0,0,2026-06-27T00:00:00.000Z!fsrs,2032-04-05T00:00:00.000Z,2106,2105.68415047,1,2,10,0,0,2026-06-30T00:00:00.000Z-->
+> - solution: {@{2. Cost of Goods Sold}@} 
+> - explanation: {@{It is not even in the equation...}@} <!--SR:!2032-07-28,2247,401!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -424,8 +424,8 @@ tags:
 > 2. income statement
 > 3. both of them
 >
-> - solution: {@{3. both of them}@} <!--SR:!2027-01-06,635,330-->
-> - explanation: It affects {@{the balance sheet because it affects asset "Inventory"}@}. It affects {@{the income statement because it affects expense "Cost of goods sold"}@}. <!--SR:!fsrs,2032-05-22T00:00:00.000Z,2142,2141.95223489,1,2,10,0,0,2026-07-11T00:00:00.000Z!fsrs,2032-04-10T00:00:00.000Z,2110,2109.71841691,1,2,10,0,0,2026-07-01T00:00:00.000Z-->
+> - solution: {@{3. both of them}@} 
+> - explanation: It affects {@{the balance sheet because it affects asset "Inventory"}@}. It affects {@{the income statement because it affects expense "Cost of goods sold"}@}. <!--SR:!2027-01-06,635,330!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -435,8 +435,8 @@ tags:
 > 2. unsold inventories
 > 3. none of the above
 >
-> - solution: {@{1. goods sold to customers}@} <!--SR:!2030-06-13,1582,381-->
-> - explanation: {@{1 affects asset "Inventory". 2 is not directly considered when preparing the balance sheet: without 1, it alone does nothing.}@} <!--SR:!2029-03-29,1247,381!fsrs,2032-03-26T00:00:00.000Z,2098,2097.61236858,1,2,10,0,0,2026-06-28T00:00:00.000Z-->
+> - solution: {@{1. goods sold to customers}@} 
+> - explanation: {@{1 affects asset "Inventory". 2 is not directly considered when preparing the balance sheet: without 1, it alone does nothing.}@} <!--SR:!2030-06-13,1582,381!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -446,8 +446,8 @@ tags:
 > 2. ending inventories
 > 3. all of the above
 >
-> - solution: {@{1. goods sold to customers}@} <!--SR:!2032-06-27,2221,401-->
-> - explanation: {@{1 affects expense "Cost of goods sold". 2 is not directly considered when preparing the income statement: without 1, it alone does nothing.}@} <!--SR:!fsrs,2032-03-09T00:00:00.000Z,2085,2085.49635471,1,2,10,0,0,2026-06-24T00:00:00.000Z!2032-08-07,2257,401-->
+> - solution: {@{1. goods sold to customers}@} 
+> - explanation: {@{1 affects expense "Cost of goods sold". 2 is not directly considered when preparing the income statement: without 1, it alone does nothing.}@} <!--SR:!2032-06-27,2221,401!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -467,8 +467,8 @@ tags:
 > 2. weighted average
 > 3. LIFO
 >
-> - solution: {@{2. weighted average}@} <!--SR:!fsrs,2032-01-29T10:15:06.362Z,2055,2055.47106877,1,2,10,0,0,2026-06-14T10:15:06.362Z-->
-> - explanation: {@{FIFO would also be acceptable. LIFO is unlikely, since supermarket has perishable goods, so older goods are physically sold first.}@} <!--SR:!fsrs,2032-04-15T00:00:00.000Z,2114,2113.75154719,1,2,10,0,0,2026-07-02T00:00:00.000Z!fsrs,2030-01-08T10:16:15.462Z,1304,1303.9323265,1,2,10,0,0,2026-06-14T10:16:15.462Z-->
+> - solution: {@{2. weighted average}@} 
+> - explanation: {@{FIFO would also be acceptable. LIFO is unlikely, since supermarket has perishable goods, so older goods are physically sold first.}@} <!--SR:!fsrs,2032-01-29T10:15:06.362Z,2055,2055.47106877,1,2,10,0,0,2026-06-14T10:15:06.362Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -488,7 +488,7 @@ tags:
 > 2. the above principle requires company to adjust market value movements of its inventories left unsold
 > 3. the inventory value is determined by the selling price of the last transaction done at the end of the year
 >
-> - solution: {@{1. inventory should be reported at the lower of its cost or the amount at which it can be sold, at end of the year}@}
+> - solution: {@{1. inventory should be reported at the lower of its cost or the amount at which it can be sold, at end of the year}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## week 8 review
 
@@ -518,7 +518,7 @@ tags:
 > 2. purchase price plus all other transaction costs necessary to get the capital assets operational
 > 3. purchase price plus financing charges and cash discounts
 >
-> - solution: {@{2. purchase price plus all other transaction costs necessary to get the capital assets operational}@}
+> - solution: {@{2. purchase price plus all other transaction costs necessary to get the capital assets operational}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -528,8 +528,8 @@ tags:
 > 2. Units-of-production
 > 3. Accelerated depreciation
 >
-> - solution: {@{1. Straight line}@} <!--SR:!fsrs,2032-01-28T10:16:17.381Z,2054,2054.02485415,1,2,10,0,0,2026-06-14T10:16:17.381Z-->
-> - explanation: {@{Why go complicated when you can go simple...? ^_^}@} <!--SR:!2030-08-01,1618,381!2032-08-05,2255,401-->
+> - solution: {@{1. Straight line}@} 
+> - explanation: {@{Why go complicated when you can go simple...? ^_^}@} <!--SR:!fsrs,2032-01-28T10:16:17.381Z,2054,2054.02485415,1,2,10,0,0,2026-06-14T10:16:17.381Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -539,7 +539,7 @@ tags:
 > 2. to find out the selling price of assets under disposal
 > 3. to find out whether the PPE's NBV is recoverable through estimated future cash flows
 >
-> - solution: {@{3. to find out whether the PPE's NBV is recoverable through estimated future cash flows}@}
+> - solution: {@{3. to find out whether the PPE's NBV is recoverable through estimated future cash flows}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -549,7 +549,7 @@ tags:
 > 2. how well a company is utilizing its fixed assets and resources
 > 3. the amount of capital that comes from debt
 >
-> - solution: {@{2. how well a company is utilizing its fixed assets and resources}@}
+> - solution: {@{2. how well a company is utilizing its fixed assets and resources}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## week 9 review
 
@@ -559,7 +559,7 @@ tags:
 > 2. Debt financing is borrowing obtained from creditors, it represents a liability to a company.
 > 3. Equity financing is riskier than debt.
 >
-> - solution: {@{2. Debt financing is borrowing obtained from creditors, it represents a liability to a company.}@}
+> - solution: {@{2. Debt financing is borrowing obtained from creditors, it represents a liability to a company.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -599,7 +599,7 @@ tags:
 > 2. it carries only balance sheet effect
 > 3. it carries only income statement effect
 >
-> - solution: {@{1. it carries both balance sheet and income statement effect}@}
+> - solution: {@{1. it carries both balance sheet and income statement effect}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -640,7 +640,7 @@ tags:
 > 2. unissued shares
 > 3. maximum number of shares that can be issued or sold to the public (approved by government authorities)
 >
-> - solution: {@{3. maximum number of shares that can be issued or sold to the public (approved by government authorities)}@}
+> - solution: {@{3. maximum number of shares that can be issued or sold to the public (approved by government authorities)}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -700,8 +700,8 @@ tags:
 > 2. Dr. Dividend Expense; Cr. Cash/Bank
 > 3. Dr. Dividend (R/E); Cr. Common Stock
 >
-> - solution: {@{1. Dr. Dividend (R/E); Cr. Cash/Bank}@} <!--SR:!fsrs,2032-01-29T10:15:05.181Z,2055,2055.47106877,1,2,10,0,0,2026-06-14T10:15:05.181Z-->
-> - explanation: {@{Dividends are not expenses, by the definition of expense.}@} <!--SR:!2030-06-03,1575,381!fsrs,2032-03-09T00:00:00.000Z,2085,2085.49635471,1,2,10,0,0,2026-06-24T00:00:00.000Z-->
+> - solution: {@{1. Dr. Dividend (R/E); Cr. Cash/Bank}@} 
+> - explanation: {@{Dividends are not expenses, by the definition of expense.}@} <!--SR:!fsrs,2032-01-29T10:15:05.181Z,2055,2055.47106877,1,2,10,0,0,2026-06-14T10:15:05.181Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -711,7 +711,7 @@ tags:
 > 2. stock splits change both the par value of each share and the total par value
 > 3. stock splits change only the par value of each share, but total par value remains unchanged
 >
-> - solution: {@{3. stock splits change only the par value of each share, but total par value remains unchanged}@}
+> - solution: {@{3. stock splits change only the par value of each share, but total par value remains unchanged}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -721,7 +721,7 @@ tags:
 > 2. Preferred stock gives extra voting power to preferred stockholders in the Annual General Meeting
 > 3. They would like to exercise the voting power attached to preferred stocks in the Annual General Meeting
 >
-> - solution: {@{1. They prefer to have a fixed dividend rate, i.e., claim dividends prior to those common stockholders}@}
+> - solution: {@{1. They prefer to have a fixed dividend rate, i.e., claim dividends prior to those common stockholders}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -731,8 +731,8 @@ tags:
 > 2. EPS
 > 3. Dividend Yield
 >
-> - solution: {@{2. EPS}@} <!--SR:!2029-04-28,1306,350-->
-> - explanation: {@{2 is the only one that does not involve}@} market price per share. <p> \(Actually the professor uses {@{"market-to-book ratio"}@} oddly... Instead, {@{"market ratio" is a better term}@}.\) <!--SR:!fsrs,2032-03-04T00:00:00.000Z,2081,2081.45554851,1,2,10,0,0,2026-06-23T00:00:00.000Z!2027-11-12,757,341-->
+> - solution: {@{2. EPS}@} 
+> - explanation: {@{2 is the only one that does not involve}@} market price per share. <p> \(Actually the professor uses {@{"market-to-book ratio"}@} oddly... Instead, {@{"market ratio" is a better term}@}.\) <!--SR:!2029-04-28,1306,350!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## week 12 review
 
@@ -763,7 +763,7 @@ tags:
 > 2. Cash in- and out-flows related to buy and sale of PPE and investments in shares or bonds of other companies
 > 3. Cash in- and out-flows related to external sources of financing, both debt and equity financing
 >
-> - solution: {@{1. Cash in- and out-flows directly related to earnings from normal operations}@}
+> - solution: {@{1. Cash in- and out-flows directly related to earnings from normal operations}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -773,7 +773,7 @@ tags:
 > 2. Cash in- and out-flows related to buy and sale of PPE and investments in shares or bonds of other companies
 > 3. Cash in- and out-flows related to external sources of financing, both debt and equity financing
 >
-> - solution: {@{2. Cash in- and out-flows related to buy and sale of PPE and investments in shares or bonds of other companies}@}
+> - solution: {@{2. Cash in- and out-flows related to buy and sale of PPE and investments in shares or bonds of other companies}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -783,7 +783,7 @@ tags:
 > 2. Cash in- and out-flows related to buy and sale of PPE and investments in shares or bonds of other companies
 > 3. Cash in- and out-flows related to external sources of financing, both debt and equity financing
 >
-> - solution: {@{3. Cash in- and out-flows related to external sources of financing, both debt and equity financing}@}
+> - solution: {@{3. Cash in- and out-flows related to external sources of financing, both debt and equity financing}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -823,7 +823,7 @@ tags:
 > 2. subtracted from the net income when we prepare cash flow statement using indirect method
 > 3. no adjustment is needed using indirect method
 >
-> - solution: {@{2. subtracted from the net income when we prepare cash flow statement using indirect method}@}
+> - solution: {@{2. subtracted from the net income when we prepare cash flow statement using indirect method}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -833,4 +833,4 @@ tags:
 > 2. subtracted from the net income when we prepare cash flow statement using indirect method
 > 3. no adjustment is needed using indirect method
 >
-> - solution: {@{1. added to the net income when we prepare cash flow statement using indirect method}@}
+> - solution: {@{1. added to the net income when we prepare cash flow statement using indirect method}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

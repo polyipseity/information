@@ -121,7 +121,7 @@ This page summarizes the written questions from the official midterm examination
 >
 > ---
 >
-> - solution: {@{$\mathcal E$ is $\cap$-stable if for all $A,B\in\mathcal E$, $A\cap B\in\mathcal E$}@}
+> - solution: {@{$\mathcal E$ is $\cap$-stable if for all $A,B\in\mathcal E$, $A\cap B\in\mathcal E$}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -129,7 +129,7 @@ This page summarizes the written questions from the official midterm examination
 >
 > ---
 >
-> - solution: {@{$\sigma(\mathcal E)=\bigcap\{\mathcal G\subseteq\mathcal P(\Omega):\mathcal E\subseteq\mathcal G,\ \mathcal G\text{ is a }\sigma\text{-algebra}\}$}@}
+> - solution: {@{$\sigma(\mathcal E)=\bigcap\{\mathcal G\subseteq\mathcal P(\Omega):\mathcal E\subseteq\mathcal G,\ \mathcal G\text{ is a }\sigma\text{-algebra}\}$}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -137,7 +137,7 @@ This page summarizes the written questions from the official midterm examination
 >
 > ---
 >
-> - solution: {@{If $\mathcal E\subseteq\mathcal P(\Omega)$ is $\cap$-stable and $\mathcal D\subseteq\mathcal P(\Omega)$ is a Dynkin system with $\mathcal E\subseteq\mathcal D$, then $\sigma(\mathcal E)\subseteq\mathcal D$}@}
+> - solution: {@{If $\mathcal E\subseteq\mathcal P(\Omega)$ is $\cap$-stable and $\mathcal D\subseteq\mathcal P(\Omega)$ is a Dynkin system with $\mathcal E\subseteq\mathcal D$, then $\sigma(\mathcal E)\subseteq\mathcal D$}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -148,7 +148,7 @@ This page summarizes the written questions from the official midterm examination
 > - solution: {@{It holds for all $A\in\sigma(\mathcal E_1)$, $B\in\sigma(\mathcal E_2)$}@}
 > - explanation: {@{Fix $A\in\mathcal E_1$}@} and {@{define $\mathcal D_A=\{B\in\mathcal F:P[A\cap B]=P[A]P[B]\}$}@}, then {@{show $\mathcal D_A$ is a Dynkin system containing $\mathcal E_2$}@}. <br/>
 >     By {@{Dynkin's $\pi$-$\lambda$ theorem}@}, {@{which gives $\sigma(\mathcal E_2)\subseteq\mathcal D_A$}@}. <br/>
->     Then {@{fix $B\in\sigma(\mathcal E_2)$}@} and {@{repeat}@}.
+>     Then {@{fix $B\in\sigma(\mathcal E_2)$}@} and {@{repeat}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -168,7 +168,7 @@ This page summarizes the written questions from the official midterm examination
 >
 > - solution: {@{$c=1$}@}
 > - explanation: Normalization {@{requires $1=c\sum_{n=1}^\infty2^{-n}$}@}. <br/>
->     The geometric series {@{sums to $1$}@}, so {@{the constant is $c=1$}@}.
+>     The geometric series {@{sums to $1$}@}, so {@{the constant is $c=1$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -178,7 +178,7 @@ This page summarizes the written questions from the official midterm examination
 >
 > - solution: {@{It cannot be a probability density}@}
 > - explanation: If $g$ is not identically $0$, {@{continuity gives a positive integral over one period}@}, and {@{periodicity makes $\int_{-\infty}^\infty g(x)\,dx=\infty$}@}. <br/>
->     If $g$ is identically $0$, {@{normalization fails}@}.
+>     If $g$ is identically $0$, {@{normalization fails}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -187,7 +187,7 @@ This page summarizes the written questions from the official midterm examination
 > ---
 >
 > - solution: {@{No}@}
-> - explanation: {@{For $x\in[0,1]$, $\sqrt x\ge x$, so $\sum_\omega q(\omega)\ge2\sum_\omega p(\omega)=2$.}@}
+> - explanation: {@{For $x\in[0,1]$, $\sqrt x\ge x$, so $\sum_\omega q(\omega)\ge2\sum_\omega p(\omega)=2$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

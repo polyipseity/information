@@ -18,17 +18,17 @@ Eight cases in deontological reasoning, each written so that following the rule 
 
 Flashcards for this section are as follows:
 
-- how a deontologist answers a case whose every option breaks a duty ::@:: Name the duties in conflict, then ask which of them weighs more.
-- what a prima facie duty is, before a case weighs it against others ::@:: A duty that binds unless a weightier duty overrides it.
-- whether one prima facie duty always outranks the rest, whatever the case ::@:: No: any of them can be overridden by a heavier one.
-- what makes a deontological case hard, where keeping the rule costs 500 families their jobs ::@:: The consequences do not decide it, so the rule still holds.
-- the prima facie duty of fidelity, and what it covers besides a promise ::@:: Telling the truth, since a hearer relies on the words given.
-- the prima facie duty of reparation, owed once a wrong has been done ::@:: Making good the wrong one has done.
-- the prima facie duty of gratitude, owed to someone who has helped you ::@:: Repaying a benefit that one has received.
-- the prima facie duty of justice, and what it gives to each person ::@:: Giving each person what is due to them.
-- the prima facie duty of beneficence, and what it asks of the agent ::@:: Improving the condition of other people.
-- the prima facie duty of non-maleficence, and the harm it forbids ::@:: Doing harm to other people.
-- the humanity formulation, and the rule it puts on how a person may be treated ::@:: Never treat a person merely as a means, always also as an end.
+- how a deontologist answers a case whose every option breaks a duty ::@:: Name the duties in conflict, then ask which of them weighs more. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a prima facie duty is, before a case weighs it against others ::@:: A duty that binds unless a weightier duty overrides it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- whether one prima facie duty always outranks the rest, whatever the case ::@:: No: any of them can be overridden by a heavier one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what makes a deontological case hard, where keeping the rule costs 500 families their jobs ::@:: The consequences do not decide it, so the rule still holds. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of fidelity, and what it covers besides a promise ::@:: Telling the truth, since a hearer relies on the words given. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of reparation, owed once a wrong has been done ::@:: Making good the wrong one has done. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of gratitude, owed to someone who has helped you ::@:: Repaying a benefit that one has received. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of justice, and what it gives to each person ::@:: Giving each person what is due to them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of beneficence, and what it asks of the agent ::@:: Improving the condition of other people. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of non-maleficence, and the harm it forbids ::@:: Doing harm to other people. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the humanity formulation, and the rule it puts on how a person may be treated ::@:: Never treat a person merely as a means, always also as an end. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## cases
 
@@ -68,25 +68,25 @@ Report the omissions. Trial participants are owed the information that would let
 
 Flashcards for this section are as follows:
 
-- a Singaporean founder who diverted environmental fees and paid for your schooling, where reporting him bankrupts 500 families ::@:: Report him: gratitude to a benefactor loses to the duty not to deceive the public.
-- a founder's diverted fees, with your parents begging you to destroy the records ::@:: Refuse: destroying the records is a second breach.
-- a dying grandfather who refuses to sell ancestral farmland for a facility that would save millions ::@:: Refuse to forge his signature: forging treats him as a means.
-- a medical facility that would save millions, bought with a forged signature ::@:: Saving millions of lives cannot buy the lie.
-- a cousin refused a transplant loan by an unfair algorithm, begging you to bypass the firewall as security chief ::@:: Refuse the bypass: your signed employment contract is a promise.
-- a signed employment contract set against a clan obligation to a cousin in need ::@:: Fidelity to the contract outranks the clan obligation.
-- an unfair credit algorithm that refused a cousin a transplant loan ::@:: Take the algorithm to the people who can fix it.
-- a firewall bypassed at work to approve a cousin's transplant loan ::@:: The loan has another route, and the broken firewall stays broken.
-- a donor's daughter caught cheating on a final, where reporting her raises tuition and pushes out dozens of students ::@:: Report her: a proctor applies one rule to every candidate.
-- a cheating student spared because her father funds the university ::@:: Silence exempts her from a rule every other student keeps.
-- dozens of low-income students who stay enrolled when a donor's daughter is spared ::@:: The students staying enrolled are a consequence the duty does not depend on.
-- a plant whose slow leak lowers a village's water quality, where fixing it means shutting down and laying off 50 workers ::@:: Shut the plant down and fix the leak.
-- a village's water quality against the wages of 50 workers at the leaking plant ::@:: Non-maleficence toward the village outweighs beneficence toward the workers.
-- an expensive fix at a leaking plant, and the layoffs that shutting it brings ::@:: The duty not to poison people does not shrink when the alternative is expensive.
-- a Shenzhen colleague who copied a dead scientist's schematics into a device that could save thousands ::@:: Expose the plagiarism.
-- a dead scientist whose schematics were copied into a life-saving device, what is owed to him ::@:: The work is his, and justice and reparation both say so.
-- a revolutionary device that could save thousands, built on a plagiarized schematic ::@:: Honesty about the plagiarism does not wait on how many patients the device saves.
-- a Vietnamese recycler offered a lucrative lithium battery contract, with no ventilation for 30 immigrant workers ::@:: Refuse it: the fee would be won with the workers' lungs.
-- a battery recycling fee that would keep 30 immigrant workers employed ::@:: Beneficence toward the workers' wages ranks below the duty not to poison them.
-- a mentor who hid mild liver irritation from a herbal trial's data so the remedy reached human trials ::@:: Report the omissions.
-- trial participants deciding whether to join a study whose liver irritation was hidden ::@:: Participants are owed the information that would let them refuse.
-- a report that revokes the grant and ends your academic career ::@:: Honesty to participants outweighs loyalty to the mentor.
+- a Singaporean founder who diverted environmental fees and paid for your schooling, where reporting him bankrupts 500 families ::@:: Report him: gratitude to a benefactor loses to the duty not to deceive the public. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a founder's diverted fees, with your parents begging you to destroy the records ::@:: Refuse: destroying the records is a second breach. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a dying grandfather who refuses to sell ancestral farmland for a facility that would save millions ::@:: Refuse to forge his signature: forging treats him as a means. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a medical facility that would save millions, bought with a forged signature ::@:: Saving millions of lives cannot buy the lie. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a cousin refused a transplant loan by an unfair algorithm, begging you to bypass the firewall as security chief ::@:: Refuse the bypass: your signed employment contract is a promise. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a signed employment contract set against a clan obligation to a cousin in need ::@:: Fidelity to the contract outranks the clan obligation. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- an unfair credit algorithm that refused a cousin a transplant loan ::@:: Take the algorithm to the people who can fix it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a firewall bypassed at work to approve a cousin's transplant loan ::@:: The loan has another route, and the broken firewall stays broken. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a donor's daughter caught cheating on a final, where reporting her raises tuition and pushes out dozens of students ::@:: Report her: a proctor applies one rule to every candidate. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a cheating student spared because her father funds the university ::@:: Silence exempts her from a rule every other student keeps. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- dozens of low-income students who stay enrolled when a donor's daughter is spared ::@:: The students staying enrolled are a consequence the duty does not depend on. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a plant whose slow leak lowers a village's water quality, where fixing it means shutting down and laying off 50 workers ::@:: Shut the plant down and fix the leak. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a village's water quality against the wages of 50 workers at the leaking plant ::@:: Non-maleficence toward the village outweighs beneficence toward the workers. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- an expensive fix at a leaking plant, and the layoffs that shutting it brings ::@:: The duty not to poison people does not shrink when the alternative is expensive. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a Shenzhen colleague who copied a dead scientist's schematics into a device that could save thousands ::@:: Expose the plagiarism. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a dead scientist whose schematics were copied into a life-saving device, what is owed to him ::@:: The work is his, and justice and reparation both say so. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a revolutionary device that could save thousands, built on a plagiarized schematic ::@:: Honesty about the plagiarism does not wait on how many patients the device saves. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a Vietnamese recycler offered a lucrative lithium battery contract, with no ventilation for 30 immigrant workers ::@:: Refuse it: the fee would be won with the workers' lungs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a battery recycling fee that would keep 30 immigrant workers employed ::@:: Beneficence toward the workers' wages ranks below the duty not to poison them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a mentor who hid mild liver irritation from a herbal trial's data so the remedy reached human trials ::@:: Report the omissions. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- trial participants deciding whether to join a study whose liver irritation was hidden ::@:: Participants are owed the information that would let them refuse. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a report that revokes the grant and ends your academic career ::@:: Honesty to participants outweighs loyalty to the mentor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

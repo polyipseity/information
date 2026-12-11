@@ -20,9 +20,9 @@ The bandwidth-delay product (BDP) is the rate of a path multiplied by its round-
 
 Flashcards for this section are as follows:
 
-- bandwidth-delay product: what is the bandwidth-delay product? ::@:: The path's rate multiplied by its round-trip time.
-- window below it: what is lost when the window is smaller than the bandwidth-delay product? ::@:: Link capacity, because the sender runs dry before acknowledgements return.
-- window above it: what does a window larger than the bandwidth-delay product do to the path? ::@:: The path builds queues, because more data is in flight than the path can hold.
+- bandwidth-delay product: what is the bandwidth-delay product? ::@:: The path's rate multiplied by its round-trip time. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- window below it: what is lost when the window is smaller than the bandwidth-delay product? ::@:: Link capacity, because the sender runs dry before acknowledgements return. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- window above it: what does a window larger than the bandwidth-delay product do to the path? ::@:: The path builds queues, because more data is in flight than the path can hold. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## pipe volume
 
@@ -34,12 +34,12 @@ A $1\text{ Gbps}$ path holds $31.25$ MB over a $250\text{ ms}$ satellite round t
 
 Flashcards for this section are as follows:
 
-- pipe volume: in the pipe picture of a link, what does the product of width and length give? ::@:: The volume of the pipe, the number of bits it holds when full.
-- window equal to the volume: what does a window the size of the pipe's volume achieve? ::@:: The whole path stays in use.
-- satellite volume: how much data does a $10\text{ Mbps}$ path with a $250\text{ ms}$ round trip hold when it is full? ::@:: $10\text{ Mbps} \times 250\text{ ms} = 10^{7} \times 0.25 = 2.5 \times 10^{6}$ bits $= 312.5$ KB.
-- pipe picture roles: in the pipe picture, what do the width and the length of the pipe stand for? ::@:: The bandwidth is the width and the delay is the length.
-- full satellite volume in segments: how much data does a $1\text{ Gbps}$ path with a $250\text{ ms}$ round trip hold when full, and how many $1460$-byte segments is that? ::@:: $1\text{ Gbps} \times 250\text{ ms} = 10^{9} \times 0.25 = 2.5 \times 10^{8}$ bits $= 31.25$ MB, and $31.25\text{ MB} / 1460\text{ B} \approx 21{,}400$ segments.
-- shorter path, same rate: how much does a $1\text{ Gbps}$ path with a $50\text{ ms}$ round trip hold when full, against the $31.25$ MB of a $250\text{ ms}$ round trip? ::@:: $1\text{ Gbps} \times 50\text{ ms} = 10^{9} \times 0.05 = 5 \times 10^{7}$ bits $= 6.25$ MB, a quarter of $31.25$ MB.
+- pipe volume: in the pipe picture of a link, what does the product of width and length give? ::@:: The volume of the pipe, the number of bits it holds when full. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- window equal to the volume: what does a window the size of the pipe's volume achieve? ::@:: The whole path stays in use. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- satellite volume: how much data does a $10\text{ Mbps}$ path with a $250\text{ ms}$ round trip hold when it is full? ::@:: $10\text{ Mbps} \times 250\text{ ms} = 10^{7} \times 0.25 = 2.5 \times 10^{6}$ bits $= 312.5$ KB. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- pipe picture roles: in the pipe picture, what do the width and the length of the pipe stand for? ::@:: The bandwidth is the width and the delay is the length. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- full satellite volume in segments: how much data does a $1\text{ Gbps}$ path with a $250\text{ ms}$ round trip hold when full, and how many $1460$-byte segments is that? ::@:: $1\text{ Gbps} \times 250\text{ ms} = 10^{9} \times 0.25 = 2.5 \times 10^{8}$ bits $= 31.25$ MB, and $31.25\text{ MB} / 1460\text{ B} \approx 21{,}400$ segments. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- shorter path, same rate: how much does a $1\text{ Gbps}$ path with a $50\text{ ms}$ round trip hold when full, against the $31.25$ MB of a $250\text{ ms}$ round trip? ::@:: $1\text{ Gbps} \times 50\text{ ms} = 10^{9} \times 0.05 = 5 \times 10^{7}$ bits $= 6.25$ MB, a quarter of $31.25$ MB. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## window sizing
 
@@ -49,9 +49,9 @@ A path of rate $R$ with round-trip time $RTT$ needs $R \times RTT$ bits outstand
 
 Flashcards for this section are as follows:
 
-- the window for a rate: which window size sustains a rate $R$ over a path with round-trip time $RTT$? ::@:: $R \times RTT$ bytes in flight.
-- worked case: how much data must be in flight to send $50\text{ Mbps}$ over a path whose round trip is $200\text{ ms}$? ::@:: $50\text{ Mbps} \times 200\text{ ms} = 1.25$ MB.
-- oversized advertised window: what happens when the receiver advertises far more than the path can carry? ::@:: The sender outruns the slow link, packets queue at it, and the queue overflows.
+- the window for a rate: which window size sustains a rate $R$ over a path with round-trip time $RTT$? ::@:: $R \times RTT$ bytes in flight. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- worked case: how much data must be in flight to send $50\text{ Mbps}$ over a path whose round trip is $200\text{ ms}$? ::@:: $50\text{ Mbps} \times 200\text{ ms} = 1.25$ MB. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- oversized advertised window: what happens when the receiver advertises far more than the path can carry? ::@:: The sender outruns the slow link, packets queue at it, and the queue overflows. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### worked sizes
 
@@ -61,9 +61,9 @@ A $10\text{ Mbps}$ path with a $100\text{ ms}$ round trip needs $10\text{ Mbps} 
 
 Flashcards for this section are as follows:
 
-- narrow path: how much data must be in flight to send at $10\text{ Mbps}$ over a path whose round trip is $50\text{ ms}$? ::@:: $10\text{ Mbps} \times 50\text{ ms} = 62.5$ KB.
-- a longer round trip: how much data must be in flight to send at $10\text{ Mbps}$ over a path whose round trip is $100\text{ ms}$? ::@:: $10\text{ Mbps} \times 100\text{ ms} = 125$ KB.
-- why a longer round trip needs more: why does a $10\text{ Mbps}$ path with a $100\text{ ms}$ round trip need twice the window of the same rate over $50\text{ ms}$? ::@:: The data stays in the network twice as long, so twice as much must be outstanding.
+- narrow path: how much data must be in flight to send at $10\text{ Mbps}$ over a path whose round trip is $50\text{ ms}$? ::@:: $10\text{ Mbps} \times 50\text{ ms} = 62.5$ KB. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a longer round trip: how much data must be in flight to send at $10\text{ Mbps}$ over a path whose round trip is $100\text{ ms}$? ::@:: $10\text{ Mbps} \times 100\text{ ms} = 125$ KB. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a longer round trip needs more: why does a $10\text{ Mbps}$ path with a $100\text{ ms}$ round trip need twice the window of the same rate over $50\text{ ms}$? ::@:: The data stays in the network twice as long, so twice as much must be outstanding. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## round trip against one-way delay
 
@@ -79,15 +79,15 @@ The satellite path holds the same difference at a larger scale: about 125 ms of 
 
 Flashcards for this section are as follows:
 
-- which delay: which delay does the bandwidth-delay product use? ::@:: The round-trip time, not the one-way delay.
-- why the round trip: why does the sender still hold the data after it has been delivered to the receiver? ::@:: Because the acknowledgement that releases it has not come back yet, so the data is still in the network.
-- why not twice: why is the round trip shorter than twice the one-way delay? ::@:: The return leg carries an acknowledgement of a few dozen bytes, so it pays the crossing and almost no push time, and the segment's transmission delay is charged once.
-- worked counts: a $50\text{ Mbps}$ path with $100\text{ ms}$ of propagation each way carries $1460$-byte packets; what are the one-way delay, the round trip, and twice the one-way delay? ::@:: $11\,680$ bits at $50\text{ Mbps}$ take $0.23\text{ ms}$ to push in, so the one-way delay is $100.23\text{ ms}$, the round trip $200.23\text{ ms}$, and twice the one-way delay $200.46\text{ ms}$.
-- wrong product: on a $50\text{ Mbps}$ path with $100\text{ ms}$ of propagation each way, what does sizing the window on the $100.23\text{ ms}$ one-way delay give against the $1.25$ MB the path needs? ::@:: $50\text{ Mbps} \times 100.23\text{ ms} \approx 626$ KB, half of what the path needs.
-- doubled product: on a $50\text{ Mbps}$ path with $100\text{ ms}$ of propagation each way, what does sizing the window on twice the one-way delay give, and how far off is it? ::@:: $50\text{ Mbps} \times 200.46\text{ ms} \approx 1.253$ MB, $0.23\text{ ms}$ too much, since it charges the segment's push time twice.
-- satellite one-way product: for a $1\text{ Gbps}$ satellite path with $125\text{ ms}$ of propagation each way and a round trip of about $250\text{ ms}$, what does the outbound half give? ::@:: $1\text{ Gbps} \times 125\text{ ms} = 15.625$ MB, half of the $31.25$ MB the path needs.
-- the halved satellite window: a $1\text{ Gbps}$ satellite path with a $250\text{ ms}$ round trip is given a window of $15.625$ MB; what rate does it reach? ::@:: $15.625\text{ MB} / 250\text{ ms} = 62.5\text{ MB/s} = 500$ Mbps, half of $1$ Gbps.
-- refilling the pipe: why does the round trip set how fast the sender can refill the pipe? ::@:: Room for new data is freed only by acknowledgements, which arrive one round trip after the data went out.
+- which delay: which delay does the bandwidth-delay product use? ::@:: The round-trip time, not the one-way delay. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the round trip: why does the sender still hold the data after it has been delivered to the receiver? ::@:: Because the acknowledgement that releases it has not come back yet, so the data is still in the network. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why not twice: why is the round trip shorter than twice the one-way delay? ::@:: The return leg carries an acknowledgement of a few dozen bytes, so it pays the crossing and almost no push time, and the segment's transmission delay is charged once. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- worked counts: a $50\text{ Mbps}$ path with $100\text{ ms}$ of propagation each way carries $1460$-byte packets; what are the one-way delay, the round trip, and twice the one-way delay? ::@:: $11\,680$ bits at $50\text{ Mbps}$ take $0.23\text{ ms}$ to push in, so the one-way delay is $100.23\text{ ms}$, the round trip $200.23\text{ ms}$, and twice the one-way delay $200.46\text{ ms}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- wrong product: on a $50\text{ Mbps}$ path with $100\text{ ms}$ of propagation each way, what does sizing the window on the $100.23\text{ ms}$ one-way delay give against the $1.25$ MB the path needs? ::@:: $50\text{ Mbps} \times 100.23\text{ ms} \approx 626$ KB, half of what the path needs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- doubled product: on a $50\text{ Mbps}$ path with $100\text{ ms}$ of propagation each way, what does sizing the window on twice the one-way delay give, and how far off is it? ::@:: $50\text{ Mbps} \times 200.46\text{ ms} \approx 1.253$ MB, $0.23\text{ ms}$ too much, since it charges the segment's push time twice. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- satellite one-way product: for a $1\text{ Gbps}$ satellite path with $125\text{ ms}$ of propagation each way and a round trip of about $250\text{ ms}$, what does the outbound half give? ::@:: $1\text{ Gbps} \times 125\text{ ms} = 15.625$ MB, half of the $31.25$ MB the path needs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the halved satellite window: a $1\text{ Gbps}$ satellite path with a $250\text{ ms}$ round trip is given a window of $15.625$ MB; what rate does it reach? ::@:: $15.625\text{ MB} / 250\text{ ms} = 62.5\text{ MB/s} = 500$ Mbps, half of $1$ Gbps. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- refilling the pipe: why does the round trip set how fast the sender can refill the pipe? ::@:: Room for new data is freed only by acknowledgements, which arrive one round trip after the data went out. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## congestion window
 
@@ -103,11 +103,11 @@ Slow start doubles the window each round trip, so a sender starting from one $14
 
 Flashcards for this section are as follows:
 
-- rate from the window: with $c$ bytes in flight and a round trip of $RTT$, what sending rate does the window allow? ::@:: $c / RTT$ bytes per second.
-- half window rate: with $31.25$ KB in flight over a $50\text{ ms}$ round trip, what sending rate does the window allow? ::@:: $31.25\text{ KB} / 50\text{ ms} = 625{,}000$ bytes per second, or $5$ Mbps.
-- which mechanism moves the window: which mechanism grows and shrinks the congestion window under the rate rule, and what is the wider statement of it? ::@:: Transmission Control Protocol (TCP) congestion control; congestion control is the wider statement.
-- slow start growth: starting from one $1460$-byte segment and doubling the window every round trip, how much data does the sender have in flight after six round trips? ::@:: $1460 \times 2^6 = 93{,}440$ bytes, enough for the $62.5$ KB the $10\text{ Mbps}$ path needs.
-- slow start time: on a path with a $50\text{ ms}$ round trip, how long do six doubling round trips take, and what does the link do meanwhile? ::@:: $6 \times 50\text{ ms} = 300$ ms, so the link stays partly idle for the first third of a second.
+- rate from the window: with $c$ bytes in flight and a round trip of $RTT$, what sending rate does the window allow? ::@:: $c / RTT$ bytes per second. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- half window rate: with $31.25$ KB in flight over a $50\text{ ms}$ round trip, what sending rate does the window allow? ::@:: $31.25\text{ KB} / 50\text{ ms} = 625{,}000$ bytes per second, or $5$ Mbps. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which mechanism moves the window: which mechanism grows and shrinks the congestion window under the rate rule, and what is the wider statement of it? ::@:: Transmission Control Protocol (TCP) congestion control; congestion control is the wider statement. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- slow start growth: starting from one $1460$-byte segment and doubling the window every round trip, how much data does the sender have in flight after six round trips? ::@:: $1460 \times 2^6 = 93{,}440$ bytes, enough for the $62.5$ KB the $10\text{ Mbps}$ path needs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- slow start time: on a path with a $50\text{ ms}$ round trip, how long do six doubling round trips take, and what does the link do meanwhile? ::@:: $6 \times 50\text{ ms} = 300$ ms, so the link stays partly idle for the first third of a second. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- check: ignore-next-line[header_style]: ACK is an acronym -->
 ## ACK clocking
@@ -124,9 +124,9 @@ A window above the product does not clock faster, because the bottleneck still s
 
 Flashcards for this section are as follows:
 
-- acknowledgement (ACK) clocking: what happens when the window equals the bandwidth-delay product? ::@:: Acknowledgements return at the rate the segments went out, each freeing room for exactly one more, so the sender holds the link's rate.
-- segments in flight: how many $1460$-byte segments fit in the $62.5$ KB window of a $10\text{ Mbps}$ path with a $50\text{ ms}$ round trip? ::@:: $10\text{ Mbit/s} \times 0.05\text{ s} = 500{,}000\text{ bit} = 62{,}500$ bytes, and $62{,}500 / 1460 \approx 42.8$, so about $42$ segments.
-- the satellite clock: on a $1\text{ Gbps}$ path with a $250\text{ ms}$ round trip and a window of $31.25$ MB, how far apart do the acknowledgements arrive? ::@:: $31.25\text{ MB} / 1460\text{ B} \approx 21{,}400$ segments, so $250\text{ ms} / 21{,}400 \approx 11.7\,\mu\text{s}$ apart, one per $1460$-byte segment.
-- the clock's rate: the sender puts one $1460$-byte segment on the wire every $1.2\text{ ms}$; what rate does that give? ::@:: $1460\text{ B} / 1.2\text{ ms} \approx 1.2\text{ MB/s} \approx 10$ Mbps.
-- the halved satellite clock: the $31.25$ MB window of a $1\text{ Gbps}$ path with a $250\text{ ms}$ round trip is halved; what interval and rate result? ::@:: $2 \times 11.7\,\mu\text{s} \approx 23.4\,\mu\text{s}$ apart, and $1\text{ Gbps} / 2 = 500$ Mbps.
-- a window above the product: the $62.5$ KB window of the $10\text{ Mbps}$ path with a $50\text{ ms}$ round trip doubles to $125$ KB; what rate does the clock keep, and what does the surplus cost? ::@:: Still $10\text{ Mbps}$, since the bottleneck serves one segment at a time; $125 - 62.5 = 62.5$ KB stands in the queue, which is $62\,500 / 1\,250\,000 = 0.05$ s, so every packet waits an extra $50$ ms.
+- acknowledgement (ACK) clocking: what happens when the window equals the bandwidth-delay product? ::@:: Acknowledgements return at the rate the segments went out, each freeing room for exactly one more, so the sender holds the link's rate. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- segments in flight: how many $1460$-byte segments fit in the $62.5$ KB window of a $10\text{ Mbps}$ path with a $50\text{ ms}$ round trip? ::@:: $10\text{ Mbit/s} \times 0.05\text{ s} = 500{,}000\text{ bit} = 62{,}500$ bytes, and $62{,}500 / 1460 \approx 42.8$, so about $42$ segments. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the satellite clock: on a $1\text{ Gbps}$ path with a $250\text{ ms}$ round trip and a window of $31.25$ MB, how far apart do the acknowledgements arrive? ::@:: $31.25\text{ MB} / 1460\text{ B} \approx 21{,}400$ segments, so $250\text{ ms} / 21{,}400 \approx 11.7\,\mu\text{s}$ apart, one per $1460$-byte segment. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the clock's rate: the sender puts one $1460$-byte segment on the wire every $1.2\text{ ms}$; what rate does that give? ::@:: $1460\text{ B} / 1.2\text{ ms} \approx 1.2\text{ MB/s} \approx 10$ Mbps. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the halved satellite clock: the $31.25$ MB window of a $1\text{ Gbps}$ path with a $250\text{ ms}$ round trip is halved; what interval and rate result? ::@:: $2 \times 11.7\,\mu\text{s} \approx 23.4\,\mu\text{s}$ apart, and $1\text{ Gbps} / 2 = 500$ Mbps. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a window above the product: the $62.5$ KB window of the $10\text{ Mbps}$ path with a $50\text{ ms}$ round trip doubles to $125$ KB; what rate does the clock keep, and what does the surplus cost? ::@:: Still $10\text{ Mbps}$, since the bottleneck serves one segment at a time; $125 - 62.5 = 62.5$ KB stands in the queue, which is $62\,500 / 1\,250\,000 = 0.05$ s, so every packet waits an extra $50$ ms. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

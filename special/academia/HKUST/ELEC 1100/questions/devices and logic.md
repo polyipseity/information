@@ -42,7 +42,7 @@ This set combines transistor, H-bridge, PWM, Boolean-algebra, and gate-design qu
 > ---
 >
 > - solution: {@{It shorts the supply rail to ground}@}
-> - explanation: That creates {@{a direct short path from the supply to ground}@} instead of {@{forcing current through the motor}@}, so it can {@{damage the driver circuit}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: That creates {@{a direct short path from the supply to ground}@} instead of {@{forcing current through the motor}@}, so it can {@{damage the driver circuit}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -75,7 +75,7 @@ This set combines transistor, H-bridge, PWM, Boolean-algebra, and gate-design qu
 >
 > ---
 >
-> - solution: {@{The expression simplifies to $X+Z$}@}
+> - solution: {@{The expression simplifies to $X+Z$}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -110,4 +110,4 @@ This set combines transistor, H-bridge, PWM, Boolean-algebra, and gate-design qu
 > ---
 >
 > - solution: {@{Waveform shape matters, so equal average voltage does not give equal resistive power}@}
-> - explanation: {@{Lamp brightness and resistor heating}@} depend on {@{power, so waveform shape matters}@}. {@{Equal average voltage}@} does not guarantee {@{equal resistive power}@} unless {@{the waveforms are equivalent in the RMS/equivalent-DC sense}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: {@{Lamp brightness and resistor heating}@} depend on {@{power, so waveform shape matters}@}. {@{Equal average voltage}@} does not guarantee {@{equal resistive power}@} unless {@{the waveforms are equivalent in the RMS/equivalent-DC sense}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

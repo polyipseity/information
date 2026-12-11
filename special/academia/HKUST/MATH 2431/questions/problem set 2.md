@@ -23,7 +23,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{$\Omega=\{1,2,\dots,N\}^n$ with $P(E)=|E|/N^n$, and $A_n^c=\{\omega\in\Omega:\omega_i\ne\omega_j\text{ for all }i\ne j\}$}@}
 > - explanation: Take {@{the uniform product space of birthday assignments}@}, so {@{$\Omega=\{1,2,\dots,N\}^n$ and $P(E)=|E|/N^n$}@}. <br/>
->     No shared birthday is then {@{the event $A_n^c=\{\omega\in\Omega:\omega_i\ne\omega_j\text{ for all }i\ne j\}$ of assignments with distinct coordinates}@}.
+>     No shared birthday is then {@{the event $A_n^c=\{\omega\in\Omega:\omega_i\ne\omega_j\text{ for all }i\ne j\}$ of assignments with distinct coordinates}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -32,7 +32,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{Any fixed pair shares a birthday with probability $1/N$}@}
-> - explanation: For a fixed pair $(i,j)$, {@{once person $i$'s birthday is fixed, person $j$ matches it on exactly one of the $N$ days}@}, so {@{the match has probability $1/N$}@}.
+> - explanation: For a fixed pair $(i,j)$, {@{once person $i$'s birthday is fixed, person $j$ matches it on exactly one of the $N$ days}@}, so {@{the match has probability $1/N$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -46,7 +46,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >     The upper bound comes from {@{applying $1-x\le e^{-x}$ to each factor}@}, which yields {@{the estimate $P(A_n^c)\le\exp\!\left(-\dfrac{n(n-1)}{2N}\right)$}@}. <br/>
 >     For the lower bound {@{let $B_{ij}$ be the event that persons $i$ and $j$ collide, so that $A_n=\bigcup_{i<j}B_{ij}$}@}. <br/>
 >     With {@{the pairwise probability $P(B_{ij})=1/N$}@}, the union bound gives {@{the estimate $P(A_n)\le\binom{n}{2}/N=\dfrac{n(n-1)}{2N}$}@}, hence {@{the lower bound $P(A_n^c)\ge1-\dfrac{n(n-1)}{2N}$}@}. <br/>
->     Intuitively, {@{a collision is at most as likely as the sum of the pairwise collision chances}@}.
+>     Intuitively, {@{a collision is at most as likely as the sum of the pairwise collision chances}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -64,7 +64,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The overall regular-use probability is $P(A)=0.6573$}@}
-> - explanation: {@{The three age groups partition the respondents}@}, so by {@{the law of total probability}@} the overall chance is {@{the weighted average of the three group-specific probabilities, $P(A)=0.37\cdot0.50+0.52\cdot0.72+0.11\cdot0.89=0.6573$}@}.
+> - explanation: {@{The three age groups partition the respondents}@}, so by {@{the law of total probability}@} the overall chance is {@{the weighted average of the three group-specific probabilities, $P(A)=0.37\cdot0.50+0.52\cdot0.72+0.11\cdot0.89=0.6573$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -74,7 +74,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The posterior probability is $P(X\mid A)=\dfrac{0.37\cdot0.50}{0.6573}\approx0.28145$}@}
 > - explanation: Once someone is known to be a regular user, the groups are {@{reweighted by how likely each one was to produce that evidence}@}. <br/>
->     Bayes' theorem then gives {@{the posterior probability $P(X\mid A)=\dfrac{0.37\cdot0.50}{0.6573}\approx0.28145$}@}.
+>     Bayes' theorem then gives {@{the posterior probability $P(X\mid A)=\dfrac{0.37\cdot0.50}{0.6573}\approx0.28145$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -94,7 +94,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{$\Omega=\{(\omega_1,\dots,\omega_n):n\in\mathbb N,\ \omega_i\in\{1,\dots,6\}\}$ with mass $12^{-n}$ on each path of length $n$}@}
 > - explanation: Take {@{the set of finite die-roll sequences, $\Omega=\{(\omega_1,\dots,\omega_n):n\in\mathbb N,\ \omega_i\in\{1,\dots,6\}\}$}@}. <br/>
->     Assigning {@{each path of length $n$ the mass $12^{-n}$}@} gives {@{total mass $2^{-n}$ over the paths of that length, since there are $6^n$ of them}@}, and {@{the masses sum to $\sum_{n\ge1}2^{-n}=1$}@}.
+>     Assigning {@{each path of length $n$ the mass $12^{-n}$}@} gives {@{total mass $2^{-n}$ over the paths of that length, since there are $6^n$ of them}@}, and {@{the masses sum to $\sum_{n\ge1}2^{-n}=1$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -106,7 +106,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - explanation: A total of {@{exactly $4$}@} forces {@{the die to have been rolled only $1$, $2$, $3$, or $4$ times}@}. <br/>
 >     Counting the ways to write $4$ as a sum of that many positive faces gives {@{one way for length $1$, three ways for length $2$, three ways for length $3$, and one way for length $4$}@}, hence {@{the four conditional probabilities $P(S_4\mid A_1)=1/6$, $P(S_4\mid A_2)=3/6^2=1/12$, $P(S_4\mid A_3)=3/6^3=1/72$, and $P(S_4\mid A_4)=1/6^4$}@}. <br/>
 >     Averaging with {@{the prior weights $P(A_n)=2^{-n}$}@} gives {@{the marginal $P(S_4)=\frac{2197}{20736}$}@}, and Bayes then gives {@{the answer $P(A_2\mid S_4)=\dfrac{432}{2197}\approx0.1966$}@}. <br/>
->     Intuitively, {@{a total of $4$ favors short games, but not exclusively}@}.
+>     Intuitively, {@{a total of $4$ favors short games, but not exclusively}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -129,4 +129,4 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >     If the hidden ball was red the urn is {@{biased toward blue}@}, so {@{Peter's six-red observation has likelihood $(2/5)^6$}@}, while a blue hidden ball gives {@{the competing likelihood $(3/5)^6$}@}. <br/>
 >     Bayes therefore gives {@{the posterior $P(R\mid P_1)=\dfrac{(2/5)^6(1/2)}{(2/5)^6(1/2)+(3/5)^6(1/2)}=\dfrac{1}{1+(3/2)^6}\approx0.0807$}@}. <br/>
 >     For Paula {@{the two binomial likelihoods differ only through the excess of red over blue observations, and here that excess is again $6$}@}, so {@{the same likelihood ratio $(3/2)^6$ appears, giving $P(R\mid P_2)=\dfrac{1}{1+(3/2)^6}$}@}. <br/>
->     The lesson is that {@{Bayes cares about the likelihood ratio, and here both datasets provide the same red-minus-blue evidence}@}.
+>     The lesson is that {@{Bayes cares about the likelihood ratio, and here both datasets provide the same red-minus-blue evidence}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

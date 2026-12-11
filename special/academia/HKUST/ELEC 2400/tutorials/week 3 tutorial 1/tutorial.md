@@ -22,8 +22,8 @@ A $4\ \Omega$ resistor marked $+$ at one end and $-$ at the other obeys $V_1 = +
 
 Flashcards for this section are as follows:
 
-- arrow with the marks: a $4\ \Omega$ resistor carries $V_1$ between a $+$ and a $-$ mark, and its current arrow $I_1 = 2\text{ A}$ runs from the $+$ mark to the $-$ mark; what is $V_1$? ::@:: $V_1 = +I_1R = +(2\text{ A})(4\ \Omega) = +8\text{ V}$.
-- arrow against the marks: a $4\ \Omega$ resistor carries $V_1$ between a $+$ and a $-$ mark, and its current arrow points from the $-$ mark to the $+$ mark with the value $I_1 = -2\text{ A}$; what is $V_1$? ::@:: $V_1 = -I_1R = -(-2\text{ A})(4\ \Omega) = +8\text{ V}$, the same voltage the matching arrow gave.
+- arrow with the marks: a $4\ \Omega$ resistor carries $V_1$ between a $+$ and a $-$ mark, and its current arrow $I_1 = 2\text{ A}$ runs from the $+$ mark to the $-$ mark; what is $V_1$? ::@:: $V_1 = +I_1R = +(2\text{ A})(4\ \Omega) = +8\text{ V}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- arrow against the marks: a $4\ \Omega$ resistor carries $V_1$ between a $+$ and a $-$ mark, and its current arrow points from the $-$ mark to the $+$ mark with the value $I_1 = -2\text{ A}$; what is $V_1$? ::@:: $V_1 = -I_1R = -(-2\text{ A})(4\ \Omega) = +8\text{ V}$, the same voltage the matching arrow gave. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## current law at a node and voltage law round a loop
 
@@ -35,9 +35,9 @@ A lattice of resistors fed by one source marks $V_1$, $V_2$, and $I_1$ on three 
 
 Flashcards for this section are as follows:
 
-- the current law: what does Kirchhoff's current law (KCL) state at a node, and which conservation principle underlies it? ::@:: At any node $\sum I = 0$, equivalently $\sum I_{\text{in}} = \sum I_{\text{out}}$; it is conservation of charge. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- the voltage law: what does Kirchhoff's voltage law (KVL) state round a closed loop, and which conservation principle underlies it? ::@:: Round any closed loop $\sum V = 0$; it is conservation of energy. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- the three relations: a lattice of resistors fed by a source has $V_1$, $V_2$, and $I_1$ marked on three branches; which three relations determine all three? ::@:: $V = IR$ for each branch, $\sum I = 0$ at each node, and $\sum V = 0$ round each loop.
+- the current law: what does Kirchhoff's current law (KCL) state at a node, and which conservation principle underlies it? ::@:: At any node $\sum I = 0$, equivalently $\sum I_{\text{in}} = \sum I_{\text{out}}$; it is conservation of charge. <!-- check: ignore-line[two_sided_calc_warning]: conceptual --> <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the voltage law: what does Kirchhoff's voltage law (KVL) state round a closed loop, and which conservation principle underlies it? ::@:: Round any closed loop $\sum V = 0$; it is conservation of energy. <!-- check: ignore-line[two_sided_calc_warning]: conceptual --> <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the three relations: a lattice of resistors fed by a source has $V_1$, $V_2$, and $I_1$ marked on three branches; which three relations determine all three? ::@:: $V = IR$ for each branch, $\sum I = 0$ at each node, and $\sum V = 0$ round each loop. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## voltage divider
 
@@ -49,8 +49,8 @@ The voltage law derives it in three steps. The loop gives $V_{\text{in}} = V_1 +
 
 Flashcards for this section are as follows:
 
-- divider ratio: two resistors $R_1$ and $R_2$ sit in series across $V_{\text{in}}$ with the output across $R_2$; what is $V_{\text{out}}$? ::@:: $V_{\text{out}} = \frac{R_2}{R_1 + R_2}V_{\text{in}}$, the output resistor over the sum.
-- deriving the ratio: two resistors $R_1$ and $R_2$ sit in series across $V_{\text{in}}$ with the output across $R_2$; derive $V_{\text{out}}$ from the voltage law. ::@:: The loop gives $V_{\text{in}} = V_1 + V_{\text{out}}$ and $I_1 = \frac{V_{\text{in}}}{R_1 + R_2}$, so $V_{\text{out}} = V_{\text{in}} - I_1R_1 = \frac{R_2}{R_1 + R_2}V_{\text{in}}$.
+- divider ratio: two resistors $R_1$ and $R_2$ sit in series across $V_{\text{in}}$ with the output across $R_2$; what is $V_{\text{out}}$? ::@:: $V_{\text{out}} = \frac{R_2}{R_1 + R_2}V_{\text{in}}$, the output resistor over the sum. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- deriving the ratio: two resistors $R_1$ and $R_2$ sit in series across $V_{\text{in}}$ with the output across $R_2$; derive $V_{\text{out}}$ from the voltage law. ::@:: The loop gives $V_{\text{in}} = V_1 + V_{\text{out}}$ and $I_1 = \frac{V_{\text{in}}}{R_1 + R_2}$, so $V_{\text{out}} = V_{\text{in}} - I_1R_1 = \frac{R_2}{R_1 + R_2}V_{\text{in}}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## current divider
 
@@ -62,8 +62,8 @@ The current law derives it. The parallel branches share one voltage, so $I_1R_1 
 
 Flashcards for this section are as follows:
 
-- divider ratio: a current source $I_{\text{in}}$ feeds $R_1$ and $R_2$ in parallel, and $I_{\text{out}}$ is wanted through $R_2$; what is $I_{\text{out}}$? ::@:: $I_{\text{out}} = \frac{R_1}{R_1 + R_2}I_{\text{in}}$, the opposite resistance in the numerator.
-- deriving the ratio: a current source $I_{\text{in}}$ feeds $R_1$ and $R_2$ in parallel, and $I_{\text{out}}$ runs through $R_2$; derive $I_{\text{out}}$ from the current law. ::@:: The shared voltage gives $I_1R_1 = I_{\text{out}}R_2$, so $I_1 = I_{\text{out}}\frac{R_2}{R_1}$; then $I_{\text{in}} = I_1 + I_{\text{out}}$ yields $I_{\text{out}} = \frac{R_1}{R_1 + R_2}I_{\text{in}}$.
+- divider ratio: a current source $I_{\text{in}}$ feeds $R_1$ and $R_2$ in parallel, and $I_{\text{out}}$ is wanted through $R_2$; what is $I_{\text{out}}$? ::@:: $I_{\text{out}} = \frac{R_1}{R_1 + R_2}I_{\text{in}}$, the opposite resistance in the numerator. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- deriving the ratio: a current source $I_{\text{in}}$ feeds $R_1$ and $R_2$ in parallel, and $I_{\text{out}}$ runs through $R_2$; derive $I_{\text{out}}$ from the current law. ::@:: The shared voltage gives $I_1R_1 = I_{\text{out}}R_2$, so $I_1 = I_{\text{out}}\frac{R_2}{R_1}$; then $I_{\text{in}} = I_1 + I_{\text{out}}$ yields $I_{\text{out}} = \frac{R_1}{R_1 + R_2}I_{\text{in}}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## nodal analysis at one node
 
@@ -75,6 +75,6 @@ The current law $I_1 + I_2 + I = 0$ then solves in one unknown and gives $V_A = 
 
 Flashcards for this section are as follows:
 
-- branch expressions: node $A$ above ground gathers a $1\ \Omega$ resistor in series with a $10\text{ V}$ source, a $2\ \Omega$ resistor, and a $6.38\ \Omega$ resistor, each current drawn toward $A$; write the three branch currents and the node equation. ::@:: $I_1 = \frac{10 - V_A}{1}$, $I_2 = \frac{0 - V_A}{2}$, $I = \frac{0 - V_A}{6.38}$, with $I_1 + I_2 + I = 0$.
-- node voltage: the current law at node $A$ reads $\frac{10 - V_A}{1} + \frac{0 - V_A}{2} + \frac{0 - V_A}{6.38} = 0$; what is $V_A$? ::@:: $V_A = 6.04\text{ V}$.
-- branch current: node $A$ sits at $V_A = 6.04\text{ V}$ above ground, and a $6.38\ \Omega$ resistor joins it to ground with its current $I$ drawn toward $A$; what is $I$, and what does its sign mean? ::@:: $I = \frac{0 - V_A}{6.38} = -0.947\text{ A}$: the minus sign says the current in fact runs away from $A$, against its arrow.
+- branch expressions: node $A$ above ground gathers a $1\ \Omega$ resistor in series with a $10\text{ V}$ source, a $2\ \Omega$ resistor, and a $6.38\ \Omega$ resistor, each current drawn toward $A$; write the three branch currents and the node equation. ::@:: $I_1 = \frac{10 - V_A}{1}$, $I_2 = \frac{0 - V_A}{2}$, $I = \frac{0 - V_A}{6.38}$, with $I_1 + I_2 + I = 0$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- node voltage: the current law at node $A$ reads $\frac{10 - V_A}{1} + \frac{0 - V_A}{2} + \frac{0 - V_A}{6.38} = 0$; what is $V_A$? ::@:: $V_A = 6.04\text{ V}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- branch current: node $A$ sits at $V_A = 6.04\text{ V}$ above ground, and a $6.38\ \Omega$ resistor joins it to ground with its current $I$ drawn toward $A$; what is $I$, and what does its sign mean? ::@:: $I = \frac{0 - V_A}{6.38} = -0.947\text{ A}$: the minus sign says the current in fact runs away from $A$, against its arrow. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

@@ -41,7 +41,7 @@ These practice problems are derived from the Arduino-oriented exercise sets, but
 > ---
 >
 > - solution: {@{The loop reads a stale sensor value}@}
-> - explanation: The decision is {@{made from stale data}@}. Even if the physical sensor {@{changes, the code keeps using the old value}@} and {@{the motor behavior may continue incorrectly}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: The decision is {@{made from stale data}@}. Even if the physical sensor {@{changes, the code keeps using the old value}@} and {@{the motor behavior may continue incorrectly}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -58,7 +58,7 @@ These practice problems are derived from the Arduino-oriented exercise sets, but
 > ---
 >
 > - solution: {@{`millis()` keeps the loop responsive while timing}@}
-> - explanation: {@{The advantage of `millis()`}@} is it lets {@{the program keep checking sensors and updating outputs while tracking elapsed time}@}, whereas {@{a long `delay()` blocks the controller}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: {@{The advantage of `millis()`}@} is it lets {@{the program keep checking sensors and updating outputs while tracking elapsed time}@}, whereas {@{a long `delay()` blocks the controller}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -67,7 +67,7 @@ These practice problems are derived from the Arduino-oriented exercise sets, but
 > ---
 >
 > - solution: {@{Named constants keep the hardware contract explicit}@}
-> - explanation: {@{Named constants}@} make {@{the hardware contract explicit}@}, prevent {@{accidental pin swaps, and keep the sketch readable}@} when {@{many sensor and motor signals are used together}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: {@{Named constants}@} make {@{the hardware contract explicit}@}, prevent {@{accidental pin swaps, and keep the sketch readable}@} when {@{many sensor and motor signals are used together}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## coding-style practice
 
@@ -84,7 +84,7 @@ These practice problems are derived from the Arduino-oriented exercise sets, but
 > ---
 >
 > - solution: {@{The test assigns instead of comparing, so it is always true}@}
-> - explanation: {@{The `=` sign}@} assigns {@{HIGH to `sensor` instead of comparing it}@}, so the condition {@{no longer tests the real reading and the logic becomes incorrect}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: {@{The `=` sign}@} assigns {@{HIGH to `sensor` instead of comparing it}@}, so the condition {@{no longer tests the real reading and the logic becomes incorrect}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -93,4 +93,4 @@ These practice problems are derived from the Arduino-oriented exercise sets, but
 > ---
 >
 > - solution: {@{Give the weaker motor the higher PWM value}@}
-> - explanation: Use {@{different PWM values for the two motors}@} so {@{the weaker side gets a stronger command to compensate for the mechanical asymmetry}@} or {@{the stronger side is reduced until the robot tracks straight}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: Use {@{different PWM values for the two motors}@} so {@{the weaker side gets a stronger command to compensate for the mechanical asymmetry}@} or {@{the stronger side is reduced until the robot tracks straight}@}. <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

@@ -92,8 +92,8 @@ Flashcards for this section are as follows:
 
 - device driver ::@:: The kernel module controlling a device. It hides the differences between controllers, so the system-call interface needs only a few hardware categories. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - what the kernel's input/output subsystem provides ::@:: Input/output (I/O) scheduling, buffering, caching, spooling, device reservation, and error handling. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- spooling ::@:: Holding output for a device that cannot interleave data (such as a printer) in a disk queue, feeding it one job at a time so concurrent programs need not wait for the slow device.
-- how spooling differs from buffering ::@:: A buffer holds bytes in transit; a spool holds whole jobs in a queue until a non-interleaving device is free.
+- spooling ::@:: Holding output for a device that cannot interleave data (such as a printer) in a disk queue, feeding it one job at a time so concurrent programs need not wait for the slow device. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how spooling differs from buffering ::@:: A buffer holds bytes in transit; a spool holds whole jobs in a queue until a non-interleaving device is free. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### programmed I/O and direct memory access
 

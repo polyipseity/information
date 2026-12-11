@@ -23,13 +23,13 @@ Lying, promise-breaking, murder, and torture stay wrong even where they would le
 
 Flashcards for this section are as follows:
 
-- deontology's test of an action ::@:: Whether the action itself is right or wrong, not what it brings about.
-- the two Greek words inside the name deontology ::@:: _deon_ is duty or obligation, _logos_ is the study of.
-- other names for deontology ::@:: Duty-based, obligation-based, or rule-based ethics.
-- Immanuel Kant's aim for morality ::@:: An objective, rational basis that does not depend on emotions, cultural tradition, or unpredictable consequences.
-- universal moral laws that Immanuel Kant names ::@:: Do not kill, do not lie, do not steal.
-- the split between a utilitarian and a deontologist ::@:: The utilitarian tests consequences and wants the greatest net happiness; the deontologist tests the action itself.
-- Immanuel Kant ::@:: A German philosopher of Königsberg in the Kingdom of Prussia (1724-1804) and one of the central thinkers of the Enlightenment, whose categorical imperative gives deontology its best-known form.
+- deontology's test of an action ::@:: Whether the action itself is right or wrong, not what it brings about. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the two Greek words inside the name deontology ::@:: _deon_ is duty or obligation, _logos_ is the study of. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- other names for deontology ::@:: Duty-based, obligation-based, or rule-based ethics. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- Immanuel Kant's aim for morality ::@:: An objective, rational basis that does not depend on emotions, cultural tradition, or unpredictable consequences. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- universal moral laws that Immanuel Kant names ::@:: Do not kill, do not lie, do not steal. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the split between a utilitarian and a deontologist ::@:: The utilitarian tests consequences and wants the greatest net happiness; the deontologist tests the action itself. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- Immanuel Kant ::@:: A German philosopher of Königsberg in the Kingdom of Prussia (1724-1804) and one of the central thinkers of the Enlightenment, whose categorical imperative gives deontology its best-known form. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## duty and the good will
 
@@ -41,12 +41,12 @@ An action has moral worth only when it is done from duty, not when it merely con
 
 Flashcards for this section are as follows:
 
-- the one thing good without qualification in Immanuel Kant's ethics ::@:: A good will.
-- a good will in Immanuel Kant's ethics ::@:: A will that acts from duty rather than from inclination.
-- desirable things that a corrupt will can turn to evil ends ::@:: Talents of the mind (intelligence, wit), qualities of temperament (courage, perseverance), and gifts of fortune (wealth, power).
-- what gives an action moral worth ::@:: Being done from duty, rather than merely matching duty or following inclination.
-- inclination in Immanuel Kant's ethics ::@:: A desire or feeling that moves a person to act, as opposed to what reason commands.
-- what morality is about for Immanuel Kant ::@:: Recognising what reason commands and acting on it, not a matter of feeling.
+- the one thing good without qualification in Immanuel Kant's ethics ::@:: A good will. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a good will in Immanuel Kant's ethics ::@:: A will that acts from duty rather than from inclination. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- desirable things that a corrupt will can turn to evil ends ::@:: Talents of the mind (intelligence, wit), qualities of temperament (courage, perseverance), and gifts of fortune (wealth, power). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what gives an action moral worth ::@:: Being done from duty, rather than merely matching duty or following inclination. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- inclination in Immanuel Kant's ethics ::@:: A desire or feeling that moves a person to act, as opposed to what reason commands. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what morality is about for Immanuel Kant ::@:: Recognising what reason commands and acting on it, not a matter of feeling. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### acting from duty versus in conformity with duty
 
@@ -58,11 +58,11 @@ A second shopkeeper charges the same fair price because honesty is an obligation
 
 Flashcards for this section are as follows:
 
-- acting from duty versus acting in conformity with duty ::@:: Acting from duty is done because the action is obligatory, and only it gives moral worth; acting in conformity with duty matches the obligation but follows self-interest or inclination, so it earns none.
-- the shopkeeper who charges fair prices to protect a reputation ::@:: The action conforms to duty but is done from self-interest, so it has no moral worth.
-- the shopkeeper who charges fair prices because honesty is an obligation ::@:: The action is done from duty, even where cheating would pay better and go undetected, so it has moral worth.
-- when the reputation-minded shopkeeper's fair dealing would stop ::@:: If cheating became more profitable and carried no risk.
-- what separates two shopkeepers who charge the same fair price ::@:: The rule each acts on. The outward action is the same in both cases.
+- acting from duty versus acting in conformity with duty ::@:: Acting from duty is done because the action is obligatory, and only it gives moral worth; acting in conformity with duty matches the obligation but follows self-interest or inclination, so it earns none. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the shopkeeper who charges fair prices to protect a reputation ::@:: The action conforms to duty but is done from self-interest, so it has no moral worth. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the shopkeeper who charges fair prices because honesty is an obligation ::@:: The action is done from duty, even where cheating would pay better and go undetected, so it has moral worth. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- when the reputation-minded shopkeeper's fair dealing would stop ::@:: If cheating became more profitable and carried no risk. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what separates two shopkeepers who charge the same fair price ::@:: The rule each acts on. The outward action is the same in both cases. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## hypothetical and categorical imperatives
 
@@ -72,8 +72,8 @@ An imperative is a command reason gives to action. Immanuel Kant divides imperat
 
 Flashcards for this section are as follows:
 
-- an imperative of reason ::@:: A command that reason gives to action.
-- what separates a hypothetical from a categorical imperative ::@:: Whether the command depends on a desire the agent happens to hold.
+- an imperative of reason ::@:: A command that reason gives to action. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what separates a hypothetical from a categorical imperative ::@:: Whether the command depends on a desire the agent happens to hold. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### hypothetical imperative
 
@@ -83,9 +83,9 @@ A hypothetical imperative is conditional. It tells a person what to do to reach 
 
 Flashcards for this section are as follows:
 
-- hypothetical imperative ::@:: A conditional command telling a person what to do to reach a personal desire.
-- the exam example of a hypothetical imperative ::@:: "If you want to pass the exam, you ought to study."
-- who is bound by a hypothetical imperative ::@:: Only a person who holds the desire it serves.
+- hypothetical imperative ::@:: A conditional command telling a person what to do to reach a personal desire. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the exam example of a hypothetical imperative ::@:: "If you want to pass the exam, you ought to study." <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who is bound by a hypothetical imperative ::@:: Only a person who holds the desire it serves. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### categorical imperative
 
@@ -95,8 +95,8 @@ A categorical imperative is unconditional. It binds every rational being at all 
 
 Flashcards for this section are as follows:
 
-- categorical imperative ::@:: An unconditional command that applies to every rational being regardless of personal desires.
-- the lying example of a categorical imperative ::@:: "You ought not to lie." It binds everyone at all times.
+- categorical imperative ::@:: An unconditional command that applies to every rational being regardless of personal desires. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the lying example of a categorical imperative ::@:: "You ought not to lie." It binds everyone at all times. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## formulations of the categorical imperative
 
@@ -106,7 +106,7 @@ Immanuel Kant stated the categorical imperative in more than one formulation.
 
 Flashcards for this section are as follows:
 
-- the universal law formulation and the humanity formulation ::@:: The universal law formulation tests the rule the agent acts on; the humanity formulation tests what the action does to the people it touches.
+- the universal law formulation and the humanity formulation ::@:: The universal law formulation tests the rule the agent acts on; the humanity formulation tests what the action does to the people it touches. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### universal law formulation
 
@@ -120,12 +120,12 @@ The test also forbids special exceptions: a rule that one person may follow and 
 
 Flashcards for this section are as follows:
 
-- the universal law formulation of the categorical imperative ::@:: "Act only according to that maxim through which you can at the same time will that it become a universal law."
-- maxim ::@:: The rule that an agent acts on.
-- what the universal law test asks of a maxim ::@:: Whether the maxim could bind every rational being, as a law against lying could.
-- why breaking a promise fails the universal law test ::@:: If everyone broke promises when keeping them cost something, promising would lose its meaning and assure nobody of anything.
-- what makes a broken promise wrong under the universal law test ::@:: The maxim cannot be universalised. Worse results are not the ground.
-- keeping a promise that damages one's reputation ::@:: The promise still binds, because the personal cost is no reason to make an exception of oneself.
+- the universal law formulation of the categorical imperative ::@:: "Act only according to that maxim through which you can at the same time will that it become a universal law." <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- maxim ::@:: The rule that an agent acts on. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the universal law test asks of a maxim ::@:: Whether the maxim could bind every rational being, as a law against lying could. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why breaking a promise fails the universal law test ::@:: If everyone broke promises when keeping them cost something, promising would lose its meaning and assure nobody of anything. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what makes a broken promise wrong under the universal law test ::@:: The maxim cannot be universalised. Worse results are not the ground. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- keeping a promise that damages one's reputation ::@:: The promise still binds, because the personal cost is no reason to make an exception of oneself. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### humanity as an end in itself
 
@@ -137,11 +137,11 @@ A surgeon cannot take the organs of one healthy patient to save five dying ones,
 
 Flashcards for this section are as follows:
 
-- the humanity formulation of the categorical imperative ::@:: Never treat a person merely as a means, and always treat every person at the same time as an end.
-- treating a person merely as a means ::@:: Using the person without regard for their rights, needs, or dignity.
-- an end in itself in Immanuel Kant's ethics ::@:: A being with value in its own right, so it may never be used only as a means to someone else's purpose.
-- what every person possesses that grounds the humanity formulation ::@:: A will, agency, and a dignity equal to one's own.
-- why a surgeon cannot take the organs of one healthy patient to save five ::@:: Killing the one to save the five uses that patient as a mere means.
+- the humanity formulation of the categorical imperative ::@:: Never treat a person merely as a means, and always treat every person at the same time as an end. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- treating a person merely as a means ::@:: Using the person without regard for their rights, needs, or dignity. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- an end in itself in Immanuel Kant's ethics ::@:: A being with value in its own right, so it may never be used only as a means to someone else's purpose. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what every person possesses that grounds the humanity formulation ::@:: A will, agency, and a dignity equal to one's own. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a surgeon cannot take the organs of one healthy patient to save five ::@:: Killing the one to save the five uses that patient as a mere means. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## duties without exceptions
 
@@ -153,12 +153,12 @@ A promise binds because the obligation was created voluntarily, so a borrower wh
 
 Flashcards for this section are as follows:
 
-- the rule against lying ::@:: Never lie, even when the truth causes harm.
-- the rule against killing ::@:: Do not kill an innocent person.
-- the rule on promise-keeping ::@:: Keep a promise, no matter the cost.
-- the rule against stealing ::@:: Do not steal, even to prevent greater suffering.
-- truth-telling in professional contexts ::@:: Tell the truth in medical and legal ethics.
-- why a promised loan repayment still binds under hardship ::@:: The obligation was created voluntarily, so hardship and bankruptcy do not release it.
+- the rule against lying ::@:: Never lie, even when the truth causes harm. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the rule against killing ::@:: Do not kill an innocent person. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the rule on promise-keeping ::@:: Keep a promise, no matter the cost. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the rule against stealing ::@:: Do not steal, even to prevent greater suffering. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- truth-telling in professional contexts ::@:: Tell the truth in medical and legal ethics. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a promised loan repayment still binds under hardship ::@:: The obligation was created voluntarily, so hardship and bankruptcy do not release it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## strengths
 
@@ -168,10 +168,10 @@ The theory sets an absolute barrier against exploitation, discrimination, and ty
 
 Flashcards for this section are as follows:
 
-- what deontology rules out absolutely ::@:: Exploitation, discrimination, and tyranny.
-- the double standard that universalizability rules out ::@:: A rule that binds other people but not the person who states it.
-- universalizability ::@:: The property a maxim, the rule an agent acts on, has when every rational being could act on it.
-- codes and practices deontology supports ::@:: Human rights codes, professional oaths such as "first, do no harm", informed medical consent, and professional codes of conduct.
+- what deontology rules out absolutely ::@:: Exploitation, discrimination, and tyranny. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the double standard that universalizability rules out ::@:: A rule that binds other people but not the person who states it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- universalizability ::@:: The property a maxim, the rule an agent acts on, has when every rational being could act on it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- codes and practices deontology supports ::@:: Human rights codes, professional oaths such as "first, do no harm", informed medical consent, and professional codes of conduct. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## criticisms
 
@@ -183,10 +183,10 @@ A second objection is that the theory ignores outcomes and the empathy and care 
 
 Flashcards for this section are as follows:
 
-- the rigidity objection to deontology ::@:: Immanuel Kant held lying impermissible in any circumstance, so the theory cannot allow the lie that saves a life.
-- the inquiring murderer case ::@:: A killer asks where a friend is hiding, and strict Kantianism forbids the lie that would save the friend.
-- the objection about consequences and emotions ::@:: Leaving out real outcomes and the capacity for empathy and care produces an austere, over-intellectual framework.
-- how W. D. Ross answered the rigidity objection ::@:: He gave duties prima facie weight instead of absolute priority, so conflicting duties can be weighed against one another.
+- the rigidity objection to deontology ::@:: Immanuel Kant held lying impermissible in any circumstance, so the theory cannot allow the lie that saves a life. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the inquiring murderer case ::@:: A killer asks where a friend is hiding, and strict Kantianism forbids the lie that would save the friend. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the objection about consequences and emotions ::@:: Leaving out real outcomes and the capacity for empathy and care produces an austere, over-intellectual framework. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how W. D. Ross answered the rigidity objection ::@:: He gave duties prima facie weight instead of absolute priority, so conflicting duties can be weighed against one another. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## prima facie duties
 
@@ -198,12 +198,12 @@ He thought the monistic theories oversimplify, since each states its demand with
 
 Flashcards for this section are as follows:
 
-- Sir William David Ross ::@:: A Scottish philosopher in the Aristotelian tradition (1877-1971), whose _The Right and the Good_ (1930) sets out a pluralist, intuitionist ethics of prima facie duties.
-- monism versus pluralism about moral obligation ::@:: Monism roots every obligation in one ultimate principle; pluralism holds that there are several fundamental principles.
-- the absolute demand each monistic theory makes ::@:: A utilitarian must always maximise overall happiness, and a Kantian must always respect people and never harm them for a good end.
-- W. D. Ross's objection to utilitarianism ::@:: Maximising overall happiness can be reached by torturing or killing innocent people.
-- W. D. Ross's objection to Kantian ethics ::@:: It can demand that someone be lied to or harmed to prevent a greater disrespect.
-- why W. D. Ross thought monism cuts against moral intuition ::@:: Ordinary judgement weighs several considerations at once, so a single ultimate principle oversimplifies.
+- Sir William David Ross ::@:: A Scottish philosopher in the Aristotelian tradition (1877-1971), whose _The Right and the Good_ (1930) sets out a pluralist, intuitionist ethics of prima facie duties. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- monism versus pluralism about moral obligation ::@:: Monism roots every obligation in one ultimate principle; pluralism holds that there are several fundamental principles. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the absolute demand each monistic theory makes ::@:: A utilitarian must always maximise overall happiness, and a Kantian must always respect people and never harm them for a good end. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- W. D. Ross's objection to utilitarianism ::@:: Maximising overall happiness can be reached by torturing or killing innocent people. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- W. D. Ross's objection to Kantian ethics ::@:: It can demand that someone be lied to or harmed to prevent a greater disrespect. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why W. D. Ross thought monism cuts against moral intuition ::@:: Ordinary judgement weighs several considerations at once, so a single ultimate principle oversimplifies. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### prima facie duty
 
@@ -229,25 +229,25 @@ They are self-evident: any mature, rational person who reflects on them sees tha
 
 Flashcards for this section are as follows:
 
-- what _prima facie_ means in Latin ::@:: At first glance, so the duty holds until it is weighed against another.
-- prima facie duty ::@:: An action that one has some moral reason to perform or to avoid, and which always carries moral weight.
-- priority among prima facie duties ::@:: No prima facie duty always has priority over the others.
-- the self-evidence of the prima facie duties ::@:: Any mature, rational person who reflects on them can see that each points to a feature which tends to make an action right.
-- both a right-making and a wrong-making feature in one action ::@:: Keeping a promise tends toward making the action right, while treating someone unfairly or injuring them tends toward making it wrong.
-- the prima facie duty of fidelity ::@:: Keeping promises.
-- the prima facie duty of reparation ::@:: Making amends for wrongful actions.
-- the prima facie duty of gratitude ::@:: Repaying the good actions of people who have benefited one.
-- the prima facie duty of justice ::@:: Apportioning pleasure or happiness to merit.
-- the prima facie duty of beneficence ::@:: Promoting the good of others.
-- the prima facie duty of self-improvement ::@:: Improving one's own moral character.
-- the prima facie duty of non-maleficence ::@:: Not harming or injuring others.
-- the seven prima facie duties in W. D. Ross's order ::@:: Fidelity, reparation, gratitude, justice, beneficence, self-improvement, non-maleficence.
-- the three prima facie duties that answer something already done ::@:: Fidelity, which answers a promise made; reparation, a wrong done; and gratitude, a benefit received.
-- the prima facie duty that fits treatment to what a person deserves ::@:: Justice, which apportions pleasure or happiness to merit.
-- the three prima facie duties that look forward to good and harm ::@:: Beneficence, self-improvement, and non-maleficence.
-- the only prima facie duty owed to oneself ::@:: Self-improvement, improving one's own moral character.
-- the negative prima facie duty among the three that concern good and harm ::@:: Non-maleficence, not harming or injuring others, where beneficence and self-improvement are positive duties to bring good about.
-- how the seven prima facie duties divide into three groups ::@:: Three answer something already done (fidelity, reparation, gratitude), one fits treatment to merit (justice), and three concern good and harm (beneficence, self-improvement, non-maleficence).
+- what _prima facie_ means in Latin ::@:: At first glance, so the duty holds until it is weighed against another. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prima facie duty ::@:: An action that one has some moral reason to perform or to avoid, and which always carries moral weight. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- priority among prima facie duties ::@:: No prima facie duty always has priority over the others. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the self-evidence of the prima facie duties ::@:: Any mature, rational person who reflects on them can see that each points to a feature which tends to make an action right. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- both a right-making and a wrong-making feature in one action ::@:: Keeping a promise tends toward making the action right, while treating someone unfairly or injuring them tends toward making it wrong. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of fidelity ::@:: Keeping promises. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of reparation ::@:: Making amends for wrongful actions. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of gratitude ::@:: Repaying the good actions of people who have benefited one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of justice ::@:: Apportioning pleasure or happiness to merit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of beneficence ::@:: Promoting the good of others. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of self-improvement ::@:: Improving one's own moral character. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty of non-maleficence ::@:: Not harming or injuring others. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the seven prima facie duties in W. D. Ross's order ::@:: Fidelity, reparation, gratitude, justice, beneficence, self-improvement, non-maleficence. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the three prima facie duties that answer something already done ::@:: Fidelity, which answers a promise made; reparation, a wrong done; and gratitude, a benefit received. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the prima facie duty that fits treatment to what a person deserves ::@:: Justice, which apportions pleasure or happiness to merit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the three prima facie duties that look forward to good and harm ::@:: Beneficence, self-improvement, and non-maleficence. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the only prima facie duty owed to oneself ::@:: Self-improvement, improving one's own moral character. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the negative prima facie duty among the three that concern good and harm ::@:: Non-maleficence, not harming or injuring others, where beneficence and self-improvement are positive duties to bring good about. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the seven prima facie duties divide into three groups ::@:: Three answer something already done (fidelity, reparation, gratitude), one fits treatment to merit (justice), and three concern good and harm (beneficence, self-improvement, non-maleficence). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### conflicts of duty
 
@@ -261,15 +261,15 @@ W. D. Ross advises studying the situation carefully and judging by what one real
 
 Flashcards for this section are as follows:
 
-- conflict of duty ::@:: A case where prima facie duties point in different directions.
-- actual duty in a conflict of prima facie duties ::@:: What one ought to do once the competing prima facie duties have been weighed.
-- why a promised lunch gives way to a mother's accident ::@:: The emergency carries more weight than the duty of fidelity to keep the promise.
-- the duty that arises after a promise is broken for an emergency ::@:: Reparation, meaning an apology to the friend.
-- why a lift to a food bank is a harder conflict of duty ::@:: Driving may do more good than meeting the friend, and the promise still stands, so fidelity and beneficence pull against each other.
-- the good that a lift to the food bank produces ::@:: An indirect good, since the lift only enables the mother to serve lunch to people in need.
-- W. D. Ross's method in a conflict of duty ::@:: Study the situation carefully and act on the most considered judgement of what one really thinks is right.
-- why the hospital case is the easier conflict of duty to resolve ::@:: The urgency of the emergency makes the right answer seem obvious, though the same judgement settles both cases.
-- how certain a judgement of actual duty can be ::@:: Not certain. A considered opinion can be mistaken, so acting on it carries a risk.
+- conflict of duty ::@:: A case where prima facie duties point in different directions. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- actual duty in a conflict of prima facie duties ::@:: What one ought to do once the competing prima facie duties have been weighed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a promised lunch gives way to a mother's accident ::@:: The emergency carries more weight than the duty of fidelity to keep the promise. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the duty that arises after a promise is broken for an emergency ::@:: Reparation, meaning an apology to the friend. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a lift to a food bank is a harder conflict of duty ::@:: Driving may do more good than meeting the friend, and the promise still stands, so fidelity and beneficence pull against each other. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the good that a lift to the food bank produces ::@:: An indirect good, since the lift only enables the mother to serve lunch to people in need. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- W. D. Ross's method in a conflict of duty ::@:: Study the situation carefully and act on the most considered judgement of what one really thinks is right. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the hospital case is the easier conflict of duty to resolve ::@:: The urgency of the emergency makes the right answer seem obvious, though the same judgement settles both cases. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how certain a judgement of actual duty can be ::@:: Not certain. A considered opinion can be mistaken, so acting on it carries a risk. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### intuitionism
 
@@ -283,10 +283,10 @@ The objection is that intuition cannot be trusted: intuitions may be biased or u
 
 Flashcards for this section are as follows:
 
-- intuitionism as W. D. Ross's ethical theory ::@:: The view that the prima facie duties are self-evident to reflection and that no rule ranks them, so a conflict is settled by considered judgement.
-- intuition as W. D. Ross uses the term ::@:: The ordinary ability to think rationally and make judgements, so it amounts to one's considered opinions rather than a moral sixth sense.
-- which of W. D. Ross's opinions stay settled and which are revisable ::@:: Opinions about promises, justice, and beneficence are deep and settled; other opinions remain open to revision.
-- how far intuition can be trusted for W. D. Ross ::@:: It is fallible, since people have refined their views about right and wrong and abandoned practices that once seemed acceptable to nearly everyone.
-- the best information about right and wrong for W. D. Ross ::@:: The carefully considered opinions of people who are well-informed, perceptive, sensitive, and rational.
-- the objection to intuitionism ::@:: Intuitions may be biased or unethical, thoughtful people disagree, and settling conflicts by intuition looks mysterious and unprincipled.
-- W. D. Ross's response to the objection ::@:: Hold one's own opinion with humility and consider the views of others carefully.
+- intuitionism as W. D. Ross's ethical theory ::@:: The view that the prima facie duties are self-evident to reflection and that no rule ranks them, so a conflict is settled by considered judgement. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- intuition as W. D. Ross uses the term ::@:: The ordinary ability to think rationally and make judgements, so it amounts to one's considered opinions rather than a moral sixth sense. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which of W. D. Ross's opinions stay settled and which are revisable ::@:: Opinions about promises, justice, and beneficence are deep and settled; other opinions remain open to revision. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how far intuition can be trusted for W. D. Ross ::@:: It is fallible, since people have refined their views about right and wrong and abandoned practices that once seemed acceptable to nearly everyone. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the best information about right and wrong for W. D. Ross ::@:: The carefully considered opinions of people who are well-informed, perceptive, sensitive, and rational. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the objection to intuitionism ::@:: Intuitions may be biased or unethical, thoughtful people disagree, and settling conflicts by intuition looks mysterious and unprincipled. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- W. D. Ross's response to the objection ::@:: Hold one's own opinion with humility and consider the views of others carefully. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

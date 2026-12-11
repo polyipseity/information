@@ -21,7 +21,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{$E[X]=(1+p)^n$ and $\operatorname{Var}(X)=(1+3p)^n-(1+p)^{2n}$}@}
-> - explanation: Let {@{$Y\sim \operatorname{Bin}(n,p)$ count the heads}@}, so {@{the final amount is $X=2^Y$}@}. Using {@{the binomial moment generating function}@}, {@{the first moment is $E[X]=E[2^Y]=\psi_Y(\log2)=(1-p+pe^{\log2})^n = (1+p)^n$}@} and {@{the second moment is $E[X^2]=E[4^Y]=\psi_Y(\log4)=(1-p+4p)^n = (1+3p)^n$}@}, hence {@{the variance is $\operatorname{Var}(X)=E[X^2]-(E[X])^2=(1+3p)^n-(1+p)^{2n}$}@}.
+> - explanation: Let {@{$Y\sim \operatorname{Bin}(n,p)$ count the heads}@}, so {@{the final amount is $X=2^Y$}@}. Using {@{the binomial moment generating function}@}, {@{the first moment is $E[X]=E[2^Y]=\psi_Y(\log2)=(1-p+pe^{\log2})^n = (1+p)^n$}@} and {@{the second moment is $E[X^2]=E[4^Y]=\psi_Y(\log4)=(1-p+4p)^n = (1+3p)^n$}@}, hence {@{the variance is $\operatorname{Var}(X)=E[X^2]-(E[X])^2=(1+3p)^n-(1+p)^{2n}$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -41,7 +41,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - solution: {@{Markov gives $P(X\ge 120)\le 5/9$ and Chebyshev gives $P(X\ge 120)\le 1/64$}@}
 > - explanation: With {@{$X\sim \operatorname{Bin}(200,1/3)$ counting the heads}@}, {@{the mean is $E[X]=200/3$ and the variance is $\operatorname{Var}(X)=200\cdot\frac13\cdot\frac23=400/9$}@}. <br/>
 >     Markov gives {@{the bound $P(X\ge 120)\le\dfrac{E[X]}{120}=\dfrac{200/3}{120} = 5/9$}@}. <br/>
->     Chebyshev starts from {@{the event $X\ge120\iff X-200/3\ge160/3$}@}, so {@{the bound is $$P(X\ge120)\le P(|X-200/3|\ge160/3)\le\frac{\operatorname{Var}(X)}{(160/3)^2}=\frac{400/9}{25600/9}=1/64.$$}@}
+>     Chebyshev starts from {@{the event $X\ge120\iff X-200/3\ge160/3$}@}, so {@{the bound is $$P(X\ge120)\le P(|X-200/3|\ge160/3)\le\frac{\operatorname{Var}(X)}{(160/3)^2}=\frac{400/9}{25600/9}=1/64.$$}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -59,7 +59,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{For $t>0$, $P(X\ge a)\le e^{-ta}\psi_X(t)$; for $t<0$, $P(X\le a)\le e^{-ta}\psi_X(t)$}@}
-> - explanation: {@{For $t>0$, Markov's inequality applied to $e^{tX}$ gives $$P(X\ge a)=P(e^{tX}\ge e^{ta})\le e^{-ta}E[e^{tX}] = e^{-ta}\psi_X(t) \,,$$ and for $t<0$ the lower-tail analogue gives $P(X\le a)\le e^{-ta}\psi_X(t)$.}@}
+> - explanation: {@{For $t>0$, Markov's inequality applied to $e^{tX}$ gives $$P(X\ge a)=P(e^{tX}\ge e^{ta})\le e^{-ta}E[e^{tX}] = e^{-ta}\psi_X(t) \,,$$ and for $t<0$ the lower-tail analogue gives $P(X\le a)\le e^{-ta}\psi_X(t)$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -68,7 +68,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{$\psi_X(t)=e^{t^2/2}$}@}
-> - explanation: {@{The moment generating function is $$\psi_X(t)=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty e^{tx-x^2/2}\,dx=e^{t^2/2}\cdot\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-(x-t)^2/2}\,dx = e^{t^2/2} \,.$$}@}
+> - explanation: {@{The moment generating function is $$\psi_X(t)=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty e^{tx-x^2/2}\,dx=e^{t^2/2}\cdot\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-(x-t)^2/2}\,dx = e^{t^2/2} \,.$$}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -91,7 +91,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - explanation: __Candidate (i):__ {@{The mixed partial derivative}@} is {@{the value $$\frac{\partial^2F}{\partial x\partial y}=-e^{-x-y}<0\quad(x,y>0),$$}@} so {@{the increment over a rectangle can be negative}@}, and thus it is {@{not a valid joint CDF}@}. <br/>
 >     __Candidate (ii):__ It is easy to check that {@{the limits at infinities are correct and that it is _jointly_ right-continuous}@}. <br/>
 >     Differentiating {@{the first case ($0\le x\le y$)}@} gives {@{the pair $$\frac{\partial F}{\partial x}=e^{-x}-e^{-y},\qquad f(x,y)=\frac{\partial^2F}{\partial x\partial y}=e^{-y}\ge0.$$}@} On {@{the other range $0\le y\le x$}@}, $F$ {@{does not depend on $x$, so $f=0$}@}. <br/>
->     Hence {@{the density is $f(x,y)=e^{-y}\mathbf1_{0\le x\le y}$}@}, which {@{integrates to $1$ — valid}@}. The marginal CDFs are {@{$F_X(x)=\lim_{y\to\infty}F(x,y)=1-e^{-x}$ for $x\ge0$}@} and {@{$F_Y(y)=\lim_{x\to\infty}F(x,y)=1-e^{-y}-ye^{-y}$ for $y\ge0$}@}.
+>     Hence {@{the density is $f(x,y)=e^{-y}\mathbf1_{0\le x\le y}$}@}, which {@{integrates to $1$ — valid}@}. The marginal CDFs are {@{$F_X(x)=\lim_{y\to\infty}F(x,y)=1-e^{-x}$ for $x\ge0$}@} and {@{$F_Y(y)=\lim_{x\to\infty}F(x,y)=1-e^{-y}-ye^{-y}$ for $y\ge0$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

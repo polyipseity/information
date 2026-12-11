@@ -22,7 +22,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The normalizing constant is $c=1/|A|=2$, and the name is justified because $P[(X,Y)\in B]=|A\cap B|/|A|$ for any Borel set $B$}@}
-> - explanation: The triangle $A$ has {@{area $1/2$}@}, so {@{the normalizing constant is $c=1/|A|=2$}@}. The name "uniform" is justified because {@{$P[(X,Y)\in B]=|A\cap B|/|A|$ for any Borel set $B$}@}, so {@{probability is proportional to area}@}.
+> - explanation: The triangle $A$ has {@{area $1/2$}@}, so {@{the normalizing constant is $c=1/|A|=2$}@}. The name "uniform" is justified because {@{$P[(X,Y)\in B]=|A\cap B|/|A|$ for any Borel set $B$}@}, so {@{probability is proportional to area}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -31,7 +31,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The marginals are $f_X(x)=\int_0^{1-x}2\,dy=2(1-x)\mathbf 1_{[0,1]}(x)$ and $f_Y(y)=2(1-y)\mathbf 1_{[0,1]}(y)$}@}
-> - explanation: {@{Marginalizing the constant density $f=2$ along each section of the triangle gives $f_X(x)=\int_0^{1-x}2\,dy=2(1-x)\mathbf 1_{[0,1]}(x)$ and $f_Y(y)=2(1-y)\mathbf 1_{[0,1]}(y)$.}@}
+> - explanation: {@{Marginalizing the constant density $f=2$ along each section of the triangle gives $f_X(x)=\int_0^{1-x}2\,dy=2(1-x)\mathbf 1_{[0,1]}(x)$ and $f_Y(y)=2(1-y)\mathbf 1_{[0,1]}(y)$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -40,7 +40,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{They are not independent}@}
-> - explanation: {@{The joint density fails to factor, since $f_{X,Y}(x,y)\neq f_X(x)f_Y(y)$, because the support $x+y\le1$ is not a product set.}@}
+> - explanation: {@{The joint density fails to factor, since $f_{X,Y}(x,y)\neq f_X(x)f_Y(y)$, because the support $x+y\le1$ is not a product set.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -49,7 +49,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The covariance is $\operatorname{Cov}(X,Y)=-1/36$}@}
-> - explanation: {@{The moments are $E[X]=E[Y]=1/3$ and $E[XY]=\iint_{x+y\le1}2xy\,dx\,dy=1/12$, so the covariance is $\operatorname{Cov}(X,Y)=1/12-(1/3)^2=-1/36$.}@}
+> - explanation: {@{The moments are $E[X]=E[Y]=1/3$ and $E[XY]=\iint_{x+y\le1}2xy\,dx\,dy=1/12$, so the covariance is $\operatorname{Cov}(X,Y)=1/12-(1/3)^2=-1/36$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -67,7 +67,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The probability is $P(X+Z=0)=1/2$, and $W=X+Z$ is neither discrete nor continuous}@}
-> - explanation: {@{The event $X+Z=0$ rewrites as $\operatorname{sign}(Y)X=-X$}@}, so {@{the probability is $P(X+Z=0)=P(Y<0)=1/2$}@}. $W=X+Z$ has {@{an atom at $0$ yet also attains uncountably many values (all of $\mathbb R$ when $Y>0$)}@}, so it is {@{neither purely discrete nor purely continuous}@}.
+> - explanation: {@{The event $X+Z=0$ rewrites as $\operatorname{sign}(Y)X=-X$}@}, so {@{the probability is $P(X+Z=0)=P(Y<0)=1/2$}@}. $W=X+Z$ has {@{an atom at $0$ yet also attains uncountably many values (all of $\mathbb R$ when $Y>0$)}@}, so it is {@{neither purely discrete nor purely continuous}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -76,7 +76,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{They are not independent}@}
-> - explanation: {@{$X$ and $Z$ are not independent, since for example $P(X\in[-1,1],\,Z\ge2)=0$ while $P(X\in[-1,1])P(Z\ge2)>0$.}@}
+> - explanation: {@{$X$ and $Z$ are not independent, since for example $P(X\in[-1,1],\,Z\ge2)=0$ while $P(X\in[-1,1])P(Z\ge2)>0$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -85,7 +85,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The probability is $1/3$}@}
-> - explanation: Endpoint model: fix {@{one endpoint at angle $0$}@}; by {@{rotational symmetry the chord length depends only on the angular separation $\theta$}@}. The chord is {@{longer than the triangle side precisely when $60^\circ<\theta<120^\circ$}@} (i.e. after normalizing to full turns, {@{$\theta$ mod $1\in(1/3,2/3)$}@}), giving {@{the probability $\frac{120^\circ-60^\circ}{180^\circ}=1/3$}@}.
+> - explanation: Endpoint model: fix {@{one endpoint at angle $0$}@}; by {@{rotational symmetry the chord length depends only on the angular separation $\theta$}@}. The chord is {@{longer than the triangle side precisely when $60^\circ<\theta<120^\circ$}@} (i.e. after normalizing to full turns, {@{$\theta$ mod $1\in(1/3,2/3)$}@}), giving {@{the probability $\frac{120^\circ-60^\circ}{180^\circ}=1/3$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -94,7 +94,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The probability is $1/2$}@}
-> - explanation: Radius model: {@{a chord at distance $d$ from the center}@} has {@{length $2\sqrt{r^2-d^2}$}@}. It is {@{longer than the triangle side (length $\sqrt3\,r$)}@} iff {@{the condition $2\sqrt{r^2-d^2}>\sqrt3\,r$, i.e. $d<r/2$}@}. The midpoint is {@{chosen uniformly on the radius}@}, so {@{the probability is $P(d<r/2)=(r/2)/r=1/2$}@}.
+> - explanation: Radius model: {@{a chord at distance $d$ from the center}@} has {@{length $2\sqrt{r^2-d^2}$}@}. It is {@{longer than the triangle side (length $\sqrt3\,r$)}@} iff {@{the condition $2\sqrt{r^2-d^2}>\sqrt3\,r$, i.e. $d<r/2$}@}. The midpoint is {@{chosen uniformly on the radius}@}, so {@{the probability is $P(d<r/2)=(r/2)/r=1/2$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -103,7 +103,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The probability is $1/4$}@}
-> - explanation: Midpoint model: the chord is {@{longer than the side iff the midpoint lies inside the concentric circle of radius $r/2$}@}, which gives {@{the area fraction $(\pi(r/2)^2)/(\pi r^2)=1/4$}@}.
+> - explanation: Midpoint model: the chord is {@{longer than the side iff the midpoint lies inside the concentric circle of radius $r/2$}@}, which gives {@{the area fraction $(\pi(r/2)^2)/(\pi r^2)=1/4$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -121,7 +121,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The sum is $X+Y\sim N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$}@}
-> - explanation: Using {@{moment generating functions}@}, {@{the product is $\psi_{X+Y}(t)=\psi_X(t)\psi_Y(t)=\exp(\mu_1 t+\sigma_1^2 t^2/2)\exp(\mu_2 t+\sigma_2^2 t^2/2)=\exp((\mu_1+\mu_2)t+(\sigma_1^2+\sigma_2^2)t^2/2)$}@}, which is {@{the moment generating function of $N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$}@}, so $X+Y$ is {@{normal with addition of means and variances}@}.
+> - explanation: Using {@{moment generating functions}@}, {@{the product is $\psi_{X+Y}(t)=\psi_X(t)\psi_Y(t)=\exp(\mu_1 t+\sigma_1^2 t^2/2)\exp(\mu_2 t+\sigma_2^2 t^2/2)=\exp((\mu_1+\mu_2)t+(\sigma_1^2+\sigma_2^2)t^2/2)$}@}, which is {@{the moment generating function of $N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$}@}, so $X+Y$ is {@{normal with addition of means and variances}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -130,7 +130,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The law is $Z_n\sim N(0,1)$ for every $n$}@}
-> - explanation: {@{For iid $X_i\sim N(\mu,\sigma^2)$, $$\sum_{i=1}^n X_i\sim N(n\mu,n\sigma^2)\quad\Longrightarrow\quad\bar X_n=\frac1n\sum X_i\sim N(\mu,\sigma^2/n).$$ Hence the standardized mean $Z_n=\sqrt n\,(\bar X_n-\mu)/\sigma$ is $N(0,1)$ for every $n$.}@}
+> - explanation: {@{For iid $X_i\sim N(\mu,\sigma^2)$, $$\sum_{i=1}^n X_i\sim N(n\mu,n\sigma^2)\quad\Longrightarrow\quad\bar X_n=\frac1n\sum X_i\sim N(\mu,\sigma^2/n).$$ Hence the standardized mean $Z_n=\sqrt n\,(\bar X_n-\mu)/\sigma$ is $N(0,1)$ for every $n$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -139,7 +139,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The sum is $X+Y\sim\operatorname{Pois}(\lambda+\mu)$}@}
-> - explanation: {@{Using moment generating functions, the product is $\psi_{X+Y}(t)=\psi_X(t)\psi_Y(t)=\exp(\lambda(e^t-1))\exp(\mu(e^t-1))=\exp((\lambda+\mu)(e^t-1))$, which is the moment generating function of $\operatorname{Pois}(\lambda+\mu)$, so independent Poisson variables add to $\operatorname{Pois}(\lambda+\mu)$.}@}
+> - explanation: {@{Using moment generating functions, the product is $\psi_{X+Y}(t)=\psi_X(t)\psi_Y(t)=\exp(\lambda(e^t-1))\exp(\mu(e^t-1))=\exp((\lambda+\mu)(e^t-1))$, which is the moment generating function of $\operatorname{Pois}(\lambda+\mu)$, so independent Poisson variables add to $\operatorname{Pois}(\lambda+\mu)$.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -163,7 +163,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >     For {@{$V_{n+1}=V_n+Z_{n+1}^2$ with $Z_{n+1}^2$ independent of $V_n$}@}, convolution gives {@{the density $$f_{V_{n+1}}(v)=\int_0^v f_{V_n}(u)\,f_{Z^2}(v-u)\,du =\int_0^v \frac{u^{n/2-1}e^{-u/2}}{\Gamma(n/2)2^{n/2}}\cdot\frac{(v-u)^{-1/2}e^{-(v-u)/2}}{\sqrt{2\pi}}\,du.$$}@} <br/>
 >     Factoring {@{$e^{-v/2}$ out of the integral}@} gives {@{the value $$f_{V_{n+1}}(v)=\frac{e^{-v/2}}{\Gamma(n/2)2^{n/2}\sqrt{2\pi}}\int_0^v u^{n/2-1}(v-u)^{-1/2}\,du.$$}@} Substituting {@{the change of variable $u=vt$ with $du=v\,dt$}@} turns it into {@{the density $$f_{V_{n+1}}(v)=\frac{e^{-v/2}v^{(n+1)/2-1}}{\Gamma(n/2)2^{n/2}\sqrt{2\pi}}\int_0^1 t^{n/2-1}(1-t)^{-1/2}\,dt.$$}@} <br/>
 >     The remaining integral is {@{the Beta function}@}: {@{the value $$B\!\left(\frac n2,\frac12\right)=\frac{\Gamma(n/2)\Gamma(1/2)}{\Gamma((n+1)/2)}=\frac{\Gamma(n/2)\sqrt\pi}{\Gamma((n+1)/2)}.$$}@} Substituting it back reduces the formula to {@{the value $$f_{V_{n+1}}(v)=\frac{e^{-v/2}v^{(n+1)/2-1}}{\Gamma(n/2)2^{n/2}\sqrt{2\pi}}\cdot\frac{\Gamma(n/2)\sqrt\pi}{\Gamma((n+1)/2)}=\frac{v^{(n+1)/2-1}e^{-v/2}}{\Gamma((n+1)/2)2^{(n+1)/2}},$$}@} which is {@{exactly the $\chi^2_{n+1}$ density}@}. <br/>
->     By induction the formula {@{holds for all $n\ge1$, with $c_n=1/(\Gamma(n/2)2^{n/2})$}@}.
+>     By induction the formula {@{holds for all $n\ge1$, with $c_n=1/(\Gamma(n/2)2^{n/2})$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -174,7 +174,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - solution: {@{The joint density is $f_{T,V}(t,v)=f_Z\bigl(t\sqrt{v/n}\bigr)\,f_V(v)\,\sqrt{v/n}$}@}
 > - explanation: Consider {@{the $2$-dimensional transformation $(Z,V)\mapsto(T,V)$ where $T=Z/\sqrt{V/n}$}@}. {@{The inverse transformation}@} is {@{the map $$(t,v)\longmapsto\bigl(z(t,v),\,v(t,v)\bigr)=\bigl(t\sqrt{v/n},\,v\bigr).$$}@} <br/>
 >     {@{The Jacobian matrix of the inverse transformation and its determinant}@} are {@{the pair $$J=\begin{pmatrix}\partial z/\partial t&\partial z/\partial v\\\partial v/\partial t&\partial v/\partial v\end{pmatrix}=\begin{pmatrix}\sqrt{v/n}&t/(2\sqrt{nv})\\0&1\end{pmatrix},\qquad|\det J|=\sqrt{v/n}.$$}@} By {@{the $n$-dimensional change-of-variables formula (here $n=2$)}@}, {@{the joint density is $$f_{T,V}(t,v)=f_{Z,V}\bigl(z(t,v),v\bigr)\,|\det J|=f_Z\bigl(t\sqrt{v/n}\bigr)\,f_V(v)\,\sqrt{v/n},$$}@} where {@{the last equality uses independence of $Z$ and $V$}@}. <br/>
->     __Alternative (CDF method, per hint):__ Starting from {@{the joint CDF}@}, {@{the value $$F_{T,V}(t,v)=P(T\le t,\;V\le v)=P\!\left(\frac{Z}{\sqrt{V/n}}\le t,\;V\le v\right)=\int_0^v P\!\left(Z\le t\sqrt{u/n}\right)f_V(u)\,du=\int_0^v \Phi\!\left(t\sqrt{u/n}\right)f_V(u)\,du,$$}@} where the second equality {@{conditions on $V=u$ and uses independence of $Z$ and $V$}@}. {@{Differentiating with respect to $t$ and $v$}@} gives {@{the density $$f_{T,V}(t,v)=\frac{\partial}{\partial v}\left[\int_0^v f_Z\!\left(t\sqrt{u/n}\right)\sqrt{u/n}\,f_V(u)\,du\right]=f_Z\!\left(t\sqrt{v/n}\right)\sqrt{v/n}\,f_V(v),$$}@} which {@{agrees with the Jacobian result}@}.
+>     __Alternative (CDF method, per hint):__ Starting from {@{the joint CDF}@}, {@{the value $$F_{T,V}(t,v)=P(T\le t,\;V\le v)=P\!\left(\frac{Z}{\sqrt{V/n}}\le t,\;V\le v\right)=\int_0^v P\!\left(Z\le t\sqrt{u/n}\right)f_V(u)\,du=\int_0^v \Phi\!\left(t\sqrt{u/n}\right)f_V(u)\,du,$$}@} where the second equality {@{conditions on $V=u$ and uses independence of $Z$ and $V$}@}. {@{Differentiating with respect to $t$ and $v$}@} gives {@{the density $$f_{T,V}(t,v)=\frac{\partial}{\partial v}\left[\int_0^v f_Z\!\left(t\sqrt{u/n}\right)\sqrt{u/n}\,f_V(u)\,du\right]=f_Z\!\left(t\sqrt{v/n}\right)\sqrt{v/n}\,f_V(v),$$}@} which {@{agrees with the Jacobian result}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

@@ -28,7 +28,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >     {@{The second moment $E[X^2]=\int_0^\infty 4x^2(1+x)^{-5}\,dx$}@} yields under {@{the substitution $t=\frac{x}{1+x}$}@} (so {@{$x=\frac{t}{1-t}$ and $dx=\frac{dt}{(1-t)^2}$}@}), which simplifies {@{the integrand to $t^2(1-t)$, giving $\int_0^\infty x^2(1+x)^{-5}\,dx=\int_0^1 t^2(1-t)\,dt$}@}. <br/>
 >     {@{The Beta function}@} is {@{the identity $B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,dt=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$}@}; here {@{the identity $t^2(1-t)=t^{3-1}(1-t)^{2-1}$}@} holds, so the integral equals {@{the value $B(3,2)=\frac{\Gamma(3)\Gamma(2)}{\Gamma(5)}=\frac{2!\cdot1!}{4!}=\frac1{12}$}@}. <br/>
 >     Hence {@{the value $E[X^2]=4\cdot\frac1{12}=1/3$}@}, and thus {@{the variance $\operatorname{Var}(X)=E[X^2]-(E[X])^2=2/9$}@}. <br/>
->     Finally {@{the moment $E[X^n]$ exists}@} iff {@{the integral $\int_0^\infty \frac{x^n}{(1+x)^5}\,dx$ converges at $\infty$, i.e. $n<4$}@}, so {@{the largest integer is $n=3$}@}.
+>     Finally {@{the moment $E[X^n]$ exists}@} iff {@{the integral $\int_0^\infty \frac{x^n}{(1+x)^5}\,dx$ converges at $\infty$, i.e. $n<4$}@}, so {@{the largest integer is $n=3$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -48,7 +48,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The identity $E[X]=\sum_{n=1}^\infty P(X\ge n)$ holds, and for $X\sim\operatorname{Geo}(p)$ it gives $E[X]=1/p$}@}
 > - explanation: Write {@{the indicator identity $X=\sum_{n=1}^\infty\mathbf 1_{\{X\ge n\}}$}@}, then {@{take expectation and interchange sum and expectation}@} (by {@{Tonelli, since the summands are nonnegative}@}) to get {@{the expectation $E[X]=\sum_{n\ge 1}P(X\ge n)$}@}. <br/>
->     For $\operatorname{Geo}(p)$, {@{the tail $P(X\ge n)=\sum_{k=n}^\infty (1-p)^{k-1}p = (1-p)^{n-1}$}@}, so {@{the mean is $E[X]=\sum_{n=1}^\infty (1-p)^{n-1} = \sum_{k=0}^\infty (1-p)^k = \frac{1}{1-(1-p)} = 1/p$}@}.
+>     For $\operatorname{Geo}(p)$, {@{the tail $P(X\ge n)=\sum_{k=n}^\infty (1-p)^{k-1}p = (1-p)^{n-1}$}@}, so {@{the mean is $E[X]=\sum_{n=1}^\infty (1-p)^{n-1} = \sum_{k=0}^\infty (1-p)^k = \frac{1}{1-(1-p)} = 1/p$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -67,7 +67,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The hazard rate is $\lambda(t)=f(t)/(1-F(t))$}@}
-> - explanation: From {@{the definition of the hazard rate through the conditional probability}@}, {@{the ratio rewrites as $\lambda(t)=\lim_{h\searrow0}\frac{P[t\le T\le t+h\mid T\ge t]}{h} =\lim_{h\searrow0}\frac{P[t\le T\le t+h]}{h\,P(T\ge t)}$}@}, and {@{the chain continues as $\frac1{1-F(t)}\lim_{h\searrow0}\frac{F(t+h)-F(t)}{h} =\frac{f(t)}{1-F(t)}$}@}, which leaves {@{the formula $\lambda(t)=f(t)/(1-F(t))$}@}.
+> - explanation: From {@{the definition of the hazard rate through the conditional probability}@}, {@{the ratio rewrites as $\lambda(t)=\lim_{h\searrow0}\frac{P[t\le T\le t+h\mid T\ge t]}{h} =\lim_{h\searrow0}\frac{P[t\le T\le t+h]}{h\,P(T\ge t)}$}@}, and {@{the chain continues as $\frac1{1-F(t)}\lim_{h\searrow0}\frac{F(t+h)-F(t)}{h} =\frac{f(t)}{1-F(t)}$}@}, which leaves {@{the formula $\lambda(t)=f(t)/(1-F(t))$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -76,7 +76,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The hazard rate is the constant $\lambda(t)=\alpha$}@}
-> - explanation: For the exponential law, {@{the density is $f(t)=\alpha e^{-\alpha t}$ and the survival function is $1-F(t)=e^{-\alpha t}$}@}, so {@{the ratio is $\lambda(t)=\frac{f(t)}{1-F(t)}=\frac{\alpha e^{-\alpha t}}{e^{-\alpha t}}=\alpha$}@}, i.e. the hazard rate is {@{the constant rate $\alpha$}@}; this encodes {@{memorylessness}@}.
+> - explanation: For the exponential law, {@{the density is $f(t)=\alpha e^{-\alpha t}$ and the survival function is $1-F(t)=e^{-\alpha t}$}@}, so {@{the ratio is $\lambda(t)=\frac{f(t)}{1-F(t)}=\frac{\alpha e^{-\alpha t}}{e^{-\alpha t}}=\alpha$}@}, i.e. the hazard rate is {@{the constant rate $\alpha$}@}; this encodes {@{memorylessness}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -86,7 +86,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The survival formula holds, $F(t)=1-\exp\left(-\int_0^t\lambda(s)\,ds\right)$ for $t\ge0$}@}
 > - explanation: From {@{the identity $\lambda(t)=\frac{f(t)}{1-F(t)} = -\frac{d}{dt}\log(1-F(t))$}@}, integrating over $\int_0^t$ gives {@{the identity $-\int_0^t\lambda(s)\,ds = \log(1-F(t))-\log(1-F(0))$}@}. <br/>
->     With {@{the value $F(0)=0$}@}, {@{the logarithm is $\log(1-F(t))=-\int_0^t\lambda(s)\,ds$}@}, and exponentiating gives {@{the claim $F(t)=1-\exp\left(-\int_0^t \lambda(s)\,ds\right)$}@}.
+>     With {@{the value $F(0)=0$}@}, {@{the logarithm is $\log(1-F(t))=-\int_0^t\lambda(s)\,ds$}@}, and exponentiating gives {@{the claim $F(t)=1-\exp\left(-\int_0^t \lambda(s)\,ds\right)$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -96,7 +96,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The law is $F(t)=1-\exp\left(-\frac{\alpha}{\gamma+1}t^{\gamma+1}\right)$ with density $f(t)=\alpha t^\gamma\exp\left(-\frac{\alpha}{\gamma+1}t^{\gamma+1}\right)$}@}
 > - explanation: Substituting {@{the rate $\lambda(t)=\alpha t^\gamma$ into $F(t)=1-\exp\left(-\int_0^t\lambda(s)\,ds\right)$}@} gives {@{the integral $\int_0^t \alpha s^\gamma\,ds = \frac{\alpha}{\gamma+1}t^{\gamma+1}$}@}, so {@{the CDF is $F(t)=1-\exp\left(-\frac{\alpha}{\gamma+1}t^{\gamma+1}\right)$, a Weibull-type law}@}. <br/>
->     Differentiating gives {@{the density $f(t)=F'(t)=\alpha t^\gamma\exp\left(-\frac{\alpha}{\gamma+1}t^{\gamma+1}\right)$}@}.
+>     Differentiating gives {@{the density $f(t)=F'(t)=\alpha t^\gamma\exp\left(-\frac{\alpha}{\gamma+1}t^{\gamma+1}\right)$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -115,7 +115,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The expected number of fixed points is $E[X]=1$}@}
 > - explanation: Let {@{$A_i$ be the event that $i$ is fixed}@}; there are {@{$(n-1)!$ permutations fixing $i$ out of $n!$ total}@}, so {@{the probability is $P(A_i)=(n-1)!/n! = 1/n$}@}. <br/>
->     Since {@{the count is $X=\sum_{i=1}^n\mathbf 1_{A_i}$}@}, {@{linearity gives $E[X]=n\cdot\frac1n=1$}@}.
+>     Since {@{the count is $X=\sum_{i=1}^n\mathbf 1_{A_i}$}@}, {@{linearity gives $E[X]=n\cdot\frac1n=1$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

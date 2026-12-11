@@ -22,7 +22,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{It is natural when the two coordinates are observationally indistinguishable}@}
-> - explanation: {@{This sigma-algebra is natural when the two coordinates are observationally indistinguishable.}@}
+> - explanation: {@{This sigma-algebra is natural when the two coordinates are observationally indistinguishable.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -31,7 +31,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The symmetric family $\mathcal F_{\mathrm{sym}}$ is a sigma-algebra}@}
-> - explanation: It contains {@{the whole space $\Omega$}@}, and {@{the symmetry property is preserved}@} under {@{the operations of complements and countable unions}@}, so {@{the family $\mathcal F_{\mathrm{sym}}$ is a sigma-algebra}@}.
+> - explanation: It contains {@{the whole space $\Omega$}@}, and {@{the symmetry property is preserved}@} under {@{the operations of complements and countable unions}@}, so {@{the family $\mathcal F_{\mathrm{sym}}$ is a sigma-algebra}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -40,7 +40,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{"One die shows $3$" is symmetric, while "the blue die shows $3$" is not}@}
-> - explanation: {@{"One die shows $3$" is invariant under swapping the two coordinates, while "the blue die shows $3$" is not.}@}
+> - explanation: {@{"One die shows $3$" is invariant under swapping the two coordinates, while "the blue die shows $3$" is not.}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -60,7 +60,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - solution: {@{The density is $f_V(v)=\frac{1}{9}\left(\frac{3}{4\pi}\right)^{1/3}v^{-2/3}$ on $\left[\frac{4\pi}{3},\frac{4000\pi}{3}\right]$ and $0$ outside}@}
 > - explanation: Since {@{the map $v=\frac{4\pi}{3}r^3$ is increasing}@}, {@{the change-of-variables formula}@} gives {@{$f_V(v)=f_R(r(v))\,|dr/dv|$ with $r(v)=(3v/(4\pi))^{1/3}$}@}. <br/>
 >     Then {@{the derivative is $dr/dv=\frac13(3/(4\pi))^{1/3}v^{-2/3}$}@}, and {@{$R\sim U([1,10])$ implies the constant density $f_R(r)=\frac19$}@}. <br/>
->     Hence {@{the density is $f_V(v)=\frac{1}{9}\left(\frac{3}{4\pi}\right)^{1/3}v^{-2/3}$ on $\left[\frac{4\pi}{3},\frac{4000\pi}{3}\right]$ and $0$ outside}@}.
+>     Hence {@{the density is $f_V(v)=\frac{1}{9}\left(\frac{3}{4\pi}\right)^{1/3}v^{-2/3}$ on $\left[\frac{4\pi}{3},\frac{4000\pi}{3}\right]$ and $0$ outside}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -71,7 +71,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - solution: {@{The density is $f_R(x)=\frac{1}{x\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(\log x-\mu)^2}{2\sigma^2}\right)\mathbf 1_{(0,\infty)}(x)$}@}
 > - explanation: By definition {@{the variable is $R=e^Y$ with $Y\sim N(\mu,\sigma^2)$}@}. <br/>
 >     Using {@{the change-of-variables formula}@} with {@{the map $Y=g(R)=\log R$, whose derivative is $g'(r)=1/r$}@} gives {@{the identity $f_R(r)=f_Y(g(r))\,|g'(r)|=\frac1r f_Y(\log r)$}@}. <br/>
->     Substituting {@{the normal density $f_Y(y)=\frac1{\sqrt{2\pi\sigma^2}}e^{-(y-\mu)^2/(2\sigma^2)}$}@} then gives {@{the density $f_R(x)=\frac{1}{x\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(\log x-\mu)^2}{2\sigma^2}\right)\mathbf 1_{(0,\infty)}(x)$}@}.
+>     Substituting {@{the normal density $f_Y(y)=\frac1{\sqrt{2\pi\sigma^2}}e^{-(y-\mu)^2/(2\sigma^2)}$}@} then gives {@{the density $f_R(x)=\frac{1}{x\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(\log x-\mu)^2}{2\sigma^2}\right)\mathbf 1_{(0,\infty)}(x)$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -97,7 +97,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The constants are $c=0$ and $\lambda=1$}@}
 > - explanation: {@{The limit $\lim_{x\to-\infty}F_X(x)=0$}@} forces {@{the first piece to vanish}@}, so {@{the constant is $c=0$}@}. <br/>
->     {@{The limit $\lim_{x\to\infty}F_X(x)=1$}@} forces {@{the coefficient $(\lambda-1)$ to be $0$}@}, so {@{the constant is $\lambda=1$}@}.
+>     {@{The limit $\lim_{x\to\infty}F_X(x)=1$}@} forces {@{the coefficient $(\lambda-1)$ to be $0$}@}, so {@{the constant is $\lambda=1$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -111,7 +111,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The two probabilities are $P(0\le X<5)=\frac38$ and $P(-2<X\le5)=\frac34$}@}
 > - explanation: For {@{the event $0\le X<5$}@} the left limits are needed: {@{$F_X(5-)=\frac78$ and $F_X(0-)=\frac12$}@}, hence {@{the first probability is $P(0\le X<5)=\frac38$}@}. <br/>
->     For {@{the event $-2<X\le5$}@}: {@{$F_X(5)=1$ and $F_X(-2)=\frac14$}@}, hence {@{the second probability is $P(-2<X\le5)=\frac34$}@}.
+>     For {@{the event $-2<X\le5$}@}: {@{$F_X(5)=1$ and $F_X(-2)=\frac14$}@}, hence {@{the second probability is $P(-2<X\le5)=\frac34$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -120,7 +120,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The CDF is $F_X(x)=0$ for $x<0$, $0.316$ for $x\in[0,1)$, $0.738$ for $x\in[1,2)$, $0.949$ for $x\in[2,3)$, $0.996$ for $x\in[3,4)$, and $1$ for $x\ge4$}@}
-> - explanation: {@{For the binomial law $X\sim\operatorname{Bin}(4,\tfrac14)$, the CDF is $F_X(x)=\sum_{0\le k\le\min\{4,x\}}\binom4k\Big(\frac14\Big)^k\Big(\frac34\Big)^{4-k}$, which evaluates to the staircase $$F_X(x)=\begin{cases} 0, & x<0,\\ 0.316, & x\in[0,1),\\ 0.738, & x\in[1,2),\\ 0.949, & x\in[2,3),\\ 0.996, & x\in[3,4),\\ 1, & x\ge4. \end{cases}$$}@}
+> - explanation: {@{For the binomial law $X\sim\operatorname{Bin}(4,\tfrac14)$, the CDF is $F_X(x)=\sum_{0\le k\le\min\{4,x\}}\binom4k\Big(\frac14\Big)^k\Big(\frac34\Big)^{4-k}$, which evaluates to the staircase $$F_X(x)=\begin{cases} 0, & x<0,\\ 0.316, & x\in[0,1),\\ 0.738, & x\in[1,2),\\ 0.949, & x\in[2,3),\\ 0.996, & x\in[3,4),\\ 1, & x\ge4. \end{cases}$$}@} <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -141,7 +141,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - explanation: By {@{the definition of the CDF}@}, {@{the left mass is $P((-\infty,m])=F(m)$}@}, so {@{that mass satisfies $P((-\infty,m])\ge\frac12\iff F(m)\ge\frac12$}@}. <br/>
 >     For {@{the right-side mass}@}, write {@{the identity $P([m,\infty))=1-P((-\infty,m))$}@}. <br/>
 >     Since {@{$P((-\infty,m))=\lim_{y\uparrow m}F(y)$, the left limit of the CDF}@}, we get {@{the chain $P([m,\infty))\ge\frac12\iff 1-\lim_{y\uparrow m}F(y)\ge\frac12\iff \lim_{y\uparrow m}F(y)\le\frac12$}@}. <br/>
->     Hence {@{the median condition}@} is equivalent to {@{both $P((-\infty,m])\ge\frac12$ and $P([m,\infty))\ge\frac12$}@}.
+>     Hence {@{the median condition}@} is equivalent to {@{both $P((-\infty,m])\ge\frac12$ and $P([m,\infty))\ge\frac12$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -157,7 +157,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >     Second, show {@{the value satisfies $F(\alpha)\ge\frac12$}@}: suppose {@{not, so that $F(\alpha)<\frac12$}@}. <br/>
 >     {@{Right-continuity of $F$ and completeness of the reals}@} then give {@{some $\varepsilon>0$ such that $F(x)<\frac12$ for all $x\in(\alpha,\alpha+\varepsilon)$}@}. <br/>
 >     Those {@{$x$ belong to $A$, contradicting $\alpha=\sup A$}@}, hence {@{the value $F(\alpha)\ge\frac12$}@}. <br/>
->     Thus $\alpha$ satisfies {@{the median condition and is a median}@}.
+>     Thus $\alpha$ satisfies {@{the median condition and is a median}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -172,4 +172,4 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >     {@{_Every $m\in[\alpha,\beta]$ is a median_}@}: if {@{the median $m$ lies in $[\alpha,\beta]$}@}, then {@{$m\ge\alpha$ implies $F(m)\ge\frac12$}@} (otherwise {@{$m\in A$ would contradict $\alpha=\sup A$}@}). <br/>
 >     For {@{each point $y<m\le\beta$}@}, {@{$F(y)\le\frac12$, so $\lim_{y\uparrow m}F(y)\le\frac12$}@}. <br/>
 >     Thus $m$ {@{satisfies the condition $(\star)$}@}. <br/>
->     Therefore {@{the full set of medians is $[\alpha,\beta]$}@}.
+>     Therefore {@{the full set of medians is $[\alpha,\beta]$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

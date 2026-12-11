@@ -22,8 +22,8 @@ Git keeps `reaction-game` in three places. The working tree holds the files bein
 
 Flashcards for this section are as follows:
 
-- a Git project sits in three places: what does each hold? ::@:: The working tree holds the files being edited, the `.git` directory holds the local history and branches, and GitHub holds a separate copy.
-- which of the working tree, the `.git` directory and GitHub works without a network connection? ::@:: Only the local history in `.git`.
+- a Git project sits in three places: what does each hold? ::@:: The working tree holds the files being edited, the `.git` directory holds the local history and branches, and GitHub holds a separate copy. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which of the working tree, the `.git` directory and GitHub works without a network connection? ::@:: Only the local history in `.git`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### branch
 
@@ -33,8 +33,8 @@ A branch is a movable name pointing at a commit. In `reaction-game`, `main` and 
 
 Flashcards for this section are as follows:
 
-- what is a branch? ::@:: A movable name that points at a commit.
-- commits A, B and C are on `main` and a commit D is made on `restart`: where does each name point? ::@:: `restart` points at D, and `main` still points at C.
+- what is a branch? ::@:: A movable name that points at a commit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- commits A, B and C are on `main` and a commit D is made on `restart`: where does each name point? ::@:: `restart` points at D, and `main` still points at C. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### staging area
 
@@ -44,8 +44,8 @@ The staging area holds the content chosen for the next commit. On `restart` the 
 
 Flashcards for this section are as follows:
 
-- `game.js` and `game.test.js` are staged and the `README.md` edit is not: what does the staging area hold? ::@:: The versions of the two game files; the `README.md` edit stays unstaged in the working tree.
-- a file is edited again after it was staged: what does the next commit take? ::@:: The version that was staged; the later edit has to be staged again.
+- `game.js` and `game.test.js` are staged and the `README.md` edit is not: what does the staging area hold? ::@:: The versions of the two game files; the `README.md` edit stays unstaged in the working tree. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a file is edited again after it was staged: what does the next commit take? ::@:: The version that was staged; the later edit has to be staged again. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### commit
 
@@ -55,8 +55,8 @@ A commit records the staged snapshot in local history and advances the current b
 
 Flashcards for this section are as follows:
 
-- what does a commit record, and what does it move? ::@:: The staged snapshot, and it advances the current branch to the new commit.
-- after commit E is made, where does the unstaged README edit stand? ::@:: Still in the working tree, uncommitted.
+- what does a commit record, and what does it move? ::@:: The staged snapshot, and it advances the current branch to the new commit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- after commit E is made, where does the unstaged README edit stand? ::@:: Still in the working tree, uncommitted. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### push
 
@@ -66,8 +66,8 @@ A push sends the committed history the remote lacks and updates the selected rem
 
 Flashcards for this section are as follows:
 
-- what does a push send, and what does it update? ::@:: The committed history the remote lacks, and it updates the selected remote branch.
-- before and after the push to GitHub, what does the remote branch point at? ::@:: D before the push, E after.
+- what does a push send, and what does it update? ::@:: The committed history the remote lacks, and it updates the selected remote branch. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- before and after the push to GitHub, what does the remote branch point at? ::@:: D before the push, E after. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## directing the agent
 
@@ -79,9 +79,9 @@ A project instruction file is a durable prompt given to the agent with every req
 
 Flashcards for this section are as follows:
 
-- `AGENTS.md` and `CLAUDE.md`: what is each, and who reads it? ::@:: A durable prompt sent with every new request, read by Codex and by Claude Code.
-- what belongs in a project instruction file? ::@:: The project structure, the coding rules, the test commands, and the safety constraints.
-- `/init`: what does it produce? ::@:: A first version of the project instruction file.
+- `AGENTS.md` and `CLAUDE.md`: what is each, and who reads it? ::@:: A durable prompt sent with every new request, read by Codex and by Claude Code. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what belongs in a project instruction file? ::@:: The project structure, the coding rules, the test commands, and the safety constraints. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- `/init`: what does it produce? ::@:: A first version of the project instruction file. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### plan mode
 
@@ -91,8 +91,8 @@ Plan mode settles the plan before any code changes. The agent asks questions tha
 
 Flashcards for this section are as follows:
 
-- plan mode: what does the agent produce before it edits code? ::@:: A plan covering missing requirements, the existing code and the options, with its scope open to review.
-- which tasks need a plan, and which can skip it? ::@:: Unclear or multi-file tasks; a simple edit can go straight to agent mode.
+- plan mode: what does the agent produce before it edits code? ::@:: A plan covering missing requirements, the existing code and the options, with its scope open to review. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which tasks need a plan, and which can skip it? ::@:: Unclear or multi-file tasks; a simple edit can go straight to agent mode. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## context window
 
@@ -102,8 +102,8 @@ The context window holds the information the model can use for its current respo
 
 Flashcards for this section are as follows:
 
-- what fills a context window, and what stays out of it? ::@:: The task, the rules, the code excerpts and tool results read in, and the room for the answer; files left on disk stay outside.
-- what is a token, and what sets the size of the budget? ::@:: A chunk of text; the model's own capacity sets the budget.
+- what fills a context window, and what stays out of it? ::@:: The task, the rules, the code excerpts and tool results read in, and the room for the answer; files left on disk stay outside. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what is a token, and what sets the size of the budget? ::@:: A chunk of text; the model's own capacity sets the budget. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### context curation
 
@@ -113,8 +113,8 @@ The capacity stays the same, so a bigger window does not repair a crowded one. T
 
 Flashcards for this section are as follows:
 
-- the window fills up: what does the agent do, and what stays the same? ::@:: It selects and summarises what it keeps; the capacity stays the same.
-- after the agent compresses the context, what does the human check? ::@:: That the goal, the constraints and the current state survived.
+- the window fills up: what does the agent do, and what stays the same? ::@:: It selects and summarises what it keeps; the capacity stays the same. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- after the agent compresses the context, what does the human check? ::@:: That the goal, the constraints and the current state survived. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## subscription region
 
@@ -124,4 +124,4 @@ A model subscription follows the account's region, not the buyer's address. The 
 
 Flashcards for this section are as follows:
 
-- what decides where a model subscription is sold? ::@:: The account's region, not the buyer's address.
+- what decides where a model subscription is sold? ::@:: The account's region, not the buyer's address. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

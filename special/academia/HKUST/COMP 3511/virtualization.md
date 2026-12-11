@@ -23,7 +23,7 @@ Flashcards for this section are as follows:
 - what virtualization lets a guest operating system do ::@:: An operating system can run as an application inside another operating system. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - why several virtual machines fit on one computer ::@:: Each virtual machine is an execution environment built from one computer's hardware, so a single machine runs several at once. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - what each process inside a virtual machine sees ::@:: The process behaves as if it had a dedicated processor and its own memory. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- what one physical machine can run ::@:: One physical machine can run several operating systems at once, one per virtual machine.
+- what one physical machine can run ::@:: One physical machine can run several operating systems at once, one per virtual machine. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - how a guest operating system runs ::@:: The guest operating system is a process under the host, given a virtual copy of it. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - what lets several users share one computer ::@:: Each user or program sees a private computer, so one machine's hardware is shared among several. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 
@@ -52,9 +52,9 @@ A context switch saves one process, and a machine switch saves a whole virtual m
 
 Flashcards for this section are as follows:
 
-- machine switch ::@:: The virtual machine manager saving one guest's entire machine state, privileged hardware state included, and loading another's.
-- what a machine switch saves that a context switch does not ::@:: The privileged hardware state, which a context switch leaves alone.
-- where a restored guest resumes after a machine switch ::@:: At its saved program counter, which may sit inside its kernel, mid system call, or inside a user process.
+- machine switch ::@:: The virtual machine manager saving one guest's entire machine state, privileged hardware state included, and loading another's. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a machine switch saves that a context switch does not ::@:: The privileged hardware state, which a context switch leaves alone. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where a restored guest resumes after a machine switch ::@:: At its saved program counter, which may sit inside its kernel, mid system call, or inside a user process. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## system models
 

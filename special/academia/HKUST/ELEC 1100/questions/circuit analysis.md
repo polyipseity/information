@@ -69,7 +69,7 @@ These questions are course-authored practice variants based on the official addi
 > ---
 >
 > - solution: {@{the terminal voltage is $10.8\text{ V}$}@}
-> - explanation: {@{The source resistance drops $iR_S$, so $V_{\text{out}}=V_S-iR_S=12-1.5\times0.8$.}@} <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z-->
+> - explanation: {@{The source resistance drops $iR_S$, so $V_{\text{out}}=V_S-iR_S=12-1.5\times0.8$.}@} <!--SR:!fsrs,2027-01-03T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-29T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

@@ -22,10 +22,10 @@ The critical section is the code touching a shared variable or resource. A race 
 
 Flashcards for this section are as follows:
 
-- race condition ::@:: An answer that depends on timing, so a context switch at the wrong moment changes it.
-- the three steps behind `counter++` ::@:: Read `counter` into a register, add one, write the value back.
-- how two increments leave `counter` one larger ::@:: One thread reads 5, is switched out, the second reads 5 and writes 6, then the first resumes and writes 6.
-- critical section ::@:: Code touching a shared variable or resource, which races unless one thread runs it at a time.
+- race condition ::@:: An answer that depends on timing, so a context switch at the wrong moment changes it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the three steps behind `counter++` ::@:: Read `counter` into a register, add one, write the value back. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how two increments leave `counter` one larger ::@:: One thread reads 5, is switched out, the second reads 5 and writes 6, then the first resumes and writes 6. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- critical section ::@:: Code touching a shared variable or resource, which races unless one thread runs it at a time. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### atomicity
 
@@ -37,11 +37,11 @@ Hardware atomicity reaches only small units. No instruction updates a linked lis
 
 Flashcards for this section are as follows:
 
-- what atomic means for a sequence of actions ::@:: The sequence appears to happen at once, so nothing interleaves in the middle.
-- how a hardware atomic instruction removes the race on `counter++` ::@:: One instruction reads, adds and writes without a split, so no other thread runs between them.
-- why not every shared structure is made atomic by an instruction ::@:: A hardware instruction updates one small unit; no instruction updates a whole matrix or a linked list at once.
-- what takes the place of hardware atomicity for a structure too large for one instruction ::@:: Synchronization primitives take their place: some rest on hardware support, some on the operating system.
-- the x86 instruction that reads, adds and writes as one unsplittable step ::@:: `lock add`, the instruction a shared `counter++` rests on.
+- what atomic means for a sequence of actions ::@:: The sequence appears to happen at once, so nothing interleaves in the middle. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a hardware atomic instruction removes the race on `counter++` ::@:: One instruction reads, adds and writes without a split, so no other thread runs between them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why not every shared structure is made atomic by an instruction ::@:: A hardware instruction updates one small unit; no instruction updates a whole matrix or a linked list at once. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what takes the place of hardware atomicity for a structure too large for one instruction ::@:: Synchronization primitives take their place: some rest on hardware support, some on the operating system. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the x86 instruction that reads, adds and writes as one unsplittable step ::@:: `lock add`, the instruction a shared `counter++` rests on. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## critical-section solution requirements
 
@@ -57,16 +57,16 @@ Bounded waiting is the fairness requirement: once a thread asks to enter, a limi
 
 Flashcards for this section are as follows:
 
-- mutual exclusion as a critical-section requirement ::@:: At most one thread is inside the critical section at a time, so the race cannot give a wrong answer.
-- progress as a critical-section requirement ::@:: With the critical section empty and threads wanting in, one gets in without indefinite delay.
-- bounded waiting as a critical-section requirement ::@:: Once a thread asks to enter, a limit applies to how many others may enter before it.
-- which critical-section requirement a solution that never lets anybody enter satisfies ::@:: Mutual exclusion alone; progress fails, so nobody ever gets in.
-- what bounded waiting rules out, and what a failure of it costs ::@:: Starvation. The starved thread's increments never happen, so its work is never done.
-- why a thread doing unrelated work must not block a critical section ::@:: Progress requires that work unrelated to the critical section cannot hold out a thread that wants in.
-- which of mutual exclusion, progress and bounded waiting is a safety property ::@:: Mutual exclusion; progress and bounded waiting are the two liveness properties.
-- what liveness means for a critical-section solution ::@:: The program keeps making progress instead of getting stuck, so a thread that keeps asking enters eventually.
-- which critical-section requirement is the fairness one, and what it stops ::@:: Bounded waiting; it stops one thread starving while the rest keep circulating.
-- why progress alone does not stop starvation ::@:: It asks only that some waiter gets in, which one thread can satisfy every time, leaving another waiting.
+- mutual exclusion as a critical-section requirement ::@:: At most one thread is inside the critical section at a time, so the race cannot give a wrong answer. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- progress as a critical-section requirement ::@:: With the critical section empty and threads wanting in, one gets in without indefinite delay. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- bounded waiting as a critical-section requirement ::@:: Once a thread asks to enter, a limit applies to how many others may enter before it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which critical-section requirement a solution that never lets anybody enter satisfies ::@:: Mutual exclusion alone; progress fails, so nobody ever gets in. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what bounded waiting rules out, and what a failure of it costs ::@:: Starvation. The starved thread's increments never happen, so its work is never done. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a thread doing unrelated work must not block a critical section ::@:: Progress requires that work unrelated to the critical section cannot hold out a thread that wants in. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which of mutual exclusion, progress and bounded waiting is a safety property ::@:: Mutual exclusion; progress and bounded waiting are the two liveness properties. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what liveness means for a critical-section solution ::@:: The program keeps making progress instead of getting stuck, so a thread that keeps asking enters eventually. <!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which critical-section requirement is the fairness one, and what it stops ::@:: Bounded waiting; it stops one thread starving while the rest keep circulating. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why progress alone does not stop starvation ::@:: It asks only that some waiter gets in, which one thread can satisfy every time, leaving another waiting. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- check: ignore-next-line[header_style]: Peterson is a proper noun -->
 ## Peterson's algorithm
@@ -176,20 +176,20 @@ The costs belong to any software solution: tangled code even for two processes, 
 
 Flashcards for this section are as follows:
 
-- Peterson's algorithm ::@:: A software-only solution to the critical-section problem for two processes, each alternating between a critical section and a remainder section.
-- the two variables Peterson's algorithm shares, for process $i$ and the other process $j$ ::@:: `flag[2]`, where `flag[i]` true means process $i$ wants to enter, and `turn`, an integer naming whose turn it is.
-- what process $i$ does to enter its critical section under Peterson's algorithm ::@:: It raises `flag[i]`, sets `turn` to the other process's index $j$, then spins while `flag[j]` is raised and `turn` still equals $j$.
-- why two processes cannot both be inside under Peterson's algorithm ::@:: With both flags raised, `turn` holds one value, so only the process it names finds the spin condition false.
-- which process waits when both want to enter under Peterson's algorithm ::@:: The one whose store to `turn` landed first, since `turn` names the other process.
-- how long one process can wait under Peterson's algorithm ::@:: At most one turn, because it never writes `turn` while spinning, so it enters once the partner leaves.
-- what Peterson's algorithm assumes about loads and stores ::@:: Each load and store of a single variable is atomic, so no one reads a half-written `turn`.
-- why the atomic version of Peterson's algorithm names `memory_order_seq_cst` on every access ::@:: The stores of the entry section keep their order, so the partner sees the raised flag before the new turn.
-- what Peterson's algorithm costs ::@:: Tangled code for two processes, a separate version for each of them, and processor time spent spinning.
-- why Peterson's algorithm still satisfies progress when the other process never wants in ::@:: That process leaves its `flag` entry lowered, so the spin condition is false at once.
-- the C types that hold the shared variables of Peterson's algorithm ::@:: `atomic_bool` for the two `flag` entries and `atomic_int` for `turn`.
-- what a two-thread Peterson program prints after each thread increments a shared `counter` `ITER` times ::@:: An expected counter of `2 * ITER` and an actual counter of the same value, so no increment is lost.
-- prototype of `pthread_create()`, and the call that starts the two threads ::@:: `int pthread_create(pthread_t *tid, const pthread_attr_t *attr, void *(*start_routine)(void *), void *arg)`, called as `pthread_create(&t0, NULL, worker0, NULL)`: starts `worker0` with default attributes and no argument.
-- prototype of `pthread_join()`, and its use ::@:: `int pthread_join(pthread_t tid, void **ret)`, called as `pthread_join(t0, NULL)`: waits for that thread to end and discards its return value.
+- Peterson's algorithm ::@:: A software-only solution to the critical-section problem for two processes, each alternating between a critical section and a remainder section. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the two variables Peterson's algorithm shares, for process $i$ and the other process $j$ ::@:: `flag[2]`, where `flag[i]` true means process $i$ wants to enter, and `turn`, an integer naming whose turn it is. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what process $i$ does to enter its critical section under Peterson's algorithm ::@:: It raises `flag[i]`, sets `turn` to the other process's index $j$, then spins while `flag[j]` is raised and `turn` still equals $j$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why two processes cannot both be inside under Peterson's algorithm ::@:: With both flags raised, `turn` holds one value, so only the process it names finds the spin condition false. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which process waits when both want to enter under Peterson's algorithm ::@:: The one whose store to `turn` landed first, since `turn` names the other process. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how long one process can wait under Peterson's algorithm ::@:: At most one turn, because it never writes `turn` while spinning, so it enters once the partner leaves. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what Peterson's algorithm assumes about loads and stores ::@:: Each load and store of a single variable is atomic, so no one reads a half-written `turn`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the atomic version of Peterson's algorithm names `memory_order_seq_cst` on every access ::@:: The stores of the entry section keep their order, so the partner sees the raised flag before the new turn. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what Peterson's algorithm costs ::@:: Tangled code for two processes, a separate version for each of them, and processor time spent spinning. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why Peterson's algorithm still satisfies progress when the other process never wants in ::@:: That process leaves its `flag` entry lowered, so the spin condition is false at once. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the C types that hold the shared variables of Peterson's algorithm ::@:: `atomic_bool` for the two `flag` entries and `atomic_int` for `turn`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a two-thread Peterson program prints after each thread increments a shared `counter` `ITER` times ::@:: An expected counter of `2 * ITER` and an actual counter of the same value, so no increment is lost. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_create()`, and the call that starts the two threads ::@:: `int pthread_create(pthread_t *tid, const pthread_attr_t *attr, void *(*start_routine)(void *), void *arg)`, called as `pthread_create(&t0, NULL, worker0, NULL)`: starts `worker0` with default attributes and no argument. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_join()`, and its use ::@:: `int pthread_join(pthread_t tid, void **ret)`, called as `pthread_join(t0, NULL)`: waits for that thread to end and discards its return value. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## kernel synchronization primitives
 
@@ -223,13 +223,13 @@ int main()
 
 Flashcards for this section are as follows:
 
-- mutex ::@:: A lock that gives mutual exclusion to the threads of one process, guarding one shared resource or critical section.
-- prototype of `pthread_mutex_init()`, and its use ::@:: `int pthread_mutex_init(pthread_mutex_t *mutex, const pthread_attr_t *attr)`, called as `pthread_mutex_init(&mutex, NULL)`: `&mutex` is the lock, `NULL` asks for default attributes.
-- prototype of `pthread_mutex_lock()`, and its use ::@:: `int pthread_mutex_lock(pthread_mutex_t *mutex)`, called as `pthread_mutex_lock(&mutex)`: takes the lock and returns only once this thread holds it.
-- prototype of `pthread_mutex_unlock()`, and its use ::@:: `int pthread_mutex_unlock(pthread_mutex_t *mutex)`, called as `pthread_mutex_unlock(&mutex)`: releases the lock so another thread can enter.
-- prototype of `pthread_mutex_destroy()`, and when it is called ::@:: `int pthread_mutex_destroy(pthread_mutex_t *mutex)`, called as `pthread_mutex_destroy(&mutex)`: frees the mutex after the critical section, when no thread holds or waits for it.
-- what happens to the other threads when one thread dies while holding a mutex ::@:: They block forever, since nothing releases the lock for the dead thread.
-- header that declares the mutex type and its calls ::@:: `<pthread.h>`.
+- mutex ::@:: A lock that gives mutual exclusion to the threads of one process, guarding one shared resource or critical section. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_mutex_init()`, and its use ::@:: `int pthread_mutex_init(pthread_mutex_t *mutex, const pthread_attr_t *attr)`, called as `pthread_mutex_init(&mutex, NULL)`: `&mutex` is the lock, `NULL` asks for default attributes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_mutex_lock()`, and its use ::@:: `int pthread_mutex_lock(pthread_mutex_t *mutex)`, called as `pthread_mutex_lock(&mutex)`: takes the lock and returns only once this thread holds it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_mutex_unlock()`, and its use ::@:: `int pthread_mutex_unlock(pthread_mutex_t *mutex)`, called as `pthread_mutex_unlock(&mutex)`: releases the lock so another thread can enter. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_mutex_destroy()`, and when it is called ::@:: `int pthread_mutex_destroy(pthread_mutex_t *mutex)`, called as `pthread_mutex_destroy(&mutex)`: frees the mutex after the critical section, when no thread holds or waits for it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what happens to the other threads when one thread dies while holding a mutex ::@:: They block forever, since nothing releases the lock for the dead thread. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- header that declares the mutex type and its calls ::@:: `<pthread.h>`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### semaphores
 
@@ -264,19 +264,19 @@ int main()
 
 Flashcards for this section are as follows:
 
-- semaphore ::@:: A non-negative integer that acts as a generalised lock, changed only by `wait()` and `signal()`.
-- who defined the semaphore, and what it was in original UNIX ::@:: Edsger Dijkstra, in the late 1960s; it was the main synchronization primitive of original UNIX.
-- what `wait(S)` does ::@:: If `S` is above zero it subtracts one, and otherwise the caller sleeps until someone signals.
-- what `signal(S)` does ::@:: It adds one to `S` and wakes one sleeping waiter if there is one.
-- the original names of `wait()` and `signal()`, and the Dutch words behind them ::@:: `P()` and `V()`, from `proberen` (to test) and `verhogen` (to increment).
-- why the operations on a semaphore must be atomic ::@:: So that no more than one process changes the same semaphore at a time and no update is lost.
-- what a semaphore with an initial value of 1 does ::@:: It allows one holder at a time, so it behaves like a mutex.
-- prototype of `sem_init()`, and its use ::@:: `int sem_init(sem_t *sem, int pshared, unsigned int value)`, called as `sem_init(&sem, 0, 1)`: `&sem` names the semaphore, `pshared` is `0` so only this process's threads share it, `value` is `1`, which makes it a lock.
-- prototype of `sem_wait()`, and its use ::@:: `int sem_wait(sem_t *sem)`, called as `sem_wait(&sem)`: takes the permit, waiting until one exists.
-- prototype of `sem_post()`, and its use ::@:: `int sem_post(sem_t *sem)`, called as `sem_post(&sem)`: returns the permit and wakes a waiter.
-- prototype of `sem_destroy()`, and when it is called ::@:: `int sem_destroy(sem_t *sem)`, called as `sem_destroy(&sem)`: frees the semaphore once no thread waits on it.
-- what the `pshared` argument of `sem_init()` chooses ::@:: How far the semaphore reaches: 0 for the threads of one process, non-zero across processes that share memory.
-- what a semaphore above 1 and a semaphore at 0 are used for ::@:: A value above 1 counts the copies of a resource left, and 0 orders events, blocking a waiter until another process signals.
+- semaphore ::@:: A non-negative integer that acts as a generalised lock, changed only by `wait()` and `signal()`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who defined the semaphore, and what it was in original UNIX ::@:: Edsger Dijkstra, in the late 1960s; it was the main synchronization primitive of original UNIX. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `wait(S)` does ::@:: If `S` is above zero it subtracts one, and otherwise the caller sleeps until someone signals. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `signal(S)` does ::@:: It adds one to `S` and wakes one sleeping waiter if there is one. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the original names of `wait()` and `signal()`, and the Dutch words behind them ::@:: `P()` and `V()`, from `proberen` (to test) and `verhogen` (to increment). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the operations on a semaphore must be atomic ::@:: So that no more than one process changes the same semaphore at a time and no update is lost. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a semaphore with an initial value of 1 does ::@:: It allows one holder at a time, so it behaves like a mutex. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `sem_init()`, and its use ::@:: `int sem_init(sem_t *sem, int pshared, unsigned int value)`, called as `sem_init(&sem, 0, 1)`: `&sem` names the semaphore, `pshared` is `0` so only this process's threads share it, `value` is `1`, which makes it a lock. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `sem_wait()`, and its use ::@:: `int sem_wait(sem_t *sem)`, called as `sem_wait(&sem)`: takes the permit, waiting until one exists. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `sem_post()`, and its use ::@:: `int sem_post(sem_t *sem)`, called as `sem_post(&sem)`: returns the permit and wakes a waiter. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `sem_destroy()`, and when it is called ::@:: `int sem_destroy(sem_t *sem)`, called as `sem_destroy(&sem)`: frees the semaphore once no thread waits on it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z-->
+- what the `pshared` argument of `sem_init()` chooses ::@:: How far the semaphore reaches: 0 for the threads of one process, non-zero across processes that share memory. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a semaphore above 1 and a semaphore at 0 are used for ::@:: A value above 1 counts the copies of a resource left, and 0 orders events, blocking a waiter until another process signals. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### condition variables
 
@@ -348,17 +348,17 @@ A waiting consumer spends no processor time, unlike one spinning on a loop. Whic
 
 Flashcards for this section are as follows:
 
-- condition variable ::@:: A POSIX Threads (pthreads) object on which a thread waits for a change of state, always paired with a mutex that protects the condition.
-- prototype of `pthread_cond_init()`, and its use ::@:: `int pthread_cond_init(pthread_cond_t *cond, const pthread_condattr_t *attr)`, called as `pthread_cond_init(&cond, NULL)`: fills the condition variable with default attributes before any thread can wait on it.
-- prototype of `pthread_cond_wait()`, and its use ::@:: `int pthread_cond_wait(pthread_cond_t *cond, pthread_mutex_t *mutex)`, called as `pthread_cond_wait(&cond, &mutex)`: `cond` is the condition the producer signals, `mutex` the lock the caller holds, which the call releases and re-takes; the caller re-tests the predicate in a `while` loop.
-- prototype of `pthread_cond_signal()`, and its use ::@:: `int pthread_cond_signal(pthread_cond_t *cond)`, called as `pthread_cond_signal(&cond)`: wakes one waiter, enough when one item becomes available.
-- prototype of `pthread_cond_broadcast()`, and its use ::@:: `int pthread_cond_broadcast(pthread_cond_t *cond)`, called as `pthread_cond_broadcast(&cond)`: wakes every waiter, which the shutdown flag needs.
-- prototype of `pthread_cond_destroy()`, and when it is called ::@:: `int pthread_cond_destroy(pthread_cond_t *cond)`, called as `pthread_cond_destroy(&cond)`: frees the condition variable after the joins, when no thread is asleep on it.
-- what `pthread_cond_wait(&cond, &mutex)` does in one step ::@:: It releases the mutex and blocks the caller, so another thread can take the mutex and change the shared state.
-- what a waiting thread does when it is signalled ::@:: It wakes, takes the mutex back, then returns from `pthread_cond_wait()`.
-- why the waiter re-reads the flag in a `while` loop ::@:: It waits again unless the condition it needs has become true, since the signal alone does not say which state was reached.
-- what the producer in a condition-variable pair does ::@:: It takes the mutex, sets the flag the consumer waits on, signals the condition, and releases the mutex.
-- why a condition variable wastes less processor time than a spin loop ::@:: A waiting thread sleeps and gives the processor back; a spinning thread keeps checking.
+- condition variable ::@:: A POSIX Threads (pthreads) object on which a thread waits for a change of state, always paired with a mutex that protects the condition. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_cond_init()`, and its use ::@:: `int pthread_cond_init(pthread_cond_t *cond, const pthread_condattr_t *attr)`, called as `pthread_cond_init(&cond, NULL)`: fills the condition variable with default attributes before any thread can wait on it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_cond_wait()`, and its use ::@:: `int pthread_cond_wait(pthread_cond_t *cond, pthread_mutex_t *mutex)`, called as `pthread_cond_wait(&cond, &mutex)`: `cond` is the condition the producer signals, `mutex` the lock the caller holds, which the call releases and re-takes; the caller re-tests the predicate in a `while` loop. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_cond_signal()`, and its use ::@:: `int pthread_cond_signal(pthread_cond_t *cond)`, called as `pthread_cond_signal(&cond)`: wakes one waiter, enough when one item becomes available. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_cond_broadcast()`, and its use ::@:: `int pthread_cond_broadcast(pthread_cond_t *cond)`, called as `pthread_cond_broadcast(&cond)`: wakes every waiter, which the shutdown flag needs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `pthread_cond_destroy()`, and when it is called ::@:: `int pthread_cond_destroy(pthread_cond_t *cond)`, called as `pthread_cond_destroy(&cond)`: frees the condition variable after the joins, when no thread is asleep on it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `pthread_cond_wait(&cond, &mutex)` does in one step ::@:: It releases the mutex and blocks the caller, so another thread can take the mutex and change the shared state. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a waiting thread does when it is signalled ::@:: It wakes, takes the mutex back, then returns from `pthread_cond_wait()`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the waiter re-reads the flag in a `while` loop ::@:: It waits again unless the condition it needs has become true, since the signal alone does not say which state was reached. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the producer in a condition-variable pair does ::@:: It takes the mutex, sets the flag the consumer waits on, signals the condition, and releases the mutex. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a condition variable wastes less processor time than a spin loop ::@:: A waiting thread sleeps and gives the processor back; a spinning thread keeps checking. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### lifetime and misuse
 
@@ -376,12 +376,12 @@ Destroying each object after the last join that can reach it avoids all of this:
 
 Flashcards for this section are as follows:
 
-- when a mutex, semaphore or condition variable may be destroyed ::@:: Only while it is idle: an unlocked mutex, or a semaphore or condition variable with no thread blocked on it.
-- what happens when a locked mutex, or a semaphore or condition variable with a waiting thread, is destroyed ::@:: Undefined behaviour: the call may take the object away, `sem_destroy` may report `EBUSY` instead, and the sleeping thread may never wake.
-- using a mutex, semaphore or condition variable after its destroy call ::@:: Undefined until it is initialized again, since destroy leaves the object uninitialized.
-- what a mutex lock or a semaphore wait does before the init call runs ::@:: Undefined behaviour; the call may report `EINVAL`, and a zeroed object often behaves like a default mutex or a semaphore at 0, so the mistake can pass unnoticed.
-- what unlocking a mutex from a thread that does not hold it does ::@:: It fails with `EPERM` only for the error-checking type; the default type detects nothing and the effect is undefined.
-- what destroying a semaphore with permits outstanding does ::@:: The remaining count is discarded, so a process that waits afterwards blocks until the semaphore is initialized again.
+- when a mutex, semaphore or condition variable may be destroyed ::@:: Only while it is idle: an unlocked mutex, or a semaphore or condition variable with no thread blocked on it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what happens when a locked mutex, or a semaphore or condition variable with a waiting thread, is destroyed ::@:: Undefined behaviour: the call may take the object away, `sem_destroy` may report `EBUSY` instead, and the sleeping thread may never wake. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- using a mutex, semaphore or condition variable after its destroy call ::@:: Undefined until it is initialized again, since destroy leaves the object uninitialized. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a mutex lock or a semaphore wait does before the init call runs ::@:: Undefined behaviour; the call may report `EINVAL`, and a zeroed object often behaves like a default mutex or a semaphore at 0, so the mistake can pass unnoticed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what unlocking a mutex from a thread that does not hold it does ::@:: It fails with `EPERM` only for the error-checking type; the default type detects nothing and the effect is undefined. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what destroying a semaphore with permits outstanding does ::@:: The remaining count is discarded, so a process that waits afterwards blocks until the semaphore is initialized again. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## synchronization exercises
 
@@ -415,7 +415,7 @@ Flashcards for this section are as follows:
 > ---
 >
 > - solution: {@{`S1 = 1`, `S2 = 0` and `S3 = 0`}@}
-> - explanation: T1 enters first, so {@{it starts with the one permit}@}. Each thread {@{hands on the permit the next one waits for}@}, so {@{S2 and S3 start empty, which keeps the cycle in order}@}. {@{Starting all three at 1}@} would let {@{every thread into its critical section at once}@}.
+> - explanation: T1 enters first, so {@{it starts with the one permit}@}. Each thread {@{hands on the permit the next one waits for}@}, so {@{S2 and S3 start empty, which keeps the cycle in order}@}. {@{Starting all three at 1}@} would let {@{every thread into its critical section at once}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -452,7 +452,7 @@ Flashcards for this section are as follows:
 > ---
 >
 > - solution: {@{`S0 = 1`, `S1 = 0` and `S2 = 0`, with `signal(S1)` in P0, `wait(S1)` and `signal(S2)` in P1, and `wait(S2)` in P2}@}
-> - explanation: P0 runs first, so {@{S0 holds the single permit at the start}@}. Each process {@{waits on the permit the previous one returns}@}, which {@{chains the three critical sections in order}@}, and P2 {@{returns the permit to S0 so the cycle repeats}@}.
+> - explanation: P0 runs first, so {@{S0 holds the single permit at the start}@}. Each process {@{waits on the permit the previous one returns}@}, which {@{chains the three critical sections in order}@}, and P2 {@{returns the permit to S0 so the cycle repeats}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### permits of a counting semaphore
 
@@ -482,7 +482,7 @@ Flashcards for this section are as follows:
 > ---
 >
 > - solution: {@{4 times}@}
-> - explanation: The first print {@{consumes the one permit S0 starts with}@}, then returns {@{three more S0 permits, one through S1 and two through S2 and S3}@}. Each of the three permits {@{lets P0 print again}@}, so four S0 permits are {@{spent in all and the fifth `wait(S0)` blocks forever}@}.
+> - explanation: The first print {@{consumes the one permit S0 starts with}@}, then returns {@{three more S0 permits, one through S1 and two through S2 and S3}@}. Each of the three permits {@{lets P0 print again}@}, so four S0 permits are {@{spent in all and the fifth `wait(S0)` blocks forever}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### protection with a mutex
 
@@ -522,7 +522,7 @@ Flashcards for this section are as follows:
 > ---
 >
 > - solution: {@{`(pthread_mutex_t*) arg`, `pthread_mutex_lock(m)` and `pthread_mutex_unlock(m)`, with a final count of 10000}@}
-> - explanation: {@{The fourth argument of `pthread_create()`}@} is `&mutex`, so `arg` holds {@{the address of the mutex and the cast restores its type}@}. The lock goes {@{before the increment and the unlock after it}@}. Each thread adds {@{5000 to the same variable}@}, and the two joins {@{let the main thread read the whole 10000}@}.
+> - explanation: {@{The fourth argument of `pthread_create()`}@} is `&mutex`, so `arg` holds {@{the address of the mutex and the cast restores its type}@}. The lock goes {@{before the increment and the unlock after it}@}. Each thread adds {@{5000 to the same variable}@}, and the two joins {@{let the main thread read the whole 10000}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -555,7 +555,7 @@ Flashcards for this section are as follows:
 > ---
 >
 > - solution: {@{`pthread_mutex_lock(&mutex)`, `pthread_mutex_lock(&rw_mutex)`, `pthread_mutex_unlock(&mutex)`, `pthread_mutex_lock(&mutex)`, `pthread_mutex_unlock(&rw_mutex)`, `pthread_mutex_unlock(&mutex)`}@}
-> - explanation: `rw_mutex` is {@{the read-write lock on the data}@}, and readers {@{share it as a group to exclude any writer}@}: {@{the first reader takes it and the last one releases it}@}. `mutex` protects {@{`read_count`, whose increment suffers the same race as `counter++`}@}, so every change to it sits {@{inside a lock of `mutex` and outside the reading}@}.
+> - explanation: `rw_mutex` is {@{the read-write lock on the data}@}, and readers {@{share it as a group to exclude any writer}@}: {@{the first reader takes it and the last one releases it}@}. `mutex` protects {@{`read_count`, whose increment suffers the same race as `counter++`}@}, so every change to it sits {@{inside a lock of `mutex` and outside the reading}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -564,7 +564,7 @@ Flashcards for this section are as follows:
 > ---
 >
 > - solution: {@{No}@}
-> - explanation: A binary semaphore {@{initialised to 1 does hold one thread at a time}@}, so it can {@{stand in for a mutex}@}. The same type is also used {@{with an initial value of 0 to order events}@}, where it {@{holds no lock at all}@}, so {@{the two are not equivalent}@}.
+> - explanation: A binary semaphore {@{initialised to 1 does hold one thread at a time}@}, so it can {@{stand in for a mutex}@}. The same type is also used {@{with an initial value of 0 to order events}@}, where it {@{holds no lock at all}@}, so {@{the two are not equivalent}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### possible outputs
 
@@ -589,7 +589,7 @@ Flashcards for this section are as follows:
 > ---
 >
 > - solution: {@{`abcd`, `bacd` and `bcad`}@}
-> - explanation: {@{`wait(X)` and `signal(X)`}@} cancel out, so `a` and `b` may {@{appear in either order}@}. Only {@{`Y` orders anything}@}. Process {@{A signals `Y` after `b` and again after `c`}@}, and process {@{B never signals it}@}, so the first permit is {@{the one A sends after `b`}@}. Two waits {@{compete for that permit}@}: {@{A's `wait(Y)` and B's}@}. If {@{B takes it}@}, then {@{A blocks at its own wait}@} and the signal that {@{could release A comes after `c`}@}, which {@{A never reaches, so those runs are discarded}@}. The permit must {@{reach A instead}@}, which forces {@{`b` before `c`}@}, {@{`c` before `d`}@} because B {@{prints `d` only after A's second signal}@}, and {@{`a` before `d`}@}. Into {@{the fixed order `b < c < d`}@}, `a` can {@{go first, between `b` and `c`, or between `c` and `d`}@}, giving {@{`abcd`, `bacd` and `bcad`}@}; after `d` it would {@{break `a < d`}@}.
+> - explanation: {@{`wait(X)` and `signal(X)`}@} cancel out, so `a` and `b` may {@{appear in either order}@}. Only {@{`Y` orders anything}@}. Process {@{A signals `Y` after `b` and again after `c`}@}, and process {@{B never signals it}@}, so the first permit is {@{the one A sends after `b`}@}. Two waits {@{compete for that permit}@}: {@{A's `wait(Y)` and B's}@}. If {@{B takes it}@}, then {@{A blocks at its own wait}@} and the signal that {@{could release A comes after `c`}@}, which {@{A never reaches, so those runs are discarded}@}. The permit must {@{reach A instead}@}, which forces {@{`b` before `c`}@}, {@{`c` before `d`}@} because B {@{prints `d` only after A's second signal}@}, and {@{`a` before `d`}@}. Into {@{the fixed order `b < c < d`}@}, `a` can {@{go first, between `b` and `c`, or between `c` and `d`}@}, giving {@{`abcd`, `bacd` and `bcad`}@}; after `d` it would {@{break `a < d`}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -609,12 +609,12 @@ Flashcards for this section are as follows:
 > ---
 >
 > - solution: {@{`-6`, `1`, `2`, `3` and `10`}@}
-> - explanation: {@{Thread 2's `c = 2`}@} stands alone: it may be {@{the last write of `c`, which makes `2` a possible answer}@}. Every other run ends at {@{thread 1's `c = a - b`, whose two reads need not agree}@}, so the answer turns on {@{which write each read sees}@}. The choice starts at {@{thread 1's first read, of `b` in `a = b + 1`}@}, which can see {@{3 or 10}@}. Reading 10 means {@{thread 2 has already run `a = 13`}@}, so {@{thread 1 writes `a = 11`}@} afterwards and the subtraction can then {@{read only 11 and 10, giving `1`}@}. Reading {@{3 means thread 1 writes `a = 4`}@}, and {@{the pair the subtraction reads}@} may then be {@{4 and 3, 4 and 10, 13 and 3, or 13 and 10}@}, giving {@{`1`, `-6`, `10` and `3`}@}. {@{With `2`}@} these are {@{the five values}@}.
+> - explanation: {@{Thread 2's `c = 2`}@} stands alone: it may be {@{the last write of `c`, which makes `2` a possible answer}@}. Every other run ends at {@{thread 1's `c = a - b`, whose two reads need not agree}@}, so the answer turns on {@{which write each read sees}@}. The choice starts at {@{thread 1's first read, of `b` in `a = b + 1`}@}, which can see {@{3 or 10}@}. Reading 10 means {@{thread 2 has already run `a = 13`}@}, so {@{thread 1 writes `a = 11`}@} afterwards and the subtraction can then {@{read only 11 and 10, giving `1`}@}. Reading {@{3 means thread 1 writes `a = 4`}@}, and {@{the pair the subtraction reads}@} may then be {@{4 and 3, 4 and 10, 13 and 3, or 13 and 10}@}, giving {@{`1`, `-6`, `10` and `3`}@}. {@{With `2`}@} these are {@{the five values}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ---
 
 Flashcards for this section are as follows:
 
-- what one line such as `c = a - b` is made of, when each variable access is atomic ::@:: The line is three atomic actions: a read of `a`, a read of `b`, a write of the difference, with another thread free to run between them.
-- how a thread can subtract an `a` written by itself from a `b` written by the other thread ::@:: It loads `a` first and `b` later, so the other thread's write to `b` lands between the two reads.
-- which of the two threads decides the final value of `c` when both write it ::@:: The one whose write comes last, so either thread's value can survive.
+- what one line such as `c = a - b` is made of, when each variable access is atomic ::@:: The line is three atomic actions: a read of `a`, a read of `b`, a write of the difference, with another thread free to run between them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a thread can subtract an `a` written by itself from a `b` written by the other thread ::@:: It loads `a` first and `b` later, so the other thread's write to `b` lands between the two reads. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which of the two threads decides the final value of `c` when both write it ::@:: The one whose write comes last, so either thread's value can survive. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

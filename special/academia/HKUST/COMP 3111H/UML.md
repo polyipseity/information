@@ -373,6 +373,7 @@ There can be {@{_multiple basic flows_}@}, which are indicated by {@{numbering t
 >     ...
 > n+1.
 > ```
+<!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -387,6 +388,7 @@ There can be {@{_multiple basic flows_}@}, which are indicated by {@{numbering t
 >     ...
 > n+1.
 > ```
+<!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -401,6 +403,7 @@ There can be {@{_multiple basic flows_}@}, which are indicated by {@{numbering t
 >     ...
 > n+1.
 > ```
+<!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 #### use case extension points
 

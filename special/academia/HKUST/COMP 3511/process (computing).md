@@ -19,10 +19,10 @@ A process holds one or more threads, each with a program counter, a register set
 
 Flashcards for this section are as follows:
 
-- what a process is ::@:: A program in execution: the file on disk is passive, while the running copy holds a program counter, a state and resources of its own.
-- what two things a process holds ::@:: One or more threads, each with a program counter, a register set and a stack, and an address space holding the code, the data, the heap and the open files.
-- one program, several processes ::@:: One executable file can run as several processes at once, each with its own copy of the program and its own data.
-- why each process has an address space of its own ::@:: It keeps one program from writing into another's memory.
+- what a process is ::@:: A program in execution: the file on disk is passive, while the running copy holds a program counter, a state and resources of its own. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what two things a process holds ::@:: One or more threads, each with a program counter, a register set and a stack, and an address space holding the code, the data, the heap and the open files. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- one program, several processes ::@:: One executable file can run as several processes at once, each with its own copy of the program and its own data. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why each process has an address space of its own ::@:: It keeps one program from writing into another's memory. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## process memory layout
 
@@ -34,14 +34,14 @@ Those addresses belong to the process, not to physical main memory, so the layou
 
 Flashcards for this section are as follows:
 
-- four sections of a process address space, low to high ::@:: Text, data, heap and stack, with argc and argv in a section of their own above the stack.
-- text section ::@:: The program code, loaded from the executable file; it does not change while the process runs.
-- data section ::@:: The global variables, split into initialized data, whose values are in the executable, and uninitialized data, which starts empty.
-- heap ::@:: Memory a program requests at run time with a call such as malloc() and returns with free(); it grows upward toward the stack.
-- stack contents ::@:: A function's parameters, its return address and its local variables; the stack grows downward from high addresses.
-- why the heap and the stack grow toward each other ::@:: The heap grows upward and the stack downward, sharing the free region between them, so either uses what the other leaves.
-- logical address space ::@:: The addresses a process uses are its own, not positions in physical main memory. The hardware translates them.
-- file descriptors of a new process ::@:: On UNIX a new process starts with three open: standard input, standard output and standard error.
+- four sections of a process address space, low to high ::@:: Text, data, heap and stack, with argc and argv in a section of their own above the stack. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- text section ::@:: The program code, loaded from the executable file; it does not change while the process runs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- data section ::@:: The global variables, split into initialized data, whose values are in the executable, and uninitialized data, which starts empty. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- heap ::@:: Memory a program requests at run time with a call such as malloc() and returns with free(); it grows upward toward the stack. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- stack contents ::@:: A function's parameters, its return address and its local variables; the stack grows downward from high addresses. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the heap and the stack grow toward each other ::@:: The heap grows upward and the stack downward, sharing the free region between them, so either uses what the other leaves. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- logical address space ::@:: The addresses a process uses are its own, not positions in physical main memory. The hardware translates them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- file descriptors of a new process ::@:: On UNIX a new process starts with three open: standard input, standard output and standard error. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## process control block
 
@@ -53,16 +53,16 @@ The process identifier (PID) is a unique integer naming a process. On UNIX and L
 
 Flashcards for this section are as follows:
 
-- process control block (PCB) ::@:: The kernel structure holding what the operating system knows about one process; also called a task control block.
-- contents of a process control block ::@:: Process state, program counter, processor registers, scheduling information, memory-management information, accounting information and input/output (I/O) status.
-- register state kept in a process control block ::@:: Accumulators, index registers, stack pointers, general-purpose registers and condition codes.
-- memory-management information in a process control block ::@:: The memory allocated to the process, in structures such as page tables and segment tables.
-- accounting information in a process control block ::@:: Processor time used, clock time since the process started, and any time limits.
-- scheduling information in a process control block (PCB) ::@:: The priority of the process and its pointers into the scheduling queues.
-- input/output (I/O) status in a process control block (PCB) ::@:: The devices allocated to the process and the files it has open.
-- process identifier (PID) ::@:: A unique integer naming a process. On UNIX and Linux, process 1 is init or systemd, the root of the process tree.
-- process table ::@:: The kernel structure holding every process control block, indexed by process identifier.
-- Linux task list ::@:: The circular doubly linked list holding one task_struct per process: identifier, state, time slice, parent, children, open files and address space.
+- process control block (PCB) ::@:: The kernel structure holding what the operating system knows about one process; also called a task control block. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- contents of a process control block ::@:: Process state, program counter, processor registers, scheduling information, memory-management information, accounting information and input/output (I/O) status. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- register state kept in a process control block ::@:: Accumulators, index registers, stack pointers, general-purpose registers and condition codes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- memory-management information in a process control block ::@:: The memory allocated to the process, in structures such as page tables and segment tables. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- accounting information in a process control block ::@:: Processor time used, clock time since the process started, and any time limits. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- scheduling information in a process control block (PCB) ::@:: The priority of the process and its pointers into the scheduling queues. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- input/output (I/O) status in a process control block (PCB) ::@:: The devices allocated to the process and the files it has open. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- process identifier (PID) ::@:: A unique integer naming a process. On UNIX and Linux, process 1 is init or systemd, the root of the process tree. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- process table ::@:: The kernel structure holding every process control block, indexed by process identifier. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- Linux task list ::@:: The circular doubly linked list holding one task_struct per process: identifier, state, time slice, parent, children, open files and address space. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## process states and queues
 
@@ -72,11 +72,11 @@ A new process is being created, and its resources allocated. In the ready state 
 
 Flashcards for this section are as follows:
 
-- five process states ::@:: New, ready, running, waiting and terminated.
-- ready state ::@:: The process can run but holds no core. It waits in the ready queue.
-- running state ::@:: A core is fetching and executing the process's instructions; at most one process per core is in this state.
-- waiting state ::@:: The process cannot run until an event happens, such as an input/output (I/O) operation completing.
-- new and terminated states ::@:: New is a process being created, its resources allocated. Terminated is one that has finished, its resources released.
+- five process states ::@:: New, ready, running, waiting and terminated. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- ready state ::@:: The process can run but holds no core. It waits in the ready queue. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- running state ::@:: A core is fetching and executing the process's instructions; at most one process per core is in this state. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- waiting state ::@:: The process cannot run until an event happens, such as an input/output (I/O) operation completing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- new and terminated states ::@:: New is a process being created, its resources allocated. Terminated is one that has finished, its resources released. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### state transitions
 
@@ -88,15 +88,15 @@ A process moves between states along a few paths. Admission creates it in the re
 
 Flashcards for this section are as follows:
 
-- process transition on dispatch ::@:: Ready to running, when the scheduler gives the process a core.
-- process transition on an input/output (I/O) request ::@:: Running to waiting, when the process asks for input/output (I/O) or waits on an event.
-- process transition when an event completes ::@:: Waiting to ready, when the event releases the process.
-- process transition on time slice expiry ::@:: Running to ready, when the scheduler takes the core away before the process finishes.
-- process transition on exit ::@:: Running to terminated, when the process finishes or is killed.
-- process transition on admission ::@:: New to ready, when the process is created and its resources are allocated.
-- ways out of the running state in the five-state process model ::@:: Three: back to ready on an interrupt or an expired time slice, on to waiting for input/output (I/O) or an event, out to terminated on exit.
-- ![five-state process model](attachments/process_states.svg) ::@:: The five states of a process and the six transitions between them: admitted, scheduler dispatch, interrupt, input/output or event wait, input/output or event completion, and exit.
-- the five states of a process and the six transitions between them ::@:: ![five-state process model](attachments/process_states.svg)
+- process transition on dispatch ::@:: Ready to running, when the scheduler gives the process a core. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- process transition on an input/output (I/O) request ::@:: Running to waiting, when the process asks for input/output (I/O) or waits on an event. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- process transition when an event completes ::@:: Waiting to ready, when the event releases the process. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- process transition on time slice expiry ::@:: Running to ready, when the scheduler takes the core away before the process finishes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- process transition on exit ::@:: Running to terminated, when the process finishes or is killed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- process transition on admission ::@:: New to ready, when the process is created and its resources are allocated. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- ways out of the running state in the five-state process model ::@:: Three: back to ready on an interrupt or an expired time slice, on to waiting for input/output (I/O) or an event, out to terminated on exit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- ![five-state process model](attachments/process_states.svg) ::@:: The five states of a process and the six transitions between them: admitted, scheduler dispatch, interrupt, input/output or event wait, input/output or event completion, and exit. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the five states of a process and the six transitions between them ::@:: ![five-state process model](attachments/process_states.svg) <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### ready queue and device queues
 
@@ -110,13 +110,13 @@ A queueing diagram draws these paths. A dispatched process leaves the ready queu
 
 Flashcards for this section are as follows:
 
-- ready queue ::@:: The processes in main memory that are ready and waiting for a core.
-- device queue ::@:: The processes waiting for one device or event; each device has its own queue and scheduling policy.
-- which process is in no queue ::@:: The one running on a core; every other process sits in the ready queue or a wait queue.
-- movement between scheduling queues ::@:: A process leaves the ready queue when dispatched, joins a device queue when it waits for input/output (I/O), and rejoins the ready queue on completion.
-- queue a parent process joins while it waits for a child to end ::@:: The queue for child termination, one of the wait queues.
-- degree of multiprogramming ::@:: The number of processes resident in memory at one time.
-- what sets the degree of multiprogramming ::@:: The long-term scheduler, by choosing which jobs are admitted to memory.
+- ready queue ::@:: The processes in main memory that are ready and waiting for a core. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- device queue ::@:: The processes waiting for one device or event; each device has its own queue and scheduling policy. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which process is in no queue ::@:: The one running on a core; every other process sits in the ready queue or a wait queue. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- movement between scheduling queues ::@:: A process leaves the ready queue when dispatched, joins a device queue when it waits for input/output (I/O), and rejoins the ready queue on completion. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- queue a parent process joins while it waits for a child to end ::@:: The queue for child termination, one of the wait queues. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- degree of multiprogramming ::@:: The number of processes resident in memory at one time. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what sets the degree of multiprogramming ::@:: The long-term scheduler, by choosing which jobs are admitted to memory. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## context switch
 
@@ -128,12 +128,12 @@ Cost depends on the hardware: memory speed, how many registers must be copied, a
 
 Flashcards for this section are as follows:
 
-- context switch ::@:: Saving the state of the process leaving a core and loading the state of the one that runs next.
-- what a context switch saves ::@:: The registers, the program counter and the stack pointer of the outgoing process, kept in its process control block.
-- why context switch time is overhead ::@:: No useful work runs during a switch, and the time grows with the complexity of the kernel and the process control block.
-- hardware dependence of a context switch ::@:: Time depends on memory speed, how many registers are copied, and whether one instruction can load or store them all.
-- multiple register sets and context switching ::@:: Some processors, such as Sun UltraSPARC, keep several register sets; a switch then changes which set is active and copies nothing.
-- when a context switch happens ::@:: The running process blocks, or the scheduler picks another process to run.
+- context switch ::@:: Saving the state of the process leaving a core and loading the state of the one that runs next. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a context switch saves ::@:: The registers, the program counter and the stack pointer of the outgoing process, kept in its process control block. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why context switch time is overhead ::@:: No useful work runs during a switch, and the time grows with the complexity of the kernel and the process control block. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- hardware dependence of a context switch ::@:: Time depends on memory speed, how many registers are copied, and whether one instruction can load or store them all. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- multiple register sets and context switching ::@:: Some processors, such as Sun UltraSPARC, keep several register sets; a switch then changes which set is active and copies nothing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- when a context switch happens ::@:: The running process blocks, or the scheduler picks another process to run. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## process creation
 
@@ -145,11 +145,11 @@ Creating a process means allocating processor time, memory, files and devices. T
 
 Flashcards for this section are as follows:
 
-- parent and child processes ::@:: A parent creates a child, and a child creates more children, so the processes of a system form a tree.
-- resources a new process needs ::@:: Processor time, memory, files and devices, plus any initialization data the parent passes.
-- resource sharing choices at creation ::@:: Almost all resources, a subset, or none.
-- execution choices at creation ::@:: The parent runs alongside the child, or the parent waits until the child finishes.
-- address space choices at creation ::@:: The child is a copy of the parent, same program and data, or a new program is loaded into it.
+- parent and child processes ::@:: A parent creates a child, and a child creates more children, so the processes of a system form a tree. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- resources a new process needs ::@:: Processor time, memory, files and devices, plus any initialization data the parent passes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- resource sharing choices at creation ::@:: Almost all resources, a subset, or none. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- execution choices at creation ::@:: The parent runs alongside the child, or the parent waits until the child finishes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- address space choices at creation ::@:: The child is a copy of the parent, same program and data, or a new program is loaded into it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### fork() return values
 
@@ -172,16 +172,16 @@ pid_t fork(void);    /* -1 on failure, 0 in the child, the child's pid in the pa
 
 Flashcards for this section are as follows:
 
-- prototype of `fork()`, and the call the code makes ::@:: `pid_t fork(void)`, called as `fork()`: returns twice, `0` in the child and the child's identifier in the parent, or `-1` on failure.
-- fork() ::@:: The UNIX and Linux system call that creates a child process holding a copy of the parent's entire address space. Both continue after the call.
-- fork() return value in the child ::@:: Zero, which tells the new process that it is the child.
-- fork() return value in the parent ::@:: The process identifier of the new child, a positive integer.
-- fork() return value on failure ::@:: A negative value in the original process, with no child created and the error recorded in errno.
-- why fork() returns two different values ::@:: The child copies the parent's address space and program counter, so both run the same code after the call; each gets one return value, which says which process it is.
-- what a child duplicates at fork() ::@:: The program, the global and local variables, the working and root directories, the open files, the resource limits and the program counter.
-- what differs between parent and child after fork() ::@:: Four things: the process identifier, the return value of fork(), the running time and the running state.
-- copy-on-write after fork() ::@:: Parent and child share one copy of the address space until one of them writes to a page, and only that page is copied. A child that calls exec() at once copies nothing.
-- clone() ::@:: The general Linux system call behind fork(); flags choose which resources the new process shares with its parent: address space, open files, signal handlers.
+- prototype of `fork()`, and the call the code makes ::@:: `pid_t fork(void)`, called as `fork()`: returns twice, `0` in the child and the child's identifier in the parent, or `-1` on failure. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- fork() ::@:: The UNIX and Linux system call that creates a child process holding a copy of the parent's entire address space. Both continue after the call. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- fork() return value in the child ::@:: Zero, which tells the new process that it is the child. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- fork() return value in the parent ::@:: The process identifier of the new child, a positive integer. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- fork() return value on failure ::@:: A negative value in the original process, with no child created and the error recorded in errno. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why fork() returns two different values ::@:: The child copies the parent's address space and program counter, so both run the same code after the call; each gets one return value, which says which process it is. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a child duplicates at fork() ::@:: The program, the global and local variables, the working and root directories, the open files, the resource limits and the program counter. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what differs between parent and child after fork() ::@:: Four things: the process identifier, the return value of fork(), the running time and the running state. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- copy-on-write after fork() ::@:: Parent and child share one copy of the address space until one of them writes to a page, and only that page is copied. A child that calls exec() at once copies nothing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- clone() ::@:: The general Linux system call behind fork(); flags choose which resources the new process shares with its parent: address space, open files, signal handlers. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### exec() and the program image
 
@@ -241,15 +241,15 @@ Both search the directories named by the `PATH` environment variable. `execlp` t
 
 Flashcards for this section are as follows:
 
-- exec() ::@:: The system call that replaces the calling process's address space with a new program from an executable file; the process identifier is unchanged.
-- prototype of `execlp()`, and the call that runs `ls` ::@:: `int execlp(const char *file, const char *arg0, ...)`, called as `execlp("ls", "ls", "-l", (char *) NULL)`: searches `PATH` for `file`, then reads `argv[0]` = `"ls"`, the argument `"-l"`, and a null pointer that ends the list; it returns only `-1` when the search fails.
-- prototype of `execvp()`, and the array the child passes ::@:: `int execvp(const char *file, char *const argv[])`, called as `execvp("ls", args)`: replaces the child with `ls` from the array `{"ls", "-l", NULL}`, program name first and `NULL` last.
-- execlp() ::@:: A form of exec() that finds the program on the command search path and passes it the argument list.
-- what exec() returns ::@:: Nothing on success, the calling program having been replaced. It returns only to report failure.
-- why the process identifier survives exec() ::@:: The parent must still recognize the child it waits for, so exec() replaces the program and data but keeps the identity.
-- the fork and exec pattern ::@:: The child calls exec() to run a different program, and the parent waits for it to finish.
-- the shell loop for running one command line ::@:: Read a command line, fork, run the program in the child with exec(), then wait for it in the parent.
-- why UNIX separates creating a process from loading its program ::@:: Most systems load a new program into a fresh address space in one step, so splitting fork() and exec() into two calls is unusual outside UNIX.
+- exec() ::@:: The system call that replaces the calling process's address space with a new program from an executable file; the process identifier is unchanged. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `execlp()`, and the call that runs `ls` ::@:: `int execlp(const char *file, const char *arg0, ...)`, called as `execlp("ls", "ls", "-l", (char *) NULL)`: searches `PATH` for `file`, then reads `argv[0]` = `"ls"`, the argument `"-l"`, and a null pointer that ends the list; it returns only `-1` when the search fails. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `execvp()`, and the array the child passes ::@:: `int execvp(const char *file, char *const argv[])`, called as `execvp("ls", args)`: replaces the child with `ls` from the array `{"ls", "-l", NULL}`, program name first and `NULL` last. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- execlp() ::@:: A form of exec() that finds the program on the command search path and passes it the argument list. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what exec() returns ::@:: Nothing on success, the calling program having been replaced. It returns only to report failure. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the process identifier survives exec() ::@:: The parent must still recognize the child it waits for, so exec() replaces the program and data but keeps the identity. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the fork and exec pattern ::@:: The child calls exec() to run a different program, and the parent waits for it to finish. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the shell loop for running one command line ::@:: Read a command line, fork, run the program in the child with exec(), then wait for it in the parent. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z-->
+- why UNIX separates creating a process from loading its program ::@:: Most systems load a new program into a fresh address space in one step, so splitting fork() and exec() into two calls is unusual outside UNIX. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## process termination
 
@@ -268,15 +268,15 @@ void _exit(int status);   /* ends the process at once, without flushing */
 
 Flashcards for this section are as follows:
 
-- prototype of `exit()`, and the call that ends the parent ::@:: `void exit(int status)`, called as `exit(1)`: flushes the streams and ends the process with that status for the parent to collect. `0` or `EXIT_SUCCESS` reports success, any other value or `EXIT_FAILURE` reports failure, and only the low eight bits survive.
-- prototype of `_exit()`, and the call the child makes when the exec fails ::@:: `void _exit(int status)`, called as `_exit(127)`: ends the process at once, skipping the flush, with `127` marking a failed exec.
-- difference between `exit()` and `_exit()` ::@:: `exit()` flushes the C library buffers before ending the process; `_exit()` ends it at once without flushing.
-- exit() ::@:: The call by which a process ends itself and hands a status value to the parent waiting for it; the C library version runs the flush and cleanup that `_exit()` skips.
-- resources reclaimed at termination ::@:: Memory, meaning text, data, heap and stack, along with the open files and the input/output (I/O) buffers.
-- how a return from main() ends a process ::@:: The C runtime library calls exit() when main() returns, so the process takes the ordinary exit path.
-- how a parent ends a child ::@:: With abort() in UNIX and Linux, or TerminateProcess() in Windows. The parent knows the child's process identifier from fork().
-- why a parent ends a child ::@:: The child exceeded its resource allocation, its task is no longer needed, or the parent is exiting.
-- cascading termination ::@:: A system in which a child may not outlive its parent. When a process ends, the operating system ends all of its children.
+- prototype of `exit()`, and the call that ends the parent ::@:: `void exit(int status)`, called as `exit(1)`: flushes the streams and ends the process with that status for the parent to collect. `0` or `EXIT_SUCCESS` reports success, any other value or `EXIT_FAILURE` reports failure, and only the low eight bits survive. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `_exit()`, and the call the child makes when the exec fails ::@:: `void _exit(int status)`, called as `_exit(127)`: ends the process at once, skipping the flush, with `127` marking a failed exec. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- difference between `exit()` and `_exit()` ::@:: `exit()` flushes the C library buffers before ending the process; `_exit()` ends it at once without flushing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- exit() ::@:: The call by which a process ends itself and hands a status value to the parent waiting for it; the C library version runs the flush and cleanup that `_exit()` skips. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- resources reclaimed at termination ::@:: Memory, meaning text, data, heap and stack, along with the open files and the input/output (I/O) buffers. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a return from main() ends a process ::@:: The C runtime library calls exit() when main() returns, so the process takes the ordinary exit path. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a parent ends a child ::@:: With abort() in UNIX and Linux, or TerminateProcess() in Windows. The parent knows the child's process identifier from fork(). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a parent ends a child ::@:: The child exceeded its resource allocation, its task is no longer needed, or the parent is exiting. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- cascading termination ::@:: A system in which a child may not outlive its parent. When a process ends, the operating system ends all of its children. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### wait() and the exit status
 
@@ -296,17 +296,17 @@ pid_t waitpid(pid_t pid, int *wstatus, int options);         /* waits for a chos
 
 Flashcards for this section are as follows:
 
-- prototype of `wait()` ::@:: `pid_t wait(int *wstatus)`, called as `wait(&status)`: blocks until a child ends, returns its identifier, and stores the encoded status through the pointer.
-- prototype of `waitpid()`, and the call that collects the child ::@:: `pid_t waitpid(pid_t pid, int *wstatus, int options)`, called as `waitpid(child, &status, 0)`: waits for that one child, stores the status, and takes no options beyond blocking.
-- option value that makes `waitpid()` return at once instead of waiting ::@:: `WNOHANG`, which returns `0` rather than an identifier when no child has ended.
-- what the pid argument of `waitpid()` selects ::@:: A positive value names one child, `-1` any child, `0` any child in the caller's process group, and below `-1` any child in that group.
-- what `options=0` asks of `waitpid()` ::@:: To block until the chosen child changes state, as plain `wait()` does.
-- what `WUNTRACED` adds to `waitpid()` ::@:: It reports a child that a signal stopped as well as one that ended.
-- what a `NULL` status pointer does in `wait()` or `waitpid()` ::@:: Discards the status, which suits a parent that only needs to reap the child.
-- wait() ::@:: The system call by which a parent waits for a child to finish; it returns that child's identifier and stores its exit status.
-- why wait() returns a process identifier ::@:: A parent may have several children, and the returned identifier says which one has just finished.
-- exit status ::@:: The integer a process passes to exit(), which its parent reads through the pointer given to wait().
-- what wait() releases ::@:: The last record of the ended child: its process table entry, process identifier and process control block.
+- prototype of `wait()` ::@:: `pid_t wait(int *wstatus)`, called as `wait(&status)`: blocks until a child ends, returns its identifier, and stores the encoded status through the pointer. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- prototype of `waitpid()`, and the call that collects the child ::@:: `pid_t waitpid(pid_t pid, int *wstatus, int options)`, called as `waitpid(child, &status, 0)`: waits for that one child, stores the status, and takes no options beyond blocking. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- option value that makes `waitpid()` return at once instead of waiting ::@:: `WNOHANG`, which returns `0` rather than an identifier when no child has ended. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the pid argument of `waitpid()` selects ::@:: A positive value names one child, `-1` any child, `0` any child in the caller's process group, and below `-1` any child in that group. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `options=0` asks of `waitpid()` ::@:: To block until the chosen child changes state, as plain `wait()` does. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `WUNTRACED` adds to `waitpid()` ::@:: It reports a child that a signal stopped as well as one that ended. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a `NULL` status pointer does in `wait()` or `waitpid()` ::@:: Discards the status, which suits a parent that only needs to reap the child. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- wait() ::@:: The system call by which a parent waits for a child to finish; it returns that child's identifier and stores its exit status. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why wait() returns a process identifier ::@:: A parent may have several children, and the returned identifier says which one has just finished. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- exit status ::@:: The integer a process passes to exit(), which its parent reads through the pointer given to wait(). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what wait() releases ::@:: The last record of the ended child: its process table entry, process identifier and process control block. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### decoding the exit status
 
@@ -337,9 +337,9 @@ void report_child_status(void)
 
 Flashcards for this section are as follows:
 
-- what `wait()` stores through its pointer ::@:: An encoded status, not the number `exit()` received; macros take apart the exit code, the signal number, and whether the child was stopped or killed.
-- what `WIFEXITED()` and `WEXITSTATUS()` do ::@:: `WIFEXITED(status)` reports whether the child exited normally, and `WEXITSTATUS(status)` gives the low eight bits it passed to `exit()`.
-- what `WIFSIGNALED()` and `WTERMSIG()` do ::@:: `WIFSIGNALED(status)` reports whether a signal ended the child, and `WTERMSIG(status)` names that signal.
+- what `wait()` stores through its pointer ::@:: An encoded status, not the number `exit()` received; macros take apart the exit code, the signal number, and whether the child was stopped or killed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `WIFEXITED()` and `WEXITSTATUS()` do ::@:: `WIFEXITED(status)` reports whether the child exited normally, and `WEXITSTATUS(status)` gives the low eight bits it passed to `exit()`. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what `WIFSIGNALED()` and `WTERMSIG()` do ::@:: `WIFSIGNALED(status)` reports whether a signal ended the child, and `WTERMSIG(status)` names that signal. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### zombie process
 
@@ -351,10 +351,10 @@ Every process passes through this state before it disappears, though normally on
 
 Flashcards for this section are as follows:
 
-- zombie process ::@:: A process that has terminated while its parent has not yet called wait(); its table entry, identifier and control block remain, but its memory and other resources are gone.
-- can a zombie process run ::@:: No: its address space is gone, so it has no program or data to execute.
-- what ends a zombie process ::@:: The parent calling wait(), which releases the process identifier, the process table entry and the process control block.
-- why the zombie state exists ::@:: It keeps the exit status until the parent collects it, and tells the kernel that the cleanup is unfinished.
+- zombie process ::@:: A process that has terminated while its parent has not yet called wait(); its table entry, identifier and control block remain, but its memory and other resources are gone. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- can a zombie process run ::@:: No: its address space is gone, so it has no program or data to execute. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what ends a zombie process ::@:: The parent calling wait(), which releases the process identifier, the process table entry and the process control block. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the zombie state exists ::@:: It keeps the exit status until the parent collects it, and tells the kernel that the cleanup is unfinished. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### orphan process
 
@@ -366,6 +366,6 @@ On UNIX and Linux, init or systemd takes that role: process 1 adopts orphans and
 
 Flashcards for this section are as follows:
 
-- orphan process ::@:: A process whose parent ended without calling wait(); it may still run, and it becomes a zombie when it ends.
-- who adopts orphans ::@:: On UNIX and Linux, init or systemd, process 1, which calls wait() periodically for the orphans it adopts.
-- why orphans need an adoptive parent ::@:: Without one, a terminated orphan would stay a zombie forever and keep its entry in the process table.
+- orphan process ::@:: A process whose parent ended without calling wait(); it may still run, and it becomes a zombie when it ends. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who adopts orphans ::@:: On UNIX and Linux, init or systemd, process 1, which calls wait() periodically for the orphans it adopts. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why orphans need an adoptive parent ::@:: Without one, a terminated orphan would stay a zombie forever and keep its entry in the process table. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

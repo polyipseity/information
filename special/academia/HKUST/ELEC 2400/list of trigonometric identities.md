@@ -20,7 +20,7 @@ Four trigonometric moves carry sinusoidal steady-state work: adding two angles, 
 
 Flashcards for this section are as follows:
 
-- why these identities: which four moves does sinusoidal analysis need? ::@:: Adding two angles, multiplying two sinusoids, squaring one sinusoid, and adding two sinusoids at one frequency.
+- why these identities: which four moves does sinusoidal analysis need? ::@:: Adding two angles, multiplying two sinusoids, squaring one sinusoid, and adding two sinusoids at one frequency. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## angles added and subtracted
 
@@ -32,11 +32,11 @@ A quarter turn converts one function into the other, $\cos\theta = \sin\left(\th
 
 Flashcards for this section are as follows:
 
-- angles added and subtracted / the cosine sum: how does $\cos(\alpha \pm \beta)$ expand? ::@:: $\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$; the second term takes the opposite sign.
-- angles added and subtracted / the sine sum: how does $\sin(\alpha \pm \beta)$ expand? ::@:: $\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$.
-- angles added and subtracted / sine to cosine: how is a sine written as a cosine? ::@:: $\sin\theta = \cos\left(\theta - \pi/2\right)$, a quarter cycle behind the cosine. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- angles added and subtracted / cosine to sine: how is a cosine written as a sine? ::@:: $\cos\theta = \sin\left(\theta + \pi/2\right)$, a quarter cycle ahead of the sine. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- angles added and subtracted / the derivative: how does the derivative of $V_p\cos\omega t$ come back as a cosine? ::@:: $-\omega V_p\sin\omega t = \omega V_p\cos\left(\omega t + \pi/2\right)$, using $\sin x = \cos\left(x - \pi/2\right)$.
+- angles added and subtracted / the cosine sum: how does $\cos(\alpha \pm \beta)$ expand? ::@:: $\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$; the second term takes the opposite sign. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- angles added and subtracted / the sine sum: how does $\sin(\alpha \pm \beta)$ expand? ::@:: $\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- angles added and subtracted / sine to cosine: how is a sine written as a cosine? ::@:: $\sin\theta = \cos\left(\theta - \pi/2\right)$, a quarter cycle behind the cosine. <!-- check: ignore-line[two_sided_calc_warning]: conceptual --> <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- angles added and subtracted / cosine to sine: how is a cosine written as a sine? ::@:: $\cos\theta = \sin\left(\theta + \pi/2\right)$, a quarter cycle ahead of the sine. <!-- check: ignore-line[two_sided_calc_warning]: conceptual --> <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- angles added and subtracted / the derivative: how does the derivative of $V_p\cos\omega t$ come back as a cosine? ::@:: $-\omega V_p\sin\omega t = \omega V_p\cos\left(\omega t + \pi/2\right)$, using $\sin x = \cos\left(x - \pi/2\right)$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## products of sinusoids
 
@@ -48,10 +48,10 @@ Cosine times cosine carries the power algebra. A voltage $V_p\cos\omega t$ multi
 
 Flashcards for this section are as follows:
 
-- products of sinusoids / cosine times cosine: how does $\cos A\cos B$ expand? ::@:: $\cos A\cos B = \frac{1}{2}\left[\cos(A - B) + \cos(A + B)\right]$: the difference of the angles gives the constant part and their sum the part at twice the frequency.
-- products of sinusoids / sine times sine: how does $\sin A\sin B$ expand? ::@:: $\sin A\sin B = \frac{1}{2}\left[\cos(A - B) - \cos(A + B)\right]$, the same pair with the doubled-frequency term subtracted.
-- products of sinusoids / sine times cosine: how does $\sin A\cos B$ expand? ::@:: $\sin A\cos B = \frac{1}{2}\left[\sin(A + B) + \sin(A - B)\right]$, a pair of sines rather than cosines.
-- products of sinusoids / the power use: which product gives the average power, and what does it leave? ::@:: $\cos A\cos B$: a voltage and a current a phase $\phi$ apart leave the constant $\frac{1}{2}V_pI_p\cos\phi$ plus a ripple at $2\omega$ that averages to zero. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- products of sinusoids / cosine times cosine: how does $\cos A\cos B$ expand? ::@:: $\cos A\cos B = \frac{1}{2}\left[\cos(A - B) + \cos(A + B)\right]$: the difference of the angles gives the constant part and their sum the part at twice the frequency. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- products of sinusoids / sine times sine: how does $\sin A\sin B$ expand? ::@:: $\sin A\sin B = \frac{1}{2}\left[\cos(A - B) - \cos(A + B)\right]$, the same pair with the doubled-frequency term subtracted. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- products of sinusoids / sine times cosine: how does $\sin A\cos B$ expand? ::@:: $\sin A\cos B = \frac{1}{2}\left[\sin(A + B) + \sin(A - B)\right]$, a pair of sines rather than cosines. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- products of sinusoids / the power use: which product gives the average power, and what does it leave? ::@:: $\cos A\cos B$: a voltage and a current a phase $\phi$ apart leave the constant $\frac{1}{2}V_pI_p\cos\phi$ plus a ripple at $2\omega$ that averages to zero. <!-- check: ignore-line[two_sided_calc_warning]: conceptual --> <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## squares and double angles
 
@@ -61,9 +61,9 @@ Squaring a sinusoid is the product case with $A = B$: $\cos^2\theta = \frac{1 + 
 
 Flashcards for this section are as follows:
 
-- squares and double angles / cosine squared: how does $\cos^2\theta$ expand, and what does that say about its mean? ::@:: $\cos^2\theta = \frac{1 + \cos2\theta}{2}$; the doubled-frequency term averages to zero over a cycle, so the mean is one half.
-- squares and double angles / sine squared: how does $\sin^2\theta$ expand, and what does that say about its mean? ::@:: $\sin^2\theta = \frac{1 - \cos2\theta}{2}$, whose mean over a cycle is also one half.
-- squares and double angles / the root-mean-square use: why is the root-mean-square value of a sinusoid its peak over $\sqrt{2}$? ::@:: The mean of the squared sinusoid is exactly half its squared peak, and the square root of that is the peak divided by $\sqrt{2}$.
+- squares and double angles / cosine squared: how does $\cos^2\theta$ expand, and what does that say about its mean? ::@:: $\cos^2\theta = \frac{1 + \cos2\theta}{2}$; the doubled-frequency term averages to zero over a cycle, so the mean is one half. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- squares and double angles / sine squared: how does $\sin^2\theta$ expand, and what does that say about its mean? ::@:: $\sin^2\theta = \frac{1 - \cos2\theta}{2}$, whose mean over a cycle is also one half. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- squares and double angles / the root-mean-square use: why is the root-mean-square value of a sinusoid its peak over $\sqrt{2}$? ::@:: The mean of the squared sinusoid is exactly half its squared peak, and the square root of that is the peak divided by $\sqrt{2}$. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## sums of sinusoids
 
@@ -75,9 +75,9 @@ One cosine plus one sine at the same frequency collapses into a single cosine, $
 
 Flashcards for this section are as follows:
 
-- sums of sinusoids / two cosines: how does $\cos A + \cos B$ collapse? ::@:: $\cos A + \cos B = 2\cos\frac{A + B}{2}\cos\frac{A - B}{2}$, one cosine at the mean angle modulated by half the difference.
-- sums of sinusoids / two sines: how does $\sin A + \sin B$ collapse? ::@:: $\sin A + \sin B = 2\sin\frac{A + B}{2}\cos\frac{A - B}{2}$.
-- sums of sinusoids / cosine plus sine: how does $a\cos\theta + b\sin\theta$ collapse, and what are the two quantities? ::@:: Into $\sqrt{a^2 + b^2}\cos\left(\theta - \phi\right)$ with $\phi = \tan^{-1}\left(b/a\right)$ in the quadrant of $(a, b)$: the magnitude and the phase of the sum phasor.
+- sums of sinusoids / two cosines: how does $\cos A + \cos B$ collapse? ::@:: $\cos A + \cos B = 2\cos\frac{A + B}{2}\cos\frac{A - B}{2}$, one cosine at the mean angle modulated by half the difference. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- sums of sinusoids / two sines: how does $\sin A + \sin B$ collapse? ::@:: $\sin A + \sin B = 2\sin\frac{A + B}{2}\cos\frac{A - B}{2}$. <!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- sums of sinusoids / cosine plus sine: how does $a\cos\theta + b\sin\theta$ collapse, and what are the two quantities? ::@:: Into $\sqrt{a^2 + b^2}\cos\left(\theta - \phi\right)$ with $\phi = \tan^{-1}\left(b/a\right)$ in the quadrant of $(a, b)$: the magnitude and the phase of the sum phasor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## quarter and half turns
 
@@ -89,6 +89,6 @@ Multiplying by $j$ is a quarter turn and multiplying by $-1$ is a half turn, so 
 
 Flashcards for this section are as follows:
 
-- quarter and half turns / the quarter turn: what do a cosine and a sine become when their angle gains $\pi/2$? ::@:: $\cos\left(\theta + \pi/2\right) = -\sin\theta$ and $\sin\left(\theta + \pi/2\right) = \cos\theta$: the pair rotates a quarter turn.
-- quarter and half turns / the half turn: what do a cosine and a sine become when their angle gains $\pi$? ::@:: $\cos\left(\theta + \pi\right) = -\cos\theta$ and $\sin\left(\theta + \pi\right) = -\sin\theta$: both are negated.
-- quarter and half turns / the phasor reading: which two complex factors produce the quarter turn and the half turn? ::@:: $j$ for the quarter turn and $-1$ for the half turn, so the two rotations are multiplication by those factors. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
+- quarter and half turns / the quarter turn: what do a cosine and a sine become when their angle gains $\pi/2$? ::@:: $\cos\left(\theta + \pi/2\right) = -\sin\theta$ and $\sin\left(\theta + \pi/2\right) = \cos\theta$: the pair rotates a quarter turn. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- quarter and half turns / the half turn: what do a cosine and a sine become when their angle gains $\pi$? ::@:: $\cos\left(\theta + \pi\right) = -\cos\theta$ and $\sin\left(\theta + \pi\right) = -\sin\theta$: both are negated. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- quarter and half turns / the phasor reading: which two complex factors produce the quarter turn and the half turn? ::@:: $j$ for the quarter turn and $-1$ for the half turn, so the two rotations are multiplication by those factors. <!-- check: ignore-line[two_sided_calc_warning]: conceptual --> <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

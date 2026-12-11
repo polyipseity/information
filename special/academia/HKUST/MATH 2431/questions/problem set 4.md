@@ -25,7 +25,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - explanation: {@{Multiplying by $10$ does not change the shape of these sets}@}, because {@{the definition already contains all decimal scales $10^n$}@}, so it is enough to study {@{the range $\alpha\in(1,10)$}@}. <br/>
 >     If {@{the product satisfies $\alpha t<10$}@}, multiplying shifts {@{$[1,t)$ to $[\alpha,\alpha t)$}@}, which is {@{exactly $M_{\alpha t}\setminus M_{\alpha}$}@}. <br/>
 >     If {@{the product satisfies $\alpha t>10$}@}, the scaled interval {@{crosses the digit boundary at $10$}@}, so split {@{it there and rewrite each piece in the same generator form}@}. <br/>
->     In either case {@{the conclusion $\alpha M_t\in\mathcal M$ holds}@}.
+>     In either case {@{the conclusion $\alpha M_t\in\mathcal M$ holds}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -34,7 +34,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The rescaling leaves the probability unchanged, $P(\alpha M_t)=P(M_t)$}@}
-> - explanation: In the first case {@{the logarithms cancel}@}, giving {@{the value $P(\alpha M_t)=\log_{10}(\alpha t)-\log_{10}(\alpha)=\log_{10}(t)$}@}; in the second case {@{the same cancellation still applies}@}, giving {@{the same value $P(\alpha M_t)=\log_{10}(t)$}@}.
+> - explanation: In the first case {@{the logarithms cancel}@}, giving {@{the value $P(\alpha M_t)=\log_{10}(\alpha t)-\log_{10}(\alpha)=\log_{10}(t)$}@}; in the second case {@{the same cancellation still applies}@}, giving {@{the same value $P(\alpha M_t)=\log_{10}(t)$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -45,7 +45,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > - solution: {@{The first-digit law is Benford's, $P(\text{first digit}=k)=\log_{10}(1+1/k)$}@}
 > - explanation: A number has {@{first digit $k$}@} exactly when it lies in {@{one of the intervals $10^n[k,k+1)$}@}. <br/>
 >     So the event is {@{the union $\bigcup_{n\in\mathbb Z}10^n[k,k+1)$, the slice between $M_k$ and $M_{k+1}$}@}. <br/>
->     Therefore its probability is {@{the difference $P(\text{first digit}=k)=P(M_{k+1})-P(M_k)=\log_{10}(k+1)-\log_{10}(k)=\log_{10}(1+1/k)$}@}.
+>     Therefore its probability is {@{the difference $P(\text{first digit}=k)=P(M_{k+1})-P(M_k)=\log_{10}(k+1)-\log_{10}(k)=\log_{10}(1+1/k)$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -68,7 +68,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >     Third, if {@{$A_1,A_2,\ldots\in\mathcal M''$ are pairwise disjoint}@}, then {@{scaling preserves disjointness}@}, and countable additivity gives {@{the chain $P\!\left(\alpha\left(\bigcup_i A_i\right)\right)=P\!\left(\bigcup_i \alpha A_i\right)=\sum_i P(\alpha A_i)=\sum_i P(A_i)=P\!\left(\bigcup_i A_i\right)$}@}. <br/>
 >     So {@{$\mathcal M''$ is a Dynkin system}@}, and by part (b) {@{every generator $M_t$ lies in $\mathcal M''$}@}. <br/>
 >     Also {@{$\{M_t:1<t<10\}$ is a $\pi$-system because $M_s\cap M_t=M_{\min\{s,t\}}$}@}, so {@{the $\pi$-$\lambda$ theorem gives $\mathcal M=\sigma(\{M_t:1<t<10\})\subseteq\mathcal M''$}@}. <br/>
->     Since {@{$\mathcal M''\subseteq\mathcal M$ by definition}@}, we conclude {@{the two families agree, $\mathcal M''=\mathcal M$}@}, hence for every {@{set $A\in\mathcal M$}@} both {@{$\alpha A\in\mathcal M$ and $P(\alpha A)=P(A)$ hold}@}.
+>     Since {@{$\mathcal M''\subseteq\mathcal M$ by definition}@}, we conclude {@{the two families agree, $\mathcal M''=\mathcal M$}@}, hence for every {@{set $A\in\mathcal M$}@} both {@{$\alpha A\in\mathcal M$ and $P(\alpha A)=P(A)$ hold}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -78,7 +78,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{On $\Omega=\{1,2,3,4\}$ the union of $\mathcal F_1=\{\varnothing,\{1\},\{2,3,4\},\Omega\}$ and $\mathcal F_2=\{\varnothing,\{2\},\{1,3,4\},\Omega\}$ is not a sigma-algebra}@}
 > - explanation: Take {@{the space $\Omega=\{1,2,3,4\}$}@} with {@{$\mathcal F_1=\{\varnothing,\{1\},\{2,3,4\},\Omega\}$ and $\mathcal F_2=\{\varnothing,\{2\},\{1,3,4\},\Omega\}$}@}. <br/>
->     Their union contains {@{$\{1\}$ and $\{2\}$}@} but not {@{the set $\{1,2\}$}@}, so it {@{fails closure under unions and is not a sigma-algebra}@}.
+>     Their union contains {@{$\{1\}$ and $\{2\}$}@} but not {@{the set $\{1,2\}$}@}, so it {@{fails closure under unions and is not a sigma-algebra}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -88,7 +88,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{Both $[a,b]$ and $(-\infty,a]$ are Borel sets}@}
 > - explanation: Every {@{$[a,b+1/n)$ is in $\mathcal B(\mathbb R)$}@}, so {@{the intersection $[a,b]=\bigcap_{n\ge1}[a,b+1/n)$}@} is {@{Borel by countable intersection}@}. <br/>
->     Similarly, {@{the union $(-\infty,a]=\bigcup_{n\ge1}(a-n,a]$}@} is {@{Borel by countable union}@}.
+>     Similarly, {@{the union $(-\infty,a]=\bigcup_{n\ge1}(a-n,a]$}@} is {@{Borel by countable union}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -101,7 +101,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >     Then {@{the intersection $(-\infty,b)=\bigcap_{n\ge1}(-\infty,b+1/n]$}@} belongs to {@{the family $\mathcal B_2$}@}, and therefore each half-open interval satisfies {@{the identity $[a,b)=(-\infty,b)\setminus(-\infty,a)$}@}, so {@{the inclusion $\mathcal B(\mathbb R)\subseteq\mathcal B_2$ holds}@}. <br/>
 >     Also each half-line satisfies {@{the identity $(-\infty,b]=(b,\infty)^c$}@}, so {@{the sigma-algebra generated by open sets contains $\mathcal B_2$}@}. <br/>
 >     Conversely, {@{every open set is a countable union of disjoint open intervals}@}, and each {@{open interval $(a,b)$}@} can be written as {@{the union $\bigcup_{n\ge1}[a+1/n,b)$}@}; thus {@{every open set is Borel}@}. <br/>
->     Therefore all three generating families yield {@{the same Borel sigma-algebra}@}.
+>     Therefore all three generating families yield {@{the same Borel sigma-algebra}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -111,7 +111,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{The probability is $P([2,3])=e^{-2\lambda}-e^{-3\lambda}$, and the half-life is $t_{1/2}=\dfrac{\ln 2}{\lambda}$}@}
 > - explanation: For {@{the exponential law with density $\lambda e^{-\lambda x}\mathbf1_{(0,\infty)}(x)$}@}, {@{the interval probability is $P([2,3])=\int_2^3\lambda e^{-\lambda x}\,dx=e^{-2\lambda}-e^{-3\lambda}$}@}, which at {@{the value $\lambda=1$}@} becomes {@{the number $e^{-2}(1-e^{-1})\approx0.0855$}@}. <br/>
->     {@{The half-life $t_{1/2}$}@} solves {@{the survival equation $P(X\ge t_{1/2})=e^{-\lambda t_{1/2}}=1/2$}@}, so {@{it equals $\dfrac{\ln 2}{\lambda}$}@}.
+>     {@{The half-life $t_{1/2}$}@} solves {@{the survival equation $P(X\ge t_{1/2})=e^{-\lambda t_{1/2}}=1/2$}@}, so {@{it equals $\dfrac{\ln 2}{\lambda}$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -120,7 +120,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The exponential law is memoryless, $P(X>s+t\mid X>s)=P(X>t)$}@}
-> - explanation: The exponential law is memoryless because {@{the inclusion $(s+t,\infty)\subseteq(s,\infty)$ holds for every $s,t\ge0$}@}, since conditioning on {@{the later time $s$ that has already elapsed}@} gives {@{the ratio $P(X>s+t\mid X>s)=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(X>t)$}@}, and this identity is {@{the memoryless property}@}.
+> - explanation: The exponential law is memoryless because {@{the inclusion $(s+t,\infty)\subseteq(s,\infty)$ holds for every $s,t\ge0$}@}, since conditioning on {@{the later time $s$ that has already elapsed}@} gives {@{the ratio $P(X>s+t\mid X>s)=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(X>t)$}@}, and this identity is {@{the memoryless property}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -141,7 +141,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > - solution: {@{Only the exponent $k=2$ produces a probability density function}@}
 > - explanation: Integrability requires {@{the exponent range $k>1$}@}, and then {@{the integral is $\int_1^{\infty}x^{-k}\,dx=1/(k-1)$}@}; {@{setting it equal to $1$}@} forces {@{the unique choice $k=2$}@}. <br/>
->     Thus {@{the only exponent producing a PDF is $k=2$}@}.
+>     Thus {@{the only exponent producing a PDF is $k=2$}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -150,7 +150,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{The density $f(x)=x^{-2}\mathbf1_{[1,\infty)}(x)$ works, since $c\sqrt f$ is not integrable for any $c>0$}@}
-> - explanation: Taking {@{exactly that density $f(x)=x^{-2}\mathbf1_{[1,\infty)}(x)$}@} works, because {@{the square root $\sqrt f(x)=x^{-1}\mathbf1_{[1,\infty)}(x)$}@} is {@{not integrable on $[1,\infty)$}@}, so {@{no positive constant can normalize $c\sqrt f$ into a density}@}.
+> - explanation: Taking {@{exactly that density $f(x)=x^{-2}\mathbf1_{[1,\infty)}(x)$}@} works, because {@{the square root $\sqrt f(x)=x^{-1}\mathbf1_{[1,\infty)}(x)$}@} is {@{not integrable on $[1,\infty)$}@}, so {@{no positive constant can normalize $c\sqrt f$ into a density}@}. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 

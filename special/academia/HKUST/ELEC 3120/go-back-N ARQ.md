@@ -20,8 +20,8 @@ Go-back-N keeps a window of packets in flight and recovers from a loss by resend
 
 Flashcards for this section are as follows:
 
-- go-back-N recovery: which packets does the sender resend after a loss? ::@:: The lost packet and every packet after it in the window.
-- receiver buffer: how much out-of-order data does the receiver hold? ::@:: None, since anything other than the next expected packet is discarded.
+- go-back-N recovery: which packets does the sender resend after a loss? ::@:: The lost packet and every packet after it in the window. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- receiver buffer: how much out-of-order data does the receiver hold? ::@:: None, since anything other than the next expected packet is discarded. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## pipelining
 
@@ -33,11 +33,11 @@ On a $50\text{ Mbps}$ path with $100\text{ ms}$ of propagation delay each way, s
 
 Flashcards for this section are as follows:
 
-- the gain: what does go-back-N buy over stop-and-wait? ::@:: Several packets travel at once, so the link stays busy while acknowledgements come back.
-- window size: what must the window cover for the link to stay full? ::@:: One round trip of transmission at the link's rate.
-- throughput with a window of $8$: on a $50\text{ Mbps}$ path with a $200\text{ ms}$ round trip, what does go-back-N reach with a window of $8$ packets of $1460$ bytes? ::@:: $8 \times 1460 = 11{,}680$ bytes per round trip, so $11{,}680 \div 0.2\text{ s} = 58{,}400$ bytes per second. The link carries $50\text{ Mbps} = 6{,}250{,}000\text{ bytes/s}$, so that is $58{,}400 \div 6{,}250{,}000 \approx 0.9\%$ of it.
-- window to fill the path: on a $50\text{ Mbps}$ path with a $200\text{ ms}$ round trip, how many packets of $1460$ bytes fill the path? ::@:: The bandwidth-delay product is $50\text{ Mbps} \times 0.2\text{ s} = 10\text{ Mbit} = 1.25\text{ MB} = 1{,}250{,}000\text{ bytes}$, and $1{,}250{,}000 \div 1460 \approx 856$ packets.
-- stop-and-wait on the same path: on a $50\text{ Mbps}$ path with $100\text{ ms}$ of propagation delay each way, so a round trip of about $200\text{ ms}$, what does stop-and-wait reach with packets of $1460$ bytes? ::@:: One packet per round trip, $1460 \div 0.2 = 7300$ bytes per second, and $7300 \times 8 = 58{,}400$ bytes per second with a window of $8$ packets.
+- the gain: what does go-back-N buy over stop-and-wait? ::@:: Several packets travel at once, so the link stays busy while acknowledgements come back. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- window size: what must the window cover for the link to stay full? ::@:: One round trip of transmission at the link's rate. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- throughput with a window of $8$: on a $50\text{ Mbps}$ path with a $200\text{ ms}$ round trip, what does go-back-N reach with a window of $8$ packets of $1460$ bytes? ::@:: $8 \times 1460 = 11{,}680$ bytes per round trip, so $11{,}680 \div 0.2\text{ s} = 58{,}400$ bytes per second. The link carries $50\text{ Mbps} = 6{,}250{,}000\text{ bytes/s}$, so that is $58{,}400 \div 6{,}250{,}000 \approx 0.9\%$ of it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- window to fill the path: on a $50\text{ Mbps}$ path with a $200\text{ ms}$ round trip, how many packets of $1460$ bytes fill the path? ::@:: The bandwidth-delay product is $50\text{ Mbps} \times 0.2\text{ s} = 10\text{ Mbit} = 1.25\text{ MB} = 1{,}250{,}000\text{ bytes}$, and $1{,}250{,}000 \div 1460 \approx 856$ packets. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- stop-and-wait on the same path: on a $50\text{ Mbps}$ path with $100\text{ ms}$ of propagation delay each way, so a round trip of about $200\text{ ms}$, what does stop-and-wait reach with packets of $1460$ bytes? ::@:: One packet per round trip, $1460 \div 0.2 = 7300$ bytes per second, and $7300 \times 8 = 58{,}400$ bytes per second with a window of $8$ packets. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## sender rules
 
@@ -47,8 +47,8 @@ The sender sends up to $N$ packets without an acknowledgement, with a timer on e
 
 Flashcards for this section are as follows:
 
-- in flight: in go-back-N with window size $N$, how many unacknowledged packets may be outstanding? ::@:: Up to $N$, one timer per packet.
-- cost of one loss: on a path with $100\text{ ms}$ of propagation delay each way and a $250\text{ ms}$ timer, a window of $8$ packets is in flight and the first packet is lost; how many packets does go-back-N resend? ::@:: All $8$, the lost packet and the $7$ after it: $8 \times 1460 = 11{,}680$ bytes, once the timer expires.
+- in flight: in go-back-N with window size $N$, how many unacknowledged packets may be outstanding? ::@:: Up to $N$, one timer per packet. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- cost of one loss: on a path with $100\text{ ms}$ of propagation delay each way and a $250\text{ ms}$ timer, a window of $8$ packets is in flight and the first packet is lost; how many packets does go-back-N resend? ::@:: All $8$, the lost packet and the $7$ after it: $8 \times 1460 = 11{,}680$ bytes, once the timer expires. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## cumulative acknowledgement
 
@@ -60,10 +60,10 @@ The sender reads the same number two ways: everything below it is safely held, a
 
 Flashcards for this section are as follows:
 
-- cumulative acknowledgement: what does an acknowledgement of $n$ mean in go-back-N? ::@:: Every packet before $n$ arrived, and in order.
-- one acknowledgement, many timers: what does a single cumulative acknowledgement retire? ::@:: Every timer for the packets before the number it carries.
-- the two readings: what does the number in a cumulative acknowledgement tell the sender? ::@:: Which packets are safely held, and which are still missing or were discarded.
-- where the number counts from: what does the sequence number in a cumulative acknowledgement count from? ::@:: The start of the stream, not the start of the current window, which is what makes one number cover every earlier packet.
+- cumulative acknowledgement: what does an acknowledgement of $n$ mean in go-back-N? ::@:: Every packet before $n$ arrived, and in order. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- one acknowledgement, many timers: what does a single cumulative acknowledgement retire? ::@:: Every timer for the packets before the number it carries. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the two readings: what does the number in a cumulative acknowledgement tell the sender? ::@:: Which packets are safely held, and which are still missing or were discarded. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where the number counts from: what does the sequence number in a cumulative acknowledgement count from? ::@:: The start of the stream, not the start of the current window, which is what makes one number cover every earlier packet. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## partial acknowledgement
 
@@ -75,9 +75,9 @@ The receiver accepts only the next expected packet and discards everything else,
 
 Flashcards for this section are as follows:
 
-- partial acknowledgement: what is a partial acknowledgement? ::@:: An acknowledgement that covers some of the outstanding packets and not others, saying a later packet arrived while an earlier one is still missing.
-- impossible in go-back-N: why can a partial acknowledgement not arise in go-back-N? ::@:: The receiver discards any packet that is not the next one it expects, so it never holds a later packet while an earlier one is missing.
-- where partial acknowledgements live: which protocol acknowledges packets that arrived early, one by one? ::@:: Selective repeat, whose receiver stores the early packets and acknowledges each on arrival.
+- partial acknowledgement: what is a partial acknowledgement? ::@:: An acknowledgement that covers some of the outstanding packets and not others, saying a later packet arrived while an earlier one is still missing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- impossible in go-back-N: why can a partial acknowledgement not arise in go-back-N? ::@:: The receiver discards any packet that is not the next one it expects, so it never holds a later packet while an earlier one is missing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- where partial acknowledgements live: which protocol acknowledges packets that arrived early, one by one? ::@:: Selective repeat, whose receiver stores the early packets and acknowledges each on arrival. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## timers
 
@@ -87,8 +87,8 @@ The timers decide when a loss is noticed, and how a loss is repaired depends on 
 
 Flashcards for this section are as follows:
 
-- what the timers decide: what do the timers decide? ::@:: When a loss is noticed, since no acknowledgement arrives while a packet or its acknowledgement is lost.
-- one timer per packet: what is the textbook rule for timers in go-back-N? ::@:: One timer for each packet in the window, all running for the same length.
+- what the timers decide: what do the timers decide? ::@:: When a loss is noticed, since no acknowledgement arrives while a packet or its acknowledgement is lost. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- one timer per packet: what is the textbook rule for timers in go-back-N? ::@:: One timer for each packet in the window, all running for the same length. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### equal timers
 
@@ -98,8 +98,8 @@ The textbook rule is one timer per packet, all of the same length. The oldest ou
 
 Flashcards for this section are as follows:
 
-- equal timers: which expiry triggers the recovery when every timer has the same length? ::@:: The oldest outstanding packet's, because it was started first.
-- why it covers the rest: why does the oldest expiry settle the whole window? ::@:: The recovery resends that packet and every packet behind it, so the packets whose timers would have fired later are sent again anyway.
+- equal timers: which expiry triggers the recovery when every timer has the same length? ::@:: The oldest outstanding packet's, because it was started first. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why it covers the rest: why does the oldest expiry settle the whole window? ::@:: The recovery resends that packet and every packet behind it, so the packets whose timers would have fired later are sent again anyway. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### single timer
 
@@ -109,8 +109,8 @@ Many implementations keep one timer for the oldest unacknowledged packet instead
 
 Flashcards for this section are as follows:
 
-- single timer: what does an implementation that keeps one timer for the oldest unacknowledged packet restart when an acknowledgement arrives? ::@:: That timer, for the new oldest unacknowledged packet.
-- the same behaviour: why does a single timer behave like one timer per packet? ::@:: The packets are sent in order, so the oldest unacknowledged packet is always the first one to expire.
+- single timer: what does an implementation that keeps one timer for the oldest unacknowledged packet restart when an acknowledgement arrives? ::@:: That timer, for the new oldest unacknowledged packet. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the same behaviour: why does a single timer behave like one timer per packet? ::@:: The packets are sent in order, so the oldest unacknowledged packet is always the first one to expire. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### unequal timers
 
@@ -120,9 +120,9 @@ Timers may differ in length. The shortest one fires first, and the recovery star
 
 Flashcards for this section are as follows:
 
-- unequal timers: the timers differ in length and a later packet's timer fires first; what happens? ::@:: The recovery starts from that later packet, the receiver discards the retransmission as out of order, and the real loss is repaired only when the earliest missing packet's timer fires.
-- the waste: what is wasted when a later packet's timer fires before the earliest missing packet's? ::@:: The bandwidth of that retransmission, since the receiver is still waiting for the earlier packet and discards it again.
-- the unchanged answer: what does the receiver send while the earlier packet is still missing? ::@:: The same acknowledgement as before, naming the packet it is still waiting for.
+- unequal timers: the timers differ in length and a later packet's timer fires first; what happens? ::@:: The recovery starts from that later packet, the receiver discards the retransmission as out of order, and the real loss is repaired only when the earliest missing packet's timer fires. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the waste: what is wasted when a later packet's timer fires before the earliest missing packet's? ::@:: The bandwidth of that retransmission, since the receiver is still waiting for the earlier packet and discards it again. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the unchanged answer: what does the receiver send while the earlier packet is still missing? ::@:: The same acknowledgement as before, naming the packet it is still waiting for. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### spurious timeout
 
@@ -132,9 +132,9 @@ A timer can fire when nothing was lost. The frame and its acknowledgement both a
 
 Flashcards for this section are as follows:
 
-- spurious timeout: what does the sender do when its timer fires although the frame and its acknowledgement both arrived? ::@:: It resends, and the receiver discards the duplicate and repeats the acknowledgement.
-- Karn's algorithm: why is no round-trip time sample taken from a retransmitted packet? ::@:: The sample is ambiguous, because it may belong to the first transmission or to the retransmission, and the two differ.
-- why the resend happens anyway: why does the sender resend when the acknowledgement was only late? ::@:: It cannot tell that the frame and its acknowledgement both arrived, so it takes the expired timer for a loss and resends.
+- spurious timeout: what does the sender do when its timer fires although the frame and its acknowledgement both arrived? ::@:: It resends, and the receiver discards the duplicate and repeats the acknowledgement. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- Karn's algorithm: why is no round-trip time sample taken from a retransmitted packet? ::@:: The sample is ambiguous, because it may belong to the first transmission or to the retransmission, and the two differ. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the resend happens anyway: why does the sender resend when the acknowledgement was only late? ::@:: It cannot tell that the frame and its acknowledgement both arrived, so it takes the expired timer for a loss and resends. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### timer restart
 
@@ -144,8 +144,8 @@ When a cumulative acknowledgement arrives, the timer of the oldest unacknowledge
 
 Flashcards for this section are as follows:
 
-- timer restart: which timer is restarted when a cumulative acknowledgement arrives? ::@:: The timer of the oldest unacknowledged packet, not the timers of the packets behind it.
-- the reason: why do the timers of the packets behind it keep their deadlines? ::@:: They were set when those packets were sent, and they have been travelling longer, so their remaining time is smaller.
+- timer restart: which timer is restarted when a cumulative acknowledgement arrives? ::@:: The timer of the oldest unacknowledged packet, not the timers of the packets behind it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the reason: why do the timers of the packets behind it keep their deadlines? ::@:: They were set when those packets were sent, and they have been travelling longer, so their remaining time is smaller. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## recovery
 
@@ -157,12 +157,12 @@ The numbers for one loss: a window of $8$ packets of $1460$ bytes on a $50\text{
 
 Flashcards for this section are as follows:
 
-- the recovery: which packets does the sender resend when the timer for packet $k$ expires? ::@:: Packet $k$ and every packet after it in the window.
-- why they are sent again: why does the receiver need the packets behind the loss again? ::@:: It discarded them when they arrived out of order, since it accepts only the next expected packet.
-- one loss in numbers: a window of $8$ packets of $1460$ bytes, a $250\text{ ms}$ timer and a $200\text{ ms}$ round trip, with packet $3$ lost; how much is resent? ::@:: Packets $3$ to $8$, which is $8 - 3 + 1 = 6$ packets and $6 \times 1460 = 8760$ bytes.
-- the acknowledgements: what do the receiver's acknowledgements do after the retransmission? ::@:: One per packet as each is accepted, and they retire the timers of the retransmitted packets.
-- the figure: what does the go-back-N sliding window diagram show, and which packet is lost? <p> ![go-back-N sliding window: the sender's row shows packets 0 to 4 sent, 5 to 8 acknowledged and 9 to 12 in flight, while the receiver's row shows packets 0 to 4 received, packet 5 lost and packets 6 to 8 discarded as out of order](../../../../archives/Wikimedia%20Commons/Gobackn.svg) ::@:: Two rows of numbered slots: the sender has packets 0 to 4 sent, 5 to 8 acknowledged and 9 to 12 in flight, while the receiver has received 0 to 4, lost packet 5 and discarded packets 6 to 8 as out of order.
-- draw the go-back-N window: what does the diagram show about the sender and the receiver after a loss? ::@:: The sender holds packets in three states, sent, acknowledged and in flight, while the receiver has a hole where the lost packet was and has discarded the packets that arrived behind it.
+- the recovery: which packets does the sender resend when the timer for packet $k$ expires? ::@:: Packet $k$ and every packet after it in the window. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why they are sent again: why does the receiver need the packets behind the loss again? ::@:: It discarded them when they arrived out of order, since it accepts only the next expected packet. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- one loss in numbers: a window of $8$ packets of $1460$ bytes, a $250\text{ ms}$ timer and a $200\text{ ms}$ round trip, with packet $3$ lost; how much is resent? ::@:: Packets $3$ to $8$, which is $8 - 3 + 1 = 6$ packets and $6 \times 1460 = 8760$ bytes. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the acknowledgements: what do the receiver's acknowledgements do after the retransmission? ::@:: One per packet as each is accepted, and they retire the timers of the retransmitted packets. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the figure: what does the go-back-N sliding window diagram show, and which packet is lost? <p> ![go-back-N sliding window: the sender's row shows packets 0 to 4 sent, 5 to 8 acknowledged and 9 to 12 in flight, while the receiver's row shows packets 0 to 4 received, packet 5 lost and packets 6 to 8 discarded as out of order](../../../../archives/Wikimedia%20Commons/Gobackn.svg) ::@:: Two rows of numbered slots: the sender has packets 0 to 4 sent, 5 to 8 acknowledged and 9 to 12 in flight, while the receiver has received 0 to 4, lost packet 5 and discarded packets 6 to 8 as out of order. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- draw the go-back-N window: what does the diagram show about the sender and the receiver after a loss? ::@:: The sender holds packets in three states, sent, acknowledged and in flight, while the receiver has a hole where the lost packet was and has discarded the packets that arrived behind it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## receiver rules
 
@@ -174,7 +174,7 @@ If the receiver expects packet 3 and packets 4 to 8 arrive first, each is discar
 
 Flashcards for this section are as follows:
 
-- acknowledgement: which sequence number does a go-back-N receiver acknowledge? ::@:: The next one it expects.
-- early arrival: what does the receiver do with a packet that skips ahead? ::@:: It discards it, since the sender will resend it in order.
-- duplicate: what does the receiver do with a repeated packet? ::@:: It discards it and acknowledges the next expected number again.
-- packets behind the loss: a go-back-N receiver expects packet 3 and packets 4 to 8 arrive first; what does it do with them? ::@:: It discards each one and acknowledges 3 again, so the sender has to send them all again.
+- acknowledgement: which sequence number does a go-back-N receiver acknowledge? ::@:: The next one it expects. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- early arrival: what does the receiver do with a packet that skips ahead? ::@:: It discards it, since the sender will resend it in order. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- duplicate: what does the receiver do with a repeated packet? ::@:: It discards it and acknowledges the next expected number again. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- packets behind the loss: a go-back-N receiver expects packet 3 and packets 4 to 8 arrive first; what does it do with them? ::@:: It discards each one and acknowledges 3 again, so the sender has to send them all again. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

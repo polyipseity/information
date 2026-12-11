@@ -15,9 +15,9 @@ Market participants are those who get involved in financial transactions in the 
 
 Flashcards for this section are as follows:
 
-- what counts as a financial market participant ::@:: Anyone who gets involved in financial transactions in the financial system.
-- the groups traders in financial markets are broadly classified into ::@:: Intermediaries, investors, speculators and arbitrageurs, hedgers, producers, and government, or public agencies.
-- a defining property of the set of financial market participants ::@:: It is highly heterogeneous, and many constraints limit what each participant may do.
+- what counts as a financial market participant ::@:: Anyone who gets involved in financial transactions in the financial system. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the groups traders in financial markets are broadly classified into ::@:: Intermediaries, investors, speculators and arbitrageurs, hedgers, producers, and government, or public agencies. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a defining property of the set of financial market participants ::@:: It is highly heterogeneous, and many constraints limit what each participant may do. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## intermediaries
 
@@ -27,9 +27,9 @@ Intermediaries help match up buyers and sellers. Banks and large financial insti
 
 Flashcards for this section are as follows:
 
-- what intermediaries do in financial markets ::@:: They help match up buyers and sellers.
-- how banks and large financial institutions take part as market participants ::@:: As brokers and dealers, and it is common to play both roles at once as broker-dealers, such as Charles Schwab and Fidelity Investment.
-- who carries the price risk in an intermediated trade, broker or dealer ::@:: The dealer, which takes the other side out of its own inventory; a broker only finds the other side and keeps no position.
+- what intermediaries do in financial markets ::@:: They help match up buyers and sellers. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how banks and large financial institutions take part as market participants ::@:: As brokers and dealers, and it is common to play both roles at once as broker-dealers, such as Charles Schwab and Fidelity Investment. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who carries the price risk in an intermediated trade, broker or dealer ::@:: The dealer, which takes the other side out of its own inventory; a broker only finds the other side and keeps no position. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### brokers
 
@@ -39,9 +39,9 @@ A broker does not take a position of its own. It is just a match-maker: it earns
 
 Flashcards for this section are as follows:
 
-- whether a broker takes a position of its own ::@:: No. A broker is just a match-maker.
-- how a broker earns from a trade ::@:: Fees from the trade, with research and advice also part of what it offers.
-- why a broker's income does not depend on the direction of the market ::@:: It is paid a fee for matching and takes no position, so the price risk stays with the client.
+- whether a broker takes a position of its own ::@:: No. A broker is just a match-maker. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a broker earns from a trade ::@:: Fees from the trade, with research and advice also part of what it offers. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a broker's income does not depend on the direction of the market ::@:: It is paid a fee for matching and takes no position, so the price risk stays with the client. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### dealers
 
@@ -51,10 +51,10 @@ A dealer takes its own positions with inventory and trades with buyers and selle
 
 Flashcards for this section are as follows:
 
-- what a dealer does with inventory ::@:: It takes its own positions and trades with buyers and sellers.
-- what a dealer typically tries to do with its position ::@:: Unwind it, on a daily basis.
-- how a dealer earns from trading ::@:: The bid-ask spread, along with make and take fees.
-- why a dealer unwinds its position on a daily basis ::@:: The inventory is exposed to price moves until the other side appears, so unwinding quickly shortens the time the risk is carried, and the spread pays for carrying it.
+- what a dealer does with inventory ::@:: It takes its own positions and trades with buyers and sellers. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a dealer typically tries to do with its position ::@:: Unwind it, on a daily basis. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a dealer earns from trading ::@:: The bid-ask spread, along with make and take fees. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a dealer unwinds its position on a daily basis ::@:: The inventory is exposed to price moves until the other side appears, so unwinding quickly shortens the time the risk is carried, and the spread pays for carrying it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## market making
 
@@ -66,13 +66,13 @@ Market making is a service, and the spread is what pays for it. The maker stands
 
 Flashcards for this section are as follows:
 
-- what a market maker is ::@:: The more general term for a liquidity provider; dealers can be categorized as market makers.
-- how a market maker makes money ::@:: By quoting bid and ask, as well as from make fees (rebates).
-- when a market maker loses money ::@:: When the market moves against its position, or when an informed or high-speed speculator trades against it.
-- who is making market in the broad sense ::@:: Anyone who places a limit order that is not immediately executed: placing it is providing liquidity.
-- what the term market maker typically refers to ::@:: A more specialized financial institution, or a service, obligated to quote.
-- who provides liquidity and who consumes it ::@:: The trader who rests a limit order provides it, and the trader who takes a quote consumes it; a market maker provides it as a service.
-- what the spread pays a market maker for ::@:: Standing ready to trade when nobody else will, which is what the trader taking the quote buys.
+- what a market maker is ::@:: The more general term for a liquidity provider; dealers can be categorized as market makers. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a market maker makes money ::@:: By quoting bid and ask, as well as from make fees (rebates). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- when a market maker loses money ::@:: When the market moves against its position, or when an informed or high-speed speculator trades against it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who is making market in the broad sense ::@:: Anyone who places a limit order that is not immediately executed: placing it is providing liquidity. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the term market maker typically refers to ::@:: A more specialized financial institution, or a service, obligated to quote. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who provides liquidity and who consumes it ::@:: The trader who rests a limit order provides it, and the trader who takes a quote consumes it; a market maker provides it as a service. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the spread pays a market maker for ::@:: Standing ready to trade when nobody else will, which is what the trader taking the quote buys. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## investors
 
@@ -82,8 +82,8 @@ Investors put money for long-run growth, in contrast to speculators, or day trad
 
 Flashcards for this section are as follows:
 
-- how investors differ from speculators ::@:: Investors put money for long-run growth; speculators, or day traders, do not.
-- the two kinds of investors ::@:: Retail investors and institutional investors.
+- how investors differ from speculators ::@:: Investors put money for long-run growth; speculators, or day traders, do not. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the two kinds of investors ::@:: Retail investors and institutional investors. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### retail investors
 
@@ -93,8 +93,8 @@ Retail investors are ordinary individuals, you and me, and households trading on
 
 Flashcards for this section are as follows:
 
-- who the retail investors are ::@:: Ordinary individuals, you and me, and households trading on their own account.
-- how retail investors reach the market ::@:: They have no direct access to the market and trade via brokers.
+- who the retail investors are ::@:: Ordinary individuals, you and me, and households trading on their own account. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how retail investors reach the market ::@:: They have no direct access to the market and trade via brokers. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### institutional investors
 
@@ -104,11 +104,11 @@ Institutional investors are large banks and funds, and private equity. They are 
 
 Flashcards for this section are as follows:
 
-- who the institutional investors are ::@:: Large banks and funds, and private equity.
-- which securities institutional investors hold ::@:: Only "vetted" securities, such as investment-grade bonds and index constituents.
-- what the vetted-securities constraint triggers ::@:: Liquidity events: increased trading activity and potential liquidity challenges around specific time frames.
-- what index inclusion alters for a firm, and what the effect is called ::@:: It alters the investor base; inclusion in or exclusion from the "vetted" set has a major impact, and the effect is called the index effect.
-- how mutual funds and exchange-traded funds (ETFs) are evaluated, and what their flows can do ::@:: They are evaluated at month-end or quarter-end returns with periodic reporting, so a surge in redemptions or subscriptions potentially impacts the fund's portfolio and the underlying markets.
+- who the institutional investors are ::@:: Large banks and funds, and private equity. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- which securities institutional investors hold ::@:: Only "vetted" securities, such as investment-grade bonds and index constituents. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the vetted-securities constraint triggers ::@:: Liquidity events: increased trading activity and potential liquidity challenges around specific time frames. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what index inclusion alters for a firm, and what the effect is called ::@:: It alters the investor base; inclusion in or exclusion from the "vetted" set has a major impact, and the effect is called the index effect. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how mutual funds and exchange-traded funds (ETFs) are evaluated, and what their flows can do ::@:: They are evaluated at month-end or quarter-end returns with periodic reporting, so a surge in redemptions or subscriptions potentially impacts the fund's portfolio and the underlying markets. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## speculators and arbitrageurs
 
@@ -120,11 +120,11 @@ A speculator takes a view on where the price will go, and it consumes liquidity 
 
 Flashcards for this section are as follows:
 
-- what speculators and arbitrageurs trade for ::@:: Profits only; they have no material interests in the securities per se.
-- the range of holding durations among speculators and arbitrageurs ::@:: From milliseconds to years, depending on the trading strategies.
-- what separates a speculator from an arbitrageur ::@:: The definition of arbitrage.
-- how a speculator provides and consumes liquidity ::@:: It consumes it when it takes a standing quote and provides it when it rests a limit order.
-- what an arbitrageur does to a price difference ::@:: Buys where the price is low and sells where it is high, pushing the two prices together until the gap no longer covers the cost of trading, so the profit is the gap closing.
+- what speculators and arbitrageurs trade for ::@:: Profits only; they have no material interests in the securities per se. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the range of holding durations among speculators and arbitrageurs ::@:: From milliseconds to years, depending on the trading strategies. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what separates a speculator from an arbitrageur ::@:: The definition of arbitrage. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how a speculator provides and consumes liquidity ::@:: It consumes it when it takes a standing quote and provides it when it rests a limit order. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what an arbitrageur does to a price difference ::@:: Buys where the price is low and sells where it is high, pushing the two prices together until the gap no longer covers the cost of trading, so the profit is the gap closing. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## hedgers
 
@@ -136,13 +136,13 @@ A hedger's reason to trade sits somewhere else, so its order says nothing about 
 
 Flashcards for this section are as follows:
 
-- what hedgers trade securities for ::@:: To offload risk that emanates from other positions.
-- the risks hedgers offload, by participant ::@:: A utility company: oil and natural gas price risk. A retailer or restaurant: food and raw materials price risk. Banks: interest rate risk and exchange rate risk.
-- how hedgers trade relative to fundamentals and price ::@:: They do not trade with a fundamental expectation in mind, and they are not price sensitive.
-- the typical duration of hedger trades ::@:: Typically long, though it depends on the duration of the hedged position.
-- what hedgers are referred to as in theory ::@:: Noise traders.
-- why theory treats hedgers as noise traders ::@:: Their reason to trade is a risk held elsewhere, so their orders carry no information about the asset's value and the market maker learns nothing from them.
-- why a hedger is not price sensitive ::@:: Removing the risk matters more than the price paid to remove it, so the hedger trades even when the quote goes against it.
+- what hedgers trade securities for ::@:: To offload risk that emanates from other positions. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the risks hedgers offload, by participant ::@:: A utility company: oil and natural gas price risk. A retailer or restaurant: food and raw materials price risk. Banks: interest rate risk and exchange rate risk. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how hedgers trade relative to fundamentals and price ::@:: They do not trade with a fundamental expectation in mind, and they are not price sensitive. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the typical duration of hedger trades ::@:: Typically long, though it depends on the duration of the hedged position. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what hedgers are referred to as in theory ::@:: Noise traders. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why theory treats hedgers as noise traders ::@:: Their reason to trade is a risk held elsewhere, so their orders carry no information about the asset's value and the market maker learns nothing from them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a hedger is not price sensitive ::@:: Removing the risk matters more than the price paid to remove it, so the hedger trades even when the quote goes against it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## producers
 
@@ -154,11 +154,11 @@ A producer's order carries information, unlike a hedger's, because the producer 
 
 Flashcards for this section are as follows:
 
-- who the producers are ::@:: Many types of sellers of products and goods: farmers, mine operators, well operators, and listed firms.
-- how producers differ from hedgers ::@:: They actually have products or production rights.
-- what producers can affect, and what else they have ::@:: The production amount, and the price to a lesser extent; they also have private information.
-- how the supply of actual assets is treated ::@:: As given.
-- why a producer's order carries information that a hedger's does not ::@:: It has products or production rights and private information about its own production, so its trade says something about supply while a hedger's says nothing about value.
+- who the producers are ::@:: Many types of sellers of products and goods: farmers, mine operators, well operators, and listed firms. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how producers differ from hedgers ::@:: They actually have products or production rights. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what producers can affect, and what else they have ::@:: The production amount, and the price to a lesser extent; they also have private information. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how the supply of actual assets is treated ::@:: As given. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a producer's order carries information that a hedger's does not ::@:: It has products or production rights and private information about its own production, so its trade says something about supply while a hedger's says nothing about value. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## government
 
@@ -170,8 +170,8 @@ A central bank buying bonds is setting policy, not forecasting the bonds' value,
 
 Flashcards for this section are as follows:
 
-- how governments participate in financial markets ::@:: They issue and trade, generating major liquidity and price events.
-- the monetary-policy tools central banks use as traders ::@:: Open market operations (OMO) and quantitative easing (QE), used by the Federal Reserve (Fed) and central banks in major countries.
-- government investment companies cited as market participants ::@:: Those of Singapore and China.
-- how government behavior as a trader is treated in analysis ::@:: Typically assumed to be given, while normative analyses take the government's point of view.
-- why government trading is taken as given rather than derived ::@:: Its trades follow policy rather than information about value and are large enough to move prices, so the behavior is an input to the market and a normative study asks what that input should be.
+- how governments participate in financial markets ::@:: They issue and trade, generating major liquidity and price events. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the monetary-policy tools central banks use as traders ::@:: Open market operations (OMO) and quantitative easing (QE), used by the Federal Reserve (Fed) and central banks in major countries. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- government investment companies cited as market participants ::@:: Those of Singapore and China. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- how government behavior as a trader is treated in analysis ::@:: Typically assumed to be given, while normative analyses take the government's point of view. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why government trading is taken as given rather than derived ::@:: Its trades follow policy rather than information about value and are large enough to move prices, so the behavior is an input to the market and a normative study asks what that input should be. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

@@ -94,7 +94,7 @@ Flashcards for this section are as follows:
 - what a multicore design is ::@:: One chip holding several computing cores. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - on-chip versus between-chip communication ::@:: On-chip communication is faster than between-chip communication, so one multicore chip beats several single-core chips. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 - multicore power consumption ::@:: One chip with several cores draws much less power than several single-core chips. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
-- why multicore power matters ::@:: Phones and laptops run on battery, so the lower power draw of one multicore chip matters.
+- why multicore power matters ::@:: Phones and laptops run on battery, so the lower power draw of one multicore chip matters. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - multicore cache topology ::@:: Each core keeps its own registers and its own L1 cache. The cores share one L2 cache between them and main memory. <!--SR:!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z!fsrs,2027-01-15T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-11-10T00:00:00.000Z-->
 
 ### non-uniform memory access

@@ -22,8 +22,8 @@ A large language model predicts text. It keeps nothing between requests and cann
 
 Flashcards for this section are as follows:
 
-- a large language model on its own: what does it do, and what does it lack? ::@:: It predicts text, keeps no memory between requests, and cannot reach outside the text it returns.
-- what turns a language model into an agent? ::@:: Tools it can call, memory of what it has read, and a goal it works toward.
+- a large language model on its own: what does it do, and what does it lack? ::@:: It predicts text, keeps no memory between requests, and cannot reach outside the text it returns. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what turns a language model into an agent? ::@:: Tools it can call, memory of what it has read, and a goal it works toward. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## execution loop
 
@@ -33,8 +33,8 @@ An agent's turn has three steps. It thinks about what to do next. It acts by cal
 
 Flashcards for this section are as follows:
 
-- an agent's turn: which three steps repeat, and what ends the loop? ::@:: Think, act and observe. A turn that calls no tool is the answer, so the loop ends.
-- inside the loop, what does the observe step pass on, and where does it go? ::@:: The tool's result, which opens the next turn.
+- an agent's turn: which three steps repeat, and what ends the loop? ::@:: Think, act and observe. A turn that calls no tool is the answer, so the loop ends. <!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- inside the loop, what does the observe step pass on, and where does it go? ::@:: The tool's result, which opens the next turn. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## tool set
 
@@ -44,8 +44,8 @@ A read tool scans the codebase, reads documentation, and checks a file before ed
 
 Flashcards for this section are as follows:
 
-- a bash tool: what does it let an agent do that reading and editing cannot? ::@:: Run commands: install dependencies, run tests, or start a server to check its own work.
-- diff matching in an edit tool: what does it allow? ::@:: Replacing specific lines, so one function changes without the file being rewritten.
+- a bash tool: what does it let an agent do that reading and editing cannot? ::@:: Run commands: install dependencies, run tests, or start a server to check its own work. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- diff matching in an edit tool: what does it allow? ::@:: Replacing specific lines, so one function changes without the file being rewritten. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## model access in Hong Kong
 
@@ -55,5 +55,5 @@ Five routes reach a model from Hong Kong: local models, Chinese models, third-pa
 
 Flashcards for this section are as follows:
 
-- local models and Chinese models as routes to a model: what does each cost? ::@:: Answer quality: the local models cost nothing extra, and the Chinese ones are cheap and stable but weaker than Claude and GPT.
-- a virtual private network route into a model plan: what does it provide, and what does it cost? ::@:: Native Codex and Claude plans, at the price of an overseas credit card and a risk of a ban.
+- local models and Chinese models as routes to a model: what does each cost? ::@:: Answer quality: the local models cost nothing extra, and the Chinese ones are cheap and stable but weaker than Claude and GPT. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- a virtual private network route into a model plan: what does it provide, and what does it cost? ::@:: Native Codex and Claude plans, at the price of an overseas credit card and a risk of a ban. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

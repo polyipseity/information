@@ -224,7 +224,7 @@ The BPO works like a guaranteed residual: the lessee adds PV(BPO price) to the l
 > | {@{Right-of-use asset}@} | {@{117&nbsp;042}@} | |
 > | {@{Lease liability}@} | | {@{117&nbsp;042}@} |
 >
-> At exercise (1 January 2030): remaining lease liability ≈ €2&nbsp;400. The lessee pays the BPO price and the ROU asset is reclassified as Equipment.
+> At exercise (1 January 2030): remaining lease liability ≈ €2&nbsp;400. The lessee pays the BPO price and the ROU asset is reclassified as Equipment. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ---
 
@@ -386,7 +386,7 @@ Flashcards for this section are as follows:
 >
 > Reigate depreciates over 6 years (useful life): {@{€40&nbsp;944 / 6 = €6&nbsp;824}@}/year.
 >
-> Southwick records only: Dr _Cash_; Cr _Unearned Lease Revenue_ (Jan 1) → Dr _Unearned Lease Revenue_; Cr _Lease Revenue_ (Dec 31).
+> Southwick records only: Dr _Cash_; Cr _Unearned Lease Revenue_ (Jan 1) → Dr _Unearned Lease Revenue_; Cr _Lease Revenue_ (Dec 31). <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ---
 
@@ -571,7 +571,7 @@ __Failed sale (finance leaseback).__ If the leaseback is classified as a finance
 > | {@{Cash}@} | {@{36&nbsp;000&nbsp;000}@} | |
 > | {@{Financial liability (notes payable)}@} | | {@{36&nbsp;000&nbsp;000}@} |
 >
-> The aircraft remains on Thornhill's balance sheet. No gain is recognized. Lease payments are split into principal repayment and interest expense on the financial liability.
+> The aircraft remains on Thornhill's balance sheet. No gain is recognized. Lease payments are split into principal repayment and interest expense on the financial liability. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ---
 

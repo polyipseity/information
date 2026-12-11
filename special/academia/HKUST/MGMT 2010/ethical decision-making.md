@@ -20,11 +20,11 @@ An ethical process supplies that reason. It names its checks in advance, applies
 
 Flashcards for this section are as follows:
 
-- the kind of decision that calls for an ethical process ::@:: One where every option carries a real cost, so a gut reaction leaves no reason the decision maker can still give.
-- what a decision process supplies that intuition does not ::@:: Checks named in advance and applied to every alternative, plus a record of why an alternative was dropped.
-- the four words inside the acronym PLUS ::@:: Policies, Legal, Universal, and Self, the four filters applied to every alternative.
-- the stages the fixed filter order passes through ::@:: The organization's written rules, the law, shared values, and the decision maker's own conscience.
-- what ethical decision-making is ::@:: Settling a choice by checks that can be stated to others, so the reason for it survives being questioned.
+- the kind of decision that calls for an ethical process ::@:: One where every option carries a real cost, so a gut reaction leaves no reason the decision maker can still give. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a decision process supplies that intuition does not ::@:: Checks named in advance and applied to every alternative, plus a record of why an alternative was dropped. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the four words inside the acronym PLUS ::@:: Policies, Legal, Universal, and Self, the four filters applied to every alternative. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the stages the fixed filter order passes through ::@:: The organization's written rules, the law, shared values, and the decision maker's own conscience. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what ethical decision-making is ::@:: Settling a choice by checks that can be stated to others, so the reason for it survives being questioned. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 <!-- check: ignore-next-line[header_style]: acronym -->
 ## PLUS model
@@ -37,11 +37,11 @@ Applied to a decision, a filter asks one question of every alternative and lets 
 
 Flashcards for this section are as follows:
 
-- what writing the tests out in advance does for a decision ::@:: It forces a conclusion reached on instinct to survive four explicit questions, and leaves reasoning anyone can inspect later.
-- what a filter separates in an ethical decision ::@:: The alternatives that answer its question, kept apart from those that do not.
-- why the four filters are applied in a set order ::@:: Each tests something the earlier filters cannot, so a written rule can break the law, a lawful act can be unfair, and a fair act can be one the decision maker cannot live with.
-- what the PLUS (Policies, Legal, Universal, Self) model is ::@:: A checklist of four filters applied in a fixed order to every alternative, for a decision that will have to be explained later.
-- what due diligence before a deal examines ::@:: The risks and assumptions of the deal, examined while the commitment can still be avoided.
+- what writing the tests out in advance does for a decision ::@:: It forces a conclusion reached on instinct to survive four explicit questions, and leaves reasoning anyone can inspect later. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what a filter separates in an ethical decision ::@:: The alternatives that answer its question, kept apart from those that do not. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the four filters are applied in a set order ::@:: Each tests something the earlier filters cannot, so a written rule can break the law, a lawful act can be unfair, and a fair act can be one the decision maker cannot live with. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what the PLUS (Policies, Legal, Universal, Self) model is ::@:: A checklist of four filters applied in a fixed order to every alternative, for a decision that will have to be explained later. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what due diligence before a deal examines ::@:: The risks and assumptions of the deal, examined while the commitment can still be avoided. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### policies
 
@@ -51,9 +51,9 @@ Policies asks whether an alternative aligns with the organization's policies and
 
 Flashcards for this section are as follows:
 
-- what the Policies filter asks of an alternative ::@:: Whether it aligns with the organization's policies and guidelines.
-- the written and unwritten rules the Policies filter considers ::@:: Written rules such as a code of conduct, a human resources policy, or an industry standard, and the unwritten norms that guide behaviour.
-- what usually happens to an alternative that fails the Policies filter ::@:: It is dropped at once, so the Legal, Universal, and Self filters never reach it.
+- what the Policies filter asks of an alternative ::@:: Whether it aligns with the organization's policies and guidelines. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the written and unwritten rules the Policies filter considers ::@:: Written rules such as a code of conduct, a human resources policy, or an industry standard, and the unwritten norms that guide behaviour. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what usually happens to an alternative that fails the Policies filter ::@:: It is dropped at once, so the Legal, Universal, and Self filters never reach it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### legal
 
@@ -63,9 +63,9 @@ Legal asks whether the alternative complies with every relevant law and regulati
 
 Flashcards for this section are as follows:
 
-- what the Legal filter asks of an alternative ::@:: Whether it complies with every relevant law and regulation.
-- why a company policy that permits an act does not settle the Legal filter ::@:: Policy can allow what the law forbids, so the act is tested against the law that governs where the decision lands.
-- the kinds of law that govern where the decision lands ::@:: Local labour law, anti-corruption statutes, and data privacy rules.
+- what the Legal filter asks of an alternative ::@:: Whether it complies with every relevant law and regulation. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why a company policy that permits an act does not settle the Legal filter ::@:: Policy can allow what the law forbids, so the act is tested against the law that governs where the decision lands. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the kinds of law that govern where the decision lands ::@:: Local labour law, anti-corruption statutes, and data privacy rules. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### universal
 
@@ -75,10 +75,10 @@ Universal asks whether the alternative upholds universal ethical principles such
 
 Flashcards for this section are as follows:
 
-- what the Universal filter asks of an alternative ::@:: Whether it upholds universal ethical principles such as fairness, honesty, and respect.
-- the standard beyond ethical principles that the Universal filter applies ::@:: Whether broader societal standards would call the decision ethical.
-- the organizational-values reading of the Universal filter ::@:: Whether the alternative conforms to the values the organization adopted in its mission and core values.
-- the agreed value set abbreviated EPIC ::@:: Empathy, Patience, Integrity, and Courage, a shared set two employees can apply alike.
+- what the Universal filter asks of an alternative ::@:: Whether it upholds universal ethical principles such as fairness, honesty, and respect. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the standard beyond ethical principles that the Universal filter applies ::@:: Whether broader societal standards would call the decision ethical. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the organizational-values reading of the Universal filter ::@:: Whether the alternative conforms to the values the organization adopted in its mission and core values. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the agreed value set abbreviated EPIC ::@:: Empathy, Patience, Integrity, and Courage, a shared set two employees can apply alike. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ### self
 
@@ -88,10 +88,10 @@ Self asks whether the alternative aligns with the decision maker's own values an
 
 Flashcards for this section are as follows:
 
-- what the Self filter asks of an alternative ::@:: Whether it aligns with the decision maker's own values and beliefs.
-- the disclosure question in the Self filter ::@:: Whether the decision maker would be comfortable if the decision were made public.
-- the sleep-at-night question in the Self filter ::@:: Whether the decision maker could sleep at night having made the decision.
-- why the Self filter comes last of the four ::@:: It asks what nobody else can settle, since the reasoning can be given to colleagues and only the decision maker can accept it.
+- what the Self filter asks of an alternative ::@:: Whether it aligns with the decision maker's own values and beliefs. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the disclosure question in the Self filter ::@:: Whether the decision maker would be comfortable if the decision were made public. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the sleep-at-night question in the Self filter ::@:: Whether the decision maker could sleep at night having made the decision. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the Self filter comes last of the four ::@:: It asks what nobody else can settle, since the reasoning can be given to colleagues and only the decision maker can accept it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## decision-making steps
 
@@ -105,16 +105,16 @@ The filters reach beyond step three: they are applied when the problem is define
 
 Flashcards for this section are as follows:
 
-- where the four filters apply outside the evaluation step ::@:: When the problem is defined, when the decision is made, and when the outcome is assessed.
-- what step one of an ethical decision settles ::@:: The problem as stated: why a decision is called for, the outcome wanted, the facts, and the stakeholders.
-- why the statement of the problem decides the rest of the search ::@:: A problem stated as the gap between the current situation and the wanted outcome points at the alternatives that would close it.
-- the help step one gathers ::@:: A mentor, colleagues, professional guidelines, and organizational policies.
-- what step two of an ethical decision asks for ::@:: Every course of action worth considering, including the options that are not immediately obvious.
-- what step three of an ethical decision does with the alternatives ::@:: It puts each one through the four filters: Policies, Legal, Universal, and Self.
-- what step four of an ethical decision records ::@:: The alternative chosen and the reasoning behind it, so the decision can be explained later.
-- what step five of an ethical decision requires of the implementation ::@:: A visible process, and every stakeholder affected informed of what was decided.
-- what step six of an ethical decision assesses ::@:: Whether the result was the ethical outcome the decision was meant to reach, and what it teaches for the next decision.
-- who a stakeholder is in an ethical decision ::@:: Anyone the decision reaches.
+- where the four filters apply outside the evaluation step ::@:: When the problem is defined, when the decision is made, and when the outcome is assessed. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what step one of an ethical decision settles ::@:: The problem as stated: why a decision is called for, the outcome wanted, the facts, and the stakeholders. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- why the statement of the problem decides the rest of the search ::@:: A problem stated as the gap between the current situation and the wanted outcome points at the alternatives that would close it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the help step one gathers ::@:: A mentor, colleagues, professional guidelines, and organizational policies. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what step two of an ethical decision asks for ::@:: Every course of action worth considering, including the options that are not immediately obvious. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what step three of an ethical decision does with the alternatives ::@:: It puts each one through the four filters: Policies, Legal, Universal, and Self. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what step four of an ethical decision records ::@:: The alternative chosen and the reasoning behind it, so the decision can be explained later. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what step five of an ethical decision requires of the implementation ::@:: A visible process, and every stakeholder affected informed of what was decided. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- what step six of an ethical decision assesses ::@:: Whether the result was the ethical outcome the decision was meant to reach, and what it teaches for the next decision. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- who a stakeholder is in an ethical decision ::@:: Anyone the decision reaches. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## limits
 
@@ -126,7 +126,7 @@ The model also depends on conditions the organization has to supply. One is a sh
 
 Flashcards for this section are as follows:
 
-- the limit of answering from organizational policy ::@:: Policy can be outdated or incomplete, so an alternative that clears it can still be ethically weak.
-- the limit of the Universal filter across regions ::@:: What one region treats as a universal principle another may not, which matters to an organization working in several regions.
-- the limit of the Self filter ::@:: Personal definitions of right, fair, and good vary, so individual judgement needs balancing against organizational standards.
-- the two conditions the PLUS (Policies, Legal, Universal, Self) model needs from the organization ::@:: A shared understanding of the policies, laws, agreed values, and personal standards, and a formal way to obtain a definitive reading of any of them.
+- the limit of answering from organizational policy ::@:: Policy can be outdated or incomplete, so an alternative that clears it can still be ethically weak. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the limit of the Universal filter across regions ::@:: What one region treats as a universal principle another may not, which matters to an organization working in several regions. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the limit of the Self filter ::@:: Personal definitions of right, fair, and good vary, so individual judgement needs balancing against organizational standards. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the two conditions the PLUS (Policies, Legal, Universal, Self) model needs from the organization ::@:: A shared understanding of the policies, laws, agreed values, and personal standards, and a formal way to obtain a definitive reading of any of them. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
