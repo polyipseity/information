@@ -178,6 +178,21 @@ def _wrap_bare_url(text: str) -> str:
     return text
 
 
+def _paragraph_has_prose(ele: Tag) -> bool:
+    """Return True if *ele* carries text outside its math elements."""
+    for string in ele.find_all(string=True):
+        if not str(string).strip():
+            continue
+        parent = string.parent
+        if (
+            isinstance(parent, Tag)
+            and parent.find_parent(class_="mwe-math-element") is not None
+        ):
+            continue
+        return True
+    return False
+
+
 def _collapse_whitespace(text: str) -> str:
     """Collapse whitespace runs, preserving hair spaces (U+200A)."""
     text = text.strip(" \t\n\r\x0b\x0c")
@@ -2070,7 +2085,20 @@ class WikiHtmlConverter:
             return _collapse_whitespace(strings)
 
         in_table = self._in_table_cell(ele)
-        prefix = "\n" if not in_table else ""
+        prefix = "" if in_table else "\n"
+        # A paragraph boundary inside a table cell is a line break, unless a
+        # display-math paragraph owns the line: display math joins the prose
+        # above it instead.  ``process_table_cell`` turns the newline into
+        # ``<br/>``.
+        prev_sibling = self._content_sibling(ele, following=False)
+        if (
+            in_table
+            and isinstance(prev_sibling, Tag)
+            and prev_sibling.name == "p"
+            and _paragraph_has_prose(ele)
+            and _paragraph_has_prose(prev_sibling)
+        ):
+            prefix = "\n"
         suffix = "" if in_table else "\n\n"
 
         # Bold-only paragraphs (e.g., "See also" category headers) trigger

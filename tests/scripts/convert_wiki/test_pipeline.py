@@ -968,6 +968,40 @@ class TestMergeAdjacentMathDd:
         _merge_adjacent_math_dd(dd)
         assert [str(m.get("alttext", "")) for m in dd.find_all("math")] == ["a=1b=2"]
 
+    def test_cell_math_parts_merge_without_continuation_marker(self) -> None:
+        """Adjacent inline math inside a table cell is one expression."""
+        soup = BeautifulSoup(
+            "<table><tr><td><p>"
+            '<math class="mwe-math-element mwe-math-element-inline" alttext="f_{uv}"></math> '
+            '<math class="mwe-math-element mwe-math-element-inline"'
+            ' alttext="\\forall (u,v)\\in E"></math>'
+            "</p></td></tr></table>",
+            "html.parser",
+        )
+        cell = soup.find("td")
+        assert isinstance(cell, Tag)
+        paragraph = cell.find("p")
+        assert isinstance(paragraph, Tag)
+        _merge_adjacent_math_dd(paragraph)
+        assert [str(m.get("alttext", "")) for m in cell.find_all("math")] == [
+            "f_{uv}\\ \\forall (u,v)\\in E"
+        ]
+
+    def test_prose_math_parts_keep_continuation_gate(self) -> None:
+        """Prose keeps splitting math that does not continue an equation."""
+        soup = BeautifulSoup(
+            "<p>"
+            '<math class="mwe-math-element mwe-math-element-inline" alttext="f_{uv}"></math> '
+            '<math class="mwe-math-element mwe-math-element-inline"'
+            ' alttext="\\forall (u,v)\\in E"></math>'
+            "</p>",
+            "html.parser",
+        )
+        paragraph = soup.find("p")
+        assert isinstance(paragraph, Tag)
+        _merge_adjacent_math_dd(paragraph)
+        assert len(paragraph.find_all("math")) == 2
+
 
 class TestMergeDlAfterThumbIntoList:
     """Tests for ``_merge_dl_after_thumb_into_list``."""

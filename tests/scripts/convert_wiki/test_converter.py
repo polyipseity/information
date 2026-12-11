@@ -1198,6 +1198,30 @@ class TestParagraphHandling:
         result = await _convert(converter, "<p>  spaced    \n  text  </p>")
         assert "\nspaced text\n\n" in result
 
+    @pytest.mark.anyio
+    async def test_cell_paragraphs_become_lines(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Two prose paragraphs in one cell render as two cell lines."""
+        result = await _convert(
+            converter,
+            "<table><tr><td><p>alpha</p><p>beta</p></td></tr></table>",
+        )
+        assert "| alpha <br/> beta |" in result
+
+    @pytest.mark.anyio
+    async def test_cell_block_math_paragraph_joins_above(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A display-math paragraph joins the prose above it, no line break."""
+        result = await _convert(
+            converter,
+            "<table><tr><td><p>alpha</p>"
+            '<p><span class="mwe-math-element mwe-math-element-block">'
+            '<math alttext="x=1"></math></span></p></td></tr></table>',
+        )
+        assert "| alpha$$x=1$$ |" in result
+
 
 # ---------------------------------------------------------------------------
 

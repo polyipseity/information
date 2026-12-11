@@ -290,7 +290,8 @@ def _merge_adjacent_math_dd(dd: Tag) -> None:
                         # equation continues into the next span.
                         # Only apply for <p>/<li> to avoid disrupting
                         # existing <dd>/<dt> merges.
-                        if dd.name in ("p", "li") and run:
+                        in_cell = child.find_parent(["td", "th"]) is not None
+                        if dd.name in ("p", "li") and run and not in_cell:
                             prev_math = (
                                 run[-1]
                                 if run[-1].name == "math"
