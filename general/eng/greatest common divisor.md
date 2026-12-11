@@ -74,7 +74,7 @@ In {@{practice}@}, {@{this method is only feasible}@} for {@{small numbers}@}, a
 
 ### Euclid's algorithm
 
-- Main article: ::@:: [Euclidean algorithm](Euclidean%20algorithm.md)
+- Main article: <!-- flashcard ID: db590d40-1e0b-4c15-b9d5-f28d297c7713 -->::@:: [Euclidean algorithm](Euclidean%20algorithm.md)
 
 {@{The method introduced by [Euclid](Euclid.md) for computing greatest common divisors}@} is based on the fact that, given {@{two positive integers _a_ and _b_ such that _a_ \> _b_}@}, {@{the common divisors of _a_ and _b_}@} are {@{the same as the common divisors of _a_ – _b_ and _b_}@}.
 
@@ -86,7 +86,7 @@ For example, to {@{compute gcd\(48,18\)}@}, one proceeds as follows: {@{$$\begin
 
 ### Euclidean algorithm
 
-- Main article: ::@:: [Euclidean algorithm](Euclidean%20algorithm.md)
+- Main article: <!-- flashcard ID: a9235649-b30b-4561-a687-70ec1c69fa76 -->::@:: [Euclidean algorithm](Euclidean%20algorithm.md)
 
 > {@{![Animation showing an application of the Euclidean Algorithm to find the Great Common Divisor of 62 and 36 which is 2.](../../archives/Wikimedia%20Commons/The%20Great%20Common%20Divisor%20of%2062%20and%2036%20is%202.ogv)}@}
 >

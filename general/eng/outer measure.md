@@ -21,7 +21,7 @@ In {@{the [mathematical](mathematics.md) field of [measure theory](measure%20the
 3. Translation invariance: ::@:: For any set $A$ and any real $x$, the sets $A$ and $A+x=\{a+x:a\in A\}$ have the same measure
 4. [Countable additivity](countable%20additivity.md): ::@:: for any [sequence](sequence.md) $(A_{j})$ of pairwise [disjoint subsets](disjoint%20set.md) of $\mathbb {R}$  $$\varphi \left(\bigcup _{i=1}^{\infty }A_{i}\right)=\sum _{i=1}^{\infty }\varphi (A_{i}).$$
 
-It turns out that {@{these requirements are incompatible conditions}@}; see {@{[non-measurable set](non-measurable%20set.md)}@}. {@{The purpose of constructing an _outer_ measure on all subsets of $X$}@} is to {@{pick out a class of subsets \(to be called _measurable_\) in such a way as to satisfy the countable additivity property}@}.
+It turns out that {@{these (annotation: intuitive) requirements are incompatible conditions}@}; see {@{[non-measurable set](non-measurable%20set.md)}@}. {@{The purpose of constructing an _outer_ measure on all subsets of $X$}@} is to {@{pick out a class of subsets \(to be called _measurable_\) in such a way as to satisfy the countable additivity property}@}.
 
 ## outer measures
 
@@ -30,7 +30,7 @@ Given {@{a set $X$}@}, let {@{$2^{X}$}@} denote {@{the [collection of all subset
 - _null empty set_: <!-- flashcard ID: a878514d-6f0e-488b-900e-6469e2491b1d -->::@:: $\mu (\varnothing )=0$
 - _countably subadditive_: ::@:: for arbitrary subsets $A,B_{1},B_{2},\ldots$ of $X$, $${\text{if } }A\subseteq \bigcup _{j=1}^{\infty }B_{j}{\text{ then } }\mu (A)\leq \sum _{j=1}^{\infty }\mu (B_{j}).$$
 
-Note that there is no {@{subtlety about infinite summation in this definition}@}. Since {@{the summands are all assumed to be nonnegative}@}, {@{the sequence of partial sums}@} could {@{only diverge by increasing without bound}@}. So {@{the infinite sum appearing in the definition}@} will always be {@{a well-defined element of $[0,\infty ]$}@}. If, instead, {@{an outer measure were allowed to take negative values}@}, its definition would have to {@{be modified to take into account the possibility of non-convergent infinite sums}@}.
+Note that there is no {@{subtlety about infinite summation in this definition (annotation: of outer measure)}@}. Since {@{the summands are all assumed to be nonnegative}@}, {@{the sequence of partial sums}@} could {@{only diverge by increasing without bound}@}. So {@{the infinite sum appearing in the definition}@} will always be {@{a well-defined element of $[0,\infty ]$}@}. If, instead, {@{an outer measure were allowed to take negative values}@}, its definition would have to {@{be modified to take into account the possibility of non-convergent infinite sums}@}.
 
 {@{__An alternative and equivalent definition.__}@}<sup>[\[3\]](#^ref-3)</sup> {@{Some textbooks, such as Halmos \(1950\) and Folland \(1999\)}@}, instead define {@{an outer measure on $X$ to be a function $\mu :2^{X}\to [0,\infty ]$}@} such that (annotation: 3 items: {@{null empty set, monotone, countably subadditive}@})
 
@@ -40,9 +40,9 @@ Note that there is no {@{subtlety about infinite summation in this definition}@}
 
 > {@{__Proof of equivalence.__}@}
 >
-> Suppose that $\mu$ is {@{an outer measure in sense originally given above}@}. If $A$ and $B$ are {@{subsets of $X$ with $A\subseteq B$}@}, then by appealing to {@{the definition with $B_{1}=B$ and $B_{j}=\varnothing$ for all $j\geq 2$}@}, one finds that {@{$\mu (A)\leq \mu (B)$}@}. {@{The third condition in the alternative definition}@} is {@{immediate from the trivial observation that $\cup _{j}B_{j}\subseteq \cup _{j}B_{j}$}@}.
+> Suppose that $\mu$ is {@{an outer measure in sense originally given above}@}. (annotation: the definition: {@{$\mu(\varnothing)=0$, $A \subseteq \cup_j B_j \implies \mu(A) \leq \sum_j \mu(B_j)$}@}) If $A$ and $B$ are {@{subsets of $X$ with $A\subseteq B$}@}, then by appealing to {@{the definition with $B_{1}=B$ and $B_{j}=\varnothing$ for all $j\geq 2$}@}, one finds that {@{$\mu (A)\leq \mu (B)$}@}. {@{The third condition in the alternative definition}@} is {@{immediate from the trivial observation that $\cup _{j}B_{j}\subseteq \cup _{j}B_{j}$}@}.
 >
-> Suppose instead that $\mu$ is {@{an outer measure in the alternative definition}@}. Let {@{$A,B_{1},B_{2},\ldots$}@} be {@{arbitrary subsets of $X$}@}, and suppose that {@{$$A\subseteq \bigcup _{j=1}^{\infty }B_{j}.$$}@} One then has {@{$$\mu (A)\leq \mu \left(\bigcup _{j=1}^{\infty }B_{j}\right)\leq \sum _{j=1}^{\infty }\mu (B_{j}),$$}@} with the first {@{inequality following from the second condition in the alternative definition}@}, and the second {@{inequality following from the third condition in the alternative definition}@}. So $\mu$ is {@{an outer measure in the sense of the original definition}@}.
+> Suppose instead that $\mu$ is {@{an outer measure in the alternative definition}@}. (annotation: the definition: {@{$\mu(\varnothing)=0$, $A \subseteq B \implies \mu(A) \leq \mu(B)$, $\mu(\cup_j B_j) \leq \sum_j \mu(B_j)$}@}) Let {@{$A,B_{1},B_{2},\ldots$}@} be {@{arbitrary subsets of $X$}@}, and suppose that {@{$$A\subseteq \bigcup _{j=1}^{\infty }B_{j}.$$}@} One then has {@{$$\mu (A)\leq \mu \left(\bigcup _{j=1}^{\infty }B_{j}\right)\leq \sum _{j=1}^{\infty }\mu (B_{j}),$$}@} with the first {@{inequality following from the second condition in the alternative definition}@}, and the second {@{inequality following from the third condition in the alternative definition}@}. So $\mu$ is {@{an outer measure in the sense of the original definition}@}.
 
 ## measurability of sets relative to an outer measure
 
@@ -62,13 +62,15 @@ The following condition is known as the "countable [additivity](sigma%20additivi
 
 > {@{__Proof of countable additivity.__}@}
 >
-> One automatically has {@{the conclusion in the form "$\,\leq \,$"}@} from {@{the definition of outer measure}@}. So it is only necessary to prove {@{the "$\,\geq \,$" inequality}@}. One has {@{$$\mu {\Big (}\bigcup _{j=1}^{\infty }A_{j}{\Big )}\geq \mu {\Big (}\bigcup _{j=1}^{N}A_{j}{\Big )}$$}@} for {@{any positive number $N$}@}, due to {@{the second condition in the "alternative definition" of outer measure}@} given above. Suppose {@{\(inductively\) that $$\mu {\Big (}\bigcup _{j=1}^{N-1}A_{j}{\Big )}=\sum _{j=1}^{N-1}\mu (A_{j})$$}@}
+> (annotation: countable additivity: {@{If $A_1, A_2, \ldots$ are $\mu$-measurable pairwise-disjoint subsets of $X$, then $\mu(\cup_j A_j) = \sum_j \mu(A_j)$.}@})
+>
+> One automatically has {@{the conclusion in the form "$\,\leq \,$"}@} from {@{the definition of outer measure (annotation: $\mu(\cup_j B_j) \leq \sum_j \mu(B_j)$)}@}. So it is only necessary to prove {@{the "$\,\geq \,$" inequality}@}. One has {@{$$\mu {\Big (}\bigcup _{j=1}^{\infty }A_{j}{\Big )}\geq \mu {\Big (}\bigcup _{j=1}^{N}A_{j}{\Big )}$$}@} for {@{any positive number $N$}@}, due to {@{the second condition in the "alternative definition" of outer measure (annotation: _monotone_: $A \subseteq B \implies \mu(A) \leq \mu(B)$)}@} given above. Suppose {@{\(inductively\) that $$\mu {\Big (}\bigcup _{j=1}^{N-1}A_{j}{\Big )}=\sum _{j=1}^{N-1}\mu (A_{j})$$}@}
 >
 > Applying {@{the above definition of $\mu$-measurability}@} with {@{$A=A_{1}\cup \cdots \cup A_{N}$ and with $E=A_{N}$}@}, one has {@{$${\begin{aligned}\mu {\Big (}\bigcup _{j=1}^{N}A_{j}{\Big )}&=\mu \left({\Big (}\bigcup _{j=1}^{N}A_{j}{\Big )}\cap A_{N}\right)+\mu \left({\Big (}\bigcup _{j=1}^{N}A_{j}{\Big )}\smallsetminus A_{N}\right)\\&=\mu (A_{N})+\mu {\Big (}\bigcup _{j=1}^{N-1}A_{j}{\Big )}\end{aligned} }$$}@} which {@{closes the induction}@}. Going back to {@{the first line of the proof}@}, one then has {@{$$\mu {\Big (}\bigcup _{j=1}^{\infty }A_{j}{\Big )}\geq \sum _{j=1}^{N}\mu (A_{j})$$}@} for {@{any positive integer $N$}@}. One can then send {@{$N$ to infinity to get the required "$\,\geq \,$" inequality}@}.
 
 A similar proof shows that:
 
-- (annotation: {@{A similar proof to that for countable additivity shows}@} that) if {@{$A_{1},A_{2},\ldots$ are $\mu$-measurable subsets of $X$}@}, then {@{the union $\bigcup _{i=1}^{\infty }A_{i}$ and intersection $\bigcap _{i=1}^{\infty }A_{i}$ are also $\mu$-measurable}@}.
+- (annotation: {@{A similar proof to that for countable additivity shows}@} that) if {@{$A_{1},A_{2},\ldots$ are $\mu$-measurable subsets of $X$}@}, then {@{the union $\bigcup _{i=1}^{\infty }A_{i}$ and intersection $\bigcap _{i=1}^{\infty }A_{i}$ are also $\mu$-measurable}@}. (annotation: {@{De Morgan's laws}@} can be used to {@{reduce the intersection case to the union case}@}.)
 
 {@{The properties given here}@} (annotation: 3 items: {@{complement of a measurable set is measurable, countable additivity of $\mu$ on measurable subsets, union and intersection of measurable sets are measurable}@}) can be summarized by {@{the following terminology (annotation: using the language of [σ-algebras](σ-algebra.md))}@}:
 
@@ -78,15 +80,15 @@ One thus has {@{a measure space structure on $X$}@}, arising {@{naturally from t
 
 - (annotation: the additional property of [completeness](complete%20measure.md)) ::@:: Every subset $A\subseteq X$ such that $\mu (A)=0$ is $\mu$-measurable.
 
-{@{This (annotation: the additional property of [completeness](complete%20measure.md))}@} is easy to prove by using {@{the second property in the "alternative definition" of outer measure}@}.
+{@{This (annotation: the additional property of [completeness](complete%20measure.md))}@} is easy to prove by using {@{the second property in the "alternative definition" of outer measure (annotation: _monotone_: $A \subseteq B \implies \mu(A) \leq \mu(B)$)}@}.
 
 ## restriction and pushforward of an outer measure
 
-Let $\mu$ be {@{an outer measure on the set $X$}@}.
+Let {@{$\mu$}@} be {@{an outer measure on the set $X$}@}.
 
 ### pushforward
 
-Given {@{another set $Y$ and a map $f:X\to Y$}@} define {@{$f_{\#}\mu :2^{Y}\to [0,\infty ]$}@} by {@{$${\big (}f_{\#}\mu {\big )}(A)=\mu {\big (}f^{-1}(A){\big )}.$$}@} One can verify {@{directly from the definitions}@} that {@{$f_{\#}\mu$ is an outer measure on $Y$}@}.
+Given {@{another set $Y$ and a map $f:X\to Y$}@} define {@{$f_{\#}\mu :2^{Y}\to [0,\infty ]$}@} by {@{$${\big (}f_{\#}\mu {\big )}(A)=\mu {\big (}f^{-1}(A){\big )}.$$}@} One can verify {@{directly from the definitions}@} that {@{$f_{\#}\mu$ is an outer measure on $Y$}@}. (annotation: Intuitively, {@{any map $X \to Y$}@} can {@{"push" a measure on the domain $X$ of the map to its codomain $Y$}@}.)
 
 ### restriction
 
@@ -96,7 +98,7 @@ Let {@{_B_ be a subset of _X_}@}. Define {@{_μ_<sub>_B_</sub> : 2<sup>_X_</sup>
 
 If {@{a subset _A_ of _X_ is _μ_-measurable}@}, then it is also {@{_μ_<sub>_B_</sub>-measurable (annotation: restriction to _B_) for any subset _B_ of _X_}@}. (annotation: That is, measurability is {@{preserved under restriction to any subset}@}.)
 
-Given {@{a map _f_ : _X_<!-- markdown separator -->→<!-- markdown separator -->_Y_ and a subset _A_ of _Y_}@}, if {@{_f_<sup>−1</sup>\(_A_\) is _μ_-measurable then _A_ is _f_<sub>\#</sub>_μ_-measurable}@}. (annotation: That is, measurability is {@{preserved under pushforward}@}.) More generally, {@{_f_<sup>−1</sup>\(_A_\) is _μ_-measurable}@} if and only if {@{_A_ is _f_<sub>\#</sub> \(_μ_<sub>_B_</sub>\)-measurable for every subset _B_ of _X_}@}. (annotation: This follows from combining {@{the previous two statements respectively about restriction and pushforward}@}.)
+Given {@{a map _f_ : _X_<!-- markdown separator -->→<!-- markdown separator -->_Y_ and a subset _A_ of _Y_}@}, if {@{_f_<sup>−1</sup>\(_A_\) is _μ_-measurable then _A_ is _f_<sub>\#</sub>_μ_-measurable}@}. (annotation: That is, measurability is {@{preserved under pushforward}@}.) More generally, {@{_f_<sup>−1</sup>\(_A_\) is _μ_-measurable}@} if and only if {@{_A_ is _f_<sub>\#</sub> \(_μ_<sub>_B_</sub>\)-measurable for every subset _B_ of _X_}@}. (annotation: {@{This enhanced forward direction}@} follows from combining {@{the previous two statements respectively about restriction and pushforward}@}. {@{The backward direction}@} is {@{additional from the stronger right-hand-side condition}@}.)
 
 ## regular outer measures
 
@@ -107,7 +109,7 @@ Given {@{a set _X_}@}, {@{an outer measure _μ_ on _X_ is said to be __regular__
 - (annotation: infimum of measures of measurable supersets) ::@:: $$\mu (A)=\inf\{\mu (B)\mid A\subseteq B,B{\text{ is μ-measurable} }\}$$
 - (annotation: existence of a measurable superset with equal measure) ::@:: There exists a _μ_-measurable subset _B_ of _X_ which contains _A_ and such that $\mu (B)=\mu (A)$.
 
-It is {@{automatic that the second condition implies the first}@}; {@{the first implies the second}@} by taking {@{the countable intersection of $B_{i}$ with $\mu (B_{i})\to \mu (A)$}@}
+It is {@{automatic that the second condition implies the first}@}; {@{the first implies the second}@} by taking {@{the countable intersection of $B_{i}$ with $\mu (B_{i})\to \mu (A)$}@} (annotation: since {@{the $\mu$-measurable sets forms a $\sigma$-algebra}@})
 
 |                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | :---------------------------------------------------------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -125,19 +127,19 @@ From this perspective, {@{_ν_ (annotation: the "regularization" of _μ_)}@} may
 
 Suppose \(X, d\) is {@{a [metric space](metric%20space.md)}@} and φ {@{an outer measure on X}@}. If φ has {@{the property that $$\varphi (E\cup F)=\varphi (E)+\varphi (F)$$}@} whenever {@{$$d(E,F)=\inf\{d(x,y):x\in E,y\in F\}>0,$$}@} then φ is called {@{a [metric outer measure](metric%20outer%20measure.md)}@}. (annotation: {@{A metric outer measure}@} is {@{an outer measure on a metric space satisfying additivity $\phi(E \cup F) = \phi(E) + \phi(F)$}@} for {@{any two subsets separated by a strictly positive distance $d(E, F) > 0$}@}.)
 
-__Theorem__. If φ is {@{a metric outer measure on X}@}, then {@{every Borel subset of X is φ-measurable}@}. \({@{The [Borel sets](Borel%20algebra.md) of X}@} are {@{the elements of the smallest σ-algebra generated by the open sets}@}.\)
+__Theorem__. If φ is {@{a metric outer measure (annotation: satisfying additivity for any two subsets separated by a strictly positive distance) on X}@}, then {@{every Borel subset of X is φ-measurable}@}. \({@{The [Borel sets](Borel%20algebra.md) of X}@} are {@{the elements of the smallest σ-algebra generated by the open sets}@}.\)
 
 ## construction of outer measures
 
 - See also: ::@:: [Valuation \(measure theory\)](valuation%20(measure%20theory).md)
 
-There are {@{several procedures for constructing outer measures on a set}@}. {@{The classic Munroe reference}@} below describes {@{two particularly useful ones which are referred to as __Method I__ and __Method II__}@}.
+There are {@{several procedures for constructing outer measures on a set}@}. {@{The classic Munroe reference}@} below describes {@{two particularly useful ones which are referred to as __Method I__ and __Method II__}@}. (annotation: Both methods {@{construct an outer measure}@} from {@{a function $f$ defined on a family of subsets of a set}@} that assigns {@{a non-negative extended real value to each set in the family with $f(\varnothing) = 0$}@}. Intuitively, {@{any subset is outer-measured}@} by being {@{covered by a countable collection of sets from the family or a subset thereof}@} and taking {@{the infimum of the total sum of $f$ over all such coverings}@}.)
 
 ### method I
 
 Let X be {@{a set}@}, C {@{a family of subsets of X which contains the empty set}@} and p {@{a non-negative extended real valued function on C which vanishes on the empty set}@}.
 
-__Theorem__. Suppose {@{the family C and the function p}@} are as above and define {@{$$\varphi (E)=\inf {\biggl \{}\sum _{i=0}^{\infty }p(A_{i})\,{\bigg |}\,E\subseteq \bigcup _{i=0}^{\infty }A_{i},\forall i\in \mathbb {N} ,A_{i}\in C{\biggr \} }.$$}@} That is, {@{the [infimum](infimum.md)}@} extends over {@{all sequences {A<sub>i</sub>} of elements of C which cover E}@}, with the convention that {@{the infimum is infinite if no such sequence exists}@}. Then φ is {@{an outer measure on X}@}. (annotation: {@{The outer measure $\phi(E)$}@} is constructed as {@{the infimum of the total sum of $p(A_i)$}@} over all {@{countable coverings of $E$ by sets $A_i$ from a base family $C$}@}.)
+__Theorem__. Suppose {@{the family C and the function p (annotation: a non-negative extended real valued function on C which vanishes on the empty set)}@} are as above and define {@{$$\varphi (E)=\inf {\biggl \{}\sum _{i=0}^{\infty }p(A_{i})\,{\bigg |}\,E\subseteq \bigcup _{i=0}^{\infty }A_{i},\forall i\in \mathbb {N} ,A_{i}\in C{\biggr \} }.$$}@} That is, {@{the [infimum](infimum.md)}@} extends over {@{all sequences {A<sub>i</sub>} of elements of C which cover E}@}, with the convention that {@{the infimum is infinite if no such sequence exists}@}. Then φ is {@{an outer measure on X}@}. (annotation: {@{The outer measure $\phi(E)$}@} is constructed as {@{the infimum of the total sum of $p(A_i)$}@} over all {@{countable coverings of $E$ by sets $A_i$ from a base family $C$}@}.)
 
 ### method II
 

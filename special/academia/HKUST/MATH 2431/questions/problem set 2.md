@@ -32,7 +32,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 > ---
 >
 > - solution: {@{Any fixed pair shares a birthday with probability $1/N$}@}
-> - explanation: For a fixed pair $(i,j)$, {@{once person $i$'s birthday is fixed, person $j$ matches it on exactly one of the $N$ days}@}, so {@{the match has probability $1/N$}@}.
+> - explanation: For a fixed pair $(i,j)$, {@{once person $i$<!-- LaTeX separator -->'s birthday is fixed, person $j$ matches it on exactly one of the $N$ days}@}, so {@{the match has probability $1/N$}@}.
 
 <!-- markdownlint MD028 -->
 
@@ -102,7 +102,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > ---
 >
-> - solution: {@{P(A_2\mid S_4)=\dfrac{432}{2197}\approx0.1966}@}
+> - solution: {@{$P(A_2\mid S_4)=\dfrac{432}{2197}\approx0.1966$}@}
 > - explanation: A total of {@{exactly $4$}@} forces {@{the die to have been rolled only $1$, $2$, $3$, or $4$ times}@}. <br/>
 >     Counting the ways to write $4$ as a sum of that many positive faces gives {@{one way for length $1$, three ways for length $2$, three ways for length $3$, and one way for length $4$}@}, hence {@{the four conditional probabilities $P(S_4\mid A_1)=1/6$, $P(S_4\mid A_2)=3/6^2=1/12$, $P(S_4\mid A_3)=3/6^3=1/72$, and $P(S_4\mid A_4)=1/6^4$}@}. <br/>
 >     Averaging with {@{the prior weights $P(A_n)=2^{-n}$}@} gives {@{the marginal $P(S_4)=\frac{2197}{20736}$}@}, and Bayes then gives {@{the answer $P(A_2\mid S_4)=\dfrac{432}{2197}\approx0.1966$}@}. <br/>
@@ -114,7 +114,7 @@ The questions on this page summarize the _official problem-set materials_ for pr
 >
 > ---
 >
-> - solution: {@{P(S_4\mid A_e)=\dfrac{433}{6912}\approx0.0626}@}
+> - solution: {@{$P(S_4\mid A_e)=\dfrac{433}{6912}\approx0.0626$}@}
 > - explanation: Conditioning on {@{an even number of rolls}@} keeps {@{only the lengths $2$ and $4$}@}, since {@{every odd length is thrown away before renormalizing}@}. <br/>
 >     With {@{the even-roll probability $P(A_e)=\sum_{k\ge1}2^{-2k}=1/3$}@}, the result is {@{the value $P(S_4\mid A_e)=\dfrac{(1/12)(1/4)+(1/6^4)(1/16)}{1/3}=\dfrac{433}{6912}\approx0.0626$}@}.
 

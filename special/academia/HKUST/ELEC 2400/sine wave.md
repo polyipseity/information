@@ -18,6 +18,8 @@ A sine wave, also called a sinusoid, repeats its shape forever: $v_s(t) = A\sin(
 
 The sinusoid is the standard waveform of alternating current (AC) power, and the wall socket supply is one. Driving a circuit with a sinusoid drives it into the sinusoidal steady state, the state the circuit settles into a long time after the source is applied ([electric current](electric%20current.md)).
 
+![AC source symbol: a circle with one cycle of a sinusoid inside, brought out to two terminals with plus and minus marks and the label v of s of t](attachments/symbol_source_ac.svg)
+
 ---
 
 Flashcards for this section are as follows:
@@ -42,10 +44,6 @@ One full cycle takes the period $T$, measured in seconds, and repeats $f$ times 
 
 Flashcards for this section are as follows:
 
-- the peak and the root-mean-square level: what does the waveform drawing mark, and how are the two levels related? <p> ![a sinusoid over two periods with its peak V p, its root-mean-square level V rms equal to V p over the square root of two, and one period T marked between consecutive rising zero crossings](attachments/rms_waveform.svg) ::@:: The drawing marks the peak $V_p$, the root-mean-square level $V_{rms}=V_p/\sqrt{2}$ as a line between the peak and the axis, and one period $T$ between consecutive rising zero crossings. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- find the root-mean-square level on a sinusoid: where is it drawn relative to the peak and the axis? <p> ![a sinusoid over two periods with its peak V p, its root-mean-square level V rms equal to V p over the square root of two, and one period T marked between consecutive rising zero crossings](attachments/rms_waveform.svg) ::@:: At the height $V_{rms}=V_p/\sqrt{2}$, between the peak $V_p$ and the horizontal axis, the same fraction of the peak on both sides. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- the alternating-voltage source symbol: what does the drawing carry? <p> ![AC source symbol: a circle with one cycle of a sinusoid inside, brought out to two terminals with plus and minus marks and the label v of s of t](attachments/symbol_source_ac.svg) ::@:: A circle with one cycle of a sinusoid inside, two terminals with the marks fixing the sign of $v_s(t)$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- draw an alternating voltage source v s of t: what does the circle and its contents stand for? ::@:: A circle carrying one cycle of a sinusoid, whose terminals carry the $+$ and $-$ marks that fix the sign of $v_s(t)$. <p> ![AC source symbol: a circle with one cycle of a sinusoid inside, brought out to two terminals with plus and minus marks and the label v of s of t](attachments/symbol_source_ac.svg) <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - period, frequency, and angular frequency / the three relations: how do the period $T$, the frequency $f$, and the angular frequency $\omega$ relate? ::@:: $T = 1/f$ and $\omega = 2\pi f$: one cycle lasts $T$ seconds, repeats $f$ times per second, and spans $2\pi$ radians.
 - period, frequency, and angular frequency / units: in which units are $T$, $f$, and $\omega$ measured? ::@:: $T$ in seconds, $f$ in hertz (Hz), that is cycles per second, and $\omega$ in radians per second.
 - period, frequency, and angular frequency / from angular to ordinary frequency: the argument of a sinusoid advances as $30t$; what are the angular frequency and the ordinary frequency? ::@:: $\omega = 30\text{ rad/s}$, so $f = \omega/2\pi = 30/2\pi \approx 4.77\text{ Hz}$ and $T = 1/f \approx 0.21\text{ s}$.
@@ -58,16 +56,10 @@ Sine and cosine are a quarter cycle apart, since $\sin\theta = \cos(\theta - 90^
 
 Two sinusoids of the same frequency add to a sinusoid of that frequency. Sinusoids of different frequencies share no common phase reference, and no single sinusoid describes their sum.
 
-![AC source symbol: a circle with one cycle of a sinusoid inside, brought out to two terminals with plus and minus marks and the label v of s of t](attachments/symbol_source_ac.svg)
-
 ---
 
 Flashcards for this section are as follows:
 
-- the peak and the root-mean-square level: what does the waveform drawing mark, and how are the two levels related? <p> ![a sinusoid over two periods with its peak V p, its root-mean-square level V rms equal to V p over the square root of two, and one period T marked between consecutive rising zero crossings](attachments/rms_waveform.svg) ::@:: The drawing marks the peak $V_p$, the root-mean-square level $V_{rms}=V_p/\sqrt{2}$ as a line between the peak and the axis, and one period $T$ between consecutive rising zero crossings. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- find the root-mean-square level on a sinusoid: where is it drawn relative to the peak and the axis? <p> ![a sinusoid over two periods with its peak V p, its root-mean-square level V rms equal to V p over the square root of two, and one period T marked between consecutive rising zero crossings](attachments/rms_waveform.svg) ::@:: At the height $V_{rms}=V_p/\sqrt{2}$, between the peak $V_p$ and the horizontal axis, the same fraction of the peak on both sides. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- the alternating-voltage source symbol: what does the drawing carry? <p> ![AC source symbol: a circle with one cycle of a sinusoid inside, brought out to two terminals with plus and minus marks and the label v of s of t](attachments/symbol_source_ac.svg) ::@:: A circle with one cycle of a sinusoid inside, two terminals with the marks fixing the sign of $v_s(t)$. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
-- draw an alternating voltage source v s of t: what does the circle and its contents stand for? ::@:: A circle carrying one cycle of a sinusoid, whose terminals carry the $+$ and $-$ marks that fix the sign of $v_s(t)$. <p> ![AC source symbol: a circle with one cycle of a sinusoid inside, brought out to two terminals with plus and minus marks and the label v of s of t](attachments/symbol_source_ac.svg) <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - phase, lead, and lag / what the phase does: two sinusoids share the same amplitude and frequency and differ only in phase; how do their waveforms compare in time? ::@:: One is shifted against the other by $\theta/\omega$ seconds, with no change of shape. <!-- check: ignore-line[two_sided_calc_warning]: conceptual -->
 - phase, lead, and lag / comparing two sinusoids: two sinusoids of the same frequency; which one leads? ::@:: The one with the larger phase: it reaches each value of the cycle earlier.
 - phase, lead, and lag / sine against cosine: how do $\sin\theta$ and $\cos\theta$ differ in phase, and what identity carries one into the other? ::@:: The sine lags the cosine by $90^\circ$: $\sin\theta = \cos(\theta - 90^\circ)$.
