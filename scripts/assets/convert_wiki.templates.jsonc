@@ -111,6 +111,9 @@
       "navbar": { "row": 0 },
       "content": { "row": 1 },
       "min_inner_table_rows": 3,
+      // Groups are post-normalization positions: the source row is 3 cells
+      // (colspan 4 / rowspan 12 / colspan 4), expanded to 9, and column 1 is
+      // skipped. Not derivable from colspan alone.
       "split": {
         "first_indices": [0, 2, 3, 4],
         "second_indices": [5, 6, 7, 8],
