@@ -10,12 +10,12 @@ __all__ = ()
 def _patch_reload_names_map(monkeypatch: pytest.MonkeyPatch) -> None:
     """Mock _reload_names_map to a no-op across all reprocess tests.
 
-    Every apply_reprocess_plan call invokes _reload_names_map, which reads
-    the 491KB real JSONC file from disk (~0.5s per call). Tests pass
-    base_map explicitly, so the reload is wasted. This fixture eliminates
-    ~4.5s of redundant I/O across the reprocess test suite.
+    apply_reprocess_plan imports _reload_names_map into
+    scripts.convert_wiki.reprocess.apply, so the patch must name that binding.
+    Without it, each reload reads the 491KB real JSONC from disk (~1.4s per
+    call, ~25s across 18 call sites) and overwrites config._NAMES_MAP mid-test.
     """
     monkeypatch.setattr(
-        "scripts.convert_wiki.name_map_io._reload_names_map",
+        "scripts.convert_wiki.reprocess.apply._reload_names_map",
         lambda: None,
     )

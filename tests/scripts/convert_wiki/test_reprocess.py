@@ -7,6 +7,7 @@ import json5
 import pytest
 from anyio import Path as AnyioPath
 
+from scripts.convert_wiki import config
 from scripts.convert_wiki.reprocess.apply import apply_reprocess_plan
 from scripts.convert_wiki.reprocess.plan import (
     _compute_stem_migrations,
@@ -135,7 +136,9 @@ class TestApplyReprocess:
         )
 
     @pytest.mark.anyio
-    async def test_name_map_persisted(self, tmp_path: PathLike[str]) -> None:
+    async def test_name_map_persisted(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         """Apply should persist the effective name map."""
         wiki_dir = AnyioPath(tmp_path)
         lang_dir = wiki_dir / "eng"
@@ -144,6 +147,9 @@ class TestApplyReprocess:
         await article.write_text("# modern physics\n", encoding="UTF-8")
         map_path = wiki_dir / "map.jsonc"
         await map_path.write_text("{}\n", encoding="UTF-8")
+
+        calls: list[int] = []
+        monkeypatch.setattr(config, "_load_names_map", lambda: calls.append(1) or {})
 
         request = _ReprocessRequest(
             mappings={"Modern physics": "Modern physics"},
@@ -159,6 +165,7 @@ class TestApplyReprocess:
 
         saved = json5.loads(await map_path.read_text(encoding="UTF-8"))
         assert saved["Modern physics"] == "Modern physics"
+        assert calls == [], "the reload must not reach disk"
 
     @pytest.mark.anyio
     async def test_apply_symlink_created(self, tmp_path: PathLike[str]) -> None:
