@@ -17,6 +17,7 @@ from anyio import Path as AnyioPath
 from pyarchivist import ArchiveResult
 
 from scripts.convert_wiki import config as _cfg
+from scripts.convert_wiki import pipeline
 from scripts.convert_wiki.cli import main
 from scripts.convert_wiki.reconcile import _ReconcileReport
 from scripts.convert_wiki.types import _ReprocessReport
@@ -160,6 +161,40 @@ class TestArgumentParsing:
 # ---------------------------------------------------------------------------
 
 
+class TestRunPipelinePatchTarget:
+    """Pin that patching the CLI-bound run_pipeline prevents real transport."""
+
+    @pytest.mark.anyio
+    @patch("scripts.convert_wiki.cli.stdin", autospec=True)
+    async def test_patched_run_pipeline_prevents_a_real_session(
+        self,
+        mock_stdin: AsyncMock,
+        minimal_html: str,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """A patched pipeline must mean no HTTP client is ever built."""
+
+        def _explode(*args: object, **kwargs: object) -> object:
+            msg = "a real transport was constructed"
+            raise AssertionError(msg)
+
+        mock_stdin.read.return_value = minimal_html
+        monkeypatch.setattr("sys.argv", ["convert_wiki", "-m", "stdout"])
+
+        async def _fake_run_pipeline(
+            html: object, **kwargs: object
+        ) -> tuple[str, set[str]]:
+            return ("", set())
+
+        monkeypatch.setattr(pipeline, "RetryClient", _explode)
+        monkeypatch.setattr(
+            "scripts.convert_wiki.cli.run_pipeline",
+            _fake_run_pipeline,
+        )
+
+        await main()
+
+
 class TestMainStdout:
     """Test ``main()`` with ``--output-mode stdout`` (no side effects)."""
 
@@ -182,7 +217,7 @@ class TestMainStdout:
 
         with (
             patch("scripts.convert_wiki.cli.print") as mock_print,
-            patch("scripts.convert_wiki.pipeline.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
         ):
             mock_run.return_value = (expected_markdown, set())
             await main()
@@ -202,7 +237,7 @@ class TestMainStdout:
         mock_stdin.read.return_value = minimal_html
         monkeypatch.setattr("sys.argv", ["convert_wiki", "-m", "stdout", "--no-refs"])
 
-        with patch("scripts.convert_wiki.pipeline.run_pipeline") as mock_run:
+        with patch("scripts.convert_wiki.cli.run_pipeline") as mock_run:
             mock_run.return_value = (expected_markdown, set())
             await main()
 
@@ -229,7 +264,7 @@ class TestMainStderr:
 
         with (
             patch("scripts.convert_wiki.cli.print") as mock_print,
-            patch("scripts.convert_wiki.pipeline.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
         ):
             mock_run.return_value = (expected_markdown, set())
             await main()
@@ -257,7 +292,7 @@ class TestMainAppend:
 
         with (
             patch("scripts.convert_wiki.cli.stdin") as mock_stdin,
-            patch("scripts.convert_wiki.pipeline.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
         ):
             mock_stdin.read.return_value = minimal_html
             mock_run.return_value = (expected_markdown, set())
@@ -296,7 +331,7 @@ class TestMainInput:
             ["convert_wiki", "-m", "stdout", "-i", str(html_file)],
         )
 
-        with patch("scripts.convert_wiki.pipeline.run_pipeline") as mock_run:
+        with patch("scripts.convert_wiki.cli.run_pipeline") as mock_run:
             mock_run.return_value = (expected_markdown, set())
             await main()
 
@@ -314,7 +349,7 @@ class TestMainInput:
 
         with (
             patch("scripts.convert_wiki.cli.paste_html") as mock_paste,
-            patch("scripts.convert_wiki.pipeline.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
         ):
             mock_paste.return_value = "<html><body><p>Clipboard</p></body></html>"
             mock_run.return_value = (expected_markdown, set())
@@ -343,7 +378,7 @@ class TestMainArchive:
 
         with (
             patch("scripts.convert_wiki.cli.print"),
-            patch("scripts.convert_wiki.pipeline.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
             patch("scripts.convert_wiki.cli.pyarchivist_archive") as mock_archive,
         ):
             mock_run.return_value = (expected_markdown, out_to_archive)
@@ -399,7 +434,7 @@ class TestMainUpdateRedirects:
             patch(
                 "scripts.convert_wiki.cli.reconcile_redirect_symlinks"
             ) as mock_reconcile,
-            patch("scripts.convert_wiki.pipeline.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
             patch("scripts.convert_wiki.cli.print") as mock_print,
         ):
             mock_reconcile.return_value = report
@@ -453,7 +488,7 @@ class TestMainUpdateRedirects:
             patch(
                 "scripts.convert_wiki.cli.reconcile_redirect_symlinks"
             ) as mock_reconcile,
-            patch("scripts.convert_wiki.pipeline.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
         ):
             mock_stdin.read.return_value = minimal_html
             mock_run.return_value = (expected_markdown, set())
@@ -497,7 +532,7 @@ class TestMainReprocess:
         with (
             patch("scripts.convert_wiki.cli.stdin") as mock_stdin,
             patch("scripts.convert_wiki.cli.reprocess_articles") as mock_reprocess,
-            patch("scripts.convert_wiki.pipeline.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
             patch("scripts.convert_wiki.cli.print") as mock_print,
         ):
             mock_reprocess.return_value = report
