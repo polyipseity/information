@@ -18,7 +18,7 @@ from pyarchivist import ArchiveResult
 
 from scripts.convert_wiki import config as _cfg
 from scripts.convert_wiki import pipeline
-from scripts.convert_wiki.cli import main
+from scripts.convert_wiki.cli import build_parser, main
 from scripts.convert_wiki.reconcile import _ReconcileReport
 from scripts.convert_wiki.types import _ReprocessReport
 
@@ -44,74 +44,8 @@ def expected_markdown() -> str:
 
 @pytest.fixture
 def parser() -> argparse.ArgumentParser:
-    """Recreate the argument parser used by ``main``."""
-    p = argparse.ArgumentParser(
-        description="Convert Wikipedia HTML to Markdown. Reads from stdin by default."
-    )  # noqa: E501
-    p.add_argument("--no-refs", action="store_true", help="Omit reference citations.")
-    p.add_argument(
-        "--output-mode",
-        "-m",
-        choices=["clipboard", "stdout", "stderr", "append"],
-        default="clipboard",
-        help="Output mode (default: clipboard).",
-    )
-    p.add_argument(
-        "--output-file", "-f", type=Path, help="File path for append output mode."
-    )
-    p.add_argument(
-        "--input-file",
-        "-i",
-        type=Path,
-        default="-",
-        help="Read HTML from file instead of stdin (default: stdin).",
-    )  # noqa: E501
-    p.add_argument(
-        "--clipboard",
-        "-c",
-        action="store_true",
-        help="Read HTML from system clipboard (overrides --input-file).",
-    )  # noqa: E501
-    p.add_argument(
-        "--update-redirects",
-        action="store_true",
-        help="Reconcile redirect symlinks against the live API instead of converting HTML.",
-    )  # noqa: E501
-    p.add_argument(
-        "--reprocess",
-        action="store_true",
-        help="Reprocess articles and name_map entries without converting HTML.",
-    )
-    p.add_argument(
-        "--mapping",
-        nargs=2,
-        action="append",
-        metavar=("TITLE", "STEM"),
-        help="Name map entry for --reprocess (repeatable TITLE STEM pair).",
-    )
-    p.add_argument(
-        "--mapping-file",
-        type=Path,
-        help="JSONC name map for --reprocess (mutually exclusive with --mapping).",
-    )
-    p.add_argument(
-        "--article",
-        action="append",
-        default=[],
-        metavar="ARTICLE",
-        help="Article stem or path to reprocess (repeatable).",
-    )
-    p.add_argument(
-        "--update-links",
-        action="store_true",
-        help="With --reprocess, rewrite link targets corpus-wide.",
-    )
-    p.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="With --update-redirects or --reprocess, report actions without changing anything.",
-    )  # noqa: E501
-    return p
+    """Return the real CLI parser."""
+    return build_parser()
 
 
 # ---------------------------------------------------------------------------
@@ -154,6 +88,13 @@ class TestArgumentParsing:
         """--dry-run flag should be parsed."""
         args = parser.parse_args(["--dry-run"])
         assert args.dry_run is True
+
+    def test_parser_accepts_repair_illegal_names(
+        self, parser: argparse.ArgumentParser
+    ) -> None:
+        """--repair-illegal-names should be recognised by the real parser."""
+        args = parser.parse_args(["--repair-illegal-names"])
+        assert args.repair_illegal_names is True
 
 
 # ---------------------------------------------------------------------------
@@ -602,6 +543,20 @@ class TestMainReprocess:
                 "--mapping-file",
                 "fixes.jsonc",
             ],
+        )
+
+        with pytest.raises(SystemExit):
+            await main()
+
+    @pytest.mark.anyio
+    async def test_reprocess_rejects_update_redirects_together(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """--reprocess cannot be combined with --update-redirects."""
+        monkeypatch.setattr(
+            "sys.argv",
+            ["convert_wiki", "--reprocess", "--update-redirects"],
         )
 
         with pytest.raises(SystemExit):

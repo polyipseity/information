@@ -29,8 +29,8 @@ from .reprocess import reprocess_articles
 from .types import _ReprocessRequest
 
 
-async def main() -> None:
-    """Parse CLI arguments and orchestrate the HTML-to-Markdown conversion pipeline."""
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line argument parser for Wikipedia conversion."""
     parser = argparse.ArgumentParser(
         description="Convert Wikipedia HTML to Markdown. Reads from stdin by default."
     )
@@ -112,6 +112,12 @@ async def main() -> None:
         action="store_true",
         help="With --update-redirects or --reprocess, report actions without changing anything.",
     )
+    return parser
+
+
+async def main() -> None:
+    """Parse CLI arguments and orchestrate the HTML-to-Markdown conversion pipeline."""
+    parser = build_parser()
     args = parser.parse_args()
     refs = not args.no_refs
 
