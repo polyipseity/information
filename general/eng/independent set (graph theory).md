@@ -22,10 +22,17 @@ In {@{[graph theory](graph%20theory.md)}@}, {@{an __independent set__, __stable 
 
 ## properties
 
-|                                                                                                                                                                                                                                                                                        [Covering/packing-problem pairs](linear%20programming.md#covering%2Fpacking%20dualities)                                                                                                                                                                                                                                                                                       |
-| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| __[Covering problems](covering%20problems.md)__ <br/> __[Packing problems](packing%20problems.md)__ <br/> <br/> [Minimum set cover](set%20cover%20problem.md) <br/> [Maximum set packing](set%20packing.md) <br/> <br/> [Minimum edge cover](edge%20cover.md) <br/> [Maximum matching](matching%20(graph%20theory).md) <br/> <br/> [Minimum vertex cover](vertex%20cover.md) <br/> [Maximum independent set](independent%20set%20(graph%20theory).md) <br/> <br/> [Bin covering](bin%20covering%20problem.md) <br/> [Bin packing](bin%20packing%20problem.md) <br/> <br/> [Polygon covering](polygon%20covering.md) <br/> [Rectangle packing](rectangle%20packing.md) |
-|                                                                                                                                                                                      <!-- - [v](https://en.wikipedia.org/wiki/Template:Covering/packing-problem%20pairs) <br/> - [t](https://en.wikipedia.org/wiki/Template%20talk:Covering/packing-problem%20pairs) <br/> - [e](https://en.wikipedia.org/wiki/Special:EditPage/Template%3ACovering/packing-problem%20pairs) -->                                                                                                                                                                                      |
+> <!-- - [v](https://en.wikipedia.org/wiki/Template:Covering/packing-problem_pairs) - [t](https://en.wikipedia.org/wiki/Template_talk:Covering/packing-problem_pairs) - [e](https://en.wikipedia.org/wiki/Special:EditPage/Template:Covering/packing-problem_pairs) -->
+>
+> __[Covering/packing-problem pairs](linear%20programming.md#covering%2Fpacking%20dualities)__
+>
+> | __[Covering problems](covering%20problems.md)__ | <!-- markdown separator -->__[Packing problems](packing%20problems.md)__ |
+> | :---------------------------------------------: | :----------------------------------------------------------------------: |
+> |  [Minimum set cover](set%20cover%20problem.md)  |                 [Maximum set packing](set%20packing.md)                  |
+> |      [Minimum edge cover](edge%20cover.md)      |            [Maximum matching](matching%20(graph%20theory).md)            |
+> |    [Minimum vertex cover](vertex%20cover.md)    |    [Maximum independent set](independent%20set%20(graph%20theory).md)    |
+> |   [Bin covering](bin%20covering%20problem.md)   |                [Bin packing](bin%20packing%20problem.md)                 |
+> |    [Polygon covering](polygon%20covering.md)    |               [Rectangle packing](rectangle%20packing.md)                |
 
 ### relationship to other graph parameters
 

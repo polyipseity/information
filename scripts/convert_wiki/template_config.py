@@ -90,39 +90,128 @@ _INLINE_LIST_CLASSES: frozenset[str] = frozenset(
 )
 
 
-# --- Navbox spec (previously hardcoded in table.py) ---
+# --- Table blockquote specs (previously hardcoded navbox spec in table.py) ---
+
+"""Cell element strategies a blockquote title may use."""
+_CELL_ELEMENT_STRATEGIES = frozenset({"cell", "first_link", "styled_div"})
 
 
 @dataclass(frozen=True)
-class NavboxSpec:
-    """Dataclass defining navbox table column layout and constraints."""
+class CellSelector:
+    """Which row holds one blockquote part, and how to read it."""
+
+    row: int
+    row_classes: frozenset[str] = frozenset()
+    element: str = "cell"
+    style_contains: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class ColumnSplit:
+    """Column indices for a blockquote that splits into two tables."""
+
+    first_indices: tuple[int, ...]
+    second_indices: tuple[int, ...]
+
+
+@dataclass(frozen=True)
+class TableBlockquoteSpec:
+    """One table shape that renders as a blockquote holding its inner table."""
+
+    name: str
+    trigger_classes: frozenset[str]
+    required_tr_count: int
+    title: CellSelector
+    navbar: CellSelector
+    content: CellSelector
+    min_inner_table_rows: int
+    has_section_headers: bool
+    split: ColumnSplit | None
+
+
+def _load_cell_selector(data: dict[str, Any]) -> CellSelector:
+    """Parse one blockquote part selector."""
+    element = data.get("element", "cell")
+    if element not in _CELL_ELEMENT_STRATEGIES:
+        msg = f"unknown cell element strategy: {element!r}"
+        raise ValueError(msg)
+    return CellSelector(
+        row=data["row"],
+        row_classes=frozenset(data.get("row_classes", ())),
+        element=element,
+        style_contains=tuple(data.get("style_contains", ())),
+    )
+
+
+def _load_table_blockquote_specs(
+    config: dict[str, Any],
+) -> tuple[TableBlockquoteSpec, ...]:
+    """Parse the table shapes that render as blockquotes."""
+    specs: list[TableBlockquoteSpec] = []
+    for item in config["table_blockquotes"]:
+        split_data = item.get("split")
+        specs.append(
+            TableBlockquoteSpec(
+                name=item["name"],
+                trigger_classes=frozenset(item["trigger_classes"]),
+                required_tr_count=item["required_tr_count"],
+                title=_load_cell_selector(item["title"]),
+                navbar=_load_cell_selector(item["navbar"]),
+                content=_load_cell_selector(item["content"]),
+                min_inner_table_rows=item["min_inner_table_rows"],
+                has_section_headers=item.get("has_section_headers", False),
+                split=(
+                    ColumnSplit(
+                        first_indices=tuple(split_data["first_indices"]),
+                        second_indices=tuple(split_data["second_indices"]),
+                    )
+                    if split_data
+                    else None
+                ),
+            )
+        )
+    return tuple(specs)
+
+
+"""Table shapes that render as a blockquote holding their inner table."""
+_TABLE_BLOCKQUOTE_SPECS: tuple[TableBlockquoteSpec, ...] = _load_table_blockquote_specs(
+    _config
+)
+
+
+@dataclass(frozen=True)
+class _CompatNavboxSpec:
+    """Compatibility view of the navbox blockquote spec for table.py.
+
+    Task 2 removes this once table.py consumes ``_TABLE_BLOCKQUOTE_SPECS``.
+    """
 
     linear_indices: tuple[int, ...]
     angular_indices: tuple[int, ...]
-    title_style_pattern: str
     min_inner_table_rows: int
     required_outer_classes: frozenset[str]
     required_tr_count: int
 
 
-def _load_navbox_spec(config: dict[str, Any]) -> NavboxSpec:
-    """Parse navbox configuration and return a NavboxSpec."""
-    nb: dict[str, Any] = config.get("navbox", {})
-    layout: dict[str, Any] = nb.get("column_layout", {})
-    return NavboxSpec(
-        linear_indices=tuple(layout.get("linear_indices", [0, 2, 3, 4])),
-        angular_indices=tuple(layout.get("angular_indices", [5, 6, 7, 8])),
-        title_style_pattern=nb.get("title_style_pattern", "font-size:114%"),
-        min_inner_table_rows=nb.get("min_inner_table_rows", 3),
-        required_outer_classes=frozenset(
-            nb.get("required_outer_classes", ["navbox-inner"])
-        ),
-        required_tr_count=nb.get("required_tr_count", 2),
-    )
-
-
-"""Specification for Wikimedia navbox table layout."""
-_NAVBOX_SPEC: NavboxSpec = _load_navbox_spec(_config)
+_navbox_blockquote_spec = next(
+    spec for spec in _TABLE_BLOCKQUOTE_SPECS if spec.name == "navbox"
+)
+"""Specification for Wikimedia navbox table layout (compatibility shim)."""
+_NAVBOX_SPEC = _CompatNavboxSpec(
+    linear_indices=(
+        _navbox_blockquote_spec.split.first_indices
+        if _navbox_blockquote_spec.split
+        else ()
+    ),
+    angular_indices=(
+        _navbox_blockquote_spec.split.second_indices
+        if _navbox_blockquote_spec.split
+        else ()
+    ),
+    min_inner_table_rows=_navbox_blockquote_spec.min_inner_table_rows,
+    required_outer_classes=_navbox_blockquote_spec.trigger_classes,
+    required_tr_count=_navbox_blockquote_spec.required_tr_count,
+)
 
 
 # --- Sidebar spec (previously hardcoded in table.py) ---

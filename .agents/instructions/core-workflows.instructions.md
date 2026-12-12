@@ -69,5 +69,6 @@ See [ingest-wikipedia](../skills/ingest-wikipedia/SKILL.md) for step-by-step gui
 ## Tests, types, and CI
 
 - __convert_wiki test layout (strict)__: tests belong in `tests/scripts/convert_wiki/`. The only convert_wiki test file allowed directly in `tests/scripts/` is `test_convert_wiki.py`.
+- When a converter change is intentional, regenerate the affected fixture with `uv run --locked python -m scripts.convert_wiki.record_snapshot_aux expected "<name>"`; never hand-edit an `.expected.md`.
 - In async filesystem tests, use `anyio.Path` (not `pathlib.Path`) — its methods are coroutines requiring `await`. `symlink_to` is synchronous.
 - Run `uv run --locked ty check` and `bun run test` locally before pushing.

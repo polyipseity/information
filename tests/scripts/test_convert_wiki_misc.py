@@ -27,6 +27,7 @@ from scripts.convert_wiki.utils import (
     _fix_name_maybe,
     _fix_stem,
 )
+from tests.scripts.convert_wiki.test_snapshot_cases import fast_snapshot_cases
 
 """Public API of this test module (empty: no symbols are exported)."""
 __all__ = ()
@@ -146,28 +147,7 @@ _FOURIER_SNAPSHOT_NAME = "Fourier transform"
 
 def _discover_snapshot_cases() -> list[str]:
     """Return fast snapshot fixture names."""
-    all_cases = sorted(
-        f.stem.removesuffix(".input")
-        for f in sorted(_SNAPSHOT_DIR.glob("*.input.html"))
-    )
-    slow = {
-        "Fourier transform",
-        "special relativity",
-        "Lagrangian mechanics",
-        "Hamiltonian mechanics",
-        "moment of inertia",
-        "wave\u2013particle duality",
-        "Routhian mechanics",
-        "Schrödinger equation",
-        "particle in a box",
-        "quantum harmonic oscillator",
-        "path-integral formulation",
-        "hydrogen atom",
-        "Zeeman effect",
-        "Hilbert's Nullstellensatz",
-        "max-flow min-cut theorem",
-    }
-    return [c for c in all_cases if c not in slow]
+    return fast_snapshot_cases()
 
 
 class TestWikiHtmlToPlaintextSnapshot:

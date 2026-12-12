@@ -178,6 +178,21 @@ def _wrap_bare_url(text: str) -> str:
     return text
 
 
+def _paragraph_has_prose(ele: Tag) -> bool:
+    """Return True if *ele* carries text outside its math elements."""
+    for string in ele.find_all(string=True):
+        if not str(string).strip():
+            continue
+        parent = string.parent
+        if (
+            isinstance(parent, Tag)
+            and parent.find_parent(class_="mwe-math-element") is not None
+        ):
+            continue
+        return True
+    return False
+
+
 def _collapse_whitespace(text: str) -> str:
     """Collapse whitespace runs, preserving hair spaces (U+200A)."""
     text = text.strip(" \t\n\r\x0b\x0c")
@@ -571,6 +586,7 @@ class WikiHtmlConverter:
             # style (which otherwise suppresses the div handler).
             config.prefix = f" <br/> {config.prefix}" if config.prefix else " <br/> "
 
+        blockquote_join_blocks = False
         if {"sidebar-navbar", "navbar"} & classes:
             parent = ele.parent
             while parent is not None:
@@ -599,6 +615,7 @@ class WikiHtmlConverter:
             _find_box_title(ele, has_numblk=False)
         )
         if "sistersitebox" in classes:
+            blockquote_join_blocks = False
             original_process = process_strings
 
             def process_strings_sistersitebox(strings: str) -> str:
@@ -614,6 +631,7 @@ class WikiHtmlConverter:
             or _BLOCKQUOTE_CLASSES & classes
             or has_thumb_with_caption
         ):
+            blockquote_join_blocks = True
             original_process = process_strings
 
             def process_strings_blockquote(strings: str) -> str:
@@ -644,6 +662,7 @@ class WikiHtmlConverter:
             config.suffix = "\n\n"
             process_strings = process_strings_blockquote
 
+        children = tuple(ele.children)
         soon_values, list_stack = await self._convert_children(
             ele,
             list_stack=list_stack,
@@ -653,7 +672,19 @@ class WikiHtmlConverter:
             redirect_map=redirect_map,
             seen_heading_texts=seen_heading_texts,
         )
-        strings = joiner.join(sv.value for sv in soon_values)
+        if (
+            blockquote_join_blocks
+            and not self._in_table_cell(ele)
+            and not self._in_list_item(ele)
+        ):
+            parts: list[str] = []
+            for child, sv in zip(children, soon_values, strict=True):
+                if parts and isinstance(child, Tag) and child.name in _BLOCK_TAGS:
+                    parts.append("\n\n")
+                parts.append(sv.value)
+            strings = "".join(parts)
+        else:
+            strings = joiner.join(sv.value for sv in soon_values)
         # When a list (<ul>/<ol>) is followed by a display-math-only <p>,
         # strip the trailing \n from the list output AND reduce the suffix
         # from "\n\n" to "\n" so the <p> prefix (space) can join the
@@ -1307,12 +1338,18 @@ class WikiHtmlConverter:
         """Check if the effective next sibling is a heading.
 
         Handles the case where the next sibling is a ``<section>`` wrapper
-        containing a heading as a direct child (not nested deeper).
+        containing a heading as a direct child (not nested deeper), and the
+        symmetric case where *ele* is the last rendered child of a section and
+        the next section begins with a heading.
         """
         node: PageElement = ele
         while True:
             sibling = node.next_sibling
             if sibling is None:
+                parent = node.parent
+                if isinstance(parent, Tag) and parent.name == "section":
+                    node = parent
+                    continue
                 return False
             if isinstance(sibling, NavigableString):
                 if not sibling.strip():
@@ -2064,7 +2101,20 @@ class WikiHtmlConverter:
             return _collapse_whitespace(strings)
 
         in_table = self._in_table_cell(ele)
-        prefix = "\n" if not in_table else ""
+        prefix = "" if in_table else "\n"
+        # A paragraph boundary inside a table cell keeps the source structure:
+        # the two paragraphs join with the `` <p> `` separator, which is what
+        # ``process_table_cell`` already emits between cell lines.  Display
+        # math is the exception: it joins the prose above it with no separator.
+        prev_sibling = self._content_sibling(ele, following=False)
+        if (
+            in_table
+            and isinstance(prev_sibling, Tag)
+            and prev_sibling.name == "p"
+            and _paragraph_has_prose(ele)
+            and _paragraph_has_prose(prev_sibling)
+        ):
+            prefix = " <p> "
         suffix = "" if in_table else "\n\n"
 
         # Bold-only paragraphs (e.g., "See also" category headers) trigger

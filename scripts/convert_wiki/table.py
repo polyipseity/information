@@ -18,6 +18,7 @@ import re
 import urllib.parse
 from collections.abc import Mapping
 from copy import copy
+from dataclasses import dataclass
 
 from bs4 import NavigableString, PageElement, Tag
 
@@ -34,12 +35,20 @@ from .template_config import (
     _CONSECUTIVE_LEADING_WHITESPACES_REGEX,
     _CONSECUTIVE_NEWLINES_REGEX,
     _INFOBOX_CAPTION_RULES,
-    _NAVBOX_SPEC,
     _SEPARATOR_CELL_RE,
     _SIDEBAR_SPEC,
+    _TABLE_BLOCKQUOTE_SPECS,
+    CellSelector,
+    ColumnSplit,
+    TableBlockquoteSpec,
 )
 from .types import _HandlerConfig
-from .utils import _ZERO_WIDTH_CHARS_RE, _fix_name_maybe
+from .utils import (
+    _ZERO_WIDTH_CHARS_RE,
+    _fix_name_maybe,
+    _markdown_link_target,
+    _plain_fragment,
+)
 
 """Table cell tag names."""
 _TD_OR_TH = frozenset({"td", "th"})
@@ -260,12 +269,44 @@ def _reformat_table(text: str) -> str:
     return "".join(parts)
 
 
+@dataclass(frozen=True)
+class _BlockquoteShape:
+    """A matched blockquote table shape and the cells it selects."""
+
+    spec: TableBlockquoteSpec
+    title_cell: Tag
+    navbar_cell: Tag
+    content_cell: Tag
+    inner_table: Tag
+
+
 def _set_text_align(cell: Tag, align: str) -> None:
     """Append ``text-align`` to *cell*'s style unless it already declares one."""
     style = str(cell.get("style", ""))
     if _TEXT_ALIGN_REGEX.search(style):
         return
     cell["style"] = f"{style}text-align: {align};"
+
+
+def _propagate_text_align(inner_table: Tag, container: Tag) -> None:
+    """Copy the nearest declared ``text-align`` onto *inner_table*.
+
+    ``text-align`` inherits, so a widget that centers its own text centers
+    the tables it contains.  ``_cell_alignment`` stops its cascade at the
+    nearest ``<table>``, so the widget's declaration is copied onto that
+    table instead.  The walk stops at *container*: an alignment declared
+    above the matched widget is page styling and must not reach the table.
+    """
+    if _TEXT_ALIGN_REGEX.search(str(inner_table.get("style", ""))):
+        return
+    for element in inner_table.parents:
+        if not isinstance(element, Tag):
+            continue
+        if match := _TEXT_ALIGN_REGEX.search(str(element.get("style", ""))):
+            _set_text_align(inner_table, match[1])
+            return
+        if element is container:
+            return
 
 
 def _strip_cell_bold(cell: Tag) -> None:
@@ -420,6 +461,8 @@ class TableConverter:
     explicit parameter.
     """
 
+    _BlockquoteShape = _BlockquoteShape
+
     # -- Handlers mirroring WikiHtmlConverter._handle_* --
 
     @classmethod
@@ -543,192 +586,274 @@ class TableConverter:
         caption.decompose()
         return None
 
-    @classmethod
-    def _is_navbox_blockquote_pattern(cls, tbody: Tag) -> bool:
-        """Detect navbox tables with a single standalone inner wikitable.
+    @staticmethod
+    def _select_cell(trs: list[Tag], selector: CellSelector) -> Tag | None:
+        """Return the single cell a selector names, or ``None``."""
+        if selector.row >= len(trs):
+            return None
+        cell = TableConverter._single_cell(trs[selector.row])
+        if cell is None:
+            return None
+        if selector.row_classes and not selector.row_classes & set(
+            cell.get_attribute_list("class")
+        ):
+            return None
+        return cell
 
-        Returns True when the ``<tbody>`` belongs to a 2-TR navbox-inner
-        table whose second row wraps a substantial inner wikitable (≥ 3
-        rows).  These tables should be rendered as a blockquote containing
-        the inner wikitable as a proper Markdown table, rather than
-        flattened into br-separated inline text.
+    @staticmethod
+    def _single_cell(tr: Tag) -> Tag | None:
+        """Return the only ``<td>``/``<th>`` child of *tr*, or ``None``."""
+        cells = [c for c in tr.children if isinstance(c, Tag) and c.name in _TD_OR_TH]
+        return cells[0] if len(cells) == 1 else None
+
+    @classmethod
+    def _substantial_inner_table(cls, cell: Tag, min_rows: int) -> Tag | None:
+        """Return the cell's first descendant table with at least *min_rows*."""
+        for inner in cell.find_all("table"):
+            if len(cls._table_rows(inner)) >= min_rows:
+                return inner
+        return None
+
+    @classmethod
+    def _blockquote_table_shape(cls, tbody: Tag) -> _BlockquoteShape | None:
+        """Return the configured table shape this ``<tbody>`` matches.
+
+        Shapes come from ``_TABLE_BLOCKQUOTE_SPECS`` in declaration order, so
+        the most specific trigger class list wins.  A shape matches when the
+        table carries a trigger class, the row count and each selected row
+        class agree, and the content cell holds a table of at least the
+        configured height.
         """
         table = tbody.find_parent("table")
         if table is None:
-            return False
+            return None
         classes = set(table.get_attribute_list("class"))
-        if not _NAVBOX_SPEC.required_outer_classes & set(classes):
-            return False
         trs = tbody.find_all("tr", recursive=False)
-        if len(trs) != _NAVBOX_SPEC.required_tr_count:
-            return False
-        # First TR: single header cell.
-        tr0_cells = [
-            c for c in trs[0].children if isinstance(c, Tag) and c.name in _TD_OR_TH
-        ]
-        if len(tr0_cells) != 1:
-            return False
-        # Second TR: single td cell containing a nested table.
-        tr1_cells = [
-            c for c in trs[1].children if isinstance(c, Tag) and c.name in _TD_OR_TH
-        ]
-        if len(tr1_cells) != 1:
-            return False
-        inner_tables = tr1_cells[0].find_all("table")
-        if not inner_tables:
-            return False
-        # Inner table should have multiple rows (substantial standalone table).
-        for it in inner_tables:
-            it_rows = it.find_all("tr", recursive=False)
-            if not it_rows:
-                it_tbody = it.find("tbody", recursive=False)
-                if it_tbody:
-                    it_rows = it_tbody.find_all("tr", recursive=False)
-            if len(it_rows) >= _NAVBOX_SPEC.min_inner_table_rows:
-                return True
-        return False
+        for spec in _TABLE_BLOCKQUOTE_SPECS:
+            if not spec.trigger_classes & classes:
+                continue
+            if len(trs) != spec.required_tr_count:
+                continue
+            title_cell = cls._select_cell(trs, spec.title)
+            navbar_cell = cls._select_cell(trs, spec.navbar)
+            content_cell = cls._select_cell(trs, spec.content)
+            if title_cell is None or navbar_cell is None or content_cell is None:
+                continue
+            inner_table = cls._substantial_inner_table(
+                content_cell, spec.min_inner_table_rows
+            )
+            if inner_table is None:
+                continue
+            return _BlockquoteShape(
+                spec=spec,
+                title_cell=title_cell,
+                navbar_cell=navbar_cell,
+                content_cell=content_cell,
+                inner_table=inner_table,
+            )
+        return None
+
+    @staticmethod
+    def _www_href_parts(href: str) -> tuple[str, str]:
+        """Split a Wikipedia link href into ``(page_title, fragment)``."""
+        for prefix in (f"{_cfg._WIKI_HOST_URL}/wiki/", "/wiki/"):
+            if href.startswith(prefix):
+                href = href[len(prefix) :]
+                break
+        page, _, fragment = href.partition("#")
+        page = urllib.parse.unquote(page).replace("_", " ")
+        return page, _plain_fragment(fragment) if fragment else ""
 
     @classmethod
-    def _extract_navbox_blockquote_header(
-        cls,
-        tbody: Tag,
-        *,
-        names_map: Mapping[str, str] | None = None,
-    ) -> tuple[str, str]:
-        """Extract the blockquote title and v/t/e link comment from a navbox header row.
-
-        Returns a tuple of ``(title_md, link_comment)`` where
-        *title_md* is the Markdown-formatted title (with resolved relative
-        links) and *link_comment* is an HTML comment string containing the
-        navbox template links (raw Wikipedia URLs).
-
-        The title div (identified by ``font-size:114%`` in its style) may
-        contain ``<a>`` tags whose hrefs are resolved through
-        :func:`_fix_name_maybe` to produce local relative links.  Non-link
-        text in the title is preserved as-is.
-        """
-        trs = tbody.find_all("tr", recursive=False)
-        header_cell = next(
-            (c for c in trs[0].children if isinstance(c, Tag) and c.name in _TD_OR_TH),
-            None,
+    def _title_link_markdown(
+        cls, anchor: Tag, *, names_map: Mapping[str, str] | None = None
+    ) -> str:
+        """Render one anchor as the relative Markdown link the pipeline uses."""
+        page, fragment = cls._www_href_parts(str(anchor.get("href", "")))
+        if not page:
+            return anchor.get_text(strip=True)
+        page_md = _fix_name_maybe(page, replace_underscores=True, names_map=names_map)
+        fragment_md = (
+            _fix_name_maybe(fragment, replace_underscores=True, names_map=names_map)
+            if fragment
+            else ""
         )
-        if header_cell is None:
-            return "", ""
-        # Build link comment from <a> tags, preserving href as Markdown links.
-        links = header_cell.find_all("a")
-        link_parts = [f"- [{a.get_text()}]({a.get('href', '')})" for a in links]
-        link_comment = f"<!-- {' '.join(link_parts)} -->" if link_parts else ""
-        # Extract the title div (font-size:114%).
-        title_div = header_cell.find(
-            "div",
-            style=lambda s: s and "font-size" in s and "114%" in s,
+        return (
+            f"[{anchor.get_text(strip=True)}]"
+            f"({_markdown_link_target(page_md, fragment_md)})"
         )
-        if title_div is None:
-            # Fallback: plain text without links.
-            title_text = header_cell.get_text()
-            title_text = re.sub(r"^vte\s*", "", title_text)
-            title_text = title_text.strip()
-            return title_text, link_comment
-        # Build Markdown title from the div's <a> tags and text nodes.
-        title_parts: list[str] = []
-        for child in title_div.children:
+
+    @classmethod
+    def _inline_links_markdown(
+        cls, element: Tag, *, names_map: Mapping[str, str] | None = None
+    ) -> str:
+        """Render an element's text and anchors as one Markdown line."""
+        parts: list[str] = []
+        for child in element.children:
             if isinstance(child, NavigableString):
                 text = child.strip()
                 if text:
-                    title_parts.append(text)
+                    parts.append(text)
             elif isinstance(child, Tag) and child.name == "a":
-                href = str(child.get("href", ""))
-                display = child.get_text(strip=True)
-                # Resolve /wiki/Target → local relative link.
-                wiki_title = href.removeprefix("/wiki/").replace("_", " ")
-                resolved = _fix_name_maybe(
-                    wiki_title,
-                    replace_underscores=True,
-                    names_map=names_map,
-                )
-                encoded = urllib.parse.quote(resolved, safe="").replace("_", "%5F")
-                title_parts.append(f"[{display}]({encoded}.md)")
-        title_md = " ".join(title_parts)
-        return title_md, link_comment
+                parts.append(cls._title_link_markdown(child, names_map=names_map))
+        return " ".join(parts)
+
+    @staticmethod
+    def _link_comment(cell: Tag | None) -> str:
+        """Build the v/t/e link comment from a cell's anchors."""
+        if cell is None:
+            return ""
+        parts = [f"- [{a.get_text()}]({a.get('href', '')})" for a in cell.find_all("a")]
+        return f"<!-- {' '.join(parts)} -->" if parts else ""
+
+    @staticmethod
+    def _style_contains(style: str, needles: tuple[str, ...]) -> bool:
+        """Return whether every needle appears in a style attribute."""
+        return all(needle in style for needle in needles)
 
     @classmethod
-    def _extract_navbox_section_headers(cls, inner_wikitable: Tag) -> tuple[str, str]:
-        """Extract CSS-bold section header text from the inner wikitable.
+    def _blockquote_title_md(
+        cls, shape: _BlockquoteShape, *, names_map: Mapping[str, str] | None
+    ) -> str:
+        """Read a shape's title using the strategy its spec names."""
+        selector = shape.spec.title
+        if selector.element == "styled_div":
+            for div in shape.title_cell.find_all("div"):
+                if cls._style_contains(
+                    str(div.get("style", "")), selector.style_contains
+                ):
+                    return cls._inline_links_markdown(div, names_map=names_map)
+            return re.sub(r"^vte\s*", "", shape.title_cell.get_text()).strip()
+        if selector.element == "first_link":
+            anchor = shape.title_cell.find("a")
+            if isinstance(anchor, Tag):
+                return cls._title_link_markdown(anchor, names_map=names_map)
+        return shape.title_cell.get_text(strip=True)
 
-        The inner wikitable's first row contains two ``<td>`` cells with
-        ``font-weight:bold`` styling that serve as section headers for the
-        linear and angular columns.  This method extracts their plain text
-        and removes them from the DOM so the remaining rows form a
-        standard Markdown table.
+    @classmethod
+    def _extract_blockquote_header(
+        cls,
+        shape: _BlockquoteShape,
+        *,
+        names_map: Mapping[str, str] | None = None,
+    ) -> tuple[str, str]:
+        """Return the blockquote title and the navbar link comment."""
+        return (
+            cls._blockquote_title_md(shape, names_map=names_map),
+            cls._link_comment(shape.navbar_cell),
+        )
 
-        Returns
-        -------
-        A tuple of ``(linear_header, angular_header)`` where each string
-        is the plain text of the corresponding section header, or empty
-        if the cell was not found.
+    @staticmethod
+    def _blockquote_head(link_comment: str, title_md: str) -> list[str]:
+        """Return the blockquote header lines for a comment and a title."""
+        lines: list[str] = []
+        if link_comment:
+            lines.extend([f"> {link_comment}", ">"])
+        if title_md:
+            lines.extend([f"> __{title_md}__", ">"])
+        return lines
+
+    @classmethod
+    def _blockquote_wrap_table(cls, s: str, *, link_comment: str, title_md: str) -> str:
+        """Wrap a rendered Markdown table in a blockquote with its header.
+
+        The table's own separator row is kept as rendered; alignment is
+        derived before this point and padding happens afterwards in
+        ``_reformat_blockquoted_tables``.
         """
-        tbody = inner_wikitable.find("tbody", recursive=False)
-        if tbody is None:
-            return "", ""
-        trs = tbody.find_all("tr", recursive=False)
-        if not trs:
-            return "", ""
-        first_row = trs[0]
-        bold_cells = [
-            c
-            for c in first_row.children
-            if isinstance(c, Tag)
-            and c.name == "td"
-            and _BOLD_FONT_STYLE_REGEX.search(str(c.get("style", "")))
-        ]
-        linear_header = ""
-        angular_header = ""
-        if len(bold_cells) >= 1:
-            linear_header = bold_cells[0].get_text(strip=True)
-            bold_cells[0].extract()
-        if len(bold_cells) >= 2:
-            # After extracting the first, the second is still in bold_cells
-            # only if it wasn't removed from the list.  Re-find to be safe.
-            remaining = [
-                c
-                for c in first_row.children
-                if isinstance(c, Tag)
-                and c.name == "td"
-                and _BOLD_FONT_STYLE_REGEX.search(str(c.get("style", "")))
-            ]
-            if remaining:
-                angular_header = remaining[0].get_text(strip=True)
-                remaining[0].extract()
-        return linear_header, angular_header
+        body = [f"> {line}" if line.strip() else ">" for line in s.strip().split("\n")]
+        return "\n".join([*cls._blockquote_head(link_comment, title_md), *body])
 
     @classmethod
-    def _blockquote_wrap_navbox(
+    def _blockquote_wrap(
+        cls,
+        s: str,
+        *,
+        shape: _BlockquoteShape,
+        link_comment: str,
+        title_md: str,
+        section_headers: list[str],
+    ) -> str:
+        """Wrap rendered inner-table output in the shape's blockquote form."""
+        if shape.spec.split is None:
+            return cls._blockquote_wrap_table(
+                s, link_comment=link_comment, title_md=title_md
+            )
+        return cls._blockquote_wrap_split(
+            s,
+            link_comment=link_comment,
+            title_md=title_md,
+            split=shape.spec.split,
+            section_headers=section_headers,
+        )
+
+    @classmethod
+    def _promote_first_row_to_header(cls, table: Tag) -> None:
+        """Turn a ``<td>``-only first row into a ``<th>`` header row.
+
+        The row labels the table's columns.  Without this the rendered
+        Markdown table starts with the empty header row that
+        ``_ensure_th_less_header_row`` synthesizes for a ``<th>``-less table.
+        Cell styles are untouched, so alignment derivation is unchanged.
+        """
+        rows = cls._table_rows(table)
+        if not rows:
+            return
+        cells = [
+            c for c in rows[0].children if isinstance(c, Tag) and c.name in _TD_OR_TH
+        ]
+        if not cells or any(cell.name == "th" for cell in cells):
+            return
+        for cell in cells:
+            cell.name = "th"
+
+    @staticmethod
+    def _extract_section_headers(inner_table: Tag) -> list[str]:
+        """Remove and return the bold section-header texts of a split layout.
+
+        The split layout labels its column groups with CSS-bold ``<td>`` cells
+        in the first row of the inner table.  Removing them leaves a header
+        row that converts to a Markdown table.
+        """
+        tbody = inner_table.find("tbody", recursive=False)
+        container = tbody if tbody is not None else inner_table
+        rows = container.find_all("tr", recursive=False)
+        if not rows:
+            return []
+        bold_cells = [
+            cell
+            for cell in rows[0].children
+            if isinstance(cell, Tag)
+            and cell.name == "td"
+            and _BOLD_FONT_STYLE_REGEX.search(str(cell.get("style", "")))
+        ]
+        headers = [cell.get_text(strip=True) for cell in bold_cells]
+        for cell in bold_cells:
+            cell.extract()
+        return headers
+
+    @classmethod
+    def _blockquote_wrap_split(
         cls,
         s: str,
         *,
         link_comment: str,
         title_md: str,
-        linear_header: str,
-        angular_header: str,
+        split: ColumnSplit,
+        section_headers: list[str],
     ) -> str:
-        """Wrap rendered navbox content in a blockquote with two 4-column tables.
+        """Wrap rendered split-layout content in a blockquote with two tables.
 
         The pipeline renders the inner wikitable as a single Markdown table
-        with 9 columns (4 linear + 1 empty separator + 4 angular).  This
-        method splits each data row into two groups, constructs separate
-        linear and angular Markdown tables, and wraps every line in a
-        blockquote prefix (``> ``).
+        with grouped columns.  This method splits each data row into two
+        groups, constructs separate Markdown tables, and wraps every line in
+        a blockquote prefix (``> ``).
         """
-        lines: list[str] = []
-        if link_comment:
-            lines.append(f"> {link_comment}")
-            lines.append(">")
-        if title_md:
-            lines.append(f"> __{title_md}__")
-            lines.append(">")
-        if linear_header:
-            lines.append(f"> __{linear_header}__")
-            lines.append(">")
+        first_header = section_headers[0] if section_headers else ""
+        second_header = section_headers[1] if len(section_headers) > 1 else ""
+        lines = cls._blockquote_head(link_comment, title_md)
+        if first_header:
+            lines.extend([f"> __{first_header}__", ">"])
 
         header_row: list[str] = []
         data_rows: list[list[str]] = []
@@ -762,28 +887,28 @@ class TableConverter:
             """Format a list of cell values as a pipe-table row."""
             return f"> | {' | '.join(c if c else ' ' for c in cells)} |"
 
-        # Build linear table (columns at _NAVBOX_SPEC.linear_indices).
+        # Build linear/first table.
         if header_row:
-            lin_cols = _pick(header_row, _NAVBOX_SPEC.linear_indices)
+            lin_cols = _pick(header_row, split.first_indices)
             sep_cells = [_format_separator_cell(3, ":-:") for _ in lin_cols]
             lines.append(_fmt(lin_cols))
             lines.append(f"> | {' | '.join(sep_cells)} |")
         for row_cells in data_rows:
-            lines.append(_fmt(_pick(row_cells, _NAVBOX_SPEC.linear_indices)))
+            lines.append(_fmt(_pick(row_cells, split.first_indices)))
 
-        if angular_header:
+        if second_header:
             lines.append(">")
-            lines.append(f"> __{angular_header}__")
+            lines.append(f"> __{second_header}__")
             lines.append(">")
 
-        # Build angular table (columns at _NAVBOX_SPEC.angular_indices).
+        # Build angular/second table.
         if header_row:
-            ang_cols = _pick(header_row, _NAVBOX_SPEC.angular_indices)
+            ang_cols = _pick(header_row, split.second_indices)
             sep_cells = [_format_separator_cell(3, ":-:") for _ in ang_cols]
             lines.append(_fmt(ang_cols))
             lines.append(f"> | {' | '.join(sep_cells)} |")
         for row_cells in data_rows:
-            lines.append(_fmt(_pick(row_cells, _NAVBOX_SPEC.angular_indices)))
+            lines.append(_fmt(_pick(row_cells, split.second_indices)))
 
         return "\n".join(lines)
 
@@ -811,58 +936,37 @@ class TableConverter:
             stems.  Passed through to the navbox blockquote header
             extractor.
         """
-        # Check for navbox blockquote pattern BEFORE flattening.
-        if cls._is_navbox_blockquote_pattern(ele):
-            title_md, link_comment = cls._extract_navbox_blockquote_header(
-                ele,
-                names_map=names_map,
+        # Check for a configured table-blockquote shape before flattening.
+        shape = cls._blockquote_table_shape(ele)
+        if shape is not None:
+            inner_table = shape.inner_table
+            container = ele.find_parent("table")
+            if container is not None:
+                _propagate_text_align(inner_table, container)
+            inner_table.extract()
+            section_headers = (
+                cls._extract_section_headers(inner_table)
+                if shape.spec.has_section_headers
+                else []
             )
-            trs = ele.find_all("tr", recursive=False)
-            inner_wikitable: Tag | None = None
-            if len(trs) >= 2:
-                # Extract the inner wikitable from the second TR's cell.
-                second_td = next(
-                    (
-                        c
-                        for c in trs[1].children
-                        if isinstance(c, Tag) and c.name in _TD_OR_TH
-                    ),
-                    None,
-                )
-                if second_td is not None:
-                    inner_wikitable = second_td.find("table")
-                    if inner_wikitable is not None:
-                        # Place inner wikitable directly in the <tbody> so
-                        # _flatten_nested_tables won't wrap it in inline HTML.
-                        inner_wikitable.extract()
-                        ele.append(inner_wikitable)
-                # Remove navbox header and second TRs.
-                for tr in reversed(trs):
-                    tr.extract()
-
-            # Extract section headers from the inner wikitable's first row
-            # BEFORE the pipeline converts it.  These bold <td> cells serve
-            # as section headers for the linear and angular columns.
-            linear_header = ""
-            angular_header = ""
-            if inner_wikitable is not None:
-                linear_header, angular_header = cls._extract_navbox_section_headers(
-                    inner_wikitable
-                )
-
-            # Let the remaining structure (inner wikitable in its own TR)
-            # convert normally via the dispatch pipeline.
+            cls._promote_first_row_to_header(inner_table)
+            ele.append(inner_table)
+            for tr in ele.find_all("tr", recursive=False):
+                tr.extract()
+            title_md, link_comment = cls._extract_blockquote_header(
+                shape, names_map=names_map
+            )
             cls._flatten_nested_tables(ele, soup)
             cls._normalize_table_cells(ele, soup)
 
             def _wrap(s: str) -> str:
-                """Wrap inner wikitable output in blockquote with navbox headers."""
-                result = cls._blockquote_wrap_navbox(
+                """Wrap the inner table output in the blockquote form."""
+                result = cls._blockquote_wrap(
                     s,
+                    shape=shape,
                     link_comment=link_comment,
                     title_md=title_md,
-                    linear_header=linear_header,
-                    angular_header=angular_header,
+                    section_headers=section_headers,
                 )
                 return result + "\n\n" if result else result
 
@@ -1541,6 +1645,10 @@ class TableConverter:
         enclosing ``<table>`` — the precedence a browser applies, so tables
         like Wikipedia's ``{{Isotope sequence}}`` (row-level
         ``text-align: center``, width-only cells) keep their centering.
+        Alignment declared by a blockquote widget is copied down onto its
+        content table by ``_propagate_text_align`` before rendering.
+        Alignments declared above that widget are page styling and are not
+        followed.
 
         Returns one of:
 
@@ -1864,6 +1972,8 @@ class TableConverter:
 
         return cls.handle_table(ele, frozenset(), soup)
 
+
+TableConverter._BlockquoteShape = _BlockquoteShape
 
 """Exported names from this module."""
 __all__ = ()
