@@ -1131,17 +1131,15 @@ class TableConverter:
 
     @classmethod
     def _transform_infobox_caption_rows(cls, ele: Tag, soup: Tag) -> None:
-        """Rewrite ``infobox-above`` / ``infobox-image`` rows as caption-style rows.
+        """Rewrite configured infobox caption rows as caption-style rows.
 
-        An ``infobox-above`` ``<th colspan="2">`` title row is converted
-        into a two-``<td>`` row: an empty zero-width-space column followed
-        by a ``<b>``-wrapped copy of the original cell's children.  An
-        ``infobox-image`` ``<td>`` row is converted into a two-``<td>`` row
-        with an empty zero-width-space column followed by the original
-        cell's children (image + ``infobox-caption`` div).  Both new rows
-        are marked ``data-caption-row="true"`` so alignment detection and
-        ``_td_cell_alignments`` skip them, mirroring the ``<caption>``
-        handling in ``handle_table``.
+        A caption-role row (for example ``infobox-above`` or ``infobox-image``)
+        is converted into a two-``<td>`` row: an empty zero-width-space column
+        followed by the original cell's children, wrapped when the role
+        declares a wrapper tag.  The new row is marked
+        ``data-caption-row="true"`` so alignment detection and
+        ``_td_cell_alignments`` skip it, mirroring ``<caption>`` handling in
+        ``handle_table``.
         """
         for tr in tuple(ele.find_all("tr")):
             cells = [
@@ -1153,7 +1151,7 @@ class TableConverter:
             cell_classes = cell.get_attribute_list("class")
 
             for rule in _INFOBOX_CAPTION_RULES:
-                if cell.name == rule.cell_tag and rule.cell_class in cell_classes:
+                if cell.name in _TD_OR_TH and rule.cell_class in cell_classes:
                     new_tr = soup.new_tag("tr")
                     col1 = soup.new_tag("td")
                     col1.string = "\u200b"
@@ -1170,7 +1168,7 @@ class TableConverter:
                     new_tr.append(col1)
                     new_tr.append(col2)
                     new_tr["data-caption-row"] = "true"
-                    if rule.cell_class == "infobox-above":
+                    if rule.wrap_tag is not None and rule.wrap_tag == "b":
                         new_tr["data-caption-title"] = "true"
                     tr.replace_with(new_tr)
                     break

@@ -132,9 +132,9 @@
       "caption_tag": "i",
     },
   ],
-  // Infobox caption row transformation rules.
-  "infobox_captions": [
-    { "cell_tag": "th", "cell_class": "infobox-above", "wrap_tag": "b" },
-    { "cell_tag": "td", "cell_class": "infobox-image", "wrap_tag": null },
-  ],
+  // Infobox caption rows: class -> wrapper tag (null leaves the content bare).
+  "infobox_caption_roles": {
+    "infobox-above": "b",
+    "infobox-image": null,
+  },
 }

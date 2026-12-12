@@ -3,6 +3,7 @@
 import pytest
 
 from scripts.convert_wiki.template_config import (
+    _INFOBOX_CAPTION_RULES,
     _SIDEBAR_SPEC,
     _TABLE_BLOCKQUOTE_SPECS,
     _load_table_blockquote_specs,
@@ -80,3 +81,12 @@ def test_unknown_element_strategy_is_refused() -> None:
 
     with pytest.raises(ValueError, match="unknown cell element strategy"):
         _load_table_blockquote_specs(config)
+
+
+def test_infobox_caption_roles_use_class_and_wrap_tag_only() -> None:
+    """Each infobox caption role is keyed by cell class and wrapper tag."""
+    assert [(rule.cell_class, rule.wrap_tag) for rule in _INFOBOX_CAPTION_RULES] == [
+        ("infobox-above", "b"),
+        ("infobox-image", None),
+    ]
+    assert not hasattr(_INFOBOX_CAPTION_RULES[0], "cell_tag")

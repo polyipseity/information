@@ -785,3 +785,45 @@ class TestSectionHeaderExtraction:
         )
 
         assert self._extract(html) == []
+
+
+class TestInfoboxCaptionRoles:
+    """Caption rows come from the role map, one entry per role."""
+
+    @staticmethod
+    def _transform(html: str) -> Tag:
+        soup = BeautifulSoup(html, "html.parser")
+        ele = soup.find("tbody")
+        assert ele is not None
+        TableConverter._transform_infobox_caption_rows(ele, soup)
+        return ele
+
+    def test_above_row_is_bold_and_marked_as_the_title(self) -> None:
+        rows = self._transform(
+            '<table class="infobox"><tbody><tr>'
+            '<th colspan="2" class="infobox-above">Moment of inertia</th>'
+            "</tr></tbody></table>"
+        ).find_all("tr")
+
+        assert rows[0].get("data-caption-title") == "true"
+        assert rows[0].find("b") is not None
+
+    def test_image_row_is_not_marked_as_the_title(self) -> None:
+        rows = self._transform(
+            '<table class="infobox"><tbody><tr>'
+            '<td colspan="2" class="infobox-image"><img src="x.png" /></td>'
+            "</tr></tbody></table>"
+        ).find_all("tr")
+
+        assert rows[0].get("data-caption-title") is None
+        assert rows[0].find("b") is None
+
+    def test_header_row_is_left_alone(self) -> None:
+        rows = self._transform(
+            '<table class="infobox"><tbody><tr>'
+            '<th colspan="2" class="infobox-header">General</th>'
+            "</tr></tbody></table>"
+        ).find_all("tr")
+
+        assert rows[0].get("data-caption-row") is None
+        assert rows[0].get("data-caption-title") is None

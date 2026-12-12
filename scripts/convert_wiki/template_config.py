@@ -8,6 +8,7 @@ loaded from JSONC on first access.
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path as PathlibPath
 from re import Pattern
@@ -270,26 +271,21 @@ _SIDEBAR_SPEC: SidebarSpec = _load_sidebar_spec(_find_sidebar_shape(_config))
 
 @dataclass(frozen=True)
 class InfoboxCaptionRule:
-    """Rule for transforming a single infobox caption cell."""
+    """One infobox caption role and the wrapper its content gets."""
 
-    cell_tag: str
     cell_class: str
     wrap_tag: str | None
 
 
 def _load_infobox_captions(
-    config: dict[str, Any],
+    config: Mapping[str, Any],
 ) -> tuple[InfoboxCaptionRule, ...]:
-    """Parse infobox caption rules from configuration."""
+    """Build one rule per configured infobox caption role."""
     return tuple(
-        InfoboxCaptionRule(
-            cell_tag=r["cell_tag"],
-            cell_class=r["cell_class"],
-            wrap_tag=r.get("wrap_tag"),
-        )
-        for r in config.get("infobox_captions", [])
+        InfoboxCaptionRule(cell_class=cell_class, wrap_tag=wrap_tag)
+        for cell_class, wrap_tag in config["infobox_caption_roles"].items()
     )
 
 
-"""Rules for transforming infobox caption rows."""
+"""Infobox caption row rules keyed by row role."""
 _INFOBOX_CAPTION_RULES: tuple[InfoboxCaptionRule, ...] = _load_infobox_captions(_config)
