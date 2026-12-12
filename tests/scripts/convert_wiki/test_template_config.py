@@ -3,6 +3,7 @@
 import pytest
 
 from scripts.convert_wiki.template_config import (
+    _SIDEBAR_SPEC,
     _TABLE_BLOCKQUOTE_SPECS,
     _load_table_blockquote_specs,
 )
@@ -33,7 +34,7 @@ def test_sidebar_spec_selects_rows_by_class() -> None:
     """The sidebar entry names the row classes of its three parts."""
     sidebar = _spec("sidebar")
 
-    assert sidebar.trigger_classes == frozenset({"sidebar", "cm-sidebar"})
+    assert sidebar.trigger_classes == frozenset({"sidebar"})
     assert sidebar.required_tr_count == 3
     assert sidebar.title.row == 0
     assert sidebar.title.row_classes == frozenset({"sidebar-title"})
@@ -44,6 +45,21 @@ def test_sidebar_spec_selects_rows_by_class() -> None:
     assert sidebar.navbar.row_classes == frozenset({"sidebar-navbar"})
     assert sidebar.min_inner_table_rows == 3
     assert sidebar.split is None
+
+
+def test_sidebar_rules_live_in_the_shape_entry() -> None:
+    """One declaration drives both the shape and the row transformation."""
+    sidebar = _spec("sidebar")
+
+    assert sidebar.trigger_classes == frozenset({"sidebar"})
+    assert _SIDEBAR_SPEC.trigger_classes == sidebar.trigger_classes
+    assert [rule.css_class for rule in _SIDEBAR_SPEC.wrap_rules] == [
+        "sidebar-heading",
+        "sidebar-below",
+        "sidebar-list-title-c",
+    ]
+    assert _SIDEBAR_SPEC.caption_class == "sidebar-caption"
+    assert _SIDEBAR_SPEC.caption_tag == "i"
 
 
 def test_unknown_element_strategy_is_refused() -> None:

@@ -234,26 +234,35 @@ class SidebarSpec:
     caption_tag: str
 
 
-def _load_sidebar_spec(config: dict[str, Any]) -> SidebarSpec:
-    """Parse sidebar configuration and return a SidebarSpec."""
-    sb: dict[str, Any] = config.get("sidebar", {})
+def _load_sidebar_spec(shape: dict[str, Any]) -> SidebarSpec:
+    """Build the sidebar spec from the shape entry that declares wrap rules."""
+    wrap_rules = tuple(
+        SidebarWrapRule(
+            css_class=rule["class"],
+            wrap_tag=rule["tag"],
+            scope=rule["scope"],
+        )
+        for rule in shape["wrap_rules"]
+    )
     return SidebarSpec(
-        trigger_classes=frozenset(sb.get("trigger_classes", ["sidebar", "cm-sidebar"])),
-        wrap_rules=tuple(
-            SidebarWrapRule(
-                css_class=r["class"],
-                wrap_tag=r["tag"],
-                scope=r["scope"],
-            )
-            for r in sb.get("wrap_rules", [])
-        ),
-        caption_class=sb.get("caption_class", "sidebar-caption"),
-        caption_tag=sb.get("caption_tag", "i"),
+        trigger_classes=frozenset(shape["trigger_classes"]),
+        wrap_rules=wrap_rules,
+        caption_class=shape["caption_class"],
+        caption_tag=shape["caption_tag"],
     )
 
 
+def _find_sidebar_shape(config: dict[str, Any]) -> dict[str, Any]:
+    """Return the table-blockquote entry that carries the sidebar wrap rules."""
+    for item in config["table_blockquotes"]:
+        if "wrap_rules" in item:
+            return item
+    msg = "no table_blockquotes entry declares wrap_rules"
+    raise ValueError(msg)
+
+
 """Specification for Wikipedia sidebar table layout."""
-_SIDEBAR_SPEC: SidebarSpec = _load_sidebar_spec(_config)
+_SIDEBAR_SPEC: SidebarSpec = _load_sidebar_spec(_find_sidebar_shape(_config))
 
 
 # --- Infobox caption rules (previously hardcoded in table.py) ---

@@ -117,25 +117,21 @@
     },
     {
       "name": "sidebar",
-      "trigger_classes": ["sidebar", "cm-sidebar"],
+      "trigger_classes": ["sidebar"],
       "required_tr_count": 3,
       "title": { "row": 0, "row_classes": ["sidebar-title"], "element": "first_link" },
       "navbar": { "row": 2, "row_classes": ["sidebar-navbar"] },
       "content": { "row": 1, "row_classes": ["sidebar-content"] },
       "min_inner_table_rows": 3,
+      "wrap_rules": [
+        { "class": "sidebar-heading", "tag": "b", "scope": "li" },
+        { "class": "sidebar-below", "tag": "b", "scope": "li" },
+        { "class": "sidebar-list-title-c", "tag": "b", "scope": "children" },
+      ],
+      "caption_class": "sidebar-caption",
+      "caption_tag": "i",
     },
   ],
-  // Sidebar wrap rules and caption classes.
-  "sidebar": {
-    "trigger_classes": ["sidebar", "cm-sidebar"],
-    "wrap_rules": [
-      { "class": "sidebar-heading", "tag": "b", "scope": "li" },
-      { "class": "sidebar-below", "tag": "b", "scope": "li" },
-      { "class": "sidebar-list-title-c", "tag": "b", "scope": "children" },
-    ],
-    "caption_class": "sidebar-caption",
-    "caption_tag": "i",
-  },
   // Infobox caption row transformation rules.
   "infobox_captions": [
     { "cell_tag": "th", "cell_class": "infobox-above", "wrap_tag": "b" },
