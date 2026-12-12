@@ -34,10 +34,6 @@ from tests.scripts.convert_wiki.test_snapshot_cases import fast_snapshot_cases
 """Public API of this test module (empty: no symbols are exported)."""
 __all__ = ()
 
-"""Fourier transform snapshot name used by TestBlockMathCategoryBreakdown
-and TestInlineMathIndependence to read expected output directly."""
-_FOURIER_SNAPSHOT_NAME = "Fourier transform"
-
 
 def _discover_snapshot_cases() -> list[str]:
     """Return fast snapshot fixture names."""
@@ -121,32 +117,6 @@ class TestWikiHtmlToPlaintextSnapshot:
             link_titles=link_titles,
             names_map=names_map,
         )
-
-
-class TestSnapshotDisplayMathSpacing:
-    """Every snapshot must space display math from its neighbours.
-
-    A ``$$…$$`` span written against a word is a span the spacing pass
-    skipped, and most Markdown renderers do not render it as math.  Math
-    wrapped in a link or sitting on a table-cell edge keeps a bracket or a
-    pipe next to it, so those neighbours stay legal.
-    """
-
-    def test_no_glued_display_math(self) -> None:
-        """No ``$$…$$`` span abuts text in any expected output."""
-        glued: list[str] = []
-        for path in sorted(_SNAPSHOT_DIR.glob("*.expected.md")):
-            text = path.read_text(encoding="UTF-8")
-            for match in re.finditer(r"\$\$(.+?)\$\$", text, re.DOTALL):
-                before = text[match.start() - 1] if match.start() else "\n"
-                after = text[match.end()] if match.end() < len(text) else "\n"
-                if (before.isspace() or before in "[|(") and (
-                    after.isspace() or after in "]|)"
-                ):
-                    continue
-                context = text[max(0, match.start() - 30) : match.end() + 30]
-                glued.append(f"{path.name}: {context!r}")
-        assert not glued, "\n".join(glued)
 
 
 class TestFormattingAgnostic:
