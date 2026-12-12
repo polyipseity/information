@@ -1,4 +1,5 @@
 {
+  // Schema: validated on load by scripts/convert_wiki/template_config.py.
   // Box-like classes whose content renders specially.
   "boxed_classes": [
     "catlinks",

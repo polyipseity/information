@@ -1,16 +1,27 @@
 """Tests for scripts/convert_wiki/template_config.py."""
 
+from pathlib import Path as PathlibPath
+from typing import Any
+
 import pytest
 
 from scripts.convert_wiki.template_config import (
     _INFOBOX_CAPTION_RULES,
     _SIDEBAR_SPEC,
     _TABLE_BLOCKQUOTE_SPECS,
+    _TEMPLATE_CONFIG_PATH,
     _load_table_blockquote_specs,
+    _read_template_config,
+    _validate_template_config,
 )
 
 """Public API of this test module (empty: no symbols are exported)."""
 __all__ = ()
+
+
+def _default_path() -> PathlibPath:
+    """Return the default template config path."""
+    return _TEMPLATE_CONFIG_PATH
 
 
 def _spec(name: str):
@@ -90,3 +101,62 @@ def test_infobox_caption_roles_use_class_and_wrap_tag_only() -> None:
         ("infobox-image", None),
     ]
     assert not hasattr(_INFOBOX_CAPTION_RULES[0], "cell_tag")
+
+
+@pytest.mark.parametrize(
+    ("mutation", "message"),
+    [
+        ({"has_section_header": True}, "unknown key 'has_section_header'"),
+        ({"media_tags": "figure"}, "'media_tags' must be a list of strings"),
+        ({"table_blockquotes": []}, "'table_blockquotes' must not be empty"),
+        ({"display_math_environments": ["a", "a"]}, "duplicate entry 'a'"),
+    ],
+)
+def test_malformed_config_is_rejected(mutation: dict[str, Any], message: str) -> None:
+    config = _read_template_config(_default_path())
+    config.update(mutation)
+    with pytest.raises(ValueError, match=message):
+        _validate_template_config(config, source=_default_path())
+
+
+def test_duplicate_table_blockquote_name_is_rejected() -> None:
+    """Duplicate shape names make lookup ambiguous."""
+    config = _read_template_config(_default_path())
+    config["table_blockquotes"] = [
+        config["table_blockquotes"][0],
+        dict(config["table_blockquotes"][0]),
+    ]
+    with pytest.raises(ValueError, match="duplicate name 'navbox'"):
+        _validate_template_config(config, source=_default_path())
+
+
+def test_wrap_rule_scope_outside_allowed_values_is_rejected() -> None:
+    """A wrap rule scope must be one of the supported scopes."""
+    config = _read_template_config(_default_path())
+    sidebar = dict(config["table_blockquotes"][1])
+    sidebar["wrap_rules"] = [dict(sidebar["wrap_rules"][0], scope="row")]
+    config["table_blockquotes"] = [config["table_blockquotes"][0], sidebar]
+    with pytest.raises(ValueError, match="scope"):
+        _validate_template_config(config, source=_default_path())
+
+
+def test_unknown_cell_element_strategy_is_rejected_by_validation() -> None:
+    """An unknown cell element strategy is rejected during config validation."""
+    config = _read_template_config(_default_path())
+    broken = dict(config["table_blockquotes"][0])
+    broken["title"] = dict(broken["title"], element="guess")
+    config["table_blockquotes"] = [broken, config["table_blockquotes"][1]]
+    with pytest.raises(ValueError, match="unknown cell element strategy"):
+        _validate_template_config(config, source=_default_path())
+
+
+def test_wrap_rule_missing_tag_is_rejected() -> None:
+    """A wrap rule must declare the tag it wraps with."""
+    config = _read_template_config(_default_path())
+    sidebar = dict(config["table_blockquotes"][1])
+    rule = dict(sidebar["wrap_rules"][0])
+    del rule["tag"]
+    sidebar["wrap_rules"] = [rule]
+    config["table_blockquotes"] = [config["table_blockquotes"][0], sidebar]
+    with pytest.raises(ValueError, match="tag"):
+        _validate_template_config(config, source=_default_path())
