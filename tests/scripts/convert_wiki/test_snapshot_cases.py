@@ -6,6 +6,8 @@ fixtures exactly once.
 
 from pathlib import Path
 
+from tests.scripts.convert_wiki.conftest import markdownlint_payload
+
 SNAPSHOT_DIRECTORY = Path(__file__).resolve(strict=True).parent / "snapshots"
 """Absolute path to the snapshot fixture directory."""
 
@@ -64,3 +66,9 @@ class TestSnapshotCasePartition:
         fast = set(fast_snapshot_cases())
         assert slow & fast == set()
         assert slow | fast == set(all_snapshot_cases())
+
+
+def test_markdownlint_payload_is_the_converted_text() -> None:
+    """The linter must see what the converter emitted, reflowed or not."""
+    text = "|a|b|\n|---|---|\n|longcell|2|"
+    assert markdownlint_payload(text) == text
