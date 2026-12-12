@@ -486,6 +486,26 @@ class TestBlockquoteHeader:
 
         assert title_md == "Classical mechanics"
 
+    def test_px_sized_title_div_is_chosen(self) -> None:
+        """Any font-size declaration marks the titlebar, not only 114%."""
+        shape = _shape(
+            '<table class="navbox-inner"><tbody>'
+            '<tr><th><span>vte</span><div style="font-size: 14.0448px">'
+            '<a href="/wiki/Outer_measure">Outer measure</a></div></th></tr>'
+            "<tr><td><table>"
+            "<tr><td>Linear</td><td>L</td></tr>"
+            "<tr><th>Dimensions</th><th>1</th></tr>"
+            "<tr><td>Length</td><td>L</td></tr>"
+            "<tr><td>Mass</td><td>M</td></tr>"
+            "</table></td></tr>"
+            "</tbody></table>"
+        )
+
+        assert shape is not None
+        assert TableConverter._blockquote_title_md(shape, names_map=None) == (
+            "[Outer measure](outer%20measure.md)"
+        )
+
 
 class TestBlockquoteWrapTable:
     """Tests for TableConverter._blockquote_wrap_table."""

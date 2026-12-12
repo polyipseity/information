@@ -23,7 +23,7 @@ def test_navbox_spec_keeps_its_split_layout() -> None:
     assert navbox.trigger_classes == frozenset({"navbox-inner"})
     assert navbox.required_tr_count == 2
     assert navbox.title.element == "styled_div"
-    assert navbox.title.style_contains == ("font-size", "114%")
+    assert navbox.title.style_contains == ("font-size",)
     assert navbox.split is not None
     assert navbox.split.first_indices == (0, 2, 3, 4)
     assert navbox.split.second_indices == (5, 6, 7, 8)

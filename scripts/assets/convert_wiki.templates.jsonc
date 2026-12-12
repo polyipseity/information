@@ -106,7 +106,7 @@
       "name": "navbox",
       "trigger_classes": ["navbox-inner"],
       "required_tr_count": 2,
-      "title": { "row": 0, "element": "styled_div", "style_contains": ["font-size", "114%"] },
+      "title": { "row": 0, "element": "styled_div", "style_contains": ["font-size"] },
       "navbar": { "row": 0 },
       "content": { "row": 1 },
       "min_inner_table_rows": 3,
