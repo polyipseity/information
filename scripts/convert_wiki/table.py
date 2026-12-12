@@ -809,11 +809,11 @@ class TableConverter:
 
     @staticmethod
     def _extract_section_headers(inner_table: Tag) -> list[str]:
-        """Remove and return the bold section-header texts of a split layout.
+        """Remove and return the bold multi-column labels of a split layout.
 
-        The split layout labels its column groups with CSS-bold ``<td>`` cells
-        in the first row of the inner table.  Removing them leaves a header
-        row that converts to a Markdown table.
+        A split layout labels its column groups with bold ``<td>`` cells that
+        span the group, so the span is what distinguishes a label from an
+        ordinary bold cell.
         """
         tbody = inner_table.find("tbody", recursive=False)
         container = tbody if tbody is not None else inner_table
@@ -826,6 +826,8 @@ class TableConverter:
             if isinstance(cell, Tag)
             and cell.name == "td"
             and _BOLD_FONT_STYLE_REGEX.search(str(cell.get("style", "")))
+            and str(cell.get("colspan", "1")).isdigit()
+            and int(str(cell.get("colspan", "1"))) > 1
         ]
         headers = [cell.get_text(strip=True) for cell in bold_cells]
         for cell in bold_cells:
@@ -944,11 +946,7 @@ class TableConverter:
             if container is not None:
                 _propagate_text_align(inner_table, container)
             inner_table.extract()
-            section_headers = (
-                cls._extract_section_headers(inner_table)
-                if shape.spec.has_section_headers
-                else []
-            )
+            section_headers = cls._extract_section_headers(inner_table)
             cls._promote_first_row_to_header(inner_table)
             ele.append(inner_table)
             for tr in ele.find_all("tr", recursive=False):

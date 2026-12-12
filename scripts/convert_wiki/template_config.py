@@ -125,7 +125,6 @@ class TableBlockquoteSpec:
     navbar: CellSelector
     content: CellSelector
     min_inner_table_rows: int
-    has_section_headers: bool
     split: ColumnSplit | None
 
 
@@ -159,7 +158,6 @@ def _load_table_blockquote_specs(
                 navbar=_load_cell_selector(item["navbar"]),
                 content=_load_cell_selector(item["content"]),
                 min_inner_table_rows=item["min_inner_table_rows"],
-                has_section_headers=item.get("has_section_headers", False),
                 split=(
                     ColumnSplit(
                         first_indices=tuple(split_data["first_indices"]),

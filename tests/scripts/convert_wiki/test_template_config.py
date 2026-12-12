@@ -24,7 +24,6 @@ def test_navbox_spec_keeps_its_split_layout() -> None:
     assert navbox.required_tr_count == 2
     assert navbox.title.element == "styled_div"
     assert navbox.title.style_contains == ("font-size", "114%")
-    assert navbox.has_section_headers is True
     assert navbox.split is not None
     assert navbox.split.first_indices == (0, 2, 3, 4)
     assert navbox.split.second_indices == (5, 6, 7, 8)
@@ -44,7 +43,6 @@ def test_sidebar_spec_selects_rows_by_class() -> None:
     assert sidebar.navbar.row == 2
     assert sidebar.navbar.row_classes == frozenset({"sidebar-navbar"})
     assert sidebar.min_inner_table_rows == 3
-    assert sidebar.has_section_headers is False
     assert sidebar.split is None
 
 

@@ -110,7 +110,6 @@
       "navbar": { "row": 0 },
       "content": { "row": 1 },
       "min_inner_table_rows": 3,
-      "has_section_headers": true,
       "split": {
         "first_indices": [0, 2, 3, 4],
         "second_indices": [5, 6, 7, 8],

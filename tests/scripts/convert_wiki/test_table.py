@@ -732,3 +732,36 @@ class TestSmartSplitRow:
         line = r"| $$\lvert b \rvert$$ | B |"
 
         assert _smart_split_row(line) == [r"$$\lvert b \rvert$$", "B"]
+
+
+class TestSectionHeaderExtraction:
+    """Section labels are the bold cells that span more than one column."""
+
+    @staticmethod
+    def _extract(html: str) -> list[str]:
+        table = BeautifulSoup(html, "html.parser").find("table")
+        assert table is not None
+        return TableConverter._extract_section_headers(table)
+
+    def test_colspan_label_becomes_a_section_header(self) -> None:
+        """A bold colspan=4 label is removed and returned."""
+        html = (
+            "<table><tbody><tr>"
+            '<td colspan="4" style="font-weight: bold">Linear quantities</td>'
+            '<td rowspan="2"></td>'
+            '<td colspan="4" style="font-weight: bold">Angular quantities</td>'
+            "</tr><tr><th>Dimensions</th></tr></tbody></table>"
+        )
+
+        assert self._extract(html) == ["Linear quantities", "Angular quantities"]
+
+    def test_plain_bold_cell_stays_in_the_table(self) -> None:
+        """A bold single-column cell is content, not a section label."""
+        html = (
+            "<table><tbody><tr>"
+            '<td style="font-weight: bold">Covering problems</td>'
+            '<td style="font-weight: bold">Packing problems</td>'
+            "</tr><tr><td>Minimum set cover</td></tr></tbody></table>"
+        )
+
+        assert self._extract(html) == []
