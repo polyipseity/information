@@ -8,7 +8,16 @@ LaTeX strings.
 import re
 from collections.abc import Iterable
 
-from bs4 import BeautifulSoup, NavigableString, PageElement, Tag
+from bs4 import (
+    BeautifulSoup,
+    CData,
+    Comment,
+    Doctype,
+    NavigableString,
+    PageElement,
+    Tag,
+)
+from bs4.element import Script, Stylesheet
 
 """Accent glyphs Wikipedia stacks above a base in its legacy math markup."""
 _ACCENT_COMMANDS: dict[str, str] = {
@@ -137,12 +146,20 @@ class LatexConverter:
         i = 0
         while i < len(child_list):
             child = child_list[i]
-            # Skip word joiners (U+2060) and whitespace-only text nodes.
-            if isinstance(child, NavigableString) and (
-                "\u2060" in str(child) or not str(child).strip()
-            ):
+            # Skip metadata/embedded-program nodes and whitespace-only text nodes.
+            # A word joiner (U+2060) is stripped but the rest of the node is kept.
+            if isinstance(child, (Comment, Doctype, CData, Script, Stylesheet)):
                 i += 1
                 continue
+            if isinstance(child, NavigableString):
+                stripped = str(child).replace("\u2060", "")
+                if not stripped.strip():
+                    i += 1
+                    continue
+                if stripped != str(child):
+                    result_parts.append(cls.texhtml_to_latex(NavigableString(stripped)))
+                    i += 1
+                    continue
             # Detect radical patterns: [sup?] √ [border-top span]
             if (
                 isinstance(child, Tag)

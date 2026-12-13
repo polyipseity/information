@@ -146,3 +146,20 @@ class TestOperatorNames:
         ``\textbackslash{}\sin``.
         """
         assert LatexConverter._escape_latex_text(r"\sin") == r"\textbackslash{}sin"
+
+
+def _children(fragment: str) -> str:
+    """Run the batch walker over a texhtml fragment."""
+    root = BeautifulSoup(
+        f'<span class="texhtml">{fragment}</span>', "html.parser"
+    ).find("span")
+    assert isinstance(root, Tag)
+    return LatexConverter.texhtml_to_latex_children(root.children)
+
+
+def test_word_joiner_is_stripped_not_the_whole_node() -> None:
+    assert _children("a\u2060b") == "ab"
+
+
+def test_comment_does_not_leak_into_latex() -> None:
+    assert _children("<!-- note -->2") == "2"
