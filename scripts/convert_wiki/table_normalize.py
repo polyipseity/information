@@ -78,11 +78,7 @@ def _transform_infobox_caption_rows(ele: Tag, soup: Tag) -> None:
     handling in ``TableConverter.handle_table``.
     """
     for tr in tuple(ele.find_all("tr")):
-        cells = [
-            c
-            for c in tr.children
-            if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-        ]
+        cells = table_dom._cell_children(tr)
         if len(cells) != 1:
             continue
         cell = cells[0]
@@ -236,20 +232,11 @@ def _ensure_th_less_header_row(ele: Tag, soup: Tag) -> None:
     data_rows = [
         row
         for row in ele.find_all("tr", recursive=False)
-        if any(
-            isinstance(c, Tag) and c.name in table_dom._TD_OR_TH for c in row.children
-        )
+        if table_dom._cell_children(row)
     ]
     if not data_rows:
         return
-    widths = [
-        sum(
-            1
-            for c in row.children
-            if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-        )
-        for row in data_rows
-    ]
+    widths = [len(table_dom._cell_children(row)) for row in data_rows]
     ncols = max(widths)
     for row, width in zip(data_rows, widths, strict=True):
         for _ in range(ncols - width):
@@ -278,11 +265,7 @@ def _merge_header_rows(ele: Tag, soup: Tag) -> None:
     seen_th = False
 
     for tr in trs:
-        cells = [
-            c
-            for c in tr.children
-            if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-        ]
+        cells = table_dom._cell_children(tr)
         if not cells:
             continue
         all_th = all(c.name == "th" for c in cells)
@@ -290,10 +273,7 @@ def _merge_header_rows(ele: Tag, soup: Tag) -> None:
         # merged header row (e.g. "Classical coupling" must not fuse
         # with the sidebar title).
         is_sidebar_heading = any(
-            isinstance(c, Tag)
-            and c.name in table_dom._TD_OR_TH
-            and "sidebar-heading" in c.get_attribute_list("class")
-            for c in cells
+            "sidebar-heading" in c.get_attribute_list("class") for c in cells
         )
         if is_sidebar_heading:
             break
@@ -308,13 +288,8 @@ def _merge_header_rows(ele: Tag, soup: Tag) -> None:
 
     # Wrap sidebar-title-with-pretitle cell content in <big> element.
     if target_tr is not None:
-        for target_cell in target_tr.children:
-            if (
-                isinstance(target_cell, Tag)
-                and target_cell.name in table_dom._TD_OR_TH
-                and "sidebar-title-with-pretitle"
-                in target_cell.get_attribute_list("class")
-            ):
+        for target_cell in table_dom._cell_children(target_tr):
+            if "sidebar-title-with-pretitle" in target_cell.get_attribute_list("class"):
                 children = list(target_cell.children)
                 big_tag = soup.new_tag("big")
                 for child in children:
@@ -327,16 +302,8 @@ def _merge_header_rows(ele: Tag, soup: Tag) -> None:
     for tr in header_trs:
         if tr is target_tr:
             continue
-        extra_cells = [
-            c
-            for c in tr.children
-            if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-        ]
-        target_cells = [
-            c
-            for c in target_tr.children
-            if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-        ]
+        extra_cells = table_dom._cell_children(tr)
+        target_cells = table_dom._cell_children(target_tr)
 
         for i, extra_cell in enumerate(extra_cells):
             if i < len(target_cells):
@@ -418,11 +385,7 @@ def _insert_mixed_alignment_rows(ele: Tag, soup: Tag) -> None:
         table_ele, Tag
     ) and "infobox" in table_ele.get_attribute_list("class")
     for tr in ele.find_all("tr", recursive=False):
-        cells = [
-            c
-            for c in tr.children
-            if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-        ]
+        cells = table_dom._cell_children(tr)
         if not cells:
             continue
         if not any(c.name == "th" for c in cells):
@@ -500,11 +463,7 @@ def _insert_mixed_alignment_rows(ele: Tag, soup: Tag) -> None:
         cell_rows = [
             row
             for row in table_dom._table_rows(table_ele)
-            if row.get("data-caption-row") != "true"
-            and any(
-                isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-                for c in row.children
-            )
+            if row.get("data-caption-row") != "true" and table_dom._cell_children(row)
         ]
         if len(cell_rows) == 1:
             header_row = soup.new_tag("tr")
@@ -527,9 +486,7 @@ def _is_infobox_divider_row(tr: Tag) -> bool:
     After ``_normalize_table_cells`` expands ``colspan``, a divider is
     an all-``<th>`` row whose cells all carry ``infobox-header``.
     """
-    cells = [
-        c for c in tr.children if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-    ]
+    cells = table_dom._cell_children(tr)
     return bool(cells) and all(
         c.name == "th" and "infobox-header" in c.get_attribute_list("class")
         for c in cells

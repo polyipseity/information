@@ -89,9 +89,7 @@ def _td_cell_alignments(table: Tag) -> tuple[list[str], set[int]]:
         if tr.get("data-caption-row") == "true":
             continue
         col_idx = 0
-        for child in tr.children:
-            if not isinstance(child, Tag) or child.name not in table_dom._TD_OR_TH:
-                continue
+        for child in table_dom._cell_children(tr):
             if child.name == "td":
                 if child.get("data-filler-cell") == "true":
                     col_idx += 1

@@ -245,11 +245,7 @@ def _promote_first_row_to_header(table: Tag) -> None:
     rows = table_dom._table_rows(table)
     if not rows:
         return
-    cells = [
-        c
-        for c in rows[0].children
-        if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-    ]
+    cells = table_dom._cell_children(rows[0])
     if not cells or any(cell.name == "th" for cell in cells):
         return
     for cell in cells:

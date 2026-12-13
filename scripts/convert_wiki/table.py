@@ -88,11 +88,7 @@ class TableConverter:
         # Find the first structural header row to determine column layout.
         target_tr: Tag | None = None
         for tr in ele.find_all("tr"):
-            cells = [
-                c
-                for c in tr.children
-                if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-            ]
+            cells = table_dom._cell_children(tr)
             if cells and all(c.name == "th" for c in cells):
                 if is_infobox and all(
                     "infobox-header" in c.get_attribute_list("class") for c in cells
@@ -123,11 +119,7 @@ class TableConverter:
             return None
 
         # Build a caption row with all <td> cells.
-        cells = [
-            c
-            for c in target_tr.children
-            if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
-        ]
+        cells = table_dom._cell_children(target_tr)
         caption_tr = soup.new_tag("tr")
         has_data_cell = False
 
@@ -395,11 +387,7 @@ class TableConverter:
             if isinstance(child, NavigableString) and not child.strip():
                 child.extract()
 
-        tag_cells = [
-            child
-            for child in ele.children
-            if isinstance(child, Tag) and child.name in table_dom._TD_OR_TH
-        ]
+        tag_cells = table_dom._cell_children(ele)
 
         total_colspan = sum(int(str(c.get("colspan", "1"))) for c in tag_cells)
 

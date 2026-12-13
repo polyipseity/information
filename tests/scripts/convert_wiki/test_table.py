@@ -66,7 +66,7 @@ class TestTableDomModule:
     """The table DOM vocabulary and predicates live in ``table_dom`` (Task 29)."""
 
     def test_module_owns_the_dom_helpers(self) -> None:
-        """Moved helpers are importable from ``table_dom`` and nowhere else."""
+        """The DOM vocabulary and helpers resolve in ``table_dom`` and nowhere else."""
         assert table_dom._TD_OR_TH == frozenset({"td", "th"})
         assert table_dom._BOLD_FONT_STYLE_REGEX.pattern == (
             r"\bfont-weight\s*:\s*bold\b"
@@ -74,12 +74,27 @@ class TestTableDomModule:
         assert not hasattr(table_dom, "_reformat_table"), (
             "no facade: the Markdown rewriter lives in table_markdown"
         )
-        moved = ("_TD_OR_TH", "_BOLD_FONT_STYLE_REGEX", "_single_cell", "_table_rows")
+        moved = (
+            "_TD_OR_TH",
+            "_BOLD_FONT_STYLE_REGEX",
+            "_cell_children",
+            "_single_cell",
+            "_table_rows",
+        )
         for name in moved:
             assert not hasattr(table, name), f"no facade: table must not expose {name}"
             assert not hasattr(TableConverter, name), (
                 f"no facade: TableConverter must not expose {name}"
             )
+
+    def test_cell_children_keeps_cells_only(self) -> None:
+        """Only direct ``<td>``/``<th>`` children survive, in document order."""
+        tr = _row_tag(
+            "text<td>a</td><span>s</span><th>b</th><div><td>nested</td></div>"
+        )
+        cells = table_dom._cell_children(tr)
+        assert [cell.get_text() for cell in cells] == ["a", "b"]
+        assert [cell.name for cell in cells] == ["td", "th"]
 
     def test_single_cell_accepts_exactly_one_cell(self) -> None:
         """Zero or several cell children yield ``None``."""
@@ -306,14 +321,36 @@ class TestTableNormalizeModule:
         )
 
     def test_table_module_holds_only_the_dispatch_class(self) -> None:
-        """``table.py`` defines no layer of its own any more: just the class."""
-        defined = {
+        """``table.py`` is the dispatch class plus the names its handlers import.
+
+        The expected set is written out in full.  A ``__module__`` check cannot
+        see module-level data — a ``frozenset`` reports ``builtins`` and a
+        compiled pattern reports ``re`` — so a new constant would slip past it.
+        Add any new import or definition to this set deliberately.
+        """
+        names = {
             name
-            for name, value in vars(table).items()
-            if not name.startswith("__")
-            and getattr(value, "__module__", None) == table.__name__
+            for name in vars(table)
+            if not (name.startswith("__") and name.endswith("__"))
         }
-        assert defined == {"TableConverter"}
+        assert names == {
+            "TableConverter",
+            "Mapping",
+            "NavigableString",
+            "Tag",
+            "copy",
+            "table_align",
+            "table_blockquote",
+            "table_dom",
+            "table_equation",
+            "table_markdown",
+            "table_normalize",
+            "ColumnSplit",
+            "_CONSECUTIVE_LEADING_WHITESPACES_REGEX",
+            "_CONSECUTIVE_NEWLINES_REGEX",
+            "_replace_pipes_outside_math",
+            "_HandlerConfig",
+        }
 
 
 class TestFlattenNestedTables:

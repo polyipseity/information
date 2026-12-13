@@ -182,9 +182,9 @@ def _split_block_math_range(text: str, start: int, end: int) -> list[tuple[int, 
 
     mistune reads ``$$a$$ | $$b$$`` on a single line as one block-math token,
     so the cell boundary between the two expressions falls inside the mapped
-    range and ``_smart_split_row`` would miss it.  Splitting the matched
-    content on ``$$`` restores the real spans: the odd-indexed segments are
-    math, the even-indexed ones are the text between them.
+    range and ``table_markdown._smart_split_row`` would miss it.  Splitting
+    the matched content on ``$$`` restores the real spans: the odd-indexed
+    segments are math, the even-indexed ones are the text between them.
     """
     segments = text[start:end].split("$$")
     ranges: list[tuple[int, int]] = []
