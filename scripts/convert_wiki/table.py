@@ -60,7 +60,14 @@ _TEXT_ALIGN_REGEX = re.compile(
 _BOLD_FONT_STYLE_REGEX = re.compile(r"\bfont-weight\s*:\s*bold\b", re.IGNORECASE)
 """Tags that can form an equation-box title."""
 _EQUATION_BOX_TITLE_TAGS = frozenset({"b", "strong", "i", "em", "span"})
-"""Block-level tags that separate an equation-box title from its body."""
+"""Block-level tags that separate an equation-box title from its body.
+
+Subset of the canonical block vocabulary (``template_config._BLOCK_TAGS``):
+only tags that can appear as direct body blocks inside an equation-box cell.
+List/definition items, headings, table-section/row/cell, document-structure,
+and separator/void block tags are excluded because they do not delimit a
+title-box body and are not emitted as direct equation-box children.
+"""
 _EQUATION_BOX_BODY_BLOCK_TAGS = frozenset(
     {"p", "div", "table", "ul", "ol", "dl", "blockquote", "pre", "figure"}
 )

@@ -58,7 +58,7 @@ from .inline_context import (
 )
 from .latex import LatexConverter
 from .table import _EQUATION_BOX_BODY_BLOCK_TAGS, _reformat_table
-from .template_config import _DISPLAY_MATH_CONTAINERS
+from .template_config import _BLOCK_TAGS, _DISPLAY_MATH_CONTAINERS
 from .types import _RedirectInfo
 from .utils import _ZERO_WIDTH_CHARS_RE, _create_redirect_symlinks, _data_mw_payload
 
@@ -964,14 +964,6 @@ def _merge_dl_after_thumb_into_list(soup: BeautifulSoup | Tag) -> None:
 
         # Remove the empty <dl> from the tree.
         dl.decompose()
-
-
-# Block-level tags that prevent a <div> from being "inline-only".
-"""Block-level HTML tags that prevent a <div> from being inline-only."""
-_BLOCK_TAGS = frozenset(
-    {"p", "ul", "ol", "dl", "table", "blockquote", "pre", "hr"}
-    | {f"h{i}" for i in range(1, 7)}
-)
 
 
 def _unwrap_navbox_inline_divs(soup: BeautifulSoup | Tag) -> None:

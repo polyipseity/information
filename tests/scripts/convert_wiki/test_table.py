@@ -11,6 +11,7 @@ import pytest
 from anyio import Path
 from bs4 import BeautifulSoup, Tag
 
+from scripts.convert_wiki import table, template_config
 from scripts.convert_wiki.pipeline import run_pipeline
 from scripts.convert_wiki.table import (
     TableConverter,
@@ -21,6 +22,14 @@ from scripts.convert_wiki.types import _RedirectInfo
 
 """Public API of this test module (empty: no symbols are exported)."""
 __all__ = ()
+
+
+class TestBlockTagVocabulary:
+    """The equation-box block-tag set is a named subset (Task 38)."""
+
+    def test_equation_box_body_block_tags_is_subset_of_canonical(self) -> None:
+        """table._EQUATION_BOX_BODY_BLOCK_TAGS is a documented subset."""
+        assert table._EQUATION_BOX_BODY_BLOCK_TAGS <= template_config._BLOCK_TAGS
 
 
 def _make_tbody(html: str):

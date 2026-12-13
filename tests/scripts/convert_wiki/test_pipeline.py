@@ -17,6 +17,7 @@ Covers all exported functions:
 
 from __future__ import annotations
 
+import inspect
 import json
 from os import PathLike
 from typing import Any
@@ -25,6 +26,7 @@ import pytest
 from anyio import Path
 from bs4 import BeautifulSoup, Tag
 
+from scripts.convert_wiki import pipeline, template_config
 from scripts.convert_wiki.ast_utils import _MISTUNE_PARSER
 from scripts.convert_wiki.config import _MATH_SEPARATOR_CHARACTERS
 from scripts.convert_wiki.converter import WikiHtmlConverter, _syntaxhighlight_source
@@ -51,9 +53,18 @@ from scripts.convert_wiki.types import _RedirectInfo
 __all__ = ()
 
 
-# =========================================================================
-# _make_converter — factory function
-# =========================================================================
+class TestBlockTagVocabulary:
+    """The block-tag vocabulary has one definition (Task 38)."""
+
+    def test_pipeline_uses_canonical_block_tags(self) -> None:
+        """pipeline._BLOCK_TAGS is the same object as template_config._BLOCK_TAGS."""
+        assert pipeline._BLOCK_TAGS is template_config._BLOCK_TAGS
+
+    def test_pipeline_has_no_shadow_block_tags_definition(self) -> None:
+        """pipeline must not define its own shadow _BLOCK_TAGS."""
+        source = inspect.getsource(pipeline)
+        # The old local definition looked like: _BLOCK_TAGS = frozenset(
+        assert "_BLOCK_TAGS = frozenset(" not in source
 
 
 class TestDetermineNeedsBefore:
