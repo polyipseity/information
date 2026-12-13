@@ -364,7 +364,13 @@ class TestMainUpdateRedirects:
     ) -> None:
         """--update-redirects should run reconciliation and skip HTML input."""
         report = _ReconcileReport(
-            scanned=2, retargeted=1, removed=0, kept=1, changed=("A",)
+            scanned=2,
+            retargeted=1,
+            failed=0,
+            dangling=0,
+            removed=0,
+            kept=1,
+            changed=("A",),
         )
         monkeypatch.setattr(
             "sys.argv", ["convert_wiki", "--update-redirects", "-m", "stdout"]
@@ -387,7 +393,8 @@ class TestMainUpdateRedirects:
         mock_stdin.read.assert_not_called()
         mock_run.assert_not_called()
         mock_print.assert_any_call(
-            "Redirect reconciliation: scanned=2, retargeted=1, removed=0, kept=1"
+            "Redirect reconciliation: scanned=2, retargeted=1, failed=0, "
+            "dangling=0, removed=0, kept=1"
         )
         mock_print.assert_any_call("Changed: A")
 
@@ -398,7 +405,13 @@ class TestMainUpdateRedirects:
     ) -> None:
         """--dry-run should be forwarded to the reconciliation engine."""
         report = _ReconcileReport(
-            scanned=0, retargeted=0, removed=0, kept=0, changed=()
+            scanned=0,
+            retargeted=0,
+            failed=0,
+            dangling=0,
+            removed=0,
+            kept=0,
+            changed=(),
         )
         monkeypatch.setattr(
             "sys.argv", ["convert_wiki", "--update-redirects", "--dry-run"]

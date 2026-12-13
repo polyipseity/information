@@ -6,6 +6,7 @@ symlink mutation, and cache-update logic is exercised.
 """
 
 import json
+from datetime import datetime, timezone
 from os import PathLike
 from typing import cast
 
@@ -41,6 +42,16 @@ def _stub_probe(
     monkeypatch.setattr(_mod, "_fetch_redirect_status", fake_fetch)
 
 
+async def _failing_symlink(
+    wiki_dir: PathLike[str],
+    wiki_lang_dir: PathLike[str],
+    from_filename: str,
+    to_filename: str,
+) -> bool:
+    """Stand in for the symlink writer: refuse to write anything."""
+    return False
+
+
 class TestReconcile:
     """Tests for reconcile_redirect_symlinks."""
 
@@ -58,6 +69,7 @@ class TestReconcile:
         await lang_link.symlink_to("old target.md", target_is_directory=False)
         mirror = wiki_dir / "from page.md"
         await mirror.symlink_to("eng/from page.md", target_is_directory=False)
+        await (lang_dir / "new target.md").write_text("converted article")
         cache_path = wiki_dir / "cache.json"
         _stub_probe(monkeypatch, {"from page": _RedirectStatus(to="New target")})
 
@@ -157,6 +169,94 @@ class TestReconcile:
         assert report.changed == ()
 
     @pytest.mark.anyio
+    async def test_failed_retarget_is_counted_separately(
+        self,
+        tmp_path: PathLike[str],
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """Should not report a retarget that the symlink writer refused."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        lang_link = lang_dir / "from page.md"
+        await lang_link.symlink_to("old target.md", target_is_directory=False)
+        await (lang_dir / "new target.md").write_text("converted article")
+        cache_path = wiki_dir / "cache.json"
+        _stub_probe(monkeypatch, {"from page": _RedirectStatus(to="New target")})
+        monkeypatch.setattr(_mod, "_create_redirect_symlinks", _failing_symlink)
+
+        report = await _mod.reconcile_redirect_symlinks(  # noqa: SLF001
+            cast(ClientSession, _MockSession()),
+            wiki_dir=wiki_dir,
+            cache_path=cache_path,
+        )
+
+        assert report.retargeted == 0
+        assert report.failed == 1
+        assert report.changed == ()
+        assert str(await lang_link.readlink()) == "old target.md"
+
+    @pytest.mark.anyio
+    async def test_dangling_target_is_reported_not_created(
+        self,
+        tmp_path: PathLike[str],
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """A redirect whose target file does not exist is skipped and counted."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        lang_link = lang_dir / "from page.md"
+        await lang_link.symlink_to("old target.md", target_is_directory=False)
+        cache_path = wiki_dir / "cache.json"
+        _stub_probe(monkeypatch, {"from page": _RedirectStatus(to="Ghost")})
+
+        report = await _mod.reconcile_redirect_symlinks(  # noqa: SLF001
+            cast(ClientSession, _MockSession()),
+            wiki_dir=wiki_dir,
+            cache_path=cache_path,
+        )
+
+        assert report.dangling == 1
+        assert report.retargeted == 0
+        assert str(await lang_link.readlink()) == "old target.md"
+        assert not await (lang_dir / "ghost.md").exists()
+        assert not await (wiki_dir / "from page.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_equivalent_target_is_not_retargeted(
+        self,
+        tmp_path: PathLike[str],
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """A differently spelled but identical target keeps its inode."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "time series.md").write_text("converted article")
+        lang_link = lang_dir / "from page.md"
+        # An absolute link names the same file as the resolved stem; only its
+        # spelling differs, so reconciliation must leave it alone.
+        await lang_link.symlink_to(
+            AnyioPath(tmp_path) / "eng" / "time series.md",
+            target_is_directory=False,
+        )
+        cache_path = wiki_dir / "cache.json"
+        _stub_probe(monkeypatch, {"from page": _RedirectStatus(to="Time series")})
+        before = await lang_link.stat(follow_symlinks=False)
+
+        report = await _mod.reconcile_redirect_symlinks(  # noqa: SLF001
+            cast(ClientSession, _MockSession()),
+            wiki_dir=wiki_dir,
+            cache_path=cache_path,
+        )
+
+        after = await lang_link.stat(follow_symlinks=False)
+        assert (after.st_ino, after.st_mtime_ns) == (before.st_ino, before.st_mtime_ns)
+        assert report.kept == 1
+        assert report.retargeted == 0
+
+    @pytest.mark.anyio
     async def test_real_file_not_scanned(
         self,
         tmp_path: PathLike[str],
@@ -252,6 +352,8 @@ class TestReconcile:
         await lang_dir.mkdir()
         lang_link = lang_dir / "from page.md"
         await lang_link.symlink_to("target.md", target_is_directory=False)
+        # The new target is absent on purpose: the cache records the API's
+        # answer whether or not the local symlink could be written.
         cache_path = wiki_dir / "cache.json"
         _stub_probe(
             monkeypatch,
@@ -271,19 +373,33 @@ class TestReconcile:
         assert data["from page"]["cached_at"]
 
     @pytest.mark.anyio
-    async def test_missing_writes_self_cache_entry(
+    async def test_missing_probe_leaves_cache_untouched(
         self,
         tmp_path: PathLike[str],
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        """Should record missing pages as self-maps in the cache."""
+        """Should not record a missing probe as a non-redirect in the cache."""
         wiki_dir = AnyioPath(tmp_path)
         lang_dir = wiki_dir / "eng"
         await lang_dir.mkdir()
         await (lang_dir / "from page.md").symlink_to(
             "target.md", target_is_directory=False
         )
+        await (lang_dir / "other page.md").symlink_to(
+            "target.md", target_is_directory=False
+        )
         cache_path = wiki_dir / "cache.json"
+        await cache_path.write_text(
+            json.dumps(
+                {
+                    "from page": {
+                        "to": "Target",
+                        "cached_at": datetime.now(timezone.utc).isoformat(),
+                    }
+                }
+            ),
+            encoding="UTF-8",
+        )
         _stub_probe(
             monkeypatch,
             {"from page": _RedirectStatus(to="from page", missing=True)},
@@ -297,8 +413,8 @@ class TestReconcile:
 
         with open(cache_path, "r", encoding="UTF-8") as f:  # noqa: ASYNC230
             data = json.load(f)
-        assert data["from page"]["to"] == "from page"
-        assert data["from page"]["cached_at"]
+        assert data["from page"]["to"] == "Target"
+        assert "other page" not in data
 
     @pytest.mark.anyio
     async def test_dry_run_changes_nothing(
@@ -312,6 +428,7 @@ class TestReconcile:
         await lang_dir.mkdir()
         lang_link = lang_dir / "from page.md"
         await lang_link.symlink_to("old target.md", target_is_directory=False)
+        await (lang_dir / "new target.md").write_text("converted article")
         cache_path = wiki_dir / "cache.json"
         _stub_probe(monkeypatch, {"from page": _RedirectStatus(to="New target")})
 
@@ -343,6 +460,8 @@ class TestReconcile:
         await eng_link.symlink_to("old target.md", target_is_directory=False)
         zho_link = zho_dir / "某页.md"
         await zho_link.symlink_to("旧目标.md", target_is_directory=False)
+        await (eng_dir / "new target.md").write_text("converted article")
+        await (zho_dir / "新目标.md").write_text("已转换文章")
         cache_path = wiki_dir / "cache.json"
         _stub_probe(
             monkeypatch,

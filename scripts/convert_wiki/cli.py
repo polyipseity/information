@@ -305,7 +305,8 @@ async def _run_redirect_maintenance(*, dry_run: bool) -> None:
             await session.close()
     print(
         f"Redirect reconciliation: scanned={report.scanned}, "
-        f"retargeted={report.retargeted}, removed={report.removed}, "
+        f"retargeted={report.retargeted}, failed={report.failed}, "
+        f"dangling={report.dangling}, removed={report.removed}, "
         f"kept={report.kept}"
     )
     if report.changed:
