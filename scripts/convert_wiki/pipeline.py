@@ -36,7 +36,7 @@ from aiohttp_retry.types import ClientType
 from bs4 import BeautifulSoup, NavigableString, PageElement, Tag
 
 from . import config as _cfg
-from . import md_postprocess
+from . import md_postprocess, table_markdown
 from .api import (
     _collect_image_filenames,
     _collect_link_titles,
@@ -52,7 +52,7 @@ from .inline_context import (
     _significant_children,
 )
 from .latex import LatexConverter
-from .table import _EQUATION_BOX_BODY_BLOCK_TAGS, _reformat_table
+from .table import _EQUATION_BOX_BODY_BLOCK_TAGS
 from .template_config import _BLOCK_TAGS, _DISPLAY_MATH_CONTAINERS
 from .types import _RedirectInfo
 from .utils import _create_redirect_symlinks, _data_mw_payload
@@ -863,7 +863,7 @@ async def wiki_html_to_plaintext(
     # (MD060).
     result = md_postprocess._separate_block_math(result)
     # Pad table columns to the widest content per column.
-    result = _reformat_table(result)
+    result = table_markdown._reformat_table(result)
     # Insert MD028 suppression comments between adjacent blockquote blocks.
     result = md_postprocess._separate_block_quotes(result)
     # Collapse excessive blank lines.

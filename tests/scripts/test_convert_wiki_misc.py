@@ -16,7 +16,8 @@ from scripts.convert_wiki.api import _collect_link_titles
 from scripts.convert_wiki.converter import WikiHtmlConverter
 from scripts.convert_wiki.latex import LatexConverter
 from scripts.convert_wiki.pipeline import _preprocess_html, run_pipeline
-from scripts.convert_wiki.table import TableConverter, _reformat_table
+from scripts.convert_wiki.table import TableConverter
+from scripts.convert_wiki.table_markdown import _reformat_table
 from scripts.convert_wiki.types import _RedirectInfo
 from tests.scripts.convert_wiki.conftest import (
     assert_markdownlint_clean as _assert_markdownlint_clean,

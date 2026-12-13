@@ -11,11 +11,16 @@ import pytest
 from anyio import Path
 from bs4 import BeautifulSoup, Tag
 
-from scripts.convert_wiki import table, table_dom, template_config
+from scripts.convert_wiki import (
+    pipeline,
+    table,
+    table_dom,
+    table_markdown,
+    template_config,
+)
 from scripts.convert_wiki.pipeline import run_pipeline
-from scripts.convert_wiki.table import (
-    TableConverter,
-    _propagate_text_align,
+from scripts.convert_wiki.table import TableConverter, _propagate_text_align
+from scripts.convert_wiki.table_markdown import (
     _row,
     _separator_row,
     _smart_split_row,
@@ -80,6 +85,22 @@ class TestTableDomModule:
         assert [tr.get_text() for tr in table_dom._table_rows(direct)] == ["direct"]
         assert [tr.get_text() for tr in table_dom._table_rows(wrapped)] == ["wrapped"]
         assert table_dom._table_rows(None) == []
+
+
+class TestTableMarkdownModule:
+    """The Markdown pipe-table writer lives in ``table_markdown`` (Task 29)."""
+
+    def test_module_owns_the_markdown_writer(self) -> None:
+        """Moved helpers resolve in ``table_markdown`` and nowhere else."""
+        assert table_markdown._reformat_table is not None
+        assert table_markdown._smart_split_row is not None
+        assert table_markdown._format_separator_cell(3, ":-:") == ":-:"
+        moved = ("_reformat_table", "_smart_split_row", "_format_separator_cell")
+        for name in moved:
+            assert not hasattr(table, name), f"no facade: table must not expose {name}"
+            assert not hasattr(pipeline, name), (
+                f"no facade: pipeline must not expose {name}"
+            )
 
 
 def _make_tbody(html: str):
