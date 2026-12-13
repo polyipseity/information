@@ -23,7 +23,7 @@ from scripts.convert_wiki.inline_context import (
 from scripts.convert_wiki.latex import LatexConverter
 from scripts.convert_wiki.markdown_rewrite import _rewrite_link_target
 from scripts.convert_wiki.pipeline import _preprocess_html
-from scripts.convert_wiki.types import _RedirectInfo
+from scripts.convert_wiki.types import _HandlerConfig, _RedirectInfo
 from tests.scripts.test_convert_wiki import _assert_markdownlint_clean
 
 """Public API of this test module (empty: no symbols are exported)."""
@@ -3833,6 +3833,92 @@ class TestDispatchEdgeCases:
         result = await _convert(converter, html)
         # Should contain the inner content.
         assert "content" in result
+
+
+"""The 22 tags routed through ``_SIMPLE_TAG_HANDLERS``."""
+_SIMPLE_TAG_NAMES = frozenset(
+    {
+        "big",
+        "blockquote",
+        "br",
+        "cite",
+        "code",
+        "div",
+        "dl",
+        "figcaption",
+        "math",
+        "p",
+        "s",
+        "span",
+        "sub",
+        "sup",
+        "table",
+        "tbody",
+        "td",
+        "th",
+        "thead",
+        "tr",
+        "u",
+        "video",
+    }
+)
+
+
+class TestSimpleTagHandlerRegistry:
+    """The simple-tag table holds unbound methods and misses fall through."""
+
+    def test_each_tag_maps_to_its_own_unbound_method(self) -> None:
+        """Every entry is the ``_handle_<tag>`` function itself, not a name."""
+        handlers = WikiHtmlConverter._SIMPLE_TAG_HANDLERS
+        assert set(handlers) == _SIMPLE_TAG_NAMES
+        for tag, handler in handlers.items():
+            assert callable(handler)
+            assert handler is getattr(WikiHtmlConverter, f"_handle_{tag}")
+
+    @pytest.mark.anyio
+    async def test_dispatch_calls_the_entry_with_the_instance(
+        self, converter: WikiHtmlConverter, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """``_dispatch`` passes the converter instance to the table entry."""
+        calls: list[WikiHtmlConverter] = []
+
+        def recording_handler(
+            self: WikiHtmlConverter, ele: Tag, classes: frozenset[str]
+        ) -> _HandlerConfig | None:
+            """Record the dispatch receiver and decline to handle."""
+            calls.append(self)
+            return None
+
+        monkeypatch.setitem(
+            WikiHtmlConverter._SIMPLE_TAG_HANDLERS, "p", recording_handler
+        )
+        soup = BeautifulSoup("<p>text</p>", "html.parser")
+        ele = soup.find("p")
+        assert isinstance(ele, Tag)
+        assert (
+            await converter._dispatch(
+                ele, frozenset(), list_stack=(), seen_heading_texts=set()
+            )
+            is None
+        )
+        assert calls == [converter]
+
+    @pytest.mark.anyio
+    async def test_unknown_tag_falls_through_to_generic_rendering(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A tag absent from the table keeps today's generic treatment."""
+        soup = BeautifulSoup("<marquee>ticker</marquee>", "html.parser")
+        _preprocess_html(soup)
+        ele = soup.find("marquee")
+        assert isinstance(ele, Tag)
+        assert (
+            await converter._dispatch(
+                ele, frozenset(), list_stack=(), seen_heading_texts=set()
+            )
+            is None
+        )
+        assert await _convert(converter, "<marquee>ticker</marquee>") == "ticker"
 
 
 # ---------------------------------------------------------------------------

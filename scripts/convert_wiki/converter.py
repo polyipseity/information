@@ -19,7 +19,7 @@ Dispatch is split into three tiers:
 2. **Parameterized** (need extra args): header (``seen_heading_texts``),
    ol/ul/li (``list_stack``), anchor (async).
 3. **Simple tag registry** (``_SIMPLE_TAG_HANDLERS``): 22 tags mapped to
-   handler method names via a class-level dict lookup.
+   their handler methods via a class-level dict lookup.
 
 The converter must not mutate the HTML tree — all mutations belong in
 ``pipeline._preprocess_html``.  The converter only reads the tree and
@@ -39,7 +39,7 @@ Related modules
 
 import html
 import re
-from collections.abc import Mapping, MutableSet
+from collections.abc import Callable, Mapping, MutableSet
 from os import PathLike
 from urllib.parse import quote, unquote
 
@@ -246,37 +246,6 @@ class WikiHtmlConverter:
     converted_wiki_lang_dir:
         Language-specific subdirectory for converted notes.
     """
-
-    """Tag handler registry: maps simple tag names to handler method names.
-
-    Tags in this dict require no extra parameters (no ``list_stack``,
-    ``seen_heading_texts``, or async).  The ``_dispatch`` method uses
-    this dict as a fast lookup before falling back to ``None``.
-    """
-    _SIMPLE_TAG_HANDLERS: dict[str, str] = {
-        "big": "_handle_big",
-        "blockquote": "_handle_blockquote",
-        "br": "_handle_br",
-        "cite": "_handle_cite",
-        "code": "_handle_code",
-        "div": "_handle_div",
-        "dl": "_handle_dl",
-        "figcaption": "_handle_figcaption",
-        "math": "_handle_math",
-        "p": "_handle_p",
-        "s": "_handle_s",
-        "span": "_handle_span",
-        "sub": "_handle_sub",
-        "sup": "_handle_sup",
-        "table": "_handle_table",
-        "tbody": "_handle_tbody",
-        "td": "_handle_td",
-        "th": "_handle_th",
-        "thead": "_handle_thead",
-        "tr": "_handle_tr",
-        "u": "_handle_u",
-        "video": "_handle_video",
-    }
 
     def __init__(
         self,
@@ -710,9 +679,9 @@ class WikiHtmlConverter:
             return self._handle_li(ele, classes, list_stack)
 
         # Simple tag dispatch via registry (no extra params, no class gates).
-        handler_name = self._SIMPLE_TAG_HANDLERS.get(ele.name)
-        if handler_name is not None:
-            return getattr(self, handler_name)(ele, classes)
+        handler = self._SIMPLE_TAG_HANDLERS.get(ele.name)
+        if handler is not None:
+            return handler(self, ele, classes)
 
         return None
 
@@ -2602,3 +2571,39 @@ class WikiHtmlConverter:
             return config
 
         return None
+
+    """Tag handler registry: maps simple tag names to their handler methods.
+
+    Tags in this dict require no extra parameters (no ``list_stack``,
+    ``seen_heading_texts``, or async), so ``_dispatch`` calls the entry with
+    ``self`` as the receiver.  The entries are the unbound methods, not their
+    names: a mistyped entry then fails at import time, and the type checker
+    sees every dispatch edge.  The table comes last in the class body because
+    a ``def`` name is bound in that namespace only once it has executed.
+    """
+    _SIMPLE_TAG_HANDLERS: dict[
+        str, Callable[["WikiHtmlConverter", Tag, frozenset[str]], _HandlerConfig | None]
+    ] = {
+        "big": _handle_big,
+        "blockquote": _handle_blockquote,
+        "br": _handle_br,
+        "cite": _handle_cite,
+        "code": _handle_code,
+        "div": _handle_div,
+        "dl": _handle_dl,
+        "figcaption": _handle_figcaption,
+        "math": _handle_math,
+        "p": _handle_p,
+        "s": _handle_s,
+        "span": _handle_span,
+        "sub": _handle_sub,
+        "sup": _handle_sup,
+        "table": _handle_table,
+        "tbody": _handle_tbody,
+        "td": _handle_td,
+        "th": _handle_th,
+        "thead": _handle_thead,
+        "tr": _handle_tr,
+        "u": _handle_u,
+        "video": _handle_video,
+    }
