@@ -463,6 +463,11 @@ def _fragment_variants(fragment: str) -> tuple[str, ...]:
     return (fragment, fragment.replace("_", " ")) if "_" in fragment else (fragment,)
 
 
+def _encode_stem(stem: str) -> str:
+    """Encode a filename stem for a markdown link target."""
+    return _fix_stem(stem).replace(" ", "%20").replace("_", "%5F")
+
+
 def _encode_fragment(fragment: str) -> str:
     """Encode a plain-text fragment for a link target (no ``#`` prefix)."""
     return fragment.replace(":", "").replace(" ", "%20").replace("/", "%2F")
@@ -475,7 +480,7 @@ def _markdown_fragment(fragment: str) -> str:
 
 def _markdown_link_target(page: str, fragment: str = "") -> str:
     """Build a relative Markdown link target for a given page name and fragment."""
-    return f"{_fix_stem(page).replace(' ', '%20').replace('_', '%5F')}.md{_markdown_fragment(fragment)}"
+    return f"{_encode_stem(page)}.md{_markdown_fragment(fragment)}"
 
 
 def _tag_affixes(name: str) -> tuple[str, str]:

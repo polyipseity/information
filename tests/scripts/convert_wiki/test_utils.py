@@ -16,7 +16,7 @@ from scripts.convert_wiki import table as _tbl
 from scripts.convert_wiki import utils as _mod
 from scripts.convert_wiki.stems import _stem_for_title
 from scripts.convert_wiki.symlinks import _resolve_local_target_filename
-from scripts.convert_wiki.utils import _fix_stem
+from scripts.convert_wiki.utils import _encode_stem, _fix_stem
 
 """Public API of this test module (empty: no symbols are exported)."""
 __all__ = ()
@@ -1266,6 +1266,22 @@ class TestFixStem:
         """An empty stem stays empty."""
         assert _fix_stem("") == ""
         assert _fix_stem(" ") == ""
+
+
+class TestEncodeStem:
+    """A stem reaching a link target is sanitised, then percent-encoded."""
+
+    def test_a_space_becomes_its_percent_escape(self) -> None:
+        """A destination cannot carry a literal space."""
+        assert _encode_stem("Modern physics") == "Modern%20physics"
+
+    def test_an_underscore_becomes_its_percent_escape(self) -> None:
+        """An underscore in a destination is escaped, not left literal."""
+        assert _encode_stem("C*-algebra") == "C%5F-algebra"
+
+    def test_a_character_windows_forbids_is_sanitised_first(self) -> None:
+        """The sanitiser runs before the escape, so its ``_`` is escaped too."""
+        assert _encode_stem("A: b") == "A%5F%20b"
 
 
 class TestCorpusNamesAreCanonical:
