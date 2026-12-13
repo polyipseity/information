@@ -4,9 +4,8 @@ This module orchestrates the full Wikipedia HTML-to-Markdown pipeline.
 The pipeline has three logical phases:
 
 1. **Preprocess** (``_preprocess_html``): mutate the HTML tree before
-   conversion — style/CS1 cleanup, numblk table merging, math source
-   lifting, adjacent math merging, external math punctuation normalization,
-   sfrac replacement, annotated-image cleanup, title-box table rewriting.
+   conversion.  ``_PREPROCESS_STEPS`` names each pass and fixes the order
+   they run in.
 
 2. **Convert** (``WikiHtmlConverter.convert``): walk the (now-clean) HTML
    tree and emit Markdown text.  The converter must not perform tree
@@ -27,7 +26,7 @@ Key functions:
 """
 
 import re
-from collections.abc import Mapping, MutableMapping, MutableSet
+from collections.abc import Callable, Mapping, MutableMapping, MutableSet
 from os import PathLike
 from pathlib import PurePath
 
@@ -382,72 +381,6 @@ def _merge_adjacent_math_dd(dd: Tag) -> None:
             break
 
 
-def _make_converter(
-    wiki_dir: PathLike[str] | None = None,
-    wiki_lang_dir: PathLike[str] | None = None,
-    image_metadata: Mapping[str, str] | None = None,
-    names_map: Mapping[str, str] | None = None,
-    soup: BeautifulSoup | None = None,
-    page_name: str | None = None,
-) -> WikiHtmlConverter:
-    """Create a WikiHtmlConverter with default path fallbacks."""
-    return WikiHtmlConverter(
-        converted_wiki_dir=wiki_dir or _cfg._CONVERTED_WIKI_DIRECTORY,
-        converted_wiki_lang_dir=wiki_lang_dir
-        or _cfg._CONVERTED_WIKI_LANGUAGE_DIRECTORY,
-        image_metadata=image_metadata or {},
-        names_map=names_map,
-        soup=soup,
-        page_name=page_name,
-    )
-
-
-async def _create_session_and_run(
-    html: BeautifulSoup,
-    *,
-    redirect_map: MutableMapping[str, _RedirectInfo] | None = None,
-    image_metadata: Mapping[str, str] | None = None,
-    cache_path: PurePath | None = None,
-    names_map: Mapping[str, str] | None = None,
-    wiki_dir: PathLike[str] | None = None,
-    wiki_lang_dir: PathLike[str] | None = None,
-    refs: bool = True,
-) -> tuple[str, set[str]]:
-    """Create a ClientSession and run the full pipeline."""
-    async with ClientSession(
-        connector=TCPConnector(limit_per_host=_cfg._MAX_CONCURRENT_REQUESTS_PER_HOST),
-        headers={
-            "Accept-Encoding": "gzip",
-            "User-Agent": _cfg.USER_AGENT,
-        },
-        trust_env=True,
-    ) as raw_session:
-        session = RetryClient(
-            client_session=raw_session,
-            retry_options=_cfg._WikimediaRetry(
-                attempts=3,
-                start_timeout=1.0,
-                max_timeout=30.0,
-                statuses={429},
-            ),
-            raise_for_status=False,
-        )
-        try:
-            return await run_pipeline(
-                html,
-                session=session,
-                redirect_map=redirect_map,
-                image_metadata=image_metadata,
-                cache_path=cache_path,
-                names_map=names_map,
-                wiki_dir=wiki_dir,
-                wiki_lang_dir=wiki_lang_dir,
-                refs=refs,
-            )
-        finally:
-            await session.close()
-
-
 def _merge_dl_after_thumb_into_list(soup: BeautifulSoup | Tag) -> None:
     """Merge <dl> paragraphs into preceding list when separated by a thumbnail.
 
@@ -693,113 +626,6 @@ def _rewrite_title_box_tables(soup: BeautifulSoup | Tag) -> None:
         table.replace_with(quote)
 
 
-def _preprocess_html(soup: BeautifulSoup | Tag) -> None:
-    """Mutate the HTML tree before conversion.
-
-    All tree mutations belong here: style/CS1 cleanup, numblk table
-    merging, math source lifting, adjacent math merging, external math
-    punctuation normalization, sfrac replacement, annotated-image cleanup,
-    and title-box table rewriting.
-
-    The converter receives a clean tree and must not perform any
-    mutations during its walk.
-    """
-    if not isinstance(soup, (BeautifulSoup, Tag)):
-        return
-
-    # 1. Strip <style> tags — CSS is never content.
-    for style_tag in soup.find_all("style"):
-        style_tag.decompose()
-
-    # 2. Drop CS1-maintenance citation-comment spans.
-    for cs1_maint in soup.find_all("span", class_="cs1-maint"):
-        cs1_maint.decompose()
-
-    # 3. Merge adjacent numblk tables into one multi-row table.
-    _merge_adjacent_numblk_tables(soup)
-
-    # 4. Drop MathJax's own rendering and unwrap the invisible a11y span
-    #    around the MathML, so a browser copy has the same shape as
-    #    Parsoid HTML.  Also strip the duplicate LaTeX text Wikipedia emits
-    #    after the ``<math>`` element (e.g. the tail ``;\quad ...}`` of a
-    #    long equation); the ``alttext`` already carries it.
-    _normalize_math_wrappers(soup)
-
-    # 5. Lift Parsoid math source into ``alttext``: legacy HTML carries the
-    #    source there, modern Parsoid in ``data-mw``, so without this the
-    #    math degrades to the bare MathML text.
-    _set_math_alttext_from_data_mw(soup)
-
-    # 6. Merge consecutive inline math spans in <dd>/<dt>/<p>/<li> elements.
-    for dd in soup.find_all(["dd", "dt", "p", "li"]):
-        _merge_adjacent_math_dd(dd)
-
-    # 7. Promote sole texhtml formulas in display-formula <dl> rows to
-    #    block math so punctuation absorption and display rendering apply.
-    _promote_display_formula_texhtml_dls(soup)
-
-    # 8. Normalize external math punctuation: absorb trailing
-    #    punctuation from sibling text into math alttext.
-    for container in soup.find_all(list(_DISPLAY_MATH_CONTAINERS | {"p", "dd"})):
-        WikiHtmlConverter._normalize_external_math_punctuation(container)
-
-    # 9. Replace legacy texhtml spans that plain text cannot carry (radicals,
-    #    fractions, accents) with one <math> element, script included. This
-    #    runs before the sfrac pass so the whole span converts as a unit.
-    LatexConverter.replace_texhtml_math_with_math(soup, soup)  # ty: ignore[invalid-argument-type] — Tag.new_tag works identically
-
-    # 10. Replace sfrac spans outside any texhtml span with <math> elements.
-    for span in soup.find_all("span"):
-        LatexConverter.replace_sfrac_with_math(span, soup)  # ty: ignore[invalid-argument-type] — Tag.new_tag works identically
-
-    # 11. Drop media-player chrome: the duration label MediaWiki renders
-    #    inside its own player (``Duration: 14 seconds.`` plus the
-    #    ``0:14`` stamp) is interface text, not content, and would
-    #    otherwise open a figure with a bold timestamp.  The player
-    #    container itself stays, since the media embed and the image
-    #    filename collection read it.
-    for duration in soup.find_all("span", class_="mw-tmh-duration"):
-        duration.decompose()
-
-    # 12. Clean up annotated-image divs: remove annotation divs
-    #    and noviewer spans so the converter sees clean content.
-    for div in soup.find_all("div", typeof=lambda v: v and "mw:Transclusion" in str(v)):
-        if "annotated image" in str(div.get("data-mw", "")):
-            for ann_div in div.find_all(
-                "div", id=lambda v: v and v.startswith("annotation_")
-            ):
-                ann_div.decompose()
-            for noviewer in div.find_all("span", class_="noviewer"):
-                noviewer.decompose()
-
-    # 13. Merge <dl> paragraphs into preceding list when separated by a
-    #    thumbnail.  When a <dl> follows a <div class="thumb"> that
-    #    follows a <ul>/<ol>, the <dd> children belong to the last <li>
-    #    of that list (they are continuations of the list item content).
-    _merge_dl_after_thumb_into_list(soup)
-
-    # 14. Unwrap inline-only <div> wrappers inside navbox-abovebelow cells
-    #    without hlist.  These <div> elements add a block-level suffix
-    #    that becomes a spurious <br/> <br/> separator in the output.
-    _unwrap_navbox_inline_divs(soup)
-
-    # 15. Move a ``templatequotecite`` attribution into the preceding
-    #     ``templatequote`` blockquote so the quote and its source render
-    #     as one Markdown blockquote block.
-    for quote in soup.find_all("blockquote", class_="templatequote"):
-        cite = quote.find_next_sibling()
-        if isinstance(cite, Tag) and "templatequotecite" in cite.get_attribute_list(
-            "class"
-        ):
-            quote.append(cite.extract())
-
-    # 16. Render header-less title-box tables (e.g. ``{{math proof}}``) as
-    #     blockquotes.  Their first row is the box title, not a header, so
-    #     they cannot become Markdown tables; as pipe paragraphs they also
-    #     hid their display math from the spacing pass.
-    _rewrite_title_box_tables(soup)
-
-
 def _merge_adjacent_numblk_tables(ele: PageElement) -> None:
     """Merge chains of adjacent <table class="numblk"> siblings into one table.
 
@@ -837,6 +663,123 @@ def _merge_adjacent_numblk_tables(ele: PageElement) -> None:
             for tr in src_tbody.find_all("tr"):
                 dst_tbody.append(tr.extract())
             nxt.decompose()
+
+
+def _drop_style_elements(soup: BeautifulSoup | Tag) -> None:
+    """Strip every ``<style>`` element: CSS is never content."""
+    for style_tag in soup.find_all("style"):
+        style_tag.decompose()
+
+
+def _drop_cs1_maintenance_spans(soup: BeautifulSoup | Tag) -> None:
+    """Drop the CS1-maintenance citation-comment spans."""
+    for cs1_maint in soup.find_all("span", class_="cs1-maint"):
+        cs1_maint.decompose()
+
+
+def _merge_adjacent_math_rows(soup: BeautifulSoup | Tag) -> None:
+    """Merge consecutive inline math spans in text rows.
+
+    The rows are ``<dd>``, ``<dt>``, ``<p>``, and ``<li>``.
+    """
+    for row in soup.find_all(["dd", "dt", "p", "li"]):
+        _merge_adjacent_math_dd(row)
+
+
+def _absorb_external_math_punctuation(soup: BeautifulSoup | Tag) -> None:
+    """Absorb trailing punctuation from sibling text into math alttext."""
+    for container in soup.find_all(list(_DISPLAY_MATH_CONTAINERS | {"p", "dd"})):
+        WikiHtmlConverter._normalize_external_math_punctuation(container)
+
+
+def _replace_texhtml_spans_with_math(soup: BeautifulSoup | Tag) -> None:
+    """Replace ``texhtml`` spans that plain text cannot carry.
+
+    The whole span becomes one ``<math>`` element, script included, so this
+    has to run before the ``sfrac`` pass: a fraction replaced first would
+    split the span instead of converting it as a unit.
+    """
+    LatexConverter.replace_texhtml_math_with_math(soup, soup)  # ty: ignore[invalid-argument-type] — Tag.new_tag works identically
+
+
+def _replace_sfrac_spans_with_math(soup: BeautifulSoup | Tag) -> None:
+    """Replace ``sfrac`` spans outside any ``texhtml`` span with ``<math>``."""
+    for span in soup.find_all("span"):
+        LatexConverter.replace_sfrac_with_math(span, soup)  # ty: ignore[invalid-argument-type] — Tag.new_tag works identically
+
+
+def _drop_media_player_durations(soup: BeautifulSoup | Tag) -> None:
+    """Drop the media player's own duration label and timestamp.
+
+    MediaWiki renders ``Duration: 14 seconds.`` plus the ``0:14`` stamp inside
+    its player as interface text, not content, and it would otherwise open a
+    figure with a bold timestamp.  The player container itself stays, since
+    the media embed and the filename collection read it.
+    """
+    for duration in soup.find_all("span", class_="mw-tmh-duration"):
+        duration.decompose()
+
+
+def _clean_annotated_image_divs(soup: BeautifulSoup | Tag) -> None:
+    """Remove annotation divs and ``noviewer`` spans from annotated images."""
+    for div in soup.find_all("div", typeof=lambda v: v and "mw:Transclusion" in str(v)):
+        if "annotated image" in str(div.get("data-mw", "")):
+            for ann_div in div.find_all(
+                "div", id=lambda v: v and v.startswith("annotation_")
+            ):
+                ann_div.decompose()
+            for noviewer in div.find_all("span", class_="noviewer"):
+                noviewer.decompose()
+
+
+def _merge_templatequote_citations(soup: BeautifulSoup | Tag) -> None:
+    """Move a ``templatequotecite`` attribution into the preceding quote.
+
+    The quote and its source then render as one Markdown blockquote block.
+    """
+    for quote in soup.find_all("blockquote", class_="templatequote"):
+        cite = quote.find_next_sibling()
+        if isinstance(cite, Tag) and "templatequotecite" in cite.get_attribute_list(
+            "class"
+        ):
+            quote.append(cite.extract())
+
+
+"""The HTML tree mutations run before conversion, in the order they run.
+
+This tuple is the single statement of which preprocess passes exist and what
+order they take; ``_preprocess_html`` only walks it.
+"""
+_PREPROCESS_STEPS: tuple[tuple[str, Callable[[BeautifulSoup | Tag], None]], ...] = (
+    ("drop style elements", _drop_style_elements),
+    ("drop cs1 maintenance spans", _drop_cs1_maintenance_spans),
+    ("merge adjacent numblk tables", _merge_adjacent_numblk_tables),
+    ("normalize math wrappers", _normalize_math_wrappers),
+    ("lift math source from data-mw", _set_math_alttext_from_data_mw),
+    ("merge adjacent inline math spans", _merge_adjacent_math_rows),
+    ("promote display-formula texhtml dls", _promote_display_formula_texhtml_dls),
+    ("absorb external math punctuation", _absorb_external_math_punctuation),
+    ("replace texhtml spans with math", _replace_texhtml_spans_with_math),
+    ("replace sfrac spans with math", _replace_sfrac_spans_with_math),
+    ("drop media player duration labels", _drop_media_player_durations),
+    ("clean annotated image divs", _clean_annotated_image_divs),
+    ("merge dls after thumbnails into lists", _merge_dl_after_thumb_into_list),
+    ("unwrap navbox inline divs", _unwrap_navbox_inline_divs),
+    ("merge templatequote citations", _merge_templatequote_citations),
+    ("rewrite title box tables", _rewrite_title_box_tables),
+)
+
+
+def _preprocess_html(soup: BeautifulSoup | Tag) -> None:
+    """Run each preprocess pass over the HTML tree in ``_PREPROCESS_STEPS`` order.
+
+    The converter receives the cleaned tree and must not perform any mutations
+    during its walk.
+    """
+    if not isinstance(soup, (BeautifulSoup, Tag)):
+        return
+    for _name, step in _PREPROCESS_STEPS:
+        step(soup)
 
 
 async def wiki_html_to_plaintext(
@@ -894,11 +837,25 @@ async def wiki_html_to_plaintext(
     )
     # Strip trailing whitespace from each line.
     result = "\n".join(line.rstrip(" \t") for line in result.split("\n"))
-    # Deduplicate doubled <p> separators from overlapping suffix/prefix
-    # when a <dl> inside a <li> ends with `` <p>`` and a following <dl>
-    # (after </ul>) starts with `` <p> ``.  Run before math separation: a
-    # leftover `` <p>`` at the start of a line opens a mistune HTML block
-    # that ends at the next blank line, hiding the math inside it.
+    # Deduplicate doubled <p> separators from overlapping suffix/prefix.  A
+    # measured shape is two <dl> siblings inside one <li>: the first ends with
+    # `` <p> `` and the next starts with `` <p> ``, so the two meet.  A <dl>
+    # after ``</ul>`` was probed too and produced no doubled separator, so
+    # that pairing is unproven here.  Image alt text joined with `` <p> ``
+    # (``WikiHtmlConverter._derive_media_alt``) is exercised by the
+    # ``hydrogen atom`` fixture: its recorded image description carries
+    # ``\n\n\n\n`` runs, ``alt.split("\n\n")`` yields empty paragraphs, and
+    # the join emits `` <p>  <p> ``.  An enclosing block's whitespace collapse
+    # can narrow that gap to one space before this point; ``\s*`` absorbs
+    # either.
+    #
+    # The order against the math separation below is defensive: a pair split
+    # across a newline would leave `` <p>`` at the start of a line, where it
+    # opens a mistune HTML block that ends at the next blank line and hides
+    # the math on that line from the spacing pass (a line without math passes
+    # through unchanged).  No probed construct splits the pair across a line,
+    # and either order produced identical output on every probed input, so
+    # the hazard is not live on what has been measured.
     result = re.sub(r"(<p>?)\s*<p>", r"\1", result)
     # Separate math delimiters from adjacent text.  Run before table
     # reformatting so inserted spaces count toward column widths; running
@@ -1027,3 +984,69 @@ async def run_pipeline(
         ),
     )
     return output, out_to_archive
+
+
+def _make_converter(
+    wiki_dir: PathLike[str] | None = None,
+    wiki_lang_dir: PathLike[str] | None = None,
+    image_metadata: Mapping[str, str] | None = None,
+    names_map: Mapping[str, str] | None = None,
+    soup: BeautifulSoup | None = None,
+    page_name: str | None = None,
+) -> WikiHtmlConverter:
+    """Create a WikiHtmlConverter with default path fallbacks."""
+    return WikiHtmlConverter(
+        converted_wiki_dir=wiki_dir or _cfg._CONVERTED_WIKI_DIRECTORY,
+        converted_wiki_lang_dir=wiki_lang_dir
+        or _cfg._CONVERTED_WIKI_LANGUAGE_DIRECTORY,
+        image_metadata=image_metadata or {},
+        names_map=names_map,
+        soup=soup,
+        page_name=page_name,
+    )
+
+
+async def _create_session_and_run(
+    html: BeautifulSoup,
+    *,
+    redirect_map: MutableMapping[str, _RedirectInfo] | None = None,
+    image_metadata: Mapping[str, str] | None = None,
+    cache_path: PurePath | None = None,
+    names_map: Mapping[str, str] | None = None,
+    wiki_dir: PathLike[str] | None = None,
+    wiki_lang_dir: PathLike[str] | None = None,
+    refs: bool = True,
+) -> tuple[str, set[str]]:
+    """Create a ClientSession and run the full pipeline."""
+    async with ClientSession(
+        connector=TCPConnector(limit_per_host=_cfg._MAX_CONCURRENT_REQUESTS_PER_HOST),
+        headers={
+            "Accept-Encoding": "gzip",
+            "User-Agent": _cfg.USER_AGENT,
+        },
+        trust_env=True,
+    ) as raw_session:
+        session = RetryClient(
+            client_session=raw_session,
+            retry_options=_cfg._WikimediaRetry(
+                attempts=3,
+                start_timeout=1.0,
+                max_timeout=30.0,
+                statuses={429},
+            ),
+            raise_for_status=False,
+        )
+        try:
+            return await run_pipeline(
+                html,
+                session=session,
+                redirect_map=redirect_map,
+                image_metadata=image_metadata,
+                cache_path=cache_path,
+                names_map=names_map,
+                wiki_dir=wiki_dir,
+                wiki_lang_dir=wiki_lang_dir,
+                refs=refs,
+            )
+        finally:
+            await session.close()

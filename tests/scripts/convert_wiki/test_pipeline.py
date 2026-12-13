@@ -705,6 +705,102 @@ class TestDataMwMergeOrdering:
         assert _math_alttexts(soup) == [r"\begin{aligned} a \end{aligned}\ b"]
 
 
+# =========================================================================
+# Pipeline pass behaviour — what each test pins
+# =========================================================================
+
+
+def _texhtml_radical_and_fraction() -> str:
+    r"""Return a ``texhtml`` span carrying both a fraction and a radical.
+
+    Neither construct survives as plain text, so the span has to become one
+    ``<math>`` element; splitting it leaves the two halves in separate
+    formulas.
+    """
+    return (
+        '<span class="texhtml"><span class="sfrac">'
+        '<span class="num"><i>a</i></span>'
+        '<span class="den"><i>b</i></span></span>'
+        '<span typeof="mw:Entity">\u221a</span>'
+        '<span style="border-top: 1px solid"><i>c</i></span></span>'
+    )
+
+
+@pytest.mark.anyio
+async def test_step5_precedes_step6() -> None:
+    """The ``data-mw`` lift runs before adjacent inline math is merged.
+
+    ``_merge_adjacent_math_dd`` builds its merged source out of ``alttext``,
+    which Parsoid HTML leaves empty until ``_set_math_alttext_from_data_mw``
+    lifts the source there.  A merge placed first would join two empty
+    sources and emit no math at all.
+    """
+    result = await _convert_html(
+        "<dl><dd>"
+        + _inline_math_span("V_R(t)=R I(t)")
+        + " "
+        + _inline_math_span("V_L(t)=L dI/dt")
+        + "</dd></dl>"
+    )
+    assert result == "$V_R(t)=R I(t)\\ V_L(t)=L dI/dt$\n"
+
+
+@pytest.mark.anyio
+async def test_step9_precedes_step10() -> None:
+    """Whole ``texhtml`` spans are replaced before the ``sfrac`` pass runs.
+
+    Replacing the fraction first turns the span's child into its own
+    ``<math>`` element, and the whole-span replacement then reads only the
+    radical that is left: the fraction disappears from the output.
+    """
+    result = await _convert_html(f"<p>See {_texhtml_radical_and_fraction()} here.</p>")
+    assert result == "See $$\\frac{a}{b}\\sqrt{c}$$ here.\n"
+
+
+@pytest.mark.anyio
+async def test_doubled_p_separators_are_collapsed() -> None:
+    """A pair of ``<p>`` separators collapses to one in the output.
+
+    Two definition lists inside one list item emit `` <p> `` each, the first
+    as its suffix and the next as its prefix, so they meet as a doubled
+    separator; the collapse drops it, and the math later on the same line
+    stays separated.
+
+    What this pins is the collapse itself, not its place in the pipeline.  In
+    every probed construct the doubled separator lands mid-line, and running
+    the collapse before or after ``_separate_block_math`` gave byte-identical
+    output, so the order is defensive here (see the comment in
+    ``wiki_html_to_plaintext``).  Moving the collapse after the math
+    separation still passes this test; deleting the collapse fails it.
+    """
+    result = await _convert_html(
+        "<ul><li><dl><dd>t</dd></dl><dl><dd>u</dd></dl></li></ul>"
+        '<dl><dd>x<math alttext="y"></math>z</dd></dl>'
+    )
+    assert result == "- t <p> u <p> x $$y$$ z\n"
+
+
+@pytest.mark.anyio
+async def test_block_math_precedes_table_padding() -> None:
+    """Math spacing runs before table columns are padded.
+
+    The spacing pass inserts a space on each side of ``$$y$$``, which widens
+    the cell.  Padding a table first would size the columns for the narrow
+    text and leave the pipes misaligned once the spaces arrive.
+    """
+    result = await _convert_html(
+        "<table><tr><th>head</th><th>b</th></tr>"
+        '<tr><td>x<math alttext="y"></math>z</td><td>q</td></tr>'
+        "<tr><td>aaaa</td><td>bbbb</td></tr></table>"
+    )
+    assert result == (
+        "| head      | b    |\n"
+        "| --------- | ---- |\n"
+        "| x $$y$$ z | q    |\n"
+        "| aaaa      | bbbb |\n"
+    )
+
+
 class TestWikiHtmlToPlaintext:
     """Integration tests for ``wiki_html_to_plaintext``.
 
