@@ -160,3 +160,17 @@ def test_wrap_rule_missing_tag_is_rejected() -> None:
     config["table_blockquotes"] = [config["table_blockquotes"][0], sidebar]
     with pytest.raises(ValueError, match="tag"):
         _validate_template_config(config, source=_default_path())
+
+
+def test_missing_inline_list_classes_raises() -> None:
+    """A config without inline_list_classes raises naming the missing key."""
+    config = _read_template_config(_default_path())
+    del config["inline_list_classes"]
+    with pytest.raises(ValueError, match="missing key 'inline_list_classes'"):
+        _validate_template_config(config, source=_default_path())
+
+
+def test_default_jsonc_still_loads() -> None:
+    """The shipped JSONC loads and validates without error."""
+    config = _read_template_config(_default_path())
+    _validate_template_config(config, source=_default_path())  # does not raise
