@@ -39,7 +39,7 @@ def _cell_alignment(cell: Tag) -> str:
     like Wikipedia's ``{{Isotope sequence}}`` (row-level
     ``text-align: center``, width-only cells) keep their centering.
     Alignment declared by a blockquote widget is copied down onto its
-    content table by ``_propagate_text_align`` before rendering.
+    content table by ``table_blockquote._propagate_text_align`` before rendering.
     Alignments declared above that widget are page styling and are not
     followed.
 

@@ -15,12 +15,14 @@ from scripts.convert_wiki import (
     pipeline,
     table,
     table_align,
+    table_blockquote,
     table_dom,
     table_markdown,
     template_config,
 )
 from scripts.convert_wiki.pipeline import run_pipeline
-from scripts.convert_wiki.table import TableConverter, _propagate_text_align
+from scripts.convert_wiki.table import TableConverter
+from scripts.convert_wiki.table_blockquote import _propagate_text_align
 from scripts.convert_wiki.table_markdown import (
     _row,
     _separator_row,
@@ -157,6 +159,41 @@ class TestTableAlignModule:
             ":-:",
             "--:",
         ]
+
+
+class TestTableBlockquoteModule:
+    """The blockquote-table layer lives in ``table_blockquote`` (Task 29)."""
+
+    def test_module_owns_the_blockquote_layer(self) -> None:
+        """Moved helpers resolve in ``table_blockquote`` and nowhere else."""
+        assert table_blockquote._BlockquoteShape is not None
+        assert table_blockquote._propagate_text_align is not None
+        assert table_blockquote._blockquote_table_shape is not None
+        assert table_blockquote._blockquote_wrap_table is not None
+        moved = (
+            "_BlockquoteShape",
+            "_propagate_text_align",
+            "_select_cell",
+            "_substantial_inner_table",
+            "_blockquote_table_shape",
+            "_www_href_parts",
+            "_title_link_markdown",
+            "_inline_links_markdown",
+            "_link_comment",
+            "_style_contains",
+            "_blockquote_title_md",
+            "_extract_blockquote_header",
+            "_blockquote_head",
+            "_blockquote_wrap_table",
+            "_promote_first_row_to_header",
+            "_extract_section_headers",
+        )
+        for name in moved:
+            assert hasattr(table_blockquote, name), f"table_blockquote must own {name}"
+            assert not hasattr(table, name), f"no facade: table must not expose {name}"
+            assert not hasattr(TableConverter, name), (
+                f"no facade: TableConverter must not expose {name}"
+            )
 
 
 def _make_tbody(html: str):
@@ -376,16 +413,16 @@ _SIDEBAR_BLOCKQUOTE_HTML = (
 )
 
 
-def _shape(html: str) -> TableConverter._BlockquoteShape | None:
+def _shape(html: str) -> table_blockquote._BlockquoteShape | None:
     """Parse *html* and run the shape detector on its first tbody."""
     soup = BeautifulSoup(html, "html.parser")
     tbody = soup.find("tbody")
     assert tbody is not None
-    return TableConverter._blockquote_table_shape(tbody)
+    return table_blockquote._blockquote_table_shape(tbody)
 
 
 class TestBlockquoteTableShape:
-    """Tests for TableConverter._blockquote_table_shape."""
+    """Tests for table_blockquote._blockquote_table_shape."""
 
     def test_matches_the_navbox_shape(self) -> None:
         """A 2-TR navbox-inner with a substantial inner table matches."""
@@ -531,7 +568,7 @@ def _make_navbox_html(
 
 
 class TestBlockquoteHeader:
-    """Tests for TableConverter._extract_blockquote_header."""
+    """Tests for table_blockquote._extract_blockquote_header."""
 
     def test_navbox_title_uses_the_styled_div(self) -> None:
         """The navbox entry reads the title from the 114% div."""
@@ -547,7 +584,7 @@ class TestBlockquoteHeader:
         )
         assert shape is not None
 
-        title_md, link_comment = TableConverter._extract_blockquote_header(
+        title_md, link_comment = table_blockquote._extract_blockquote_header(
             shape, names_map={}
         )
 
@@ -565,7 +602,7 @@ class TestBlockquoteHeader:
         shape = _shape(_SIDEBAR_BLOCKQUOTE_HTML)
         assert shape is not None
 
-        title_md, _link_comment = TableConverter._extract_blockquote_header(
+        title_md, _link_comment = table_blockquote._extract_blockquote_header(
             shape, names_map={}
         )
 
@@ -579,7 +616,7 @@ class TestBlockquoteHeader:
         shape = _shape(_SIDEBAR_BLOCKQUOTE_HTML)
         assert shape is not None
 
-        _title_md, link_comment = TableConverter._extract_blockquote_header(
+        _title_md, link_comment = table_blockquote._extract_blockquote_header(
             shape, names_map={}
         )
 
@@ -603,10 +640,10 @@ class TestBlockquoteHeader:
         )
         tbody = soup.find("tbody")
         assert tbody is not None
-        shape = TableConverter._blockquote_table_shape(tbody)
+        shape = table_blockquote._blockquote_table_shape(tbody)
         assert shape is not None
 
-        title_md, link_comment = TableConverter._extract_blockquote_header(
+        title_md, link_comment = table_blockquote._extract_blockquote_header(
             shape, names_map={}
         )
 
@@ -625,7 +662,7 @@ class TestBlockquoteHeader:
         )
         assert shape is not None
 
-        title_md, _link_comment = TableConverter._extract_blockquote_header(
+        title_md, _link_comment = table_blockquote._extract_blockquote_header(
             shape, names_map={}
         )
 
@@ -647,13 +684,13 @@ class TestBlockquoteHeader:
         )
 
         assert shape is not None
-        assert TableConverter._blockquote_title_md(shape, names_map=None) == (
+        assert table_blockquote._blockquote_title_md(shape, names_map=None) == (
             "[Outer measure](outer%20measure.md)"
         )
 
 
 class TestBlockquoteWrapTable:
-    """Tests for TableConverter._blockquote_wrap_table."""
+    """Tests for table_blockquote._blockquote_wrap_table."""
 
     def test_prefixes_every_line(self) -> None:
         """The comment, title, and table all sit inside one blockquote."""
@@ -663,7 +700,7 @@ class TestBlockquoteWrapTable:
             "| [Minimum set cover](set%20cover%20problem.md) | [Maximum set packing](set%20packing.md) |\n"
         )
 
-        wrapped = TableConverter._blockquote_wrap_table(
+        wrapped = table_blockquote._blockquote_wrap_table(
             rendered,
             link_comment="<!-- - [v](/wiki/Template:Example) -->",
             title_md="[Covering/packing-problem pairs](linear%20programming.md)",
@@ -681,7 +718,7 @@ class TestBlockquoteWrapTable:
 
     def test_keeps_the_separator_the_table_already_has(self) -> None:
         """Alignment markers pass through untouched, whatever they are."""
-        wrapped = TableConverter._blockquote_wrap_table(
+        wrapped = table_blockquote._blockquote_wrap_table(
             "| a | b |\n| :-- | --: |\n| c | d |\n", link_comment="", title_md=""
         )
 
@@ -693,7 +730,7 @@ class TestBlockquoteWrapTable:
 
     def test_omits_missing_head_lines(self) -> None:
         """An empty comment and title leave only the table."""
-        wrapped = TableConverter._blockquote_wrap_table(
+        wrapped = table_blockquote._blockquote_wrap_table(
             "| a |\n| --- |\n", link_comment="", title_md=""
         )
 
@@ -701,7 +738,7 @@ class TestBlockquoteWrapTable:
 
 
 class TestPromoteFirstRowToHeader:
-    """Tests for TableConverter._promote_first_row_to_header."""
+    """Tests for table_blockquote._promote_first_row_to_header."""
 
     def test_td_only_first_row_becomes_th(self) -> None:
         """The pair-label row turns into the table header row."""
@@ -715,7 +752,7 @@ class TestPromoteFirstRowToHeader:
         table = soup.find("table")
         assert table is not None
 
-        TableConverter._promote_first_row_to_header(table)
+        table_blockquote._promote_first_row_to_header(table)
 
         rows = table.find_all("tr")
         assert [c.name for c in rows[0].find_all(["td", "th"])] == ["th", "th"]
@@ -733,7 +770,7 @@ class TestPromoteFirstRowToHeader:
         table = soup.find("table")
         assert table is not None
 
-        TableConverter._promote_first_row_to_header(table)
+        table_blockquote._promote_first_row_to_header(table)
 
         rows = table.find_all("tr")
         assert [c.name for c in rows[0].find_all(["td", "th"])] == ["th", "th"]
@@ -752,7 +789,7 @@ class TestPromoteFirstRowToHeader:
         table = soup.find("table")
         assert table is not None
 
-        TableConverter._promote_first_row_to_header(table)
+        table_blockquote._promote_first_row_to_header(table)
         markers, cols_with_data = table_align._td_cell_alignments(table)
 
         assert markers == ["---", "---"]
@@ -773,7 +810,7 @@ class TestPromoteFirstRowToHeader:
         table = soup.find("table")
         assert table is not None
 
-        TableConverter._promote_first_row_to_header(table)
+        table_blockquote._promote_first_row_to_header(table)
         markers, _cols_with_data = table_align._td_cell_alignments(table)
 
         assert markers == [":-:", ":-:"]
@@ -788,12 +825,12 @@ def _centered_sidebar_html() -> str:
     )
 
 
-def _shape_and_container(html: str) -> tuple[TableConverter._BlockquoteShape, Tag]:
+def _shape_and_container(html: str) -> tuple[table_blockquote._BlockquoteShape, Tag]:
     """Return the detected shape and its enclosing widget table."""
     soup = BeautifulSoup(html, "html.parser")
     tbody = soup.find("tbody")
     assert tbody is not None
-    shape = TableConverter._blockquote_table_shape(tbody)
+    shape = table_blockquote._blockquote_table_shape(tbody)
     assert shape is not None
     container = tbody.find_parent("table")
     assert container is not None
@@ -918,7 +955,7 @@ class TestSectionHeaderExtraction:
     def _extract(html: str) -> list[str]:
         table = BeautifulSoup(html, "html.parser").find("table")
         assert table is not None
-        return TableConverter._extract_section_headers(table)
+        return table_blockquote._extract_section_headers(table)
 
     def test_colspan_label_becomes_a_section_header(self) -> None:
         """A bold colspan=4 label is removed and returned."""
