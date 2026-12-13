@@ -1,4 +1,4 @@
-"""Unit tests for TableConverter._flatten_nested_tables."""
+"""Unit tests for the table renderer modules."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ from scripts.convert_wiki import (
     table_dom,
     table_equation,
     table_markdown,
+    table_normalize,
     template_config,
 )
 from scripts.convert_wiki.pipeline import run_pipeline
@@ -256,8 +257,67 @@ def _cell_text(cell: Tag) -> str:
     return "".join(parts)
 
 
+class TestTableNormalizeModule:
+    """The row and cell normalizers live in ``table_normalize`` (Task 29)."""
+
+    def test_module_owns_the_normalization_mutators(self) -> None:
+        """Moved mutators resolve in ``table_normalize`` and nowhere else."""
+        moved = (
+            "_flatten_nested_tables",
+            "_transform_infobox_caption_rows",
+            "_normalize_table_cells",
+            "_bold_infobox_dividers",
+            "_ensure_th_less_header_row",
+            "_merge_header_rows",
+            "_transform_sidebar_rows",
+            "_insert_mixed_alignment_rows",
+            "_wrap_children",
+            "_is_infobox_divider_row",
+        )
+        for name in moved:
+            assert hasattr(table_normalize, name), f"table_normalize must own {name}"
+            assert not hasattr(table, name), f"no facade: table must not expose {name}"
+            assert not hasattr(TableConverter, name), (
+                f"no facade: TableConverter must not expose {name}"
+            )
+
+    def test_tbody_steps_run_in_the_recorded_order(self) -> None:
+        """The tbody pass order is data: labels and functions line up in it."""
+        steps = table_normalize._TBODY_NORMALIZE_STEPS
+        assert tuple(label for label, _step in steps) == (
+            "flatten nested tables",
+            "rewrite infobox caption rows",
+            "expand colspans and rowspans",
+            "bold infobox dividers",
+            "synthesize a header row for th-less tables",
+            "merge header rows",
+            "format sidebar rows",
+            "insert mixed-row alignment markers",
+        )
+        assert tuple(step for _label, step in steps) == (
+            table_normalize._flatten_nested_tables,
+            table_normalize._transform_infobox_caption_rows,
+            table_normalize._normalize_table_cells,
+            table_normalize._bold_infobox_dividers,
+            table_normalize._ensure_th_less_header_row,
+            table_normalize._merge_header_rows,
+            table_normalize._transform_sidebar_rows,
+            table_normalize._insert_mixed_alignment_rows,
+        )
+
+    def test_table_module_holds_only_the_dispatch_class(self) -> None:
+        """``table.py`` defines no layer of its own any more: just the class."""
+        defined = {
+            name
+            for name, value in vars(table).items()
+            if not name.startswith("__")
+            and getattr(value, "__module__", None) == table.__name__
+        }
+        assert defined == {"TableConverter"}
+
+
 class TestFlattenNestedTables:
-    """Tests for TableConverter._flatten_nested_tables."""
+    """Tests for table_normalize._flatten_nested_tables."""
 
     def test_navbox_subgroup_flattening(self) -> None:
         """Inner navbox-subgroup table with <th> headers and <td> items is flattened."""
@@ -272,7 +332,7 @@ class TestFlattenNestedTables:
             "</td></tr>"
         )
         soup, tbody = _make_tbody(html)
-        TableConverter._flatten_nested_tables(tbody, soup)
+        table_normalize._flatten_nested_tables(tbody, soup)
 
         # The inner <table> should be extracted.
         assert tbody.find("table") is None
@@ -310,7 +370,7 @@ class TestFlattenNestedTables:
             "</td></tr>"
         )
         soup, tbody = _make_tbody(html)
-        TableConverter._flatten_nested_tables(tbody, soup)
+        table_normalize._flatten_nested_tables(tbody, soup)
 
         assert tbody.find("table") is None
 
@@ -329,7 +389,7 @@ class TestFlattenNestedTables:
         )
         soup, tbody = _make_tbody(html)
         original = str(tbody)
-        TableConverter._flatten_nested_tables(tbody, soup)
+        table_normalize._flatten_nested_tables(tbody, soup)
         assert str(tbody) == original
 
     def test_recursive_flattening(self) -> None:
@@ -346,7 +406,7 @@ class TestFlattenNestedTables:
             "</td></tr>"
         )
         soup, tbody = _make_tbody(html)
-        TableConverter._flatten_nested_tables(tbody, soup)
+        table_normalize._flatten_nested_tables(tbody, soup)
 
         assert tbody.find("table") is None
 
@@ -365,7 +425,7 @@ class TestFlattenNestedTables:
             "</td></tr>"
         )
         soup, tbody = _make_tbody(html)
-        TableConverter._flatten_nested_tables(tbody, soup)
+        table_normalize._flatten_nested_tables(tbody, soup)
 
         assert tbody.find("table") is None
         cell = tbody.find("td")
@@ -387,7 +447,7 @@ class TestFlattenNestedTables:
             "</td></tr>"
         )
         soup, tbody = _make_tbody(html)
-        TableConverter._flatten_nested_tables(tbody, soup)
+        table_normalize._flatten_nested_tables(tbody, soup)
 
         assert tbody.find("table") is None
         cell = tbody.find("td")
@@ -409,7 +469,7 @@ class TestFlattenNestedTables:
             "</td></tr>"
         )
         soup, tbody = _make_tbody(html)
-        TableConverter._flatten_nested_tables(tbody, soup)
+        table_normalize._flatten_nested_tables(tbody, soup)
 
         assert tbody.find("table") is None
         cell = tbody.find("td")
@@ -538,7 +598,7 @@ class TestBlockquoteTableShape:
 
 
 class TestFlattenNestedTablesCssBoldTd:
-    """Tests for CSS-bold <td> wrapping in _flatten_nested_tables."""
+    """Tests for CSS-bold <td> wrapping in ``_flatten_nested_tables``."""
 
     def test_css_bold_td_wrapped_in_b(self) -> None:
         """<td> with font-weight: bold is wrapped in <b> during flattening."""
@@ -550,7 +610,7 @@ class TestFlattenNestedTablesCssBoldTd:
             "</td></tr>"
         )
         soup, tbody = _make_tbody(html)
-        TableConverter._flatten_nested_tables(tbody, soup)
+        table_normalize._flatten_nested_tables(tbody, soup)
 
         cell = tbody.find("td")
         assert cell is not None
@@ -562,7 +622,7 @@ class TestFlattenNestedTablesCssBoldTd:
         """<td> without CSS bold is NOT wrapped in <b>."""
         html = "<tr><td><table><tr><td>Normal item</td></tr></table></td></tr>"
         soup, tbody = _make_tbody(html)
-        TableConverter._flatten_nested_tables(tbody, soup)
+        table_normalize._flatten_nested_tables(tbody, soup)
 
         cell = tbody.find("td")
         assert cell is not None
@@ -1026,7 +1086,7 @@ class TestInfoboxCaptionRoles:
         soup = BeautifulSoup(html, "html.parser")
         ele = soup.find("tbody")
         assert ele is not None
-        TableConverter._transform_infobox_caption_rows(ele, soup)
+        table_normalize._transform_infobox_caption_rows(ele, soup)
         return ele
 
     def test_above_row_is_bold_and_marked_as_the_title(self) -> None:

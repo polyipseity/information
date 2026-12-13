@@ -238,7 +238,8 @@ def _promote_first_row_to_header(table: Tag) -> None:
 
     The row labels the table's columns.  Without this the rendered
     Markdown table starts with the empty header row that
-    ``_ensure_th_less_header_row`` synthesizes for a ``<th>``-less table.
+    ``table_normalize._ensure_th_less_header_row`` synthesizes for a
+    ``<th>``-less table.
     Cell styles are untouched, so alignment derivation is unchanged.
     """
     rows = table_dom._table_rows(table)

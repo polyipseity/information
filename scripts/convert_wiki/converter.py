@@ -52,7 +52,7 @@ from country_converter import convert
 from yarl import URL
 
 from . import config as _cfg
-from . import table_dom, table_equation
+from . import table_dom, table_equation, table_normalize
 from .inline_context import (
     _dl_follows_p,
     _in_inline_context,
@@ -1461,7 +1461,7 @@ class WikiHtmlConverter:
         """Wrap every list item's content in ``<b>`` so bold survives."""
         for list_ele in ele.find_all(list(_LIST_TAGS)):
             for item in list_ele.find_all("li", recursive=False):
-                TableConverter._wrap_children(item, self._soup, "b")
+                table_normalize._wrap_children(item, self._soup, "b")
 
     def _apply_equation_reference_fixes(
         self,
@@ -1562,7 +1562,7 @@ class WikiHtmlConverter:
             self._bold_list_items(ele)
             for child in list(ele.children):
                 if isinstance(child, Tag) and child.name not in _LIST_TAGS:
-                    TableConverter._wrap_children(child, self._soup, "b")
+                    table_normalize._wrap_children(child, self._soup, "b")
             bold = False
             # Apply blockquote wrapping: emphasis is already at content level,
             # blockquote wraps outside.  ``process_strings`` runs on inner
@@ -2702,9 +2702,9 @@ class WikiHtmlConverter:
             )
 
         if "numblk" not in classes and ele.find("tbody", recursive=False) is None:
-            TableConverter._flatten_nested_tables(ele, self._soup)
-            TableConverter._normalize_table_cells(ele, self._soup)
-            TableConverter._ensure_th_less_header_row(ele, self._soup)
+            table_normalize._flatten_nested_tables(ele, self._soup)
+            table_normalize._normalize_table_cells(ele, self._soup)
+            table_normalize._ensure_th_less_header_row(ele, self._soup)
 
         return TableConverter.handle_table(ele, classes, self._soup)
 
