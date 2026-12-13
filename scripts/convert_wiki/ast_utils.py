@@ -29,18 +29,17 @@ from mistune.plugins.table import table as _mistune_table
 """Exported names from this module."""
 __all__ = (
     "_MISTUNE_PARSER",
-    "_TEXT_BLOCK_TYPES",
-    "_reconstruct_token_raw",
-    "_find_token_range",
     "_walk_tokens",
     "_find_top_level_adjacent",
-    "_inject_after_token",
     "_replace_pipes_outside_math",
     "_all_math_ranges",
     "_all_code_span_ranges",
-    "_is_in_math_span",
-    "_is_in_code_span",
+    "_is_in_span",
     "_find_table_blocks",
+    "_find_link_destination_ranges",
+    "_collect_md_link_urls",
+    "_split_block_math_range",
+    "_parse_inline_link_destination",
 )
 
 # ---------------------------------------------------------------------------
@@ -62,197 +61,6 @@ _MISTUNE_PARSER: mistune.Markdown = mistune.create_markdown(
         _mistune_table,
     ],
 )
-
-# Token types whose children contain the actual text content (not raw).
-"""Token types that use ``children`` rather than a ``raw`` field.
-
-These need special handling in ``_reconstruct_token_raw``."""
-_TEXT_BLOCK_TYPES: frozenset[str] = frozenset(
-    {
-        "block_quote",
-        "paragraph",
-        "table",
-        "list",
-        "list_item",
-    }
-)
-
-# ---------------------------------------------------------------------------
-# Token -> approximate source text
-# ---------------------------------------------------------------------------
-
-
-def _reconstruct_token_raw(token: dict[str, Any]) -> str | None:
-    """Return an approximate source-text representation of *token*.
-
-    For leaf tokens (``text``, ``block_math``, ``block_code``, ``image``,
-    ``link``, ``thematic_break``, etc.) this returns the ``raw`` field.
-
-    For structural tokens like ``block_quote``, ``paragraph``, or
-    ``table``, this reconstructs a rough source form from their children.
-    The result is a **best-effort** approximation that can be used to
-    locate the token in the original text via ``str.find``.
-
-    Returns ``None`` for tokens whose source text cannot be reliably
-    approximated (e.g. ``blank_line`` — in the source this is ``\\n\\n``
-    but that is ambiguous).  Callers should handle ``None`` by falling
-    back to other strategies (e.g. looking at neighboring tokens).
-
-    Parameters
-    ----------
-    token:
-        A single mistune AST dict.
-
-    Returns
-    -------
-    str or None
-        Approximate source-text representation, or ``None``.
-    """
-    raw: str | None = token.get("raw")
-    if raw is not None:
-        return raw
-
-    tok_type: str = token["type"]
-    children: list[dict[str, Any]] | None = token.get("children")
-
-    if tok_type == "thematic_break":
-        return "***"  # or "---"; either works for finding
-    if tok_type == "blank_line":
-        # ``\n\n`` is too ambiguous to use as a search anchor.
-        return None
-    if tok_type == "block_code":
-        # Block code has ``raw`` in normal cases — just in case.
-        return token.get("raw")
-    if tok_type == "block_quote":
-        if children is None:
-            return None
-        parts: list[str] = []
-        for child in children:
-            child_raw = _reconstruct_token_raw(child)
-            if child_raw is not None:
-                # Prefix each non-empty line with ``> ``.
-                for line in child_raw.split("\n"):
-                    prefix = "> " if not line.startswith(">") else ""
-                    parts.append(prefix + line)
-            else:
-                # A blank_line inside the blockquote.
-                parts.append(">")
-        return "\n".join(parts)
-    if tok_type == "paragraph" and children is not None:
-        all_raw: list[str] = []
-        for child in children:
-            cr = _reconstruct_token_raw(child)
-            if cr is not None:
-                all_raw.append(cr)
-        return "".join(all_raw) if all_raw else None
-    if tok_type == "strong" and children is not None:
-        inner = "".join(_reconstruct_token_raw(c) or "" for c in children)
-        return f"**{inner}**"
-    if tok_type == "emphasis" and children is not None:
-        inner = "".join(_reconstruct_token_raw(c) or "" for c in children)
-        return f"*{inner}*"
-    if tok_type in ("text", "inline_math", "codespan", "linebreak"):
-        return token.get("raw")
-
-    # Generic fallback for unknown container types: concatenate children.
-    if children is not None:
-        all_raw = [_reconstruct_token_raw(c) for c in children]
-        non_none = [r for r in all_raw if r is not None]
-        return "".join(non_none) if non_none else None
-
-    return None
-
-
-# ---------------------------------------------------------------------------
-# Token position finding
-# ---------------------------------------------------------------------------
-
-
-def _find_token_range(
-    text: str,
-    tokens: Sequence[dict[str, Any]],
-    index: int,
-    *,
-    _start_pos: int = 0,
-) -> tuple[int, int] | None:
-    """Find the byte range of the token at *index* in *text*.
-
-    Scans sequentially through *tokens* (starting from ``_start_pos`` in
-    the text for efficiency) matching each token's approximate source
-    representation against the original *text*.
-
-    Parameters
-    ----------
-    text:
-        The original Markdown text that was parsed to produce *tokens*.
-    tokens:
-        The top-level token list (or any sequential list).
-    index:
-        The index of the target token in *tokens*.
-    _start_pos:
-        Internal: starting position in *text* for the scan.  Callers
-        should omit this (it is used internally for recursive calls).
-
-    Returns
-    -------
-    tuple[int, int] or None
-        ``(start, end)`` byte positions, or ``None`` if the token
-        cannot be located.
-    """
-    pos = _start_pos
-    for i, tok in enumerate(tokens):
-        if i > index:
-            break
-        raw = _reconstruct_token_raw(tok)
-        # An empty raw (an image-only paragraph, for instance) matches at any
-        # position, so it cannot locate its token and must not be used.
-        if raw:
-            # ``str.find`` is used because ``raw`` is an approximation.
-            found = text.find(raw, pos)
-            if found < 0:
-                # Approximation failed — try falling back.
-                return None
-            hit_end = found + len(raw)
-            if i == index:
-                return (found, hit_end)
-            pos = hit_end
-        elif i == index:
-            # The target token has no raw representation.
-            return None
-        # Token before target without raw — skip by advancing past it.
-        # Use the next token's raw to bound the skip.
-        # If no next token, nothing to do.
-        if i < len(tokens) - 1:
-            pos = _advance_to_next(text, tokens, i, pos)
-
-    return None
-
-
-def _advance_to_next(
-    text: str,
-    tokens: Sequence[dict[str, Any]],
-    current_idx: int,
-    pos: int,
-) -> int:
-    """Advance *pos* past the token at *current_idx* using the next token.
-
-    When the current token has no raw representation, we try to locate
-    the start of the *next* token in the text and use that as the
-    new position.  This handles ``blank_line`` and other anchorless
-    tokens.
-    """
-    for j in range(current_idx + 1, len(tokens)):
-        next_raw = _reconstruct_token_raw(tokens[j])
-        if next_raw:
-            nf = text.find(next_raw, pos)
-            if nf >= 0:
-                return nf
-    return pos
-
-
-# ---------------------------------------------------------------------------
-# Token walking
-# ---------------------------------------------------------------------------
 
 
 def _walk_tokens(
@@ -369,45 +177,6 @@ def _find_top_level_adjacent(
 # ---------------------------------------------------------------------------
 
 
-def _inject_after_token(
-    text: str,
-    tokens: Sequence[dict[str, Any]],
-    index: int,
-    content: str,
-) -> str:
-    """Insert *content* immediately after the token at *index* in *text*.
-
-    Works by finding the token's approximate byte range in *text* using
-    ``_find_token_range``, then inserting *content* after its end.
-
-    *content* is inserted **inline** — if you need a newline before or
-    after, include it in the *content* string yourself.
-
-    Parameters
-    ----------
-    text:
-        The original Markdown text that was parsed to produce *tokens*.
-    tokens:
-        The top-level token list (must match *text*).
-    index:
-        Index of the token to inject after.
-    content:
-        The text to insert.
-
-    Returns
-    -------
-    str
-        The new text with *content* inserted.  If the token cannot be
-        located (e.g. no ``_reconstruct_token_raw``), returns *text*
-        unchanged.
-    """
-    rng = _find_token_range(text, tokens, index)
-    if rng is None:
-        return text
-    _start, end = rng
-    return text[:end] + content + text[end:]
-
-
 def _split_block_math_range(text: str, start: int, end: int) -> list[tuple[int, int]]:
     """Split one block-math range at any ``$$`` delimiter inside it.
 
@@ -503,16 +272,6 @@ def _is_in_span(pos: int, ranges: list[tuple[int, int]]) -> bool:
         if start <= pos < end:
             return True
     return False
-
-
-def _is_in_math_span(text: str, pos: int) -> bool:
-    """Check if *pos* is inside an inline or block math span in *text*."""
-    return _is_in_span(pos, _all_math_ranges(text))
-
-
-def _is_in_code_span(text: str, pos: int) -> bool:
-    """Check if *pos* is inside a code span in *text*."""
-    return _is_in_span(pos, _all_code_span_ranges(text))
 
 
 def _replace_pipes_outside_math(text: str) -> str:
