@@ -13,7 +13,7 @@ The core pattern shared by all functions:
 3. Patch the *original text* directly — do not reconstruct from the AST
    (mistune's tokens carry no source-position metadata).
 
-This is the same approach taken by ``pipeline._separate_block_math``.
+This is the same approach taken by ``md_postprocess._separate_block_math``.
 """
 
 import re
