@@ -17,6 +17,7 @@ from scripts.convert_wiki import (
     table_align,
     table_blockquote,
     table_dom,
+    table_equation,
     table_markdown,
     template_config,
 )
@@ -38,8 +39,10 @@ class TestBlockTagVocabulary:
     """The equation-box block-tag set is a named subset (Task 38)."""
 
     def test_equation_box_body_block_tags_is_subset_of_canonical(self) -> None:
-        """table._EQUATION_BOX_BODY_BLOCK_TAGS is a documented subset."""
-        assert table._EQUATION_BOX_BODY_BLOCK_TAGS <= template_config._BLOCK_TAGS
+        """table_equation._EQUATION_BOX_BODY_BLOCK_TAGS is a documented subset."""
+        assert (
+            table_equation._EQUATION_BOX_BODY_BLOCK_TAGS <= template_config._BLOCK_TAGS
+        )
 
 
 def _row_tag(cells: str) -> Tag:
@@ -194,6 +197,40 @@ class TestTableBlockquoteModule:
             assert not hasattr(TableConverter, name), (
                 f"no facade: TableConverter must not expose {name}"
             )
+
+
+class TestTableEquationModule:
+    """The equation-box layer lives in ``table_equation`` (Task 29)."""
+
+    def test_module_owns_the_equation_box_helpers(self) -> None:
+        """Moved vocabulary and helpers resolve in ``table_equation`` and nowhere else."""
+        assert table_equation._EQUATION_BOX_TITLE_TAGS == frozenset(
+            {"b", "strong", "i", "em", "span"}
+        )
+        assert {"p", "div"} <= table_equation._EQUATION_BOX_BODY_BLOCK_TAGS
+        assert table_equation._find_box_title is not None
+        assert table_equation.handle_equation_box is not None
+        assert table_equation._prepare_standalone_numblk is not None
+        moved = (
+            "_EQUATION_BOX_TITLE_TAGS",
+            "_EQUATION_BOX_BODY_BLOCK_TAGS",
+            "_strip_cell_bold",
+            "_rewrite_equation_number_cell",
+            "_find_box_title",
+            "_equation_box_title",
+        )
+        for name in moved:
+            assert hasattr(table_equation, name), f"table_equation must own {name}"
+            assert not hasattr(table, name), f"no facade: table must not expose {name}"
+            assert not hasattr(TableConverter, name), (
+                f"no facade: TableConverter must not expose {name}"
+            )
+        assert not hasattr(TableConverter, "handle_equation_box"), (
+            "no facade: the equation-box handler moved to table_equation"
+        )
+        assert not hasattr(pipeline, "_EQUATION_BOX_BODY_BLOCK_TAGS"), (
+            "no facade: pipeline must read the constant through table_equation"
+        )
 
 
 def _make_tbody(html: str):

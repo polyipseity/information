@@ -36,7 +36,7 @@ from aiohttp_retry.types import ClientType
 from bs4 import BeautifulSoup, NavigableString, PageElement, Tag
 
 from . import config as _cfg
-from . import md_postprocess, table_markdown
+from . import md_postprocess, table_equation, table_markdown
 from .api import (
     _collect_image_filenames,
     _collect_link_titles,
@@ -52,7 +52,6 @@ from .inline_context import (
     _significant_children,
 )
 from .latex import LatexConverter
-from .table import _EQUATION_BOX_BODY_BLOCK_TAGS
 from .template_config import _BLOCK_TAGS, _DISPLAY_MATH_CONTAINERS
 from .types import _RedirectInfo
 from .utils import _create_redirect_symlinks, _data_mw_payload
@@ -593,7 +592,10 @@ def _append_box_cell_content(quote: Tag, cell: Tag, soup: BeautifulSoup | Tag) -
         pending.clear()
 
     for child in list(cell.children):
-        if isinstance(child, Tag) and child.name in _EQUATION_BOX_BODY_BLOCK_TAGS:
+        if (
+            isinstance(child, Tag)
+            and child.name in table_equation._EQUATION_BOX_BODY_BLOCK_TAGS
+        ):
             flush()
             quote.append(child.extract())
         else:

@@ -52,7 +52,7 @@ from country_converter import convert
 from yarl import URL
 
 from . import config as _cfg
-from . import table_dom
+from . import table_dom, table_equation
 from .inline_context import (
     _dl_follows_p,
     _in_inline_context,
@@ -61,7 +61,7 @@ from .inline_context import (
     _is_indented_box_blockquote,
     _is_indented_dd_row,
 )
-from .table import TableConverter, _find_box_title
+from .table import TableConverter
 from .template_config import (
     _ATOMIC_TAGS,
     _BLOCK_TAGS,
@@ -607,7 +607,7 @@ class WikiHtmlConverter:
             and ele.find("div", class_="thumbcaption") is not None
         )
         has_box_title = _BLOCKQUOTE_CLASSES & classes and bool(
-            _find_box_title(ele, has_numblk=False)
+            table_equation._find_box_title(ele, has_numblk=False)
         )
         if "sistersitebox" in classes:
             blockquote_join_blocks = False
@@ -1956,8 +1956,8 @@ class WikiHtmlConverter:
         if "equation-box" not in classes:
             return self._handle_block_level(ele, classes)
 
-        # Delegate equation-box rendering to TableConverter.
-        return TableConverter.handle_equation_box(ele, self._soup, self._names_map)
+        # Delegate equation-box rendering to the equation-box module.
+        return table_equation.handle_equation_box(ele, self._soup, self._names_map)
 
     def _handle_figcaption(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig:
         """Render ``<figcaption>`` as block-level caption content."""
@@ -3002,7 +3002,8 @@ class WikiHtmlConverter:
     ) -> _HandlerConfig | None:
         """Handle ``<a>`` link elements."""
         # Bare anchors (<a id="math 7"></a>) with no href/title are
-        # equation-reference anchors emitted by _rewrite_equation_number_cell.
+        # equation-reference anchors emitted by
+        # table_equation._rewrite_equation_number_cell.
         # Preserve them as raw HTML so they survive conversion.
         if not ele.get("href") and not ele.get("title") and ele.get("id"):
             return _HandlerConfig(
