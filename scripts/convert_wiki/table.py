@@ -16,7 +16,7 @@ This module has two responsibilities:
 
 import re
 import urllib.parse
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from copy import copy
 from dataclasses import dataclass
 
@@ -102,6 +102,16 @@ def _format_separator_cell(width: int, alignment: str) -> str:
     return ":" + "-" * (width - 2) + ":"
 
 
+def _row(cells: Sequence[str]) -> str:
+    """Emit one pipe-table row from its cells."""
+    return "| " + " | ".join(cells) + " |"
+
+
+def _separator_row(alignments: Sequence[str]) -> str:
+    """Emit one pipe-table separator row from its alignment-marker cells."""
+    return _row(alignments)
+
+
 def _smart_split_row(line: str) -> list[str] | None:
     """Split a pipe-table row into cells.
 
@@ -179,13 +189,13 @@ def _reformat_table_block(block: list[str]) -> list[str]:
                 _format_separator_cell(col_widths[j], alignments[j])
                 for j in range(ncols)
             ]
-            result.append("| " + " | ".join(sep_cells) + " |")
+            result.append(_separator_row(sep_cells))
         else:
             data_cells = [
                 _cfg._JUSTIFY_MAP[alignments[j]](padded[j], col_widths[j])
                 for j in range(ncols)
             ]
-            result.append("| " + " | ".join(data_cells) + " |")
+            result.append(_row(data_cells))
     return result
 
 
@@ -855,15 +865,15 @@ class TableConverter:
             return [cells[i] if i < len(cells) else "" for i in indices]
 
         def _fmt(cells: list[str]) -> str:
-            """Format a list of cell values as a pipe-table row."""
-            return f"> | {' | '.join(c if c else ' ' for c in cells)} |"
+            """Format a list of cell values as a blockquoted pipe-table row."""
+            return "> " + _row([c if c else " " for c in cells])
 
         # Build linear/first table.
         if header_row:
             lin_cols = _pick(header_row, split.first_indices)
             sep_cells = [_format_separator_cell(3, ":-:") for _ in lin_cols]
             lines.append(_fmt(lin_cols))
-            lines.append(f"> | {' | '.join(sep_cells)} |")
+            lines.append("> " + _separator_row(sep_cells))
         for row_cells in data_rows:
             lines.append(_fmt(_pick(row_cells, split.first_indices)))
 
@@ -877,7 +887,7 @@ class TableConverter:
             ang_cols = _pick(header_row, split.second_indices)
             sep_cells = [_format_separator_cell(3, ":-:") for _ in ang_cols]
             lines.append(_fmt(ang_cols))
-            lines.append(f"> | {' | '.join(sep_cells)} |")
+            lines.append("> " + _separator_row(sep_cells))
         for row_cells in data_rows:
             lines.append(_fmt(_pick(row_cells, split.second_indices)))
 
@@ -1021,7 +1031,7 @@ class TableConverter:
                 full_result=True,
                 prefix="",
                 suffix="",
-                process_strings=lambda _: f"| {' | '.join(markers)} |\n",
+                process_strings=lambda _: _separator_row(markers) + "\n",
             )
 
         if tag_cells and all(child.name == "th" for child in tag_cells):
@@ -1050,7 +1060,7 @@ class TableConverter:
 
             if has_scope_row and alignments:
                 alignments[0] = "--:"
-            suffix += f"| {' | '.join(alignments)} |\n"
+            suffix += _separator_row(alignments) + "\n"
         else:
             for child in ele.children:
                 if isinstance(child, Tag) and child.name == "th":

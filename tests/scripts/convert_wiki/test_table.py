@@ -16,6 +16,8 @@ from scripts.convert_wiki.pipeline import run_pipeline
 from scripts.convert_wiki.table import (
     TableConverter,
     _propagate_text_align,
+    _row,
+    _separator_row,
     _smart_split_row,
 )
 from scripts.convert_wiki.types import _RedirectInfo
@@ -754,6 +756,18 @@ class TestHandleTbodyNavboxNamesMap:
         assert "Classical mechanics" in result
         # Should contain blockquote markers.
         assert ">" in result
+
+
+class TestRowEmitters:
+    """Tests for the one pipe-table row emitter and separator emitter."""
+
+    def test_row_emits_a_pipe_row(self) -> None:
+        """A data row is the cells joined by ``|`` and wrapped in ``| ``."""
+        assert _row(["a", "b"]) == "| a | b |"
+
+    def test_separator_row_emits_alignment_markers(self) -> None:
+        """A separator row is the markers joined the same way."""
+        assert _separator_row(["---", ":--"]) == "| --- | :-- |"
 
 
 class TestSmartSplitRow:
