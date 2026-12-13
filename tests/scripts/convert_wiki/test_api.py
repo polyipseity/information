@@ -187,10 +187,10 @@ class TestRedirectCache:
         assert loaded == {}
 
     @pytest.mark.anyio
-    async def test_old_format_missing_cached_at_stamped(
+    async def test_old_format_missing_cached_at_skipped(
         self, tmp_path: PathLike[str]
     ) -> None:
-        """Should stamp non-empty cached_at for entries without the field."""
+        """Should skip entries without cached_at (old-format, no producer)."""
 
         path = Path(tmp_path) / "old_format.json"
         await path.write_text(
@@ -198,8 +198,7 @@ class TestRedirectCache:
             encoding="UTF-8",
         )
         loaded = _mod._load_redirect_cache(cache_path=path)  # noqa: SLF001
-        assert len(loaded) == 1
-        assert loaded["X"].cached_at  # non-empty string
+        assert loaded == {}
 
     @pytest.mark.anyio
     async def test_malformed_cached_at_skipped(self, tmp_path: PathLike[str]) -> None:

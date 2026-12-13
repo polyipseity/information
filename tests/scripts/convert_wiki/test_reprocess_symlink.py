@@ -315,7 +315,8 @@ class TestCircularRedirectRefused:
         await lang_dir.mkdir()
         await (lang_dir / "Foo.md").symlink_to("stale.md", target_is_directory=False)
         await (wiki_dir / "cache.json").write_text(
-            '{"Foo": {"to": "Baar"}}\n', encoding="UTF-8"
+            '{"Foo": {"to": "Baar", "cached_at": "2099-01-01T00:00:00+00:00"}}\n',
+            encoding="UTF-8",
         )
         map_path = wiki_dir / "map.jsonc"
         await map_path.write_text("{}\n", encoding="UTF-8")

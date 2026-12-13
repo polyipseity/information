@@ -128,14 +128,15 @@ def _is_display_formula_dl(ele: Tag) -> bool:
     """
     if ele.name != "dl":
         return False
-    children = _significant_children(ele)
-    if not children:
+    raw_children = _significant_children(ele)
+    if not raw_children:
         return False
-    if not all(isinstance(c, Tag) and c.name == "dd" for c in children):
-        return False
+    children: list[Tag] = []
+    for child in raw_children:
+        if not isinstance(child, Tag) or child.name != "dd":
+            return False
+        children.append(child)
     first_row = children[0]
-    if not isinstance(first_row, Tag):
-        return False
     first_formula = _dd_first_formula_element(first_row)
     if first_formula is None:
         return False

@@ -2901,8 +2901,6 @@ class WikiHtmlConverter:
             """Strip and flatten link display text."""
             return s.strip().replace("\n", " <br/> ")
 
-        if any(to.startswith(prefix) for prefix in _cfg._IGNORED_NAME_PREFIXES):
-            return None
         if url_format := next(
             (
                 (format, to[len(prefix) :])

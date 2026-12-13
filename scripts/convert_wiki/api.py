@@ -107,14 +107,11 @@ def _load_redirect_cache(
             tofragment = v.get("tofragment", "")
             if not (isinstance(to, str) and isinstance(tofragment, str)):
                 continue
-            cached_at_str = v.get("cached_at", "")
-            if not cached_at_str:
-                # Old-format entry — stamp with current time.
-                cached_at_str = now.isoformat()
+            cached_at_str = str(v.get("cached_at", ""))
             try:
                 cached_at = datetime.fromisoformat(cached_at_str)
             except ValueError:
-                continue  # malformed → skip
+                continue  # malformed/missing → skip
             if now - cached_at > _cfg._CACHE_TTL:
                 continue  # expired
             unpacked[k] = _RedirectInfo(

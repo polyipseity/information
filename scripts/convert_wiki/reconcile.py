@@ -85,9 +85,9 @@ async def reconcile_redirect_symlinks(
     changed: list[str] = []
     for title, lang_dir, symlink in found:
         scanned += 1
-        status = statuses.get(title)
-        if status is None or status.missing:
-            # Missing or unclassifiable — keep (page may return).
+        status = statuses[title]
+        if status.missing:
+            # Missing — keep (page may return).
             kept += 1
             cache[title] = _RedirectInfo(to=title, cached_at=now_iso)
             continue

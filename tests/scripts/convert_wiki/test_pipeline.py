@@ -26,10 +26,7 @@ from anyio import Path
 from bs4 import BeautifulSoup, Tag
 
 from scripts.convert_wiki.ast_utils import _MISTUNE_PARSER
-from scripts.convert_wiki.config import (
-    _MATH_SEPARATOR_CHARACTERS,
-    _UNICODE_SEPARATOR_CHARACTERS,
-)
+from scripts.convert_wiki.config import _MATH_SEPARATOR_CHARACTERS
 from scripts.convert_wiki.converter import WikiHtmlConverter, _syntaxhighlight_source
 from scripts.convert_wiki.pipeline import (
     _MATH_ENV_ALIASES,
@@ -483,7 +480,13 @@ class TestInlineMathSpacing:
             == "before<!-- markdown separator -->$f$ word"
         )
 
-    @pytest.mark.parametrize("sign", list(_UNICODE_SEPARATOR_CHARACTERS))
+    @pytest.mark.parametrize(
+        "sign",
+        list(
+            "\u2212\u00b1\u2213\u00d7\u00f7\u00b7\u22c5\u2010\u2011\u2012\u2013\u2014\u2015"
+            "\u27e8\u27e9\u2329\u232a"
+        ),
+    )
     def test_unicode_signs_no_space(self, sign: str) -> None:
         """Unicode math signs join the shared separator list — no spacing."""
         assert _separate_block_math(f"{sign}$x$") == f"{sign}$x$"

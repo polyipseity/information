@@ -6,10 +6,9 @@ logic.
 """
 
 from collections.abc import Callable, Set
-from contextlib import contextmanager
 from datetime import timedelta
 from logging import getLogger
-from os import PathLike, chdir, getcwd
+from os import PathLike
 from pathlib import Path as PathlibPath
 from re import Pattern, compile
 from string import punctuation, whitespace
@@ -23,33 +22,8 @@ from yarl import URL
 """Exported names from this module."""
 __all__ = ()
 
-
-@contextmanager
-def _with_cwd(cwd: PathLike[str], chdir=chdir, getcwd=getcwd):
-    """Temporarily change the current working directory."""
-    old_cwd = getcwd()
-    chdir(cwd)
-    try:
-        yield
-    finally:
-        chdir(old_cwd)
-
-
-"Script filename."
-NAME = "convert_wiki.py"
-"""Script name without extension."""
-BASE_NAME = "convert_wiki"
-"Script authors."
-AUTHORS = (
-    {
-        "name": "William So",
-        "email": "polyipseity@gmail.com",
-    },
-)
-"Script version."
-VERSION = "∞"
 "User agent string for HTTP requests."
-USER_AGENT = f"{NAME}/{VERSION} ({AUTHORS[0]['email']}) Python/{version}"
+USER_AGENT = f"convert_wiki.py/∞ (polyipseity@gmail.com) Python/{version}"
 
 # Wikipedia configuration
 "Base URL for the English Wikipedia wiki host."
@@ -62,8 +36,6 @@ _MAX_CONCURRENT_REQUESTS_PER_HOST = 2
 _BAD_TITLES: Set[str] = frozenset({"Edit this at Wikidata"})
 "Citation UI anchor titles that must never become redirect cache entries."
 _CITATION_UI_TITLES: Set[str] = frozenset({"Jump up"})
-"Set of name prefixes to ignore when fixing link names."
-_IGNORED_NAME_PREFIXES: Set[str] = frozenset()
 "Suffix appended to page titles that do not exist."
 _PAGE_DOES_NOT_EXIST_SUFFIX = " (page does not exist)"
 "Mapping of Wikipedia page prefixes to their external URL formats."
@@ -101,20 +73,6 @@ _PRESERVED_PAGE_PREFIXES = {
 _LIST_INDENT = "    "
 "Marker comment inserted between adjacent text elements that would otherwise join into one word."
 _MARKDOWN_SEPARATOR = "<!-- markdown separator -->"
-"""
-Unicode math sign and operator characters that separate adjacent text
-without needing a space or marker. Contents: minus sign U+2212, plus-minus
-U+00B1, minus-or-plus U+2213, multiplication sign U+00D7, division sign
-U+00F7, middle dot U+00B7, dot operator U+22C5, the Latin dashes
-U+2010-U+2015 (hyphen, non-breaking hyphen, figure dash, en dash, em dash,
-horizontal bar), and the mathematical angle brackets U+27E8/U+27E9 with
-their deprecated aliases U+2329/U+232A (which delimit adjacent text like
-other paired brackets).
-"""
-_UNICODE_SEPARATOR_CHARACTERS = (
-    "\u2212\u00b1\u2213\u00d7\u00f7\u00b7\u22c5\u2010\u2011\u2012\u2013\u2014\u2015"
-    "\u27e8\u27e9\u2329\u232a"
-)
 """Math sign that binds tightly to the emphasis it precedes.
 
 The ASCII plus sign is punctuation every renderer agrees on, so
@@ -133,7 +91,9 @@ separator on its own.
 _TIGHT_MATH_SIGN_CHARACTERS = "+"
 "Characters considered as separators in Markdown formatting."
 _MARKDOWN_SEPARATOR_CHARACTERS = (
-    f"{punctuation}{whitespace}\xa0{_UNICODE_SEPARATOR_CHARACTERS}"
+    f"{punctuation}{whitespace}\xa0"
+    "\u2212\u00b1\u2213\u00d7\u00f7\u00b7\u22c5\u2010\u2011\u2012\u2013\u2014\u2015"
+    "\u27e8\u27e9\u2329\u232a"
 ).translate(
     {
         ord("/"): "",
@@ -171,17 +131,19 @@ Semantic note:
 
 
 # File paths
-"Script directory for resolving relative data files."
-_SCRIPT_DIRECTORY = PathlibPath(__file__).resolve(strict=True).parent.parent
 "Data directory for auxiliary data files (rename maps, caches, etc.)."
-_DATA_DIRECTORY = _SCRIPT_DIRECTORY / "assets"
+_DATA_DIRECTORY = PathlibPath(__file__).resolve(strict=True).parent.parent / "assets"
 "Directory where converted Wikipedia Markdown notes are stored."
-_CONVERTED_WIKI_DIRECTORY = _SCRIPT_DIRECTORY.parent / "general"
+_CONVERTED_WIKI_DIRECTORY = (
+    PathlibPath(__file__).resolve(strict=True).parent.parent.parent / "general"
+)
 "Subdirectory for language-specific Wikipedia notes (will be made dynamic in Phase 7)."
 _CONVERTED_WIKI_LANGUAGE_DIRECTORY = _CONVERTED_WIKI_DIRECTORY / "eng"
 "Directory where Wikimedia Commons media archives are stored."
 _ARCHIVES_COMMONS_DIRECTORY = (
-    _SCRIPT_DIRECTORY.parent / "archives" / "Wikimedia Commons"
+    PathlibPath(__file__).resolve(strict=True).parent.parent.parent
+    / "archives"
+    / "Wikimedia Commons"
 )
 "Index file for the Wikimedia Commons media archive."
 _ARCHIVES_COMMONS_INDEX = _ARCHIVES_COMMONS_DIRECTORY / "index.md"
@@ -218,18 +180,16 @@ _CACHE_TTL = timedelta(days=1)
 
 "Regex for escaping special Markdown characters."
 _MARKDOWN_ESCAPE_REGEX: Pattern[str] = compile(r"[#$()*<>\\[\\\]_`|]")
-"Wikimedia media hosts serving uploads and thumbnails."
-_WIKIMEDIA_MEDIA_HOST = r"(?:upload|thumb)\.wikimedia\.org"
 "Regexes mapping Wikimedia upload URLs to archive filename and path formats."
 _ARCHIVE_REGEXES = {
     compile(
-        rf"^https://{_WIKIMEDIA_MEDIA_HOST}/wikipedia/[^/]*/[0-9a-f]/[0-9a-f]{{2}}/([^/?]*)$"
+        r"^https://(?:upload|thumb)\.wikimedia\.org/wikipedia/[^/]*/[0-9a-f]/[0-9a-f]{2}/([^/?]*)$"
     ): ("File:{}", "../../archives/Wikimedia Commons/{}"),
     compile(
-        rf"^https://{_WIKIMEDIA_MEDIA_HOST}/wikipedia/[^/]*/thumb/[0-9a-f]/[0-9a-f]{{2}}/([^/?#]*)/.*$"
+        r"^https://(?:upload|thumb)\.wikimedia\.org/wikipedia/[^/]*/thumb/[0-9a-f]/[0-9a-f]{2}/([^/?#]*)/.*$"
     ): ("File:{}", "../../archives/Wikimedia Commons/{}"),
     compile(
-        rf"^https://{_WIKIMEDIA_MEDIA_HOST}/wikipedia/[^/]*/transcoded/[0-9a-f]/[0-9a-f]{{2}}/([^/?#]*)/.*$"
+        r"^https://(?:upload|thumb)\.wikimedia\.org/wikipedia/[^/]*/transcoded/[0-9a-f]/[0-9a-f]{2}/([^/?#]*)/.*$"
     ): ("File:{}", "../../archives/Wikimedia Commons/{}"),
     compile(r"^https://[^\.]*.?wikipedia.org/wiki/File:([^?#]*)$"): (
         "File:{}",
