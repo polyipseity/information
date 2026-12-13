@@ -12,7 +12,9 @@ from anyio import Path as AnyioPath
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 from scripts.convert_wiki import config as _cfg
-from scripts.convert_wiki.converter import WikiHtmlConverter, _discards_subtree
+from scripts.convert_wiki import converter as _converter_module
+from scripts.convert_wiki import spacing
+from scripts.convert_wiki.converter import WikiHtmlConverter
 from scripts.convert_wiki.inline_context import (
     _in_inline_context,
     _is_display_formula_dl,
@@ -1803,11 +1805,11 @@ class TestBoldItalicHandling:
         bold = soup.find("b")
         assert bold is not None
         assert bold.previous_sibling is not None
-        assert WikiHtmlConverter._needs_separator_before(bold.previous_sibling)
+        assert spacing._needs_separator_before(bold.previous_sibling)
         sup = soup.find("sup")
         assert sup is None
         soup = BeautifulSoup("<p><sup>2</sup></p>", "html.parser")
-        assert WikiHtmlConverter._needs_separator_before(soup.sup) is False
+        assert spacing._needs_separator_before(soup.sup) is False
 
     @pytest.mark.anyio
     async def test_nested_bold_deduped(self, converter: WikiHtmlConverter) -> None:
@@ -3501,7 +3503,7 @@ class TestStaticUtilities:
         expected = [True, True, True, True, True, True, False, False]
         for child, want in zip(p.find_all(True), expected, strict=True):
             assert isinstance(child, Tag)
-            assert WikiHtmlConverter._renders_emphasis(child) is want
+            assert spacing._renders_emphasis(child) is want
 
     def test_is_transparent_span_accepts_plain_spans(self) -> None:
         """A span with no rendering class is flattened by ``_handle_span``.
@@ -3517,7 +3519,7 @@ class TestStaticUtilities:
         spans = soup.find_all("span")
         assert len(spans) == 2
         for span in spans:
-            assert WikiHtmlConverter._is_transparent_span(span)
+            assert spacing._is_transparent_span(span)
 
     @pytest.mark.parametrize("style", ["font-weight: bold", "font-style: italic"])
     def test_is_transparent_span_rejects_emphasis_styles(self, style: str) -> None:
@@ -3525,7 +3527,7 @@ class TestStaticUtilities:
         soup = BeautifulSoup(f'<p><span style="{style}">a</span></p>', "html.parser")
         span = soup.find("span")
         assert isinstance(span, Tag)
-        assert not WikiHtmlConverter._is_transparent_span(span)
+        assert not spacing._is_transparent_span(span)
 
     @pytest.mark.parametrize(
         "classes",
@@ -3547,7 +3549,7 @@ class TestStaticUtilities:
         soup = BeautifulSoup(f'<p><span class="{classes}">a</span></p>', "html.parser")
         span = soup.find("span")
         assert isinstance(span, Tag)
-        assert not WikiHtmlConverter._is_transparent_span(span)
+        assert not spacing._is_transparent_span(span)
 
     def test_is_transparent_span_hatnote_beats_bold_style(self) -> None:
         """A hatnote keeps its list-marker prefix even when styled bold.
@@ -3561,7 +3563,7 @@ class TestStaticUtilities:
         )
         span = soup.find("span")
         assert isinstance(span, Tag)
-        assert not WikiHtmlConverter._is_transparent_span(span)
+        assert not spacing._is_transparent_span(span)
 
     def test_is_transparent_span_rejects_non_spans(self) -> None:
         """Only spans are flattened; every other inline tag renders itself."""
@@ -3573,9 +3575,9 @@ class TestStaticUtilities:
         p = soup.find("p")
         assert isinstance(p, Tag)
         for child in p.find_all(True):
-            assert not WikiHtmlConverter._is_transparent_span(child)
-        assert not WikiHtmlConverter._is_transparent_span(None)
-        assert not WikiHtmlConverter._is_transparent_span(soup)
+            assert not spacing._is_transparent_span(child)
+        assert not spacing._is_transparent_span(None)
+        assert not spacing._is_transparent_span(soup)
 
     @pytest.mark.parametrize(
         ("html", "expected"),
@@ -3602,7 +3604,7 @@ class TestStaticUtilities:
         """Only markup with no text, image, or separating space is nothing."""
         soup = BeautifulSoup(html, "html.parser")
         node = next(iter(soup.children))
-        assert WikiHtmlConverter._renders_nothing(node, refs=True) is expected
+        assert spacing._renders_nothing(node, refs=True) is expected
 
     @pytest.mark.parametrize(
         ("classes", "refs", "expected"),
@@ -3623,7 +3625,9 @@ class TestStaticUtilities:
         References still render a link when they are rendered at all, so only
         their mode-off case is a discarded subtree.
         """
-        assert _discards_subtree(frozenset(classes.split()), refs=refs) is expected
+        assert (
+            spacing._discards_subtree(frozenset(classes.split()), refs=refs) is expected
+        )
 
     @pytest.mark.anyio
     @pytest.mark.parametrize(
@@ -3653,7 +3657,7 @@ class TestStaticUtilities:
         output = await converter.convert(
             span, out_to_archive=set(), redirect_map={}, refs=refs
         )
-        discarded = WikiHtmlConverter._renders_nothing(span, refs=refs)
+        discarded = spacing._renders_nothing(span, refs=refs)
         assert (output == "") is discarded
 
     def test_edge_is_word_plain_text(self) -> None:
@@ -3662,24 +3666,22 @@ class TestStaticUtilities:
         The previous neighbour is read from its last character and the next
         from its first, so either side may carry the separation on its own.
         """
-        assert WikiHtmlConverter._nearest_edge_is_word(
+        assert spacing._nearest_edge_is_word(
             NavigableString("Physics"), following=False, refs=True
         )
-        assert WikiHtmlConverter._nearest_edge_is_word(
+        assert spacing._nearest_edge_is_word(
             NavigableString("portal"), following=True, refs=True
         )
-        assert not WikiHtmlConverter._nearest_edge_is_word(
+        assert not spacing._nearest_edge_is_word(
             NavigableString("dash "), following=False, refs=True
         )
-        assert not WikiHtmlConverter._nearest_edge_is_word(
+        assert not spacing._nearest_edge_is_word(
             NavigableString(" events"), following=True, refs=True
         )
-        assert not WikiHtmlConverter._nearest_edge_is_word(
+        assert not spacing._nearest_edge_is_word(
             NavigableString(""), following=False, refs=True
         )
-        assert not WikiHtmlConverter._nearest_edge_is_word(
-            None, following=True, refs=True
-        )
+        assert not spacing._nearest_edge_is_word(None, following=True, refs=True)
 
     def test_edge_is_word_descends_into_inline_wrappers(self) -> None:
         """The edge comes from rendered content, not the first element boundary.
@@ -3694,7 +3696,7 @@ class TestStaticUtilities:
         )
         link = soup.find("a")
         assert isinstance(link, Tag)
-        assert WikiHtmlConverter._nearest_edge_is_word(link, following=False, refs=True)
+        assert spacing._nearest_edge_is_word(link, following=False, refs=True)
 
     def test_edge_is_word_skips_unrendered_markup(self) -> None:
         """Whitespace and empty wrappers are not the edge.
@@ -3709,45 +3711,91 @@ class TestStaticUtilities:
         )
         outer = soup.find("span")
         assert isinstance(outer, Tag)
-        assert WikiHtmlConverter._nearest_edge_is_word(
-            outer, following=False, refs=True
-        )
+        assert spacing._nearest_edge_is_word(outer, following=False, refs=True)
         math = BeautifulSoup(
             "<p><span><math> <mi>M</mi></math></span> <span>b</span></p>", "html.parser"
         ).find("span")
         assert isinstance(math, Tag)
-        assert WikiHtmlConverter._nearest_edge_is_word(math, following=True, refs=True)
+        assert spacing._nearest_edge_is_word(math, following=True, refs=True)
 
     def test_edge_is_word_block_boundaries(self) -> None:
         """Block tags and ``<br>`` separate blocks, not words."""
         for html in ("<div>a</div>", "<p>a</p>", "<br/>", "<hr/>"):
             soup = BeautifulSoup(html, "html.parser")
             node = next(iter(soup.children))
-            assert not WikiHtmlConverter._nearest_edge_is_word(
-                node, following=True, refs=True
-            )
-            assert not WikiHtmlConverter._nearest_edge_is_word(
-                node, following=False, refs=True
-            )
+            assert not spacing._nearest_edge_is_word(node, following=True, refs=True)
+            assert not spacing._nearest_edge_is_word(node, following=False, refs=True)
 
     def test_edge_is_word_treats_image_as_a_token(self) -> None:
         """An image has no children yet still renders an inline token."""
         soup = BeautifulSoup("<img src='a'/>", "html.parser")
         img = next(iter(soup.children))
-        assert WikiHtmlConverter._nearest_edge_is_word(img, following=True, refs=True)
-        assert WikiHtmlConverter._nearest_edge_is_word(img, following=False, refs=True)
+        assert spacing._nearest_edge_is_word(img, following=True, refs=True)
+        assert spacing._nearest_edge_is_word(img, following=False, refs=True)
 
     def test_edge_is_word_ignores_empty_wrappers(self) -> None:
         """A wrapper that renders nothing has no word edge either way."""
         for html in ("<span></span>", "<b> </b>"):
             soup = BeautifulSoup(html, "html.parser")
             node = next(iter(soup.children))
-            assert not WikiHtmlConverter._nearest_edge_is_word(
-                node, following=True, refs=True
+            assert not spacing._nearest_edge_is_word(node, following=True, refs=True)
+            assert not spacing._nearest_edge_is_word(node, following=False, refs=True)
+
+
+class TestSpacingModule:
+    """The rendered-adjacency predicates live in ``spacing`` (Task 30)."""
+
+    def test_module_owns_the_spacing_predicates(self) -> None:
+        """Every moved predicate resolves in ``spacing`` and nowhere else.
+
+        The no-facade rule made executable: a delegate left on the class, or
+        a re-export in ``converter``, fails here.
+        """
+        moved = (
+            "_needs_marker",
+            "_discards_subtree",
+            "_needs_separator_before",
+            "_needs_separator_after",
+            "_rendered_edge_node",
+            "_nearest_edge_is_word",
+            "_inert_gap_content",
+            "_meets_block_boundary",
+            "_whitespace_run_renders",
+            "_renders_emphasis",
+            "_is_transparent_span",
+            "_renders_nothing",
+            "_effective_sibling_skipping",
+            "_rendered_neighbour",
+            "_effective_sibling_is_heading",
+            "_in_texhtml",
+        )
+        for name in moved:
+            assert callable(getattr(spacing, name)), f"spacing must own {name}"
+            assert not hasattr(_converter_module, name), (
+                f"no facade: converter must not expose {name}"
             )
-            assert not WikiHtmlConverter._nearest_edge_is_word(
-                node, following=False, refs=True
+            assert not hasattr(WikiHtmlConverter, name), (
+                f"no facade: WikiHtmlConverter must not expose {name}"
             )
+
+    def test_shared_vocabulary_is_one_object(self) -> None:
+        """Each vocabulary constant ``converter`` reads is ``spacing``'s object."""
+        for name in (
+            "_BOLD_OR_ITALIC",
+            "_BOLD_FONT_STYLE_REGEX",
+            "_ITALIC_FONT_STYLE_REGEX",
+            "_ITALIC_CLASSES",
+            "_HEADER_REGEX",
+            "_NEWLINE_TO_SPACE_MAP",
+        ):
+            assert getattr(spacing, name) is getattr(_converter_module, name), name
+
+    def test_discarded_classes_are_spacing_only(self) -> None:
+        """``_DISCARDED_CLASSES`` has one reader, so it is not re-exported."""
+        assert spacing._DISCARDED_CLASSES == frozenset(
+            {"mw-cite-backlink", "mw-editsection"}
+        )
+        assert not hasattr(_converter_module, "_DISCARDED_CLASSES")
 
 
 # ---------------------------------------------------------------------------
