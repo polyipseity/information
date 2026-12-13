@@ -2,13 +2,22 @@
 
 from __future__ import annotations
 
+import json
+import os
+from pathlib import Path as PathlibPath
+
+import json5
+import pytest
+from anyio import Path
 from bs4 import BeautifulSoup, Tag
 
+from scripts.convert_wiki.pipeline import run_pipeline
 from scripts.convert_wiki.table import (
     TableConverter,
     _propagate_text_align,
     _smart_split_row,
 )
+from scripts.convert_wiki.types import _RedirectInfo
 
 """Public API of this test module (empty: no symbols are exported)."""
 __all__ = ()
@@ -827,3 +836,47 @@ class TestInfoboxCaptionRoles:
 
         assert rows[0].get("data-caption-row") is None
         assert rows[0].get("data-caption-title") is None
+
+
+_SNAPSHOT_DIR = PathlibPath(__file__).resolve(strict=True).with_name("snapshots")
+
+
+async def _convert_fixture(name: str, tmp: Path) -> str:
+    """Convert a snapshot fixture through the pipeline once."""
+    isolated_lang = tmp / "general" / "eng"
+    await isolated_lang.mkdir(parents=True, exist_ok=True)
+
+    shared_name_map = json5.loads(
+        (_SNAPSHOT_DIR / "name_map.jsonc").read_text(encoding="UTF-8")
+    )
+    aux = json.loads((_SNAPSHOT_DIR / f"{name}.aux.json").read_text(encoding="UTF-8"))
+    html = BeautifulSoup(
+        (_SNAPSHOT_DIR / f"{name}.input.html").read_text(encoding="UTF-8"),
+        "html.parser",
+    )
+    redirect_map = {
+        k: _RedirectInfo(to=v["to"], tofragment=v.get("tofragment", ""))
+        for k, v in aux["redirect_cache"].items()
+    }
+    names_map = shared_name_map | aux["name_map_overrides"]
+    page_name = name[0].upper() + name[1:] if name else name
+    output, _ = await run_pipeline(
+        html,
+        redirect_map=redirect_map,
+        image_metadata=aux["image_metadata"],
+        names_map=names_map,
+        wiki_dir=tmp / "general",
+        wiki_lang_dir=isolated_lang,
+        refs=True,
+        page_name=page_name,
+    )
+    return output
+
+
+@pytest.mark.anyio
+async def test_numblk_cells_do_not_depend_on_the_equation_cell_rewrite(
+    tmp_path: os.PathLike[str],
+) -> None:
+    """The removed rewrite left this fixture's converted output unchanged."""
+    output = await _convert_fixture("particle in a box", Path(os.fspath(tmp_path)))
+    assert "<b>(" not in output

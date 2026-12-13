@@ -64,7 +64,6 @@ from .table import (
     _TD_OR_TH,
     TableConverter,
     _find_box_title,
-    _rewrite_table_equation_cells,
 )
 from .template_config import (
     _ATOMIC_TAGS,
@@ -2707,10 +2706,6 @@ class WikiHtmlConverter:
             TableConverter._flatten_nested_tables(ele, self._soup)
             TableConverter._normalize_table_cells(ele, self._soup)
             TableConverter._ensure_th_less_header_row(ele, self._soup)
-
-        # Rewrite equation-number cells (e.g. velocity table) before
-        # conversion so they produce __\([N](#math%20N)\)__.
-        _rewrite_table_equation_cells(ele)
 
         return TableConverter.handle_table(ele, classes, self._soup)
 
