@@ -163,3 +163,17 @@ def test_word_joiner_is_stripped_not_the_whole_node() -> None:
 
 def test_comment_does_not_leak_into_latex() -> None:
     assert _children("<!-- note -->2") == "2"
+
+
+def _convert(html: str) -> str:
+    return LatexConverter.texhtml_to_latex(_soup(html))
+
+
+def test_radical_index_survives_a_whitespace_sibling() -> None:
+    html = '<span class="texhtml"><sup>4</sup> <span typeof="mw:Entity">\u221a</span><span style="border-top:1px solid">2</span></span>'
+    assert "\\sqrt[4]{2}" in _convert(html)
+
+
+def test_border_top_color_is_not_a_radical_marker() -> None:
+    html = '<span class="texhtml"><span typeof="mw:Entity">\u221a</span><span style="border-top-color: red">2</span></span>'
+    assert "\\sqrt" not in _convert(html)
