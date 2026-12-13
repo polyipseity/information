@@ -11,7 +11,7 @@ import pytest
 from anyio import Path
 from bs4 import BeautifulSoup, Tag
 
-from scripts.convert_wiki import table, template_config
+from scripts.convert_wiki import table, table_dom, template_config
 from scripts.convert_wiki.pipeline import run_pipeline
 from scripts.convert_wiki.table import (
     TableConverter,
@@ -32,6 +32,54 @@ class TestBlockTagVocabulary:
     def test_equation_box_body_block_tags_is_subset_of_canonical(self) -> None:
         """table._EQUATION_BOX_BODY_BLOCK_TAGS is a documented subset."""
         assert table._EQUATION_BOX_BODY_BLOCK_TAGS <= template_config._BLOCK_TAGS
+
+
+def _row_tag(cells: str) -> Tag:
+    """Parse *cells* as the children of one ``<tr>``."""
+    soup = BeautifulSoup(f"<table><tr>{cells}</tr></table>", "html.parser")
+    tr = soup.find("tr")
+    assert tr is not None
+    return tr
+
+
+class TestTableDomModule:
+    """The table DOM vocabulary and predicates live in ``table_dom`` (Task 29)."""
+
+    def test_module_owns_the_dom_helpers(self) -> None:
+        """Moved helpers are importable from ``table_dom`` and nowhere else."""
+        assert table_dom._TD_OR_TH == frozenset({"td", "th"})
+        assert table_dom._BOLD_FONT_STYLE_REGEX.pattern == (
+            r"\bfont-weight\s*:\s*bold\b"
+        )
+        assert not hasattr(table_dom, "_reformat_table"), (
+            "no facade: the Markdown rewriter lives in table_markdown"
+        )
+        moved = ("_TD_OR_TH", "_BOLD_FONT_STYLE_REGEX", "_single_cell", "_table_rows")
+        for name in moved:
+            assert not hasattr(table, name), f"no facade: table must not expose {name}"
+            assert not hasattr(TableConverter, name), (
+                f"no facade: TableConverter must not expose {name}"
+            )
+
+    def test_single_cell_accepts_exactly_one_cell(self) -> None:
+        """Zero or several cell children yield ``None``."""
+        only = table_dom._single_cell(_row_tag("<th>only</th>"))
+        assert only is not None
+        assert only.name == "th"
+        assert table_dom._single_cell(_row_tag("<td>a</td><td>b</td>")) is None
+        assert table_dom._single_cell(_row_tag("<span>text</span>")) is None
+
+    def test_table_rows_reads_direct_and_contained_rows(self) -> None:
+        """Direct ``<tr>`` children win; container rows are collected otherwise."""
+        soup = BeautifulSoup(
+            "<table><tr><td>direct</td></tr></table>"
+            "<table><tbody><tr><td>wrapped</td></tr></tbody></table>",
+            "html.parser",
+        )
+        direct, wrapped = soup.find_all("table")
+        assert [tr.get_text() for tr in table_dom._table_rows(direct)] == ["direct"]
+        assert [tr.get_text() for tr in table_dom._table_rows(wrapped)] == ["wrapped"]
+        assert table_dom._table_rows(None) == []
 
 
 def _make_tbody(html: str):

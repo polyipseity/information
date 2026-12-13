@@ -12,6 +12,10 @@ This module has two responsibilities:
    blockquoted table alignment (``_reformat_blockquoted_tables``),
    separator cell parsing (``_is_separator_cell``, ``_smart_split_row``).
    These were consolidated from ``utils.py``.
+
+The cell vocabulary (``_TD_OR_TH``, ``_BOLD_FONT_STYLE_REGEX``) and the
+row/cell predicates (``_single_cell``, ``_table_rows``) live in
+``table_dom`` and are called through it.
 """
 
 import re
@@ -23,6 +27,7 @@ from dataclasses import dataclass
 from bs4 import NavigableString, PageElement, Tag
 
 from . import config as _cfg
+from . import table_dom
 from .ast_utils import (
     _all_code_span_ranges,
     _all_math_ranges,
@@ -50,14 +55,10 @@ from .utils import (
     _plain_fragment,
 )
 
-"""Table cell tag names."""
-_TD_OR_TH = frozenset({"td", "th"})
 """Text-align style extractor."""
 _TEXT_ALIGN_REGEX = re.compile(
     r"\btext-align\s*:\s*(left|center|right)\b", re.IGNORECASE
 )
-"""Bold font-weight style detector (needed for _handle_tr)."""
-_BOLD_FONT_STYLE_REGEX = re.compile(r"\bfont-weight\s*:\s*bold\b", re.IGNORECASE)
 """Tags that can form an equation-box title."""
 _EQUATION_BOX_TITLE_TAGS = frozenset({"b", "strong", "i", "em", "span"})
 """Block-level tags that separate an equation-box title from its body.
@@ -335,7 +336,9 @@ def _strip_cell_bold(cell: Tag) -> None:
     survives. The style attribute is removed entirely when emptied.
     """
     style = str(cell.get("style", ""))
-    stripped = _BOLD_FONT_STYLE_REGEX.sub("", style).strip().rstrip(";").strip()
+    stripped = (
+        table_dom._BOLD_FONT_STYLE_REGEX.sub("", style).strip().rstrip(";").strip()
+    )
     if stripped:
         cell["style"] = stripped
     else:
@@ -486,7 +489,9 @@ class TableConverter:
         target_tr: Tag | None = None
         for tr in ele.find_all("tr"):
             cells = [
-                c for c in tr.children if isinstance(c, Tag) and c.name in _TD_OR_TH
+                c
+                for c in tr.children
+                if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
             ]
             if cells and all(c.name == "th" for c in cells):
                 if is_infobox and all(
@@ -519,7 +524,9 @@ class TableConverter:
 
         # Build a caption row with all <td> cells.
         cells = [
-            c for c in target_tr.children if isinstance(c, Tag) and c.name in _TD_OR_TH
+            c
+            for c in target_tr.children
+            if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
         ]
         caption_tr = soup.new_tag("tr")
         has_data_cell = False
@@ -570,7 +577,7 @@ class TableConverter:
         """Return the single cell a selector names, or ``None``."""
         if selector.row >= len(trs):
             return None
-        cell = TableConverter._single_cell(trs[selector.row])
+        cell = table_dom._single_cell(trs[selector.row])
         if cell is None:
             return None
         if selector.row_classes and not selector.row_classes & set(
@@ -579,17 +586,11 @@ class TableConverter:
             return None
         return cell
 
-    @staticmethod
-    def _single_cell(tr: Tag) -> Tag | None:
-        """Return the only ``<td>``/``<th>`` child of *tr*, or ``None``."""
-        cells = [c for c in tr.children if isinstance(c, Tag) and c.name in _TD_OR_TH]
-        return cells[0] if len(cells) == 1 else None
-
     @classmethod
     def _substantial_inner_table(cls, cell: Tag, min_rows: int) -> Tag | None:
         """Return the cell's first descendant table with at least *min_rows*."""
         for inner in cell.find_all("table"):
-            if len(cls._table_rows(inner)) >= min_rows:
+            if len(table_dom._table_rows(inner)) >= min_rows:
                 return inner
         return None
 
@@ -775,11 +776,13 @@ class TableConverter:
         ``_ensure_th_less_header_row`` synthesizes for a ``<th>``-less table.
         Cell styles are untouched, so alignment derivation is unchanged.
         """
-        rows = cls._table_rows(table)
+        rows = table_dom._table_rows(table)
         if not rows:
             return
         cells = [
-            c for c in rows[0].children if isinstance(c, Tag) and c.name in _TD_OR_TH
+            c
+            for c in rows[0].children
+            if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
         ]
         if not cells or any(cell.name == "th" for cell in cells):
             return
@@ -804,7 +807,7 @@ class TableConverter:
             for cell in rows[0].children
             if isinstance(cell, Tag)
             and cell.name == "td"
-            and _BOLD_FONT_STYLE_REGEX.search(str(cell.get("style", "")))
+            and table_dom._BOLD_FONT_STYLE_REGEX.search(str(cell.get("style", "")))
             and str(cell.get("colspan", "1")).isdigit()
             and int(str(cell.get("colspan", "1"))) > 1
         ]
@@ -1015,7 +1018,7 @@ class TableConverter:
         tag_cells = [
             child
             for child in ele.children
-            if isinstance(child, Tag) and child.name in _TD_OR_TH
+            if isinstance(child, Tag) and child.name in table_dom._TD_OR_TH
         ]
 
         total_colspan = sum(int(str(c.get("colspan", "1"))) for c in tag_cells)
@@ -1064,7 +1067,9 @@ class TableConverter:
         else:
             for child in ele.children:
                 if isinstance(child, Tag) and child.name == "th":
-                    if not _BOLD_FONT_STYLE_REGEX.search(str(child.get("style", ""))):
+                    if not table_dom._BOLD_FONT_STYLE_REGEX.search(
+                        str(child.get("style", ""))
+                    ):
                         new_b = soup.new_tag("b")
                         for child_child in child.contents[:]:
                             new_b.append(child_child.extract())
@@ -1122,7 +1127,9 @@ class TableConverter:
         """
         for tr in tuple(ele.find_all("tr")):
             cells = [
-                c for c in tr.children if isinstance(c, Tag) and c.name in _TD_OR_TH
+                c
+                for c in tr.children
+                if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
             ]
             if len(cells) != 1:
                 continue
@@ -1130,7 +1137,7 @@ class TableConverter:
             cell_classes = cell.get_attribute_list("class")
 
             for rule in _INFOBOX_CAPTION_RULES:
-                if cell.name in _TD_OR_TH and rule.cell_class in cell_classes:
+                if cell.name in table_dom._TD_OR_TH and rule.cell_class in cell_classes:
                     new_tr = soup.new_tag("tr")
                     col1 = soup.new_tag("td")
                     col1.string = "\u200b"
@@ -1184,7 +1191,7 @@ class TableConverter:
         duplicate or filler cells so that every row has the same number
         of visible cells.
         """
-        for tdh in tuple(ele.find_all(_TD_OR_TH)):
+        for tdh in tuple(ele.find_all(table_dom._TD_OR_TH)):
             assert isinstance(tdh, Tag)
             col_span = str(tdh.get("colspan", "1"))
             try:
@@ -1268,7 +1275,9 @@ class TableConverter:
 
         for tr in trs:
             cells = [
-                c for c in tr.children if isinstance(c, Tag) and c.name in _TD_OR_TH
+                c
+                for c in tr.children
+                if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
             ]
             if not cells:
                 continue
@@ -1278,7 +1287,7 @@ class TableConverter:
             # with the sidebar title).
             is_sidebar_heading = any(
                 isinstance(c, Tag)
-                and c.name in _TD_OR_TH
+                and c.name in table_dom._TD_OR_TH
                 and "sidebar-heading" in c.get_attribute_list("class")
                 for c in cells
             )
@@ -1298,7 +1307,7 @@ class TableConverter:
             for target_cell in target_tr.children:
                 if (
                     isinstance(target_cell, Tag)
-                    and target_cell.name in _TD_OR_TH
+                    and target_cell.name in table_dom._TD_OR_TH
                     and "sidebar-title-with-pretitle"
                     in target_cell.get_attribute_list("class")
                 ):
@@ -1315,12 +1324,14 @@ class TableConverter:
             if tr is target_tr:
                 continue
             extra_cells = [
-                c for c in tr.children if isinstance(c, Tag) and c.name in _TD_OR_TH
+                c
+                for c in tr.children
+                if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
             ]
             target_cells = [
                 c
                 for c in target_tr.children
-                if isinstance(c, Tag) and c.name in _TD_OR_TH
+                if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
             ]
 
             for i, extra_cell in enumerate(extra_cells):
@@ -1354,7 +1365,7 @@ class TableConverter:
         if not table_classes & _SIDEBAR_SPEC.trigger_classes:
             return
 
-        for cell in ele.find_all(_TD_OR_TH):
+        for cell in ele.find_all(table_dom._TD_OR_TH):
             cell_classes = set(cell.get_attribute_list("class"))
             if "sidebar-title-with-pretitle" in cell_classes:
                 # _merge_header_rows already wrapped the title link in <big>;
@@ -1416,7 +1427,7 @@ class TableConverter:
         table = ele if ele.name == "table" else ele.find_parent("table")
         if not isinstance(table, Tag):
             return
-        rows = cls._table_rows(table)
+        rows = table_dom._table_rows(table)
         if any(
             isinstance(cell, Tag) and cell.name == "th"
             for row in rows
@@ -1426,12 +1437,19 @@ class TableConverter:
         data_rows = [
             row
             for row in ele.find_all("tr", recursive=False)
-            if any(isinstance(c, Tag) and c.name in _TD_OR_TH for c in row.children)
+            if any(
+                isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
+                for c in row.children
+            )
         ]
         if not data_rows:
             return
         widths = [
-            sum(1 for c in row.children if isinstance(c, Tag) and c.name in _TD_OR_TH)
+            sum(
+                1
+                for c in row.children
+                if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
+            )
             for row in data_rows
         ]
         ncols = max(widths)
@@ -1454,7 +1472,9 @@ class TableConverter:
         ) and "infobox" in table_ele.get_attribute_list("class")
         for tr in ele.find_all("tr", recursive=False):
             cells = [
-                c for c in tr.children if isinstance(c, Tag) and c.name in _TD_OR_TH
+                c
+                for c in tr.children
+                if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
             ]
             if not cells:
                 continue
@@ -1536,10 +1556,11 @@ class TableConverter:
             # alignment suffix in _handle_tr.
             cell_rows = [
                 row
-                for row in cls._table_rows(table_ele)
+                for row in table_dom._table_rows(table_ele)
                 if row.get("data-caption-row") != "true"
                 and any(
-                    isinstance(c, Tag) and c.name in _TD_OR_TH for c in row.children
+                    isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
+                    for c in row.children
                 )
             ]
             if len(cell_rows) == 1:
@@ -1563,7 +1584,11 @@ class TableConverter:
         After ``_normalize_table_cells`` expands ``colspan``, a divider is
         an all-``<th>`` row whose cells all carry ``infobox-header``.
         """
-        cells = [c for c in tr.children if isinstance(c, Tag) and c.name in _TD_OR_TH]
+        cells = [
+            c
+            for c in tr.children
+            if isinstance(c, Tag) and c.name in table_dom._TD_OR_TH
+        ]
         return bool(cells) and all(
             c.name == "th" and "infobox-header" in c.get_attribute_list("class")
             for c in cells
@@ -1577,15 +1602,15 @@ class TableConverter:
         (``<a>``, ``<b>``, ``<sup>``, etc.) so that links and formatting
         survive the flattening.
         """
-        for cell in tbody.find_all(_TD_OR_TH):
+        for cell in tbody.find_all(table_dom._TD_OR_TH):
             # Process in reverse so inner tables are flattened before outer ones.
             for nested_table in reversed(list(cell.find_all("table"))):
                 nodes: list[PageElement] = []
-                for i, tr in enumerate(cls._table_rows(nested_table)):
+                for i, tr in enumerate(table_dom._table_rows(nested_table)):
                     if i > 0:
                         nodes.append(soup.new_tag("br"))
                         nodes.append(soup.new_tag("br"))
-                    sub_cells = tr.find_all(_TD_OR_TH, recursive=False)
+                    sub_cells = tr.find_all(table_dom._TD_OR_TH, recursive=False)
                     for j, sub_cell in enumerate(sub_cells):
                         if j > 0:
                             nodes.append(soup.new_tag("br"))
@@ -1596,8 +1621,11 @@ class TableConverter:
                                 b_tag.append(child)
                             nodes.append(b_tag)
                         # Wrap CSS-bold <td> children in <b> to preserve bold.
-                        elif sub_cell.name == "td" and _BOLD_FONT_STYLE_REGEX.search(
-                            str(sub_cell.get("style", ""))
+                        elif (
+                            sub_cell.name == "td"
+                            and table_dom._BOLD_FONT_STYLE_REGEX.search(
+                                str(sub_cell.get("style", ""))
+                            )
                         ):
                             b_tag = soup.new_tag("b")
                             for child in list(sub_cell.children):
@@ -1648,23 +1676,6 @@ class TableConverter:
                 return ":--"
         return "---"
 
-    @staticmethod
-    def _table_rows(table: Tag | None) -> list[Tag]:
-        """Collect all ``<tr>`` rows in *table*, direct or inside containers.
-
-        Looks at direct ``<tr>`` children first; if there are none, extends
-        from ``<tbody>``/``<thead>``/``<tfoot>`` containers.
-        """
-        if table is None:
-            return []
-        rows: list[Tag] = table.find_all("tr", recursive=False)
-        if not rows:
-            for container in table.find_all(
-                ("tbody", "thead", "tfoot"), recursive=False
-            ):
-                rows.extend(container.find_all("tr", recursive=False))
-        return rows
-
     @classmethod
     def _td_cell_alignments(cls, table: Tag) -> tuple[list[str], set[int]]:
         """Compute per-column GFM alignment markers from ``<td>`` cells.
@@ -1683,13 +1694,13 @@ class TableConverter:
         cols_with_data: set[int] = set()
 
         # Collect alignment counts per column from all <td> cells.
-        rows = cls._table_rows(table)
+        rows = table_dom._table_rows(table)
         for tr in rows:
             if tr.get("data-caption-row") == "true":
                 continue
             col_idx = 0
             for child in tr.children:
-                if not isinstance(child, Tag) or child.name not in _TD_OR_TH:
+                if not isinstance(child, Tag) or child.name not in table_dom._TD_OR_TH:
                     continue
                 if child.name == "td":
                     if child.get("data-filler-cell") == "true":
@@ -1816,7 +1827,7 @@ class TableConverter:
 
         # Remove spacer columns (width=0px <td>) from numblk rows.
         if numblk is not None:
-            for tdh in tuple(numblk.find_all(_TD_OR_TH)):
+            for tdh in tuple(numblk.find_all(table_dom._TD_OR_TH)):
                 style = str(tdh.get("style", ""))
                 if re.search(r"width\s*:\s*0", style, re.IGNORECASE):
                     tdh.decompose()
@@ -1852,13 +1863,13 @@ class TableConverter:
             for tr in numblk.find_all("tr"):
                 new_tr = copy(tr)
                 if align:
-                    for cell in new_tr.find_all(_TD_OR_TH):
+                    for cell in new_tr.find_all(table_dom._TD_OR_TH):
                         _set_text_align(cell, align)
                 # The equation-number cell is the last cell. Wikipedia bolds
                 # it *and* its inner reference span; drop the redundant
                 # cell-level bold so the number renders as a single
                 # ``__N__`` rather than ``____N____``.
-                if cells := tuple(new_tr.find_all(_TD_OR_TH)):
+                if cells := tuple(new_tr.find_all(table_dom._TD_OR_TH)):
                     _strip_cell_bold(cells[-1])
                     # Rewrite the equation-number cell to produce
                     # ``__\([N](#math%20N)\)__``: bold, fragment-only link,
@@ -1904,7 +1915,7 @@ class TableConverter:
             align = m[1]
 
         # Drop empty spacer cells (no text and no explicit width:0px style).
-        for tdh in tuple(ele.find_all(_TD_OR_TH)):
+        for tdh in tuple(ele.find_all(table_dom._TD_OR_TH)):
             if not tdh.get_text(strip=True) and not re.search(
                 r"width\s*:\s*0", str(tdh.get("style", "")), re.IGNORECASE
             ):
@@ -1925,7 +1936,7 @@ class TableConverter:
             for tr in tbody.find_all("tr"):
                 if tr is header_row:
                     continue
-                for cell in tr.find_all(_TD_OR_TH):
+                for cell in tr.find_all(table_dom._TD_OR_TH):
                     _set_text_align(cell, align)
         # Rewrite equation-number cells regardless of alignment,
         # prepending an <a id> anchor derived from the originating
@@ -1938,7 +1949,7 @@ class TableConverter:
         for tr in tbody.find_all("tr"):
             if tr is header_row:
                 continue
-            if cells := tuple(tr.find_all(_TD_OR_TH)):
+            if cells := tuple(tr.find_all(table_dom._TD_OR_TH)):
                 _strip_cell_bold(cells[-1])
                 raw = tr.get("data-origin-id")
                 origin = str(raw) if raw else default_origin

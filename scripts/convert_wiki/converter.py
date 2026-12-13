@@ -52,6 +52,7 @@ from country_converter import convert
 from yarl import URL
 
 from . import config as _cfg
+from . import table_dom
 from .inline_context import (
     _dl_follows_p,
     _in_inline_context,
@@ -60,11 +61,7 @@ from .inline_context import (
     _is_indented_box_blockquote,
     _is_indented_dd_row,
 )
-from .table import (
-    _TD_OR_TH,
-    TableConverter,
-    _find_box_title,
-)
+from .table import TableConverter, _find_box_title
 from .template_config import (
     _ATOMIC_TAGS,
     _BLOCK_TAGS,
@@ -1633,7 +1630,7 @@ class WikiHtmlConverter:
             return _wrap_bare_url(inner)
 
         config.process_strings = process
-        if ele.name in _TD_OR_TH:
+        if ele.name in table_dom._TD_OR_TH:
             original_process = config.process_strings
 
             def cell_process(strings: str) -> str:
@@ -1741,7 +1738,9 @@ class WikiHtmlConverter:
     @staticmethod
     def _in_table_cell(ele: Tag) -> bool:
         """Check if element is nested inside a <td> or <th>."""
-        return any(isinstance(p, Tag) and p.name in _TD_OR_TH for p in ele.parents)
+        return any(
+            isinstance(p, Tag) and p.name in table_dom._TD_OR_TH for p in ele.parents
+        )
 
     @staticmethod
     def _in_texhtml(ele: PageElement) -> bool:
