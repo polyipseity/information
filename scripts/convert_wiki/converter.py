@@ -38,7 +38,7 @@ Related modules
 import html
 import re
 import unicodedata
-from collections.abc import Iterable, Mapping, MutableSet
+from collections.abc import Mapping, MutableSet
 from os import PathLike
 from string import punctuation
 from urllib.parse import quote, unquote
@@ -60,7 +60,6 @@ from .inline_context import (
     _is_indented_box_blockquote,
     _is_indented_dd_row,
 )
-from .latex import LatexConverter
 from .table import (
     _TD_OR_TH,
     TableConverter,
@@ -1775,14 +1774,6 @@ class WikiHtmlConverter:
         return False
 
     @staticmethod
-    def _in_navbox(ele: Tag) -> bool:
-        """Check if element is inside a navbox table."""
-        return any(
-            isinstance(p, Tag) and "navbox" in (p.get("class") or [])
-            for p in ele.parents
-        )
-
-    @staticmethod
     def _content_sibling(ele: Tag, *, following: bool) -> Tag | None:
         """Return the first content sibling, skipping ``<link>``/``<style>``.
 
@@ -2486,18 +2477,6 @@ class WikiHtmlConverter:
 
         return _HandlerConfig(prefix=prefix, suffix=suffix)
 
-    def _texhtml_to_latex(self, ele: PageElement) -> str:
-        """Convert a texhtml HTML subtree to a LaTeX string."""
-        return LatexConverter.texhtml_to_latex(ele)
-
-    def _texhtml_to_latex_children(self, children: Iterable[PageElement]) -> str:
-        """Process children in batch, detecting radical patterns across siblings."""
-        return LatexConverter.texhtml_to_latex_children(children)
-
-    def _texhtml_to_latex_sfrac(self, ele: Tag) -> str:
-        """Convert a ``sfrac`` span to LaTeX ``\\frac``."""
-        return LatexConverter.texhtml_to_latex_sfrac(ele)
-
     def _list_prefix_suffix(
         self,
         ele: Tag,
@@ -2906,16 +2885,6 @@ class WikiHtmlConverter:
             else:
                 return _HandlerConfig()
         return self._build_media_config(ele=ele, src=src, embed=True)
-
-    def _fallback_alt(self, ele: Tag) -> str:
-        """Compute alt text fallback for an <img> element."""
-        filename = _get_image_filename(ele)
-        if not filename:
-            return ""
-        file_title = f"File:{filename}"
-        if desc := self._image_metadata.get(file_title, ""):
-            return desc
-        return file_title
 
     def _resolve_link_from_title(
         self,

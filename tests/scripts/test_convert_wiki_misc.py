@@ -14,6 +14,7 @@ from bs4 import BeautifulSoup, Tag
 
 from scripts.convert_wiki.api import _collect_link_titles
 from scripts.convert_wiki.converter import WikiHtmlConverter
+from scripts.convert_wiki.latex import LatexConverter
 from scripts.convert_wiki.pipeline import _preprocess_html, run_pipeline
 from scripts.convert_wiki.table import TableConverter, _reformat_table
 from scripts.convert_wiki.types import _RedirectInfo
@@ -897,10 +898,8 @@ class TestPipeInMathTableIntegration:
 class TestTexHtmlToLatexRadical:
     """Regression tests for radical detection in sfrac → ``\\frac{}`` conversion.
 
-    See ``_replace_sfrac_with_math`` which must use
-    ``_texhtml_to_latex_sfrac`` (``\\frac``) instead of
-    ``_texhtml_to_latex_sfrac_inline`` (slash division) for ``sfrac``
-    elements containing radicals.  Wikipedia's ``{{sfrac}}`` always renders
+    ``LatexConverter.texhtml_to_latex_sfrac`` converts ``sfrac`` elements
+    containing radicals to ``\\frac``.  Wikipedia's ``{{sfrac}}`` always renders
     a horizontal-bar fraction.
     """
 
@@ -910,7 +909,6 @@ class TestTexHtmlToLatexRadical:
         tmp = Path(tmp_path)
         lang_dir = tmp / "general" / "eng"
         await lang_dir.mkdir(parents=True)
-        converter = TestBlockMathParagraphAffiliation._make_converter(tmp_path)
         html = BeautifulSoup(
             '<span class="nowrap">'
             '<span typeof="mw:Entity">√</span>'
@@ -919,7 +917,7 @@ class TestTexHtmlToLatexRadical:
             "html.parser",
         )
         assert html.span is not None
-        result = converter._texhtml_to_latex(html.span)
+        result = LatexConverter.texhtml_to_latex(html.span)
         assert result == r"\sqrt{2}", f"Expected \\sqrt{{2}}, got {result!r}"
 
     @pytest.mark.anyio
@@ -928,7 +926,6 @@ class TestTexHtmlToLatexRadical:
         tmp = Path(tmp_path)
         lang_dir = tmp / "general" / "eng"
         await lang_dir.mkdir(parents=True)
-        converter = TestBlockMathParagraphAffiliation._make_converter(tmp_path)
         html = BeautifulSoup(
             '<span class="nowrap">'
             '<span typeof="mw:Entity">√</span>'
@@ -937,7 +934,7 @@ class TestTexHtmlToLatexRadical:
             "html.parser",
         )
         assert html.span is not None
-        result = converter._texhtml_to_latex(html.span)
+        result = LatexConverter.texhtml_to_latex(html.span)
         assert result == r"\sqrt{{\sigma}}", (
             f"Expected \\sqrt{{\\sigma{{}}}}, got {result!r}"
         )
@@ -948,7 +945,6 @@ class TestTexHtmlToLatexRadical:
         tmp = Path(tmp_path)
         lang_dir = tmp / "general" / "eng"
         await lang_dir.mkdir(parents=True)
-        converter = TestBlockMathParagraphAffiliation._make_converter(tmp_path)
         html = BeautifulSoup(
             '<span class="nowrap">'
             "<sup>4</sup>"
@@ -958,7 +954,7 @@ class TestTexHtmlToLatexRadical:
             "html.parser",
         )
         assert html.span is not None
-        result = converter._texhtml_to_latex(html.span)
+        result = LatexConverter.texhtml_to_latex(html.span)
         assert result == r"\sqrt[4]{2}", f"Expected \\sqrt[4]{{2}}, got {result!r}"
 
     @pytest.mark.anyio
@@ -967,7 +963,6 @@ class TestTexHtmlToLatexRadical:
         tmp = Path(tmp_path)
         lang_dir = tmp / "general" / "eng"
         await lang_dir.mkdir(parents=True)
-        converter = TestBlockMathParagraphAffiliation._make_converter(tmp_path)
         html = BeautifulSoup(
             '<span class="sfrac"><span class="tion">'
             '<span class="num" style="border-bottom:1px solid">'
@@ -985,7 +980,7 @@ class TestTexHtmlToLatexRadical:
             "html.parser",
         )
         assert html.span is not None
-        result = converter._texhtml_to_latex_sfrac(html.span)
+        result = LatexConverter.texhtml_to_latex_sfrac(html.span)
         assert result == r"\frac{\sqrt[4]{2}}{\sqrt{{\sigma}}}", (
             f"Expected \\frac{{\\sqrt[4]{{2}}}}{{\\sqrt{{\\sigma{{}}}}}}, got {result!r}"
         )

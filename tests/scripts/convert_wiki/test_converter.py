@@ -3483,26 +3483,6 @@ class TestStaticUtilities:
         assert dl is not None
         assert not _is_display_formula_dl(dl)
 
-    def test_in_navbox(self, converter: WikiHtmlConverter) -> None:
-        """Element inside a navbox table should be detected."""
-        soup = BeautifulSoup(
-            '<table class="navbox"><tr><td><span>nav</span></td></tr></table>',
-            "html.parser",
-        )
-        span = soup.find("span")
-        assert span is not None
-        assert WikiHtmlConverter._in_navbox(span)
-
-    def test_not_in_navbox(self, converter: WikiHtmlConverter) -> None:
-        """Regular table should not be detected as navbox."""
-        soup = BeautifulSoup(
-            "<table><tr><td><span>regular</span></td></tr></table>",
-            "html.parser",
-        )
-        span = soup.find("span")
-        assert span is not None
-        assert not WikiHtmlConverter._in_navbox(span)
-
     def test_renders_emphasis_predicate(self) -> None:
         """The bold/italic routing test shared with ``_dispatch``.
 

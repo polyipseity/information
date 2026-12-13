@@ -262,7 +262,6 @@ def _build_template_constants(config: Mapping[str, Any]) -> None:
     global _DISPLAY_MATH_ENVIRONMENTS
     global _INLINE_LIST_CLASSES
     global _TABLE_BLOCKQUOTE_SPECS
-    global _NAVBOX_SPEC
     global _SIDEBAR_SPEC
     global _INFOBOX_CAPTION_RULES
 
@@ -285,22 +284,6 @@ def _build_template_constants(config: Mapping[str, Any]) -> None:
     _INLINE_LIST_CLASSES = frozenset(config["inline_list_classes"])
 
     _TABLE_BLOCKQUOTE_SPECS = _load_table_blockquote_specs(config)
-    navbox_blockquote_spec = _find_named_shape(_TABLE_BLOCKQUOTE_SPECS, "navbox")
-    _NAVBOX_SPEC = _CompatNavboxSpec(
-        linear_indices=(
-            navbox_blockquote_spec.split.first_indices
-            if navbox_blockquote_spec.split
-            else ()
-        ),
-        angular_indices=(
-            navbox_blockquote_spec.split.second_indices
-            if navbox_blockquote_spec.split
-            else ()
-        ),
-        min_inner_table_rows=navbox_blockquote_spec.min_inner_table_rows,
-        required_outer_classes=navbox_blockquote_spec.trigger_classes,
-        required_tr_count=navbox_blockquote_spec.required_tr_count,
-    )
 
     _SIDEBAR_SPEC = _load_sidebar_spec(_find_sidebar_shape(config))
     _INFOBOX_CAPTION_RULES = _load_infobox_captions(config)
@@ -444,30 +427,6 @@ def _load_table_blockquote_specs(
 
 """Table shapes that render as a blockquote holding their inner table."""
 _TABLE_BLOCKQUOTE_SPECS: tuple[TableBlockquoteSpec, ...] = ()
-
-
-@dataclass(frozen=True)
-class _CompatNavboxSpec:
-    """Compatibility view of the navbox blockquote spec for table.py.
-
-    Task 2 removes this once table.py consumes ``_TABLE_BLOCKQUOTE_SPECS``.
-    """
-
-    linear_indices: tuple[int, ...]
-    angular_indices: tuple[int, ...]
-    min_inner_table_rows: int
-    required_outer_classes: frozenset[str]
-    required_tr_count: int
-
-
-"""Specification for Wikimedia navbox table layout (compatibility shim)."""
-_NAVBOX_SPEC = _CompatNavboxSpec(
-    linear_indices=(),
-    angular_indices=(),
-    min_inner_table_rows=0,
-    required_outer_classes=frozenset(),
-    required_tr_count=0,
-)
 
 
 # --- Sidebar spec (previously hardcoded in table.py) ---
