@@ -248,7 +248,7 @@ __Hard rule — the report is the only verification, at every later phase.__ The
 | Update name_map / symlinks only (no body edits) | `--mapping` or `--mapping-file` only (no `--article`) |
 | Preview before writing | `--dry-run` |
 
-`--mapping` and `--mapping-file` are mutually exclusive. At least one of `--mapping`, `--mapping-file`, `--article`, or `--update-links` is required.
+`--mapping` and `--mapping-file` are mutually exclusive. At least one of `--mapping`, `--mapping-file`, `--article`, `--update-links`, or `--repair-illegal-names` is required.
 
 `--reprocess` updates `name_map.jsonc`, reconciles redirect symlinks as-if the mappings existed at ingestion, and rewrites markdown link targets, link fragments (section anchors), and section headers at all levels (`#`-`######`) — it does __not__ re-fetch Wikipedia HTML and is not a substitute for Step 3. Merge precedence: `effective_map = base_names_map | cli_pairs` (inline `--mapping`) or `base_names_map | file_mappings` (`--mapping-file`).
 
@@ -342,7 +342,7 @@ Add `--dry-run` to report what would change without modifying anything:
 
 __Command__: `uv run -m scripts.convert_wiki --update-redirects --dry-run`
 
-The `--dry-run` flag has no effect without `--update-redirects`. The report prints scan/retarget/remove/keep counts and the list of changed titles to stdout.
+The `--dry-run` flag also applies to ordinary conversion: it prints the Markdown to stdout, downloads no media, and writes nothing. The report prints scan/retarget/remove/keep counts and the list of changed titles to stdout.
 
 ## Reference: name_map mechanism in `convert_wiki.py`
 

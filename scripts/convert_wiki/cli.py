@@ -110,7 +110,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="With --update-redirects or --reprocess, report actions without changing anything.",
+        help=(
+            "Report actions without side effects: print the converted Markdown "
+            "to stdout instead of archiving media or writing output, and report "
+            "maintenance actions without changing anything."
+        ),
     )
     return parser
 
@@ -123,6 +127,18 @@ async def main() -> None:
 
     if args.reprocess and args.update_redirects:
         parser.error("--reprocess cannot be combined with --update-redirects.")
+
+    if not args.reprocess:
+        reprocess_only = (
+            ("--mapping", args.mapping),
+            ("--mapping-file", args.mapping_file),
+            ("--article", args.article),
+            ("--update-links", args.update_links),
+            ("--repair-illegal-names", args.repair_illegal_names),
+        )
+        absent_mode = [flag for flag, value in reprocess_only if value]
+        if absent_mode:
+            parser.error(f"{', '.join(absent_mode)} requires --reprocess.")
 
     if args.reprocess:
         if args.mapping and args.mapping_file is not None:
@@ -163,6 +179,10 @@ async def main() -> None:
 
     output, out_to_archive = await run_pipeline(html, refs=refs)
 
+    if args.dry_run:
+        print(output)
+        return
+
     if out_to_archive:
         _cfg._logger.info("Archiving %d media files", len(out_to_archive))
         downloaded_so_far = 0
@@ -193,6 +213,7 @@ async def main() -> None:
                     err.title,
                     err.message,
                 )
+            raise SystemExit(1)
         _cfg._logger.info(
             "Archiving done: %d downloaded, %d skipped",
             result.downloaded,
@@ -247,10 +268,10 @@ async def _run_reprocess_maintenance(
         mappings = _pairs_to_map(mapping_pairs)
     else:
         mappings = {}
-    if not mappings and not articles and not update_links:
+    if not mappings and not articles and not update_links and not repair_illegal_names:
         msg = (
-            "at least one of --mapping, --mapping-file, --article, or "
-            "--update-links is required"
+            "at least one of --mapping, --mapping-file, --article, --update-links, "
+            "or --repair-illegal-names is required"
         )
         raise ValueError(msg)
     report = await reprocess_articles(

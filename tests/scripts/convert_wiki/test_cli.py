@@ -14,7 +14,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from anyio import Path as AnyioPath
-from pyarchivist import ArchiveResult
+from pyarchivist import ArchiveError, ArchiveResult
 
 from scripts.convert_wiki import config as _cfg
 from scripts.convert_wiki import pipeline
@@ -46,6 +46,26 @@ def expected_markdown() -> str:
 def parser() -> argparse.ArgumentParser:
     """Return the real CLI parser."""
     return build_parser()
+
+
+# ---------------------------------------------------------------------------
+# Side-effect replacements
+# ---------------------------------------------------------------------------
+
+
+def _forbidden(*_args: object, **_kwargs: object) -> object:
+    """Fail the test if a side effect that ``--dry-run`` forbids ever runs."""
+    msg = "this side effect must not run under --dry-run"
+    raise AssertionError(msg)
+
+
+async def _archive_with_errors(*_args: object, **_kwargs: object) -> ArchiveResult:
+    """Return an archive result in which every media item failed."""
+    return ArchiveResult(
+        downloaded=0,
+        skipped=0,
+        errors=(ArchiveError(phase="fetch", title="File:X.svg", message="boom"),),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -243,6 +263,38 @@ class TestMainAppend:
         assert expected_markdown in content
 
     @pytest.mark.anyio
+    async def test_dry_run_in_convert_mode_writes_nothing(
+        self,
+        minimal_html: str,
+        expected_markdown: str,
+        tmp_path: PathLike[str],
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """--dry-run prints Markdown instead of archiving media or writing output."""
+        out_file = AnyioPath(tmp_path) / "o.md"
+        monkeypatch.setattr(
+            "sys.argv",
+            ["convert_wiki", "-m", "append", "-f", str(out_file), "--dry-run"],
+        )
+
+        with (
+            patch("scripts.convert_wiki.cli.stdin") as mock_stdin,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.pyarchivist_archive", _forbidden),
+            patch("scripts.convert_wiki.cli.clip_copy", _forbidden),
+            patch("scripts.convert_wiki.cli.print") as mock_print,
+        ):
+            mock_stdin.read.return_value = minimal_html
+            mock_run.return_value = (
+                expected_markdown,
+                {"File:Modernphysicsfields.svg"},
+            )
+            await main()
+
+        assert not Path(tmp_path, "o.md").exists()
+        mock_print.assert_called_once_with(expected_markdown)
+
+    @pytest.mark.anyio
     async def test_append_without_file_raises_error(
         self,
         monkeypatch: pytest.MonkeyPatch,
@@ -334,6 +386,32 @@ class TestMainArchive:
         args = mock_archive.call_args.args[0]
         assert args.dest == AnyioPath(_cfg._ARCHIVES_COMMONS_DIRECTORY)
         assert args.index == AnyioPath(_cfg._ARCHIVES_COMMONS_INDEX)
+
+    @pytest.mark.anyio
+    async def test_partial_archive_failure_exits_non_zero(
+        self,
+        minimal_html: str,
+        expected_markdown: str,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """A run that archived nothing must not report success."""
+        monkeypatch.setattr("sys.argv", ["convert_wiki", "-m", "stdout"])
+
+        with (
+            patch("scripts.convert_wiki.cli.stdin") as mock_stdin,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.pyarchivist_archive", _archive_with_errors),
+            patch("scripts.convert_wiki.cli.print"),
+            pytest.raises(SystemExit) as excinfo,
+        ):
+            mock_stdin.read.return_value = minimal_html
+            mock_run.return_value = (
+                expected_markdown,
+                {"File:Modernphysicsfields.svg"},
+            )
+            await main()
+
+        assert excinfo.value.code != 0
 
 
 class TestMainError:
@@ -428,13 +506,13 @@ class TestMainUpdateRedirects:
         assert kwargs.get("dry_run") is True
 
     @pytest.mark.anyio
-    async def test_dry_run_alone_is_inert(
+    async def test_dry_run_without_update_redirects_converts_markdown(
         self,
         minimal_html: str,
         expected_markdown: str,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        """--dry-run without --update-redirects should convert normally."""
+        """--dry-run outside maintenance modes converts and prints to stdout."""
         monkeypatch.setattr("sys.argv", ["convert_wiki", "--dry-run", "-m", "stdout"])
 
         with (
@@ -443,6 +521,7 @@ class TestMainUpdateRedirects:
                 "scripts.convert_wiki.cli.reconcile_redirect_symlinks"
             ) as mock_reconcile,
             patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.print") as mock_print,
         ):
             mock_stdin.read.return_value = minimal_html
             mock_run.return_value = (expected_markdown, set())
@@ -450,6 +529,7 @@ class TestMainUpdateRedirects:
 
         mock_reconcile.assert_not_called()
         mock_run.assert_called_once()
+        mock_print.assert_called_once_with(expected_markdown)
 
 
 class TestMainReprocess:
@@ -574,3 +654,73 @@ class TestMainReprocess:
 
         with pytest.raises(SystemExit):
             await main()
+
+    @pytest.mark.anyio
+    async def test_repair_illegal_names_runs_alone(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """--repair-illegal-names is a reprocess action in its own right."""
+        args = build_parser().parse_args(["--reprocess", "--repair-illegal-names"])
+        assert args.repair_illegal_names is True
+
+        report = _ReprocessReport(
+            mappings_added=0,
+            symlinks_created=0,
+            symlinks_removed=0,
+            symlinks_retargeted=0,
+            files_renamed=0,
+            articles_rewritten=0,
+            links_updated_corpus=0,
+            dry_run=False,
+            changed=(),
+            names_repaired=1,
+        )
+        monkeypatch.setattr(
+            "sys.argv", ["convert_wiki", "--reprocess", "--repair-illegal-names"]
+        )
+
+        with (
+            patch("scripts.convert_wiki.cli.reprocess_articles") as mock_reprocess,
+            patch("scripts.convert_wiki.cli.print"),
+        ):
+            mock_reprocess.return_value = report
+            await main()
+
+        request = mock_reprocess.call_args.args[0]
+        assert request.repair_illegal_names is True
+
+
+class TestMainMaintenanceFlagGuards:
+    """A flag whose mode is absent must be rejected, not silently ignored."""
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize(
+        "argv",
+        (
+            ["--article", "X", "-i", "-"],
+            ["--mapping", "A", "B", "-i", "-"],
+            ["--mapping-file", "fixes.jsonc", "-i", "-"],
+            ["--update-links", "-i", "-"],
+            ["--repair-illegal-names", "-i", "-"],
+        ),
+    )
+    async def test_maintenance_flag_without_mode_is_an_error(
+        self,
+        argv: list[str],
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """A --reprocess-only flag given without --reprocess is a parser error."""
+        monkeypatch.setattr("sys.argv", ["convert_wiki", *argv, "-m", "stdout"])
+
+        with (
+            patch("scripts.convert_wiki.cli.stdin") as mock_stdin,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
+            patch("scripts.convert_wiki.cli.print"),
+            pytest.raises(SystemExit),
+        ):
+            mock_stdin.read.return_value = "<html><body><p>x</p></body></html>"
+            mock_run.return_value = ("", set())
+            await main()
+
+        mock_stdin.read.assert_not_called()
