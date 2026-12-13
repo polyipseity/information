@@ -14,6 +14,7 @@ from bs4 import BeautifulSoup, Tag
 from scripts.convert_wiki import (
     pipeline,
     table,
+    table_align,
     table_dom,
     table_markdown,
     template_config,
@@ -45,6 +46,14 @@ def _row_tag(cells: str) -> Tag:
     tr = soup.find("tr")
     assert tr is not None
     return tr
+
+
+def _cell_tag(html: str) -> Tag:
+    """Parse *html* as the single ``<td>`` of its own table."""
+    soup = BeautifulSoup(f"<table><tr>{html}</tr></table>", "html.parser")
+    cell = soup.find("td")
+    assert cell is not None
+    return cell
 
 
 class TestTableDomModule:
@@ -101,6 +110,53 @@ class TestTableMarkdownModule:
             assert not hasattr(pipeline, name), (
                 f"no facade: pipeline must not expose {name}"
             )
+
+
+class TestTableAlignModule:
+    """The alignment layer lives in ``table_align`` (Task 29)."""
+
+    def test_module_owns_the_alignment_helpers(self) -> None:
+        """Moved helpers resolve in ``table_align`` and nowhere else."""
+        assert table_align._TEXT_ALIGN_REGEX.search("text-align: center") is not None
+        cell = _cell_tag("<td>x</td>")
+        assert table_align._cell_alignment(cell) == "---"
+        table_ele = cell.find_parent("table")
+        assert table_ele is not None
+        assert table_align._td_cell_alignments(table_ele) == (["---"], {0})
+        moved = (
+            "_TEXT_ALIGN_REGEX",
+            "_set_text_align",
+            "_cell_alignment",
+            "_td_cell_alignments",
+        )
+        for name in moved:
+            assert not hasattr(table, name), f"no facade: table must not expose {name}"
+            assert not hasattr(TableConverter, name), (
+                f"no facade: TableConverter must not expose {name}"
+            )
+
+    def test_set_text_align_appends_once(self) -> None:
+        """A missing declaration is appended; an existing one is kept."""
+        cell = _cell_tag('<td style="color: red;">x</td>')
+        table_align._set_text_align(cell, "center")
+        assert cell["style"] == "color: red;text-align: center;"
+        table_align._set_text_align(cell, "right")
+        assert cell["style"] == "color: red;text-align: center;"
+
+    def test_cell_alignment_follows_the_cascade(self) -> None:
+        """The cell wins over its row, and the row over the table."""
+        soup = BeautifulSoup(
+            '<table style="text-align: right"><tr style="text-align: center">'
+            '<td style="text-align: left">cell</td><td>row</td></tr>'
+            "<tr><td>table</td></tr></table>",
+            "html.parser",
+        )
+        cells = list(soup.find_all("td"))
+        assert [table_align._cell_alignment(cell) for cell in cells] == [
+            ":--",
+            ":-:",
+            "--:",
+        ]
 
 
 def _make_tbody(html: str):
@@ -697,7 +753,7 @@ class TestPromoteFirstRowToHeader:
         assert table is not None
 
         TableConverter._promote_first_row_to_header(table)
-        markers, cols_with_data = TableConverter._td_cell_alignments(table)
+        markers, cols_with_data = table_align._td_cell_alignments(table)
 
         assert markers == ["---", "---"]
         assert cols_with_data == {0, 1}
@@ -718,7 +774,7 @@ class TestPromoteFirstRowToHeader:
         assert table is not None
 
         TableConverter._promote_first_row_to_header(table)
-        markers, _cols_with_data = TableConverter._td_cell_alignments(table)
+        markers, _cols_with_data = table_align._td_cell_alignments(table)
 
         assert markers == [":-:", ":-:"]
 
@@ -753,7 +809,7 @@ class TestPropagateTextAlign:
 
         _propagate_text_align(shape.inner_table, container)
 
-        markers, cols = TableConverter._td_cell_alignments(shape.inner_table)
+        markers, cols = table_align._td_cell_alignments(shape.inner_table)
         assert markers == [":-:", ":-:"]
         assert cols == {0, 1}
 
@@ -767,7 +823,7 @@ class TestPropagateTextAlign:
         _propagate_text_align(shape.inner_table, container)
 
         assert "text-align: left;" in str(shape.inner_table.get("style", ""))
-        markers, _ = TableConverter._td_cell_alignments(shape.inner_table)
+        markers, _ = table_align._td_cell_alignments(shape.inner_table)
         assert markers == [":--", ":--"]
 
     def test_alignment_above_container_does_not_leak(self) -> None:
@@ -778,7 +834,7 @@ class TestPropagateTextAlign:
         _propagate_text_align(shape.inner_table, container)
 
         assert not shape.inner_table.get("style")
-        markers, _ = TableConverter._td_cell_alignments(shape.inner_table)
+        markers, _ = table_align._td_cell_alignments(shape.inner_table)
         assert markers == ["---", "---"]
 
 

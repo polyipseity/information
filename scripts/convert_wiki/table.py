@@ -8,8 +8,9 @@ Extracted from ``WikiHtmlConverter``.
 The cell vocabulary (``_TD_OR_TH``, ``_BOLD_FONT_STYLE_REGEX``) and the
 row/cell predicates (``_single_cell``, ``_table_rows``) live in
 ``table_dom``; the pipe-table writer (``_reformat_table`` and its row and
-separator helpers) lives in ``table_markdown``.  Both are called through
-their module.
+separator helpers) lives in ``table_markdown``; the alignment layer
+(``_cell_alignment``, ``_td_cell_alignments``) lives in ``table_align``.
+All three are called through their module.
 """
 
 import re
@@ -21,7 +22,7 @@ from dataclasses import dataclass
 from bs4 import NavigableString, PageElement, Tag
 
 from . import config as _cfg
-from . import table_dom, table_markdown
+from . import table_align, table_dom, table_markdown
 from .ast_utils import _replace_pipes_outside_math
 from .template_config import (
     _CONSECUTIVE_LEADING_WHITESPACES_REGEX,
@@ -40,10 +41,6 @@ from .utils import (
     _plain_fragment,
 )
 
-"""Text-align style extractor."""
-_TEXT_ALIGN_REGEX = re.compile(
-    r"\btext-align\s*:\s*(left|center|right)\b", re.IGNORECASE
-)
 """Tags that can form an equation-box title."""
 _EQUATION_BOX_TITLE_TAGS = frozenset({"b", "strong", "i", "em", "span"})
 """Block-level tags that separate an equation-box title from its body.
@@ -70,30 +67,22 @@ class _BlockquoteShape:
     inner_table: Tag
 
 
-def _set_text_align(cell: Tag, align: str) -> None:
-    """Append ``text-align`` to *cell*'s style unless it already declares one."""
-    style = str(cell.get("style", ""))
-    if _TEXT_ALIGN_REGEX.search(style):
-        return
-    cell["style"] = f"{style}text-align: {align};"
-
-
 def _propagate_text_align(inner_table: Tag, container: Tag) -> None:
     """Copy the nearest declared ``text-align`` onto *inner_table*.
 
     ``text-align`` inherits, so a widget that centers its own text centers
-    the tables it contains.  ``_cell_alignment`` stops its cascade at the
+    the tables it contains.  ``table_align._cell_alignment`` stops its cascade at the
     nearest ``<table>``, so the widget's declaration is copied onto that
     table instead.  The walk stops at *container*: an alignment declared
     above the matched widget is page styling and must not reach the table.
     """
-    if _TEXT_ALIGN_REGEX.search(str(inner_table.get("style", ""))):
+    if table_align._TEXT_ALIGN_REGEX.search(str(inner_table.get("style", ""))):
         return
     for element in inner_table.parents:
         if not isinstance(element, Tag):
             continue
-        if match := _TEXT_ALIGN_REGEX.search(str(element.get("style", ""))):
-            _set_text_align(inner_table, match[1])
+        if match := table_align._TEXT_ALIGN_REGEX.search(str(element.get("style", ""))):
+            table_align._set_text_align(inner_table, match[1])
             return
         if element is container:
             return
@@ -823,10 +812,10 @@ class TableConverter:
             # then override with explicit <th> alignment only for columns
             # that have zero <td> cells.
             alignments, cols_with_data = (
-                cls._td_cell_alignments(table) if table else ([], set())
+                table_align._td_cell_alignments(table) if table else ([], set())
             )
             for i, child in enumerate(tag_cells):
-                header_align = cls._cell_alignment(child)
+                header_align = table_align._cell_alignment(child)
                 if header_align != "---" and i not in cols_with_data:
                     # Header has explicit alignment & column has no <td> data
                     # → override content default.
@@ -898,7 +887,7 @@ class TableConverter:
         followed by the original cell's children, wrapped when the role
         declares a wrapper tag.  The new row is marked
         ``data-caption-row="true"`` so alignment detection and
-        ``_td_cell_alignments`` skip it, mirroring ``<caption>`` handling in
+        ``table_align._td_cell_alignments`` skip it, mirroring ``<caption>`` handling in
         ``handle_table``.
         """
         for tr in tuple(ele.find_all("tr")):
@@ -1274,11 +1263,11 @@ class TableConverter:
             # columns that have zero <td> cells.
             table_ele = tr.find_parent("table")
             alignments, cols_with_data = (
-                cls._td_cell_alignments(table_ele) if table_ele else ([], set())
+                table_align._td_cell_alignments(table_ele) if table_ele else ([], set())
             )
             for i, c in enumerate(cells):
                 if isinstance(c, Tag) and c.name == "th":
-                    header_align = cls._cell_alignment(c)
+                    header_align = table_align._cell_alignment(c)
                     if header_align != "---" and i not in cols_with_data:
                         while len(alignments) <= i:
                             alignments.append("---")
@@ -1417,92 +1406,6 @@ class TableConverter:
     # -- Static helpers --
 
     @staticmethod
-    def _cell_alignment(cell: Tag) -> str:
-        """Derive a GFM alignment marker from ``text-align`` in the CSS cascade.
-
-        Checks the cell's own style, then its parent ``<tr>``, then the
-        enclosing ``<table>`` — the precedence a browser applies, so tables
-        like Wikipedia's ``{{Isotope sequence}}`` (row-level
-        ``text-align: center``, width-only cells) keep their centering.
-        Alignment declared by a blockquote widget is copied down onto its
-        content table by ``_propagate_text_align`` before rendering.
-        Alignments declared above that widget are page styling and are not
-        followed.
-
-        Returns one of:
-
-        - ``"---"`` — no ``text-align`` style found (renderer default,
-          typically left).  This is *not* the same as explicit
-          left-alignment.
-        - ``":--"`` — explicit ``text-align: left``.
-        - ``"--:"`` — explicit ``text-align: right``.
-        - ``":-:"`` — explicit ``text-align: center``.
-        """
-        row = cell.parent
-        table = row.find_parent("table") if isinstance(row, Tag) else None
-        for element in (cell, row, table):
-            if not isinstance(element, Tag):
-                continue
-            if ta_match := _TEXT_ALIGN_REGEX.search(str(element.get("style", ""))):
-                ta = ta_match[1]
-                if ta == "center":
-                    return ":-:"
-                elif ta == "right":
-                    return "--:"
-                return ":--"
-        return "---"
-
-    @classmethod
-    def _td_cell_alignments(cls, table: Tag) -> tuple[list[str], set[int]]:
-        """Compute per-column GFM alignment markers from ``<td>`` cells.
-
-        Scans all ``<tr>`` rows in *table*, collects every ``<td>`` cell,
-        and for each column determines the majority alignment via
-        ``_cell_alignment``.  Ties default to ``"---"`` (no explicit
-        alignment).
-
-        Returns ``(markers, cols_with_data)`` where *markers* has one
-        element per column and *cols_with_data* is the set of column
-        indices that contained at least one ``<td>`` cell.  Returns
-        ``([], set())`` if the table has no ``<td>`` cells.
-        """
-        col_counts: list[dict[str, int]] = []
-        cols_with_data: set[int] = set()
-
-        # Collect alignment counts per column from all <td> cells.
-        rows = table_dom._table_rows(table)
-        for tr in rows:
-            if tr.get("data-caption-row") == "true":
-                continue
-            col_idx = 0
-            for child in tr.children:
-                if not isinstance(child, Tag) or child.name not in table_dom._TD_OR_TH:
-                    continue
-                if child.name == "td":
-                    if child.get("data-filler-cell") == "true":
-                        col_idx += 1
-                        continue
-                    cols_with_data.add(col_idx)
-                    marker = cls._cell_alignment(child)
-                    while len(col_counts) <= col_idx:
-                        col_counts.append({})
-                    col_counts[col_idx][marker] = col_counts[col_idx].get(marker, 0) + 1
-                col_idx += 1
-
-        if not col_counts:
-            return [], set()
-
-        # Majority rule per column.
-        result: list[str] = []
-        for counts in col_counts:
-            if not counts:
-                result.append("---")
-                continue
-            majority = max(counts, key=lambda m: (counts[m], m))
-            result.append(majority)
-        return result, cols_with_data
-
-    @staticmethod
     def _filter_table_cells(
         strings: str,
         *,
@@ -1598,7 +1501,7 @@ class TableConverter:
 
         # The box's declared alignment, inherited by all its cells.
         align = ""
-        if m := _TEXT_ALIGN_REGEX.search(str(ele.get("style", ""))):
+        if m := table_align._TEXT_ALIGN_REGEX.search(str(ele.get("style", ""))):
             align = m[1]
 
         # Remove spacer columns (width=0px <td>) from numblk rows.
@@ -1619,7 +1522,7 @@ class TableConverter:
         header_row = soup.new_tag("tr")
         th1 = soup.new_tag("th")
         if align:
-            _set_text_align(th1, align)
+            table_align._set_text_align(th1, align)
         # ``title`` is the list of leading inline nodes (e.g. ``<b>`` plus a
         # trailing parenthetical text run).  Append each so inline formatting
         # and the parenthetical are preserved in the header cell.
@@ -1629,7 +1532,7 @@ class TableConverter:
         if numblk is not None:
             th2 = soup.new_tag("th")
             if align:
-                _set_text_align(th2, align)
+                table_align._set_text_align(th2, align)
             header_row.append(th2)
         tbody.append(header_row)
 
@@ -1640,7 +1543,7 @@ class TableConverter:
                 new_tr = copy(tr)
                 if align:
                     for cell in new_tr.find_all(table_dom._TD_OR_TH):
-                        _set_text_align(cell, align)
+                        table_align._set_text_align(cell, align)
                 # The equation-number cell is the last cell. Wikipedia bolds
                 # it *and* its inner reference span; drop the redundant
                 # cell-level bold so the number renders as a single
@@ -1658,7 +1561,7 @@ class TableConverter:
             body_row = soup.new_tag("tr")
             body_cell = soup.new_tag("td")
             if align:
-                _set_text_align(body_cell, align)
+                table_align._set_text_align(body_cell, align)
             for child in list(ele.children):
                 body_cell.append(copy(child))
             body_row.append(body_cell)
@@ -1686,7 +1589,7 @@ class TableConverter:
         align = ""
         box = ele.find_previous("div", class_="equation-box")
         if isinstance(box, Tag) and (
-            m := _TEXT_ALIGN_REGEX.search(str(box.get("style", "")))
+            m := table_align._TEXT_ALIGN_REGEX.search(str(box.get("style", "")))
         ):
             align = m[1]
 
@@ -1702,8 +1605,8 @@ class TableConverter:
         th1 = soup.new_tag("th")
         th2 = soup.new_tag("th")
         if align:
-            _set_text_align(th1, align)
-            _set_text_align(th2, align)
+            table_align._set_text_align(th1, align)
+            table_align._set_text_align(th2, align)
         header_row.append(th1)
         header_row.append(th2)
         tbody.insert(0, header_row)
@@ -1713,7 +1616,7 @@ class TableConverter:
                 if tr is header_row:
                     continue
                 for cell in tr.find_all(table_dom._TD_OR_TH):
-                    _set_text_align(cell, align)
+                    table_align._set_text_align(cell, align)
         # Rewrite equation-number cells regardless of alignment,
         # prepending an <a id> anchor derived from the originating
         # table id so prose links like #math%20N resolve correctly.
