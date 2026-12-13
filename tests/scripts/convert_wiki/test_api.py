@@ -4,6 +4,7 @@ These tests cover the API request, redirect resolution, and cache functions.
 """
 
 import json
+from collections.abc import Mapping
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from os import PathLike
@@ -35,6 +36,36 @@ def _snapshot_aux_names() -> list[str]:
     return sorted(
         path.name[: -len(".aux.json")] for path in _SNAPSHOT_DIR.glob("*.aux.json")
     )
+
+
+def _fake_session(response: Mapping[str, object]) -> ClientSession:
+    """Return a session stub that answers every request with *response*."""
+
+    class _Response:
+        """Minimal stand-in for an aiohttp response."""
+
+        status = 200
+
+        async def json(self) -> Mapping[str, object]:
+            """Return the canned body."""
+            return response
+
+        async def __aenter__(self) -> "_Response":
+            """Return self as the context manager."""
+            return self
+
+        async def __aexit__(self, *args: object) -> None:
+            """Discard the exit arguments."""
+
+    class _Session:
+        """Minimal stand-in for an aiohttp client session."""
+
+        @staticmethod
+        def get(url: object) -> _Response:
+            """Return a canned response."""
+            return _Response()
+
+    return cast(ClientSession, _Session())
 
 
 class TestCollectLinkTitles:
@@ -214,9 +245,73 @@ class TestRedirectCache:
         loaded = _mod._load_redirect_cache(cache_path=path)  # noqa: SLF001
         assert loaded == {}
 
+    @pytest.mark.anyio
+    async def test_naive_cached_at_treated_as_utc(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A naive cached_at is UTC, so TTL still applies instead of crashing."""
+
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        path = Path(tmp_path) / "naive.json"
+        await path.write_text(
+            json.dumps(
+                {
+                    "Fresh": {"to": "Target", "cached_at": now.isoformat()},
+                    "Stale": {
+                        "to": "Target",
+                        "cached_at": (now - timedelta(days=2)).isoformat(),
+                    },
+                }
+            ),
+            encoding="UTF-8",
+        )
+        loaded = _mod._load_redirect_cache(cache_path=path)  # noqa: SLF001
+        assert set(loaded) == {"Fresh"}
+
+    @pytest.mark.anyio
+    async def test_bad_cached_at_skips_only_its_entry(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """One unparsable timestamp must not discard the whole cache."""
+
+        path = Path(tmp_path) / "mixed.json"
+        await path.write_text(
+            json.dumps(
+                {
+                    "Good": {
+                        "to": "Target",
+                        "cached_at": datetime.now(timezone.utc).isoformat(),
+                    },
+                    "Bad": {"to": "Target", "cached_at": "yesterday"},
+                }
+            ),
+            encoding="UTF-8",
+        )
+        loaded = _mod._load_redirect_cache(cache_path=path)  # noqa: SLF001
+        assert set(loaded) == {"Good"}
+
     def test_default_ttl_is_one_day(self) -> None:
         """Default cache TTL should be exactly 1 day."""
         assert _CACHE_TTL == timedelta(days=1)  # noqa: SLF001
+
+
+class TestApiRequest:
+    """Tests for _api_request."""
+
+    @pytest.mark.anyio
+    async def test_error_body_raises(self) -> None:
+        """A 200 response carrying an error body must raise, not be parsed."""
+
+        response = {
+            "error": {
+                "code": "badvalue",
+                "info": "Unrecognized value for parameter 'titles'.",
+            }
+        }
+        with pytest.raises(ValueError, match=r"badvalue.*Unrecognized value"):
+            await _mod._api_request(  # noqa: SLF001
+                _fake_session(response), {"action": "query"}
+            )
 
 
 class TestResolveRedirects:
@@ -427,6 +522,51 @@ class TestResolveRedirects:
 
         anyio.run(run, backend="asyncio")
 
+    @pytest.mark.anyio
+    async def test_unanswered_titles_are_left_uncached(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A batch that omits a title must not cache it as a non-redirect."""
+
+        response = {
+            "batchcomplete": True,
+            "query": {"pages": [{"title": "Alpha", "missing": True}]},
+        }
+        cache: dict[str, _RedirectInfo] = {}  # noqa: SLF001
+        with pytest.warns(UserWarning, match=r"unanswered redirect titles: 1"):
+            await _mod._resolve_redirects(  # noqa: SLF001
+                _fake_session(response),
+                {"Alpha", "Beta"},
+                cache,
+                cache_path=Path(tmp_path) / "c.json",
+            )
+        assert "Alpha" in cache
+        assert "Beta" not in cache, "an unanswered title must be retried next run"
+
+    @pytest.mark.anyio
+    async def test_normalized_title_is_cached_under_canonical_title(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A normalised title gets one entry, keyed by the canonical title."""
+
+        response = {
+            "batchcomplete": True,
+            "query": {
+                "normalized": [{"from": "beta", "to": "Beta"}],
+                "redirects": [],
+                "pages": [{"title": "Beta"}],
+            },
+        }
+        cache: dict[str, _RedirectInfo] = {}  # noqa: SLF001
+        result = await _mod._resolve_redirects(  # noqa: SLF001
+            _fake_session(response),
+            {"beta"},
+            cache,
+            cache_path=Path(tmp_path) / "c.json",
+        )
+        assert list(cache) == ["Beta"]
+        assert result["beta"] == cache["Beta"]
+
     def test_expired_cache_triggers_redirect_resolution(
         self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
     ) -> None:
@@ -548,7 +688,8 @@ class TestResolveRedirectsWithRealResponses:
         aux = json.loads(aux_path.read_text(encoding="UTF-8"))
         raw_batches: list[dict[str, object]] = aux["api_responses"]
 
-        # Build a mock session that returns each batch response in order.
+        # Stand-in for the aiohttp response; each request gets a body assembled
+        # from the recorded entries below.
         class MockResponse:
             """Mock aiohttp response with configurable data and status."""
 
@@ -574,22 +715,43 @@ class TestResolveRedirectsWithRealResponses:
                 """No-op cleanup."""
                 pass
 
-        call_index = 0
-        total_calls = len(raw_batches)
+        # The recording requested a set of titles, and a set iterates in
+        # hash-seed order, so its batch boundaries cannot be replayed.  Index
+        # every recorded entry by the title it answers and rebuild each batch
+        # body from those verbatim entries.
+        pages_by_title: dict[str, dict[str, object]] = {}
+        redirects_by_from: dict[str, dict[str, object]] = {}
+        for body in raw_batches:
+            query = cast("Mapping[str, object]", body.get("query") or {})
+            for page in cast("list[dict[str, object]]", query.get("pages") or []):
+                pages_by_title[str(page.get("title", ""))] = page
+            for entry in cast("list[dict[str, object]]", query.get("redirects") or []):
+                redirects_by_from[str(entry["from"])] = entry
 
         class MockGet:
             """Mock aiohttp get callable."""
 
             @staticmethod
             def __call__(url: object) -> MockResponse:
-                """Return next batch response and advance index."""
-                nonlocal call_index
-                if call_index >= total_calls:
-                    msg = f"Unexpected API call #{call_index} (expected {total_calls})"
-                    raise RuntimeError(msg)
-                resp = MockResponse(raw_batches[call_index])
-                call_index += 1
-                return resp
+                """Return a response body carrying the requested titles."""
+                requested = URL(str(url)).query.get("titles", "").split("|")
+                return MockResponse(
+                    {
+                        "batchcomplete": True,
+                        "query": {
+                            "pages": [
+                                pages_by_title[title]
+                                for title in requested
+                                if title in pages_by_title
+                            ],
+                            "redirects": [
+                                redirects_by_from[title]
+                                for title in requested
+                                if title in redirects_by_from
+                            ],
+                        },
+                    }
+                )
 
         class MockSession:
             """Mock aiohttp ClientSession."""
@@ -622,9 +784,6 @@ class TestResolveRedirectsWithRealResponses:
             )
             actual = replace(result[title], cached_at="")
             assert actual == expected, f"Mismatch for {title!r}"
-
-        # All batches should have been consumed.
-        assert call_index == total_calls
 
 
 def _parsoid_snapshot_names() -> list[str]:
@@ -1017,6 +1176,19 @@ class TestFetchRedirectStatus:
             assert result["Page B"] == _RedirectStatus(  # noqa: SLF001
                 to="Page C", final_to="Page C"
             )
+
+        anyio.run(run, backend="asyncio")
+
+    def test_missing_query_body_raises(self) -> None:
+        """A response without a query body is an error, not 'all missing'."""
+
+        async def run() -> None:
+            """Run the async test body."""
+            session = self._mock_session({"batchcomplete": True})
+            with pytest.raises(ValueError, match=r"no query object"):
+                await _mod._fetch_redirect_status(  # noqa: SLF001
+                    cast(ClientSession, session), ["Page A"]
+                )
 
         anyio.run(run, backend="asyncio")
 

@@ -98,7 +98,13 @@ def _body_for(url: URL) -> dict[str, object]:
                 ]
             },
         }
-    return {"batchcomplete": True, "query": {"redirects": []}}
+    return {
+        "batchcomplete": True,
+        "query": {
+            "pages": [{"ns": 0, "title": title} for title in titles.split("|")],
+            "redirects": [],
+        },
+    }
 
 
 @pytest.fixture
@@ -187,7 +193,13 @@ async def test_record_keeps_commons_bodies_out_of_api_responses(
     wiki_calls = [url for url in _requests if url.host != commons_host]
     assert len(recorded["api_responses"]) == len(wiki_calls)
     assert recorded["api_responses"] == [
-        {"batchcomplete": True, "query": {"redirects": []}}
+        {
+            "batchcomplete": True,
+            "query": {
+                "pages": [{"ns": 0, "title": "Fourier transform"}],
+                "redirects": [],
+            },
+        }
     ]
 
 
@@ -219,5 +231,8 @@ async def test_recorded_titles_must_cover_the_input(
     """A query that misses a collected title is refused, not written."""
     monkeypatch.setattr(mod._RecordingSession, "get", _SilentSession().get)  # noqa: SLF001
 
-    with pytest.raises(RuntimeError, match="refusing to write a partial fixture"):
+    with (
+        pytest.warns(UserWarning, match=r"unanswered redirect titles: 1"),
+        pytest.raises(RuntimeError, match="refusing to write a partial fixture"),
+    ):
         await mod._record("article")

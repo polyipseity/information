@@ -1,7 +1,7 @@
 """Data types used by the Wikipedia HTML-to-Markdown converter.
 
 Contains ``_RedirectInfo``, ``_RedirectStatus``, ``_HandlerConfig``,
-``_RedirectItem``, ``_NormalizedItem``, ``_ApiQueryBody``, and
+``_RedirectItem``, ``_NormalizedItem``, ``_ApiError``, ``_ApiQueryBody``, and
 ``_ApiResponse``.
 """
 
@@ -72,6 +72,13 @@ _NormalizedItem = TypedDict(
 )
 
 
+class _ApiError(TypedDict, total=False):
+    """The ``error`` section of a MediaWiki API response."""
+
+    code: str
+    info: str
+
+
 class _ExtMetadataValue(TypedDict, total=False):
     """A single value in the ``extmetadata`` dict of an ``imageinfo`` entry."""
 
@@ -107,6 +114,7 @@ class _ApiResponse(TypedDict, total=False):
     """A MediaWiki ``action=query`` API response with redirects and pages."""
 
     query: _ApiQueryBody
+    error: _ApiError
 
 
 @dataclass
