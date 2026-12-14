@@ -11,8 +11,6 @@ from sys import stderr, stdin
 
 import anyio
 import json5
-from aiohttp import ClientSession, TCPConnector
-from aiohttp_retry import RetryClient
 from anyio import Path
 from asyncer import runnify
 from bs4 import BeautifulSoup
@@ -23,7 +21,7 @@ from pyperclip import copy as clip_copy
 
 from . import config as _cfg
 from .name_map_io import _pairs_to_map
-from .pipeline import run_pipeline
+from .pipeline import _make_session, run_pipeline
 from .reconcile import reconcile_redirect_symlinks
 from .reprocess import reprocess_articles
 from .types import _ReprocessRequest
@@ -302,28 +300,8 @@ async def _run_reprocess_maintenance(
 
 async def _run_redirect_maintenance(*, dry_run: bool) -> None:
     """Reconcile redirect symlinks without reading HTML input or writing output."""
-    async with ClientSession(
-        connector=TCPConnector(limit_per_host=_cfg._MAX_CONCURRENT_REQUESTS_PER_HOST),
-        headers={
-            "Accept-Encoding": "gzip",
-            "User-Agent": _cfg.USER_AGENT,
-        },
-        trust_env=True,
-    ) as raw_session:
-        session = RetryClient(
-            client_session=raw_session,
-            retry_options=_cfg._WikimediaRetry(
-                attempts=3,
-                start_timeout=1.0,
-                max_timeout=30.0,
-                statuses={429},
-            ),
-            raise_for_status=False,
-        )
-        try:
-            report = await reconcile_redirect_symlinks(session, dry_run=dry_run)
-        finally:
-            await session.close()
+    async with _make_session() as session:
+        report = await reconcile_redirect_symlinks(session, dry_run=dry_run)
     print(
         f"Redirect reconciliation: scanned={report.scanned}, "
         f"retargeted={report.retargeted}, failed={report.failed}, "

@@ -12,12 +12,16 @@ from os import PathLike
 from pathlib import Path as PathlibPath
 
 import aiohttp
+import json5
 import pytest
 from aiohttp.typedefs import StrOrURL
 from anyio import Path
+from bs4 import BeautifulSoup
 from yarl import URL
 
+from scripts.convert_wiki import cli as cli_module
 from scripts.convert_wiki import config as config_module
+from scripts.convert_wiki import pipeline as pipeline_module
 from scripts.convert_wiki import record_snapshot_aux as mod
 
 """Public API of this test module (empty: no symbols are exported)."""
@@ -31,6 +35,14 @@ _INPUT_HTML = f"""<meta charset="utf-8" />
 <div id="mw-content-text">
   <p>See <a href="/wiki/Fourier_transform" title="Fourier transform">Fourier transform</a>.</p>
   <img src="//upload.wikimedia.org/wikipedia/commons/1/1a/{_FILENAME.replace(" ", "_")}" alt="" />
+</div>
+"""
+
+"""Article body whose shape only the fixture record can describe."""
+_SHAPED_INPUT_HTML = """<meta charset="utf-8" />
+<div id="mw-content-text">
+  <p>See <a href="./Different_Case_Article#Anchored">the anchor</a>.<sup class="reference"><a href="#cite_note-1">[1]</a></sup></p>
+  <ol class="references"><li id="cite_note-1">A source.</li></ol>
 </div>
 """
 
@@ -236,3 +248,101 @@ async def test_recorded_titles_must_cover_the_input(
         pytest.raises(RuntimeError, match="refusing to write a partial fixture"),
     ):
         await mod._record("article")
+
+
+def test_two_session_builders_are_one() -> None:
+    """Every API caller builds its session with the one factory."""
+    assert pipeline_module._make_session is cli_module._make_session  # noqa: SLF001
+    assert mod._make_session is pipeline_module._make_session  # noqa: SLF001
+
+
+@pytest.mark.anyio
+async def test_malformed_aux_names_the_fixture(_fixture_dir: Path) -> None:
+    """A malformed fixture names itself instead of surfacing as a bare KeyError."""
+    await (_fixture_dir / "article.aux.json").write_text(
+        json.dumps({**_SKELETON_AUX, "image_metadata": []}), encoding="UTF-8"
+    )
+
+    with pytest.raises(ValueError, match=r"article\.aux\.json.*'image_metadata'"):
+        mod._load_aux("article")
+
+
+@pytest.mark.anyio
+async def test_expected_passes_recorded_refs_through(
+    _fixture_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A fixture recorded without refs regenerates without them."""
+    aux = {**_SKELETON_AUX, "refs": False, "page_name": "Article (draft)"}
+    await (_fixture_dir / "article.aux.json").write_text(
+        json.dumps(aux), encoding="UTF-8"
+    )
+    captured: dict[str, object] = {}
+
+    async def fake_run_pipeline(
+        html: BeautifulSoup, **kwargs: object
+    ) -> tuple[str, set[str]]:
+        """Record the render options the recorder hands the pipeline."""
+        del html
+        captured.update(kwargs)
+        return "", set()
+
+    monkeypatch.setattr(mod, "run_pipeline", fake_run_pipeline)
+
+    await mod._write_expected("article")
+
+    assert captured["refs"] is False
+    assert captured["page_name"] == "Article (draft)"
+
+
+@pytest.mark.anyio
+async def test_recorded_shape_regenerates_the_harness_output(
+    _fixture_dir: Path, tmp_path: PathLike[str]
+) -> None:
+    """A refs-off fixture under a non-derived title regenerates what the harness renders."""
+    root = PathlibPath(os.fspath(tmp_path))
+    aux = {**_SKELETON_AUX, "refs": False, "page_name": "Different Case Article"}
+    (root / "article.input.html").write_text(_SHAPED_INPUT_HTML, encoding="UTF-8")
+    (root / "article.aux.json").write_text(json.dumps(aux), encoding="UTF-8")
+
+    await mod._write_expected("article")
+    output = await (_fixture_dir / "article.expected.md").read_text(encoding="UTF-8")
+
+    assert "<sup>[" not in output
+    assert "(#anchored)" in output
+    assert "Different%20Case%20Article.md#anchored" not in output
+
+    # The snapshot harness renders the same fixture from the same record.
+    loaded = mod._load_aux("article")
+    page_name, refs = mod._fixture_shape("article", loaded)
+    wiki_dir = root / "harness" / "general"
+    lang_dir = wiki_dir / "eng"
+    lang_dir.mkdir(parents=True)
+    with (root / "name_map.jsonc").open(encoding="UTF-8") as names_map_file:
+        shared_names_map: dict[str, str] = json5.load(names_map_file)
+    rendered, _ = await mod.run_pipeline(
+        BeautifulSoup(_SHAPED_INPUT_HTML, "html.parser"),
+        redirect_map={},
+        image_metadata=loaded["image_metadata"],
+        names_map=shared_names_map | loaded["name_map_overrides"],
+        wiki_dir=wiki_dir,
+        wiki_lang_dir=lang_dir,
+        refs=refs,
+        page_name=page_name,
+    )
+    assert rendered == output
+
+
+@pytest.mark.anyio
+async def test_record_preserves_fixture_shape(
+    _fixture_dir: Path, _requests: list[URL]
+) -> None:
+    """Hand-written shape keys survive a re-record."""
+    aux = {**_SKELETON_AUX, "refs": False, "page_name": "Article (draft)"}
+    await (_fixture_dir / "article.aux.json").write_text(
+        json.dumps(aux), encoding="UTF-8"
+    )
+
+    recorded = await mod._record("article")
+
+    assert recorded["refs"] is False
+    assert recorded["page_name"] == "Article (draft)"

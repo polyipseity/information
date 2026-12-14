@@ -4,7 +4,6 @@ These tests cover the pure functions and module-level constants that are
 testable without HTTP requests or clipboard access.
 """
 
-import json
 import re
 from os import PathLike
 
@@ -16,6 +15,7 @@ from scripts.convert_wiki.api import _collect_link_titles
 from scripts.convert_wiki.converter import WikiHtmlConverter
 from scripts.convert_wiki.latex import LatexConverter
 from scripts.convert_wiki.pipeline import _preprocess_html, run_pipeline
+from scripts.convert_wiki.record_snapshot_aux import _fixture_shape, _load_aux
 from scripts.convert_wiki.table import TableConverter
 from scripts.convert_wiki.table_markdown import _reformat_table
 from scripts.convert_wiki.types import _RedirectInfo
@@ -66,8 +66,7 @@ class TestWikiHtmlToPlaintextSnapshot:
 
         # Load shared name_map and per-test auxiliary data.
         shared_name_map = _load_snapshot_names_map()
-        aux_path = _SNAPSHOT_DIR / f"{name}.aux.json"
-        aux = json.loads(aux_path.read_text(encoding="UTF-8"))
+        aux = _load_aux(name)
 
         input_path = _SNAPSHOT_DIR / f"{name}.input.html"
         expected_path = _SNAPSHOT_DIR / f"{name}.expected.md"
@@ -92,8 +91,8 @@ class TestWikiHtmlToPlaintextSnapshot:
         # per-test overrides (for titles not in the global name_map).
         names_map = shared_name_map | aux["name_map_overrides"]
 
-        # Derive page name from snapshot name for same-page link detection.
-        page_name = name[0].upper() + name[1:] if name else name
+        # The fixture record describes the page title and reference setting.
+        page_name, refs = _fixture_shape(name, aux)
 
         # run_pipeline handles all post-processing (nbsp→space, hair→&hairsp;, strip).
         output, _ = await run_pipeline(
@@ -103,7 +102,7 @@ class TestWikiHtmlToPlaintextSnapshot:
             names_map=names_map,
             wiki_dir=tmp / "general",
             wiki_lang_dir=isolated_lang,
-            refs=True,
+            refs=refs,
             page_name=page_name,
         )
 

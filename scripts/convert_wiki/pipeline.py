@@ -27,7 +27,8 @@ Key functions:
 """
 
 import re
-from collections.abc import Callable, Mapping, MutableMapping, MutableSet
+from collections.abc import AsyncIterator, Callable, Mapping, MutableMapping, MutableSet
+from contextlib import asynccontextmanager
 from os import PathLike
 from pathlib import PurePath
 
@@ -1011,18 +1012,13 @@ def _make_converter(
     )
 
 
-async def _create_session_and_run(
-    html: BeautifulSoup,
-    *,
-    redirect_map: MutableMapping[str, _RedirectInfo] | None = None,
-    image_metadata: Mapping[str, str] | None = None,
-    cache_path: PurePath | None = None,
-    names_map: Mapping[str, str] | None = None,
-    wiki_dir: PathLike[str] | None = None,
-    wiki_lang_dir: PathLike[str] | None = None,
-    refs: bool = True,
-) -> tuple[str, set[str]]:
-    """Create a ClientSession and run the full pipeline."""
+@asynccontextmanager
+async def _make_session() -> AsyncIterator[RetryClient]:
+    """Yield a retrying session for the Wikimedia APIs.
+
+    Every caller reaches the APIs through the same connector, headers, and
+    retry policy, so the configuration has one definition.
+    """
     async with ClientSession(
         connector=TCPConnector(limit_per_host=_cfg._MAX_CONCURRENT_REQUESTS_PER_HOST),
         headers={
@@ -1042,16 +1038,32 @@ async def _create_session_and_run(
             raise_for_status=False,
         )
         try:
-            return await run_pipeline(
-                html,
-                session=session,
-                redirect_map=redirect_map,
-                image_metadata=image_metadata,
-                cache_path=cache_path,
-                names_map=names_map,
-                wiki_dir=wiki_dir,
-                wiki_lang_dir=wiki_lang_dir,
-                refs=refs,
-            )
+            yield session
         finally:
             await session.close()
+
+
+async def _create_session_and_run(
+    html: BeautifulSoup,
+    *,
+    redirect_map: MutableMapping[str, _RedirectInfo] | None = None,
+    image_metadata: Mapping[str, str] | None = None,
+    cache_path: PurePath | None = None,
+    names_map: Mapping[str, str] | None = None,
+    wiki_dir: PathLike[str] | None = None,
+    wiki_lang_dir: PathLike[str] | None = None,
+    refs: bool = True,
+) -> tuple[str, set[str]]:
+    """Create a ClientSession and run the full pipeline."""
+    async with _make_session() as session:
+        return await run_pipeline(
+            html,
+            session=session,
+            redirect_map=redirect_map,
+            image_metadata=image_metadata,
+            cache_path=cache_path,
+            names_map=names_map,
+            wiki_dir=wiki_dir,
+            wiki_lang_dir=wiki_lang_dir,
+            refs=refs,
+        )

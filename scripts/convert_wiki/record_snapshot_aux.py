@@ -8,14 +8,16 @@ Two subcommands:
     Commons API for the description of every image it references, then write
     ``api_titles``, ``api_responses``, ``redirect_cache``, and
     ``image_metadata`` into the snapshot aux fixture.  ``name_map_overrides``
-    is preserved.
+    and the fixture's rendering shape are preserved.
 
 ``expected <name>``
     Regenerate ``snapshots/<name>.expected.md`` from the aux fixture without
     network access.
 
-Run ``record``, then Prettier (which may reorder JSON keys), then ``expected``:
-the expected output must be generated from the final on-disk aux data.
+A fixture record can describe its own rendering shape: ``page_name`` overrides
+the title its file name implies, and ``refs: false`` drops reference
+citations.  Run ``record``, then ``expected``: the expected output is generated
+from the aux data the recorder wrote.
 
 Usage::
 
@@ -32,17 +34,15 @@ from collections.abc import MutableMapping, Sequence
 from contextlib import AbstractAsyncContextManager
 from pathlib import Path
 from types import TracebackType
-from typing import TYPE_CHECKING, NotRequired, Self, TypedDict, cast
+from typing import TYPE_CHECKING, NotRequired, TypedDict, cast
 
 import json5
-from aiohttp import ClientResponse, ClientSession, TCPConnector
-from aiohttp_retry import RetryClient
+from aiohttp import ClientResponse
 from asyncer import runnify
 from bs4 import BeautifulSoup
 
 from scripts.convert_wiki import api as _api
-from scripts.convert_wiki import config as _cfg
-from scripts.convert_wiki.pipeline import run_pipeline
+from scripts.convert_wiki.pipeline import _make_session, run_pipeline
 from scripts.convert_wiki.types import _RedirectInfo
 
 """Public API of this module (empty: no symbols are exported)."""
@@ -77,6 +77,30 @@ class _AuxFixture(TypedDict):
     redirect_cache: dict[str, _RedirectEntry]
     image_metadata: dict[str, str]
     name_map_overrides: dict[str, str]
+    page_name: NotRequired[str]
+    refs: NotRequired[bool]
+
+
+class _CapturedResponse:
+    """An entered response whose JSON body is recorded into *sink*."""
+
+    def __init__(self, response: ClientResponse, sink: list[dict[str, object]]) -> None:
+        """Store the entered response and the capture list."""
+        self._response = response
+        self._sink = sink
+
+    @property
+    def status(self) -> int:
+        """Return the HTTP status of the entered response."""
+        return self._response.status
+
+    async def json(self) -> object:
+        """Return the decoded body, capturing it on the way through."""
+        data = await self._response.json()
+        # aiohttp's ``json()`` is untyped (returns ``Any``); the body is the
+        # MediaWiki API response whose shape ``_resolve_redirects`` parses.
+        self._sink.append(cast("dict[str, object]", data))
+        return data
 
 
 class _RecordingResponse:
@@ -90,20 +114,10 @@ class _RecordingResponse:
         """Store the wrapped context manager and the capture list."""
         self._context = context
         self._sink = sink
-        self._response: ClientResponse | None = None
 
-    @property
-    def status(self) -> int:
-        """Return the HTTP status of the entered response."""
-        if self._response is None:
-            msg = "HTTP status read before entering the response context"
-            raise RuntimeError(msg)
-        return self._response.status
-
-    async def __aenter__(self) -> Self:
+    async def __aenter__(self) -> _CapturedResponse:
         """Enter the wrapped context manager."""
-        self._response = await self._context.__aenter__()
-        return self
+        return _CapturedResponse(await self._context.__aenter__(), self._sink)
 
     async def __aexit__(
         self,
@@ -113,17 +127,6 @@ class _RecordingResponse:
     ) -> bool | None:
         """Leave the wrapped context manager."""
         return await self._context.__aexit__(exc_type, exc, tb)
-
-    async def json(self) -> object:
-        """Return the decoded body, capturing it on the way through."""
-        if self._response is None:
-            msg = "JSON body read before entering the response context"
-            raise RuntimeError(msg)
-        data = await self._response.json()
-        # aiohttp's ``json()`` is untyped (returns ``Any``); the body is the
-        # MediaWiki API response whose shape ``_resolve_redirects`` parses.
-        self._sink.append(cast("dict[str, object]", data))
-        return data
 
 
 class _RecordingSession:
@@ -141,18 +144,84 @@ class _RecordingSession:
         return _RecordingResponse(self._session.get(url), self.responses)
 
 
+"""Fields whose aux value must be a JSON object mapping strings to strings."""
+_AUX_STRING_MAPS = ("image_metadata", "name_map_overrides")
+
+
 def _aux_path(name: str) -> Path:
     """Return the aux fixture path for snapshot *name*."""
     return _SNAPSHOT_DIR / f"{name}.aux.json"
 
 
 def _load_aux(name: str) -> _AuxFixture:
-    """Load the aux fixture for snapshot *name*."""
-    loaded = json.loads(_aux_path(name).read_text(encoding="UTF-8"))
-    # The aux fixture is a checked-in artifact of this recorder and is
-    # validated by the snapshot and replay tests; narrowing every nested field
-    # would duplicate that validation.
+    """Load and validate the aux fixture for snapshot *name*.
+
+    A malformed fixture names itself in the error instead of surfacing as a
+    bare ``KeyError`` inside the recorder.
+    """
+    path = _aux_path(name)
+    loaded = json.loads(path.read_text(encoding="UTF-8"))
+    if not isinstance(loaded, dict):
+        msg = f"{path}: expected a JSON object"
+        raise ValueError(msg)
+    for field in ("api_responses", "redirect_cache", *_AUX_STRING_MAPS):
+        if field not in loaded:
+            msg = f"{path}: missing required field {field!r}"
+            raise ValueError(msg)
+    batches = loaded["api_responses"]
+    if not isinstance(batches, list) or not all(
+        isinstance(batch, dict) for batch in batches
+    ):
+        msg = f"{path}: 'api_responses' must be a list of objects"
+        raise ValueError(msg)
+    for field in _AUX_STRING_MAPS:
+        mapping = loaded[field]
+        if not isinstance(mapping, dict) or not all(
+            isinstance(key, str) and isinstance(value, str)
+            for key, value in mapping.items()
+        ):
+            msg = f"{path}: {field!r} must map strings to strings"
+            raise ValueError(msg)
+    cache = loaded["redirect_cache"]
+    if not isinstance(cache, dict):
+        msg = f"{path}: 'redirect_cache' must be an object"
+        raise ValueError(msg)
+    for title, entry in cache.items():
+        if not isinstance(entry, dict) or not isinstance(entry.get("to"), str):
+            msg = f"{path}: redirect_cache[{title!r}] must carry a string 'to'"
+            raise ValueError(msg)
+        fragment = entry.get("tofragment")
+        if fragment is not None and not isinstance(fragment, str):
+            msg = f"{path}: redirect_cache[{title!r}].tofragment must be a string"
+            raise ValueError(msg)
+    page_name = loaded.get("page_name")
+    if page_name is not None and not isinstance(page_name, str):
+        msg = f"{path}: 'page_name' must be a string"
+        raise ValueError(msg)
+    refs = loaded.get("refs")
+    if refs is not None and not isinstance(refs, bool):
+        msg = f"{path}: 'refs' must be a boolean"
+        raise ValueError(msg)
+    # The fixture is a checked-in artifact of this recorder and every field the
+    # recorder reads is checked above; the batches' inner MediaWiki shape is
+    # validated by the snapshot and replay tests.
     return cast("_AuxFixture", loaded)
+
+
+def _fixture_shape(name: str, aux: _AuxFixture) -> tuple[str, bool]:
+    """Return the ``(page_name, refs)`` the fixture record *aux* renders with.
+
+    This is the single definition of a fixture's rendering shape: the snapshot
+    tests and the recorder both resolve it here, so a recorded shape drives
+    regeneration and the test that reads it.
+    """
+    page_name = aux.get("page_name")
+    refs = aux.get("refs")
+    if page_name is None:
+        page_name = name[0].upper() + name[1:] if name else name
+    if refs is None:
+        refs = True
+    return page_name, refs
 
 
 async def _record(name: str) -> _AuxFixture:
@@ -166,41 +235,21 @@ async def _record(name: str) -> _AuxFixture:
     image_filenames = _api._collect_image_filenames(html)
     cache: MutableMapping[str, _RedirectInfo] = {}
 
-    async with ClientSession(
-        connector=TCPConnector(limit_per_host=_cfg._MAX_CONCURRENT_REQUESTS_PER_HOST),
-        headers={
-            "Accept-Encoding": "gzip",
-            "User-Agent": _cfg.USER_AGENT,
-        },
-        trust_env=True,
-    ) as raw_session:
-        session = RetryClient(
-            client_session=raw_session,
-            retry_options=_cfg._WikimediaRetry(
-                attempts=3,
-                start_timeout=1.0,
-                max_timeout=30.0,
-                statuses={429},
-            ),
-            raise_for_status=False,
-        )
+    async with _make_session() as session:
         recorder = _RecordingSession(session)
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                await _api._resolve_redirects(
-                    cast("ClientType", recorder),
-                    titles,
-                    cache,
-                    cache_path=Path(tmp) / "redirect_cache.json",
-                )
-            # Image descriptions go through the plain session: recording their
-            # bodies would break the ``api_responses`` batch invariant that
-            # ``TestSnapshotAuxFixtures`` checks.
-            image_metadata = await _api._resolve_image_metadata(
-                cast("ClientType", session), image_filenames
+        with tempfile.TemporaryDirectory() as tmp:
+            await _api._resolve_redirects(
+                cast("ClientType", recorder),
+                titles,
+                cache,
+                cache_path=Path(tmp) / "redirect_cache.json",
             )
-        finally:
-            await session.close()
+        # Image descriptions go through the plain session: recording their
+        # bodies would break the ``api_responses`` batch invariant that
+        # ``TestSnapshotAuxFixtures`` checks.
+        image_metadata = await _api._resolve_image_metadata(
+            cast("ClientType", session), image_filenames
+        )
 
     api_titles = [
         title for chunk in recorder.title_chunks for title in chunk.split("|") if title
@@ -212,7 +261,7 @@ async def _record(name: str) -> _AuxFixture:
         )
         raise RuntimeError(msg)
 
-    return {
+    recorded: _AuxFixture = {
         "api_titles": api_titles,
         "api_responses": recorder.responses,
         "redirect_cache": {
@@ -222,11 +271,18 @@ async def _record(name: str) -> _AuxFixture:
         "image_metadata": image_metadata,
         "name_map_overrides": aux["name_map_overrides"],
     }
+    # A fixture that describes its own rendering shape keeps that shape.
+    if "page_name" in aux:
+        recorded["page_name"] = aux["page_name"]
+    if "refs" in aux:
+        recorded["refs"] = aux["refs"]
+    return recorded
 
 
 async def _write_expected(name: str) -> int:
     """Regenerate ``<name>.expected.md`` from the aux fixture; return its size."""
     aux = _load_aux(name)
+    page_name, refs = _fixture_shape(name, aux)
     html = BeautifulSoup(
         (_SNAPSHOT_DIR / f"{name}.input.html").read_text(encoding="UTF-8"),
         "html.parser",
@@ -250,11 +306,17 @@ async def _write_expected(name: str) -> int:
             names_map=names_map,
             wiki_dir=wiki_dir,
             wiki_lang_dir=lang_dir,
-            refs=True,
-            page_name=name[0].upper() + name[1:] if name else name,
+            refs=refs,
+            page_name=page_name,
         )
 
-    (_SNAPSHOT_DIR / f"{name}.expected.md").write_text(output, encoding="UTF-8")
+    expected_path = _SNAPSHOT_DIR / f"{name}.expected.md"
+    tmp_path = expected_path.with_suffix(".tmp")
+    try:
+        tmp_path.write_text(output, encoding="UTF-8")
+        tmp_path.replace(expected_path)
+    finally:
+        tmp_path.unlink(missing_ok=True)
     return len(output)
 
 
