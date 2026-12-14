@@ -1305,6 +1305,23 @@ class TestHeaderHandling:
         )
         assert "<!-- markdownlint-disable-next-line MD024 -->" in result
 
+    def test_md024_suppression_marks_the_later_shallow_heading(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A repeated heading registers in document order, not level by level.
+
+        The first ``<h2>Same</h2>`` sits two wrappers deeper than the second,
+        so a walk that completes shallower nodes first registers the second
+        heading first and puts the MD024 comment on the earlier, deeper one.
+        Document order puts it on the later heading, which is the repeat
+        markdownlint has to be told to ignore.
+        """
+        result = _convert(converter, "<div><div><h2>Same</h2></div></div><h2>Same</h2>")
+        assert (
+            result
+            == "## same\n\n<!-- markdownlint-disable-next-line MD024 -->\n## same\n\n"
+        )
+
     @pytest.mark.anyio
     async def test_heading_anchor_span_preserves_text(
         self, converter: WikiHtmlConverter
