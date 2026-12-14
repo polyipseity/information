@@ -54,7 +54,7 @@ async def _apply_rename(
     occupant = await _find_child_exact(lang_dir, new_name)
     if occupant is not None and not await occupant.is_symlink():
         msg = f"rename target already exists: {new_note}"
-        raise ValueError(msg)
+        raise FileExistsError(msg)
     tmp_note = lang_dir / f"{old_stem}.md.tmp"
     await old_note.rename(tmp_note)
     rename(fspath(tmp_note), fspath(new_note))

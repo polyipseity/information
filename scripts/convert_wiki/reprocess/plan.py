@@ -200,6 +200,35 @@ async def plan_reprocess(
             )
             raise ValueError(msg)
         scanned_lookup[key] = (from_stem, lang_dir, symlink)
+
+    planned_redirects: dict[tuple[str, str], tuple[str, str]] = {}
+
+    def _plan_redirect_write(action: _SymlinkAction, title: str) -> None:
+        """Add a redirect write, refusing a name two titles claim differently.
+
+        Two titles whose stems coincide cannot both own the name, and the
+        later write would silently retarget the earlier one, so a differing
+        target stops the run before anything is written.  Two titles that
+        agree add one write rather than two.
+        """
+        planned = planned_redirects.get((action.from_stem, action.lang_dir_name))
+        if planned is None:
+            planned_redirects[(action.from_stem, action.lang_dir_name)] = (
+                title,
+                action.to_stem,
+            )
+            symlink_actions.append(action)
+            return
+        previous_title, previous_target = planned
+        if previous_target == action.to_stem:
+            return
+        msg = (
+            f"redirect titles {previous_title!r} and {title!r} in "
+            f"{action.lang_dir_name} plan one stem {action.from_stem!r} with "
+            f"different targets, {previous_target!r} and {action.to_stem!r}"
+        )
+        raise ValueError(msg)
+
     for title, info in redirect_cache.items():
         if title in _cfg._CITATION_UI_TITLES:
             continue
@@ -227,24 +256,26 @@ async def plan_reprocess(
                     )
                 continue
             if key not in scanned_lookup:
-                symlink_actions.append(
+                _plan_redirect_write(
                     _SymlinkAction(
                         kind=_SymlinkActionKind.CREATE,
                         from_stem=from_stem,
                         to_stem=expected_stem,
                         lang_dir_name=lang_dir_name,
-                    )
+                    ),
+                    title,
                 )
             else:
                 _, _, symlink = scanned_lookup[key]
                 if fspath(await symlink.readlink()) != expected:
-                    symlink_actions.append(
+                    _plan_redirect_write(
                         _SymlinkAction(
                             kind=_SymlinkActionKind.RETARGET,
                             from_stem=from_stem,
                             to_stem=expected_stem,
                             lang_dir_name=lang_dir_name,
-                        )
+                        ),
+                        title,
                     )
 
     rename_actions: list[_RenameAction] = []
