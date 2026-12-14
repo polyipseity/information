@@ -154,9 +154,8 @@ def _isolate_convert_wiki_paths(
     (``_DATA_DIRECTORY``, ``_ARCHIVES_COMMONS_*``) keep their real defaults so
     snapshot rendering sees the real archive index and name-map data.
     """
-    wiki_dir = tmp_path / "wiki"
+    wiki_dir = tmp_path / "wiki-default"
     lang_dir = wiki_dir / "eng"
-    lang_dir.mkdir(parents=True)
 
     monkeypatch.setattr(config, "_CONVERTED_WIKI_DIRECTORY", wiki_dir)
     monkeypatch.setattr(config, "_CONVERTED_WIKI_LANGUAGE_DIRECTORY", lang_dir)
@@ -165,3 +164,5 @@ def _isolate_convert_wiki_paths(
         "_REDIRECT_CACHE_PATH",
         tmp_path / f"{config._NAMES_MAP_NAME}.redirect_cache.json",
     )
+    wiki_dir.mkdir(parents=True, exist_ok=True)
+    lang_dir.mkdir(parents=True, exist_ok=True)
