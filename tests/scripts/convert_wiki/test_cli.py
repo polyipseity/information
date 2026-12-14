@@ -543,6 +543,7 @@ class TestMainReprocess:
         """--reprocess should run reprocess_articles and skip HTML input."""
         report = _ReprocessReport(
             mappings_added=1,
+            mappings_changed=0,
             symlinks_created=0,
             symlinks_removed=0,
             symlinks_retargeted=0,
@@ -576,10 +577,10 @@ class TestMainReprocess:
         mock_stdin.read.assert_not_called()
         mock_run.assert_not_called()
         mock_print.assert_any_call(
-            "Reprocess: mappings_added=1, symlinks_created=0, symlinks_removed=0, "
-            "symlinks_retargeted=0, files_renamed=0, articles_rewritten=0, "
-            "links_updated_corpus=0, symlinks_skipped=0, names_repaired=0, "
-            "dry_run=False"
+            "Reprocess: mappings_added=1, mappings_changed=0, symlinks_created=0, "
+            "symlinks_removed=0, symlinks_retargeted=0, files_renamed=0, "
+            "articles_rewritten=0, links_updated_corpus=0, symlinks_skipped=0, "
+            "names_repaired=0, dry_run=False"
         )
         mock_print.assert_any_call("Changed: Modern physics")
 
@@ -591,6 +592,7 @@ class TestMainReprocess:
         """--dry-run should be forwarded to the reprocess request."""
         report = _ReprocessReport(
             mappings_added=0,
+            mappings_changed=0,
             symlinks_created=0,
             symlinks_removed=0,
             symlinks_retargeted=0,
@@ -666,6 +668,7 @@ class TestMainReprocess:
 
         report = _ReprocessReport(
             mappings_added=0,
+            mappings_changed=0,
             symlinks_created=0,
             symlinks_removed=0,
             symlinks_retargeted=0,

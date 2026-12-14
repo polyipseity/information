@@ -220,7 +220,8 @@ class _ReprocessPlan:
 
     base_map: Mapping[str, str]
     effective_map: Mapping[str, str]
-    new_mapping_keys: tuple[str, ...]
+    mapping_keys_added: tuple[str, ...]
+    mapping_keys_changed: tuple[str, ...]
     stem_migrations: tuple[_StemMigration, ...]
     symlink_actions: tuple[_SymlinkAction, ...]
     rename_actions: tuple[_RenameAction, ...]
@@ -237,6 +238,7 @@ class _ReprocessReport:
     """Summary of a completed reprocess run."""
 
     mappings_added: int
+    mappings_changed: int
     symlinks_created: int
     symlinks_removed: int
     symlinks_retargeted: int

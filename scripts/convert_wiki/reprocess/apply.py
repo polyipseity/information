@@ -204,7 +204,8 @@ async def apply_reprocess_plan(
     changed = tuple(
         dict.fromkeys(
             [
-                *plan.new_mapping_keys,
+                *plan.mapping_keys_added,
+                *plan.mapping_keys_changed,
                 *(rename_action.old_stem for rename_action in plan.rename_actions),
                 *(action.from_stem for action in plan.symlink_actions),
                 *(Path(target).name.removesuffix(".md") for target in rewrites),
@@ -214,7 +215,8 @@ async def apply_reprocess_plan(
 
     if dry_run:
         return _ReprocessReport(
-            mappings_added=len(plan.new_mapping_keys),
+            mappings_added=len(plan.mapping_keys_added),
+            mappings_changed=len(plan.mapping_keys_changed),
             symlinks_created=sum(
                 1
                 for action in plan.symlink_actions
@@ -300,7 +302,8 @@ async def apply_reprocess_plan(
     _reload_names_map()
 
     return _ReprocessReport(
-        mappings_added=len(plan.new_mapping_keys),
+        mappings_added=len(plan.mapping_keys_added),
+        mappings_changed=len(plan.mapping_keys_changed),
         symlinks_created=symlinks_created,
         symlinks_removed=symlinks_removed,
         symlinks_retargeted=symlinks_retargeted,

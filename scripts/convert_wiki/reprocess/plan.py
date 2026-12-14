@@ -129,7 +129,7 @@ async def plan_reprocess(
     )
     base = base_map if base_map is not None else _cfg._NAMES_MAP
     effective_map = _merge_names_maps(base, request.mappings)
-    new_keys = _new_mapping_keys(base, effective_map)
+    key_changes = _new_mapping_keys(base, effective_map)
     # A key two titles claim differently cannot be applied, so the lookup
     # index is built here first: planning fails before anything is decided,
     # and a dry run reports the defect instead of a plan.
@@ -333,7 +333,8 @@ async def plan_reprocess(
     return _ReprocessPlan(
         base_map=base,
         effective_map=effective_map,
-        new_mapping_keys=new_keys,
+        mapping_keys_added=key_changes.added,
+        mapping_keys_changed=key_changes.changed,
         stem_migrations=stem_migrations,
         symlink_actions=tuple(symlink_actions),
         rename_actions=tuple(rename_actions),

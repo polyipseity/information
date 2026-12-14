@@ -162,9 +162,26 @@ def _load_names_map(name_map_path: PathLike[str] | None = None) -> dict[str, str
         Path to the name map JSONC file.
         Defaults to ``_DATA_DIRECTORY / \"{_NAMES_MAP_NAME}.name_map.jsonc\"``.
     """
-    path = name_map_path or _DATA_DIRECTORY / f"{_NAMES_MAP_NAME}.name_map.jsonc"
-    with open(path, "rt", encoding="UTF-8") as f:
-        return json5.load(f)
+    path = PathlibPath(
+        name_map_path or _DATA_DIRECTORY / f"{_NAMES_MAP_NAME}.name_map.jsonc"
+    )
+    try:
+        with open(path, "rt", encoding="UTF-8") as f:
+            loaded = json5.load(f)
+    except FileNotFoundError as err:
+        msg = (
+            f"name map not found ({_NAMES_MAP_NAME}.name_map.jsonc): {path}. "
+            "Create it with `uv run -m scripts.convert_wiki --reprocess "
+            "--mapping <title> <stem>` (or restore the file)."
+        )
+        raise RuntimeError(msg) from err
+    except (ValueError, RecursionError) as err:
+        msg = f"name map is not valid JSONC: {path}"
+        raise RuntimeError(msg) from err
+    if not isinstance(loaded, dict):
+        msg = f"name map must contain a JSON object: {path}"
+        raise TypeError(msg)
+    return loaded
 
 
 """Assigned at module level: loaded from JSONC only."""

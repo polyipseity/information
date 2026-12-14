@@ -8,6 +8,8 @@ import os
 from os import PathLike
 from pathlib import Path as PathlibPath
 
+import pytest
+
 from scripts.convert_wiki import config as _mod
 
 """Public API of this test module (empty: no symbols are exported)."""
@@ -44,3 +46,12 @@ class TestConstants:
     def test_names_map_exists(self) -> None:
         """_NAMES_MAP should be a dict loaded from the JSONC name map."""
         assert isinstance(_mod._NAMES_MAP, dict)  # noqa: SLF001
+
+    def test_missing_names_map_names_the_repair(self, tmp_path: PathLike[str]) -> None:
+        """A missing name map must name the path and the command that creates it."""
+        missing = PathlibPath(os.fspath(tmp_path)) / "absent.jsonc"
+        with pytest.raises(RuntimeError, match=r"convert_wiki\.name_map\.jsonc") as exc:
+            _mod._load_names_map(missing)  # noqa: SLF001
+        message = str(exc.value)
+        assert str(missing) in message
+        assert "uv run -m scripts.convert_wiki --reprocess" in message

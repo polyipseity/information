@@ -244,7 +244,16 @@ def _load_mapping_file(path: Path) -> dict[str, str]:
     if not isinstance(loaded, dict):
         msg = f"--mapping-file must contain a JSON object: {path}"
         raise TypeError(msg)
-    return {str(key): str(value) for key, value in loaded.items()}
+    mappings: dict[str, str] = {}
+    for key, value in loaded.items():
+        if not isinstance(key, str):
+            msg = f"mapping key must be a string: {key!r}"
+            raise TypeError(msg)
+        if not isinstance(value, str):
+            msg = f"{key!r} must map to a string, got {type(value).__name__}"
+            raise TypeError(msg)
+        mappings[key] = value
+    return mappings
 
 
 async def _run_reprocess_maintenance(
@@ -284,6 +293,7 @@ async def _run_reprocess_maintenance(
     print(
         "Reprocess: "
         f"mappings_added={report.mappings_added}, "
+        f"mappings_changed={report.mappings_changed}, "
         f"symlinks_created={report.symlinks_created}, "
         f"symlinks_removed={report.symlinks_removed}, "
         f"symlinks_retargeted={report.symlinks_retargeted}, "
