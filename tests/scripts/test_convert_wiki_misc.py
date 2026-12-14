@@ -149,10 +149,10 @@ class TestFormattingAgnostic:
             "<ul><li>\n  Multi-line\n  list item.\n</li></ul>", "html.parser"
         )
 
-        result_compact = await converter.convert(
+        result_compact = converter.convert(
             compact, out_to_archive=set(), redirect_map={}, refs=True
         )
-        result_expanded = await converter.convert(
+        result_expanded = converter.convert(
             expanded, out_to_archive=set(), redirect_map={}, refs=True
         )
         assert result_compact == result_expanded
@@ -173,9 +173,9 @@ class TestFormattingAgnostic:
         compact = BeautifulSoup("<p>Multi-line paragraph.</p>", "html.parser")
         expanded = BeautifulSoup("<p>\n  Multi-line\n  paragraph.\n</p>", "html.parser")
 
-        assert await converter.convert(
+        assert converter.convert(
             compact, out_to_archive=set(), redirect_map={}, refs=True
-        ) == await converter.convert(
+        ) == converter.convert(
             expanded, out_to_archive=set(), redirect_map={}, refs=True
         )
 
@@ -201,9 +201,9 @@ class TestFormattingAgnostic:
             "html.parser",
         )
 
-        assert await converter.convert(
+        assert converter.convert(
             compact, out_to_archive=set(), redirect_map={}, refs=True
-        ) == await converter.convert(
+        ) == converter.convert(
             expanded, out_to_archive=set(), redirect_map={}, refs=True
         )
 
@@ -221,9 +221,9 @@ class TestFormattingAgnostic:
         compact = BeautifulSoup("<h2>Multi-line header</h2>", "html.parser")
         expanded = BeautifulSoup("<h2>\n  Multi-line\n  header\n</h2>", "html.parser")
 
-        assert await converter.convert(
+        assert converter.convert(
             compact, out_to_archive=set(), redirect_map={}, refs=True
-        ) == await converter.convert(
+        ) == converter.convert(
             expanded, out_to_archive=set(), redirect_map={}, refs=True
         )
 
@@ -248,9 +248,9 @@ class TestFormattingAgnostic:
             "html.parser",
         )
 
-        assert await converter.convert(
+        assert converter.convert(
             compact, out_to_archive=set(), redirect_map={}, refs=True
-        ) == await converter.convert(
+        ) == converter.convert(
             expanded, out_to_archive=set(), redirect_map={}, refs=True
         )
 
@@ -271,9 +271,9 @@ class TestFormattingAgnostic:
             "html.parser",
         )
 
-        assert await converter.convert(
+        assert converter.convert(
             compact, out_to_archive=set(), redirect_map={}, refs=True
-        ) == await converter.convert(
+        ) == converter.convert(
             expanded, out_to_archive=set(), redirect_map={}, refs=True
         )
 
@@ -298,9 +298,9 @@ class TestFormattingAgnostic:
             "html.parser",
         )
 
-        assert await converter.convert(
+        assert converter.convert(
             compact, out_to_archive=set(), redirect_map={}, refs=True
-        ) == await converter.convert(
+        ) == converter.convert(
             expanded, out_to_archive=set(), redirect_map={}, refs=True
         )
 
@@ -324,9 +324,9 @@ class TestFormattingAgnostic:
             "html.parser",
         )
 
-        assert await converter.convert(
+        assert converter.convert(
             compact, out_to_archive=set(), redirect_map={}, refs=True
-        ) == await converter.convert(
+        ) == converter.convert(
             expanded, out_to_archive=set(), redirect_map={}, refs=True
         )
 
@@ -345,7 +345,7 @@ class TestFormattingAgnostic:
             "<ul><li>\n    Some text that is hard-wrapped\n    in the HTML source.\n</li></ul>",
             "html.parser",
         )
-        result = await converter.convert(
+        result = converter.convert(
             html, out_to_archive=set(), redirect_map={}, refs=True
         )
         # List item content (after "- " prefix) should be a single line
@@ -377,7 +377,7 @@ class TestConverterLinkSpacing:
         for a in div.find_all("a"):
             a.attrs.pop("title", None)
         converter = WikiHtmlConverter()
-        result = await converter.convert(
+        result = converter.convert(
             div, out_to_archive=set(), refs=False, redirect_map={}
         )
         assert "a [link](https://en.wikipedia.org/wiki/Example) applied" in result
@@ -394,7 +394,7 @@ class TestConverterLinkSpacing:
         for a in div.find_all("a"):
             a.attrs.pop("title", None)
         converter = WikiHtmlConverter()
-        result = await converter.convert(
+        result = converter.convert(
             div, out_to_archive=set(), refs=False, redirect_map={}
         )
         assert (
@@ -414,7 +414,7 @@ class TestConverterLinkSpacing:
         for a in div.find_all("a"):
             a.attrs.pop("title", None)
         converter = WikiHtmlConverter()
-        result = await converter.convert(
+        result = converter.convert(
             div, out_to_archive=set(), refs=False, redirect_map={}
         )
         assert result.startswith(
@@ -439,7 +439,7 @@ class TestConverterLinkSpacing:
         for a in div.find_all("a"):
             a.attrs.pop("title", None)
         converter = WikiHtmlConverter()
-        result = await converter.convert(
+        result = converter.convert(
             div, out_to_archive=set(), refs=False, redirect_map={}
         )
         assert (
@@ -493,7 +493,7 @@ class TestBlockMathParagraphAffiliation:
             f"<p>before {self._block_math_span(r'{\displaystyle f(x)}')} after</p>",
             "html.parser",
         )
-        result = await converter.convert(
+        result = converter.convert(
             html, out_to_archive=set(), redirect_map={}, refs=True
         )
         assert "\nbefore $$f(x)$$ after\n\n" in result
@@ -509,7 +509,7 @@ class TestBlockMathParagraphAffiliation:
             f"<p>before {self._block_math_span(r'{\displaystyle g(y)}')}</p>",
             "html.parser",
         )
-        result = await converter.convert(
+        result = converter.convert(
             html, out_to_archive=set(), redirect_map={}, refs=True
         )
         assert "\nbefore $$g(y)$$\n\n" in result
@@ -525,7 +525,7 @@ class TestBlockMathParagraphAffiliation:
             f"<p>{self._block_math_span(r'{\displaystyle h(z)}')} after</p>",
             "html.parser",
         )
-        result = await converter.convert(
+        result = converter.convert(
             html, out_to_archive=set(), redirect_map={}, refs=True
         )
         assert "\n$$h(z)$$ after\n\n" in result
@@ -541,7 +541,7 @@ class TestBlockMathParagraphAffiliation:
             f"<p>{self._block_math_span(r'{\displaystyle k(w)}')}</p>",
             "html.parser",
         )
-        result = await converter.convert(
+        result = converter.convert(
             html, out_to_archive=set(), redirect_map={}, refs=True
         )
         assert "\n$$k(w)$$\n\n" in result
@@ -560,7 +560,7 @@ class TestBlockMathParagraphAffiliation:
             f"middle {self._block_math_span(r'{\displaystyle c(d)}')} end</p>",
             "html.parser",
         )
-        result = await converter.convert(
+        result = converter.convert(
             html, out_to_archive=set(), redirect_map={}, refs=True
         )
         assert "\nstart $$a(b)$$ middle $$c(d)$$ end\n\n" in result
@@ -585,9 +585,9 @@ class TestBlockMathParagraphAffiliation:
             "html.parser",
         )
 
-        assert await converter.convert(
+        assert converter.convert(
             compact, out_to_archive=set(), redirect_map={}, refs=True
-        ) == await converter.convert(
+        ) == converter.convert(
             expanded, out_to_archive=set(), redirect_map={}, refs=True
         )
 
@@ -887,7 +887,7 @@ class TestPipeInMathTableIntegration:
         )
         html = BeautifulSoup(html_text, "html.parser")
 
-        output = await converter.convert(
+        output = converter.convert(
             html, out_to_archive=set(), redirect_map={}, refs=True
         )
         assert r"$$x\vert y$$" in output, f"Expected \\vert in output, got: {output!r}"
@@ -1013,7 +1013,7 @@ class TestTexHtmlToLatexRadical:
         html = BeautifulSoup(html_content, "html.parser")
         # sfrac replacement happens in _preprocess_html, not in the converter.
         _preprocess_html(html)
-        result = await converter.convert(
+        result = converter.convert(
             html, out_to_archive=set(), redirect_map={}, refs=True
         )
         assert r"\frac{\sqrt[4]{2} }{\sqrt{ {\sigma} } }" in result, (
@@ -1265,8 +1265,6 @@ async def test_inline_math_count_block_math_fixture(
         + " after</p>",
         "html.parser",
     )
-    output = await converter.convert(
-        html, out_to_archive=set(), redirect_map={}, refs=True
-    )
+    output = converter.convert(html, out_to_archive=set(), redirect_map={}, refs=True)
     count = len(re.findall(r"(?<!\$)\$(?!\$).+?(?<!\$)\$(?!\$)", output))
     assert count == 0, f"Expected 0 inline math blocks, got {count}"

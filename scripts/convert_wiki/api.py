@@ -417,7 +417,7 @@ async def _resolve_image_metadata(
                 desc_converter = WikiHtmlConverter()
                 desc = fragment.div
                 if desc is not None:
-                    converted = await desc_converter.convert(
+                    converted = desc_converter.convert(
                         desc,
                         out_to_archive=set(),
                         redirect_map={},

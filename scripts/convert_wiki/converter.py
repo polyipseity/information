@@ -16,8 +16,8 @@ Dispatch is split into three tiers:
 
 1. **Class-gated** (checked first): selflink, bold-italic, audio, image —
    these depend on CSS classes, not tag names.
-2. **Parameterized** (need extra args): header (``seen_heading_texts``),
-   ol/ul/li (``list_stack``), anchor (async).
+2. **Explicit tag or parameter checks**: header (``seen_heading_texts``),
+   anchor (``<a>`` tag), ol/ul/li (``list_stack``).
 3. **Simple tag registry** (``_SIMPLE_TAG_HANDLERS``): 22 tags mapped to
    their handler methods via a class-level dict lookup.
 
@@ -52,7 +52,6 @@ from urllib.parse import quote, unquote
 
 import pathvalidate
 from anyio import Path
-from asyncer import SoonValue, create_task_group
 from bs4 import BeautifulSoup, NavigableString, PageElement, Tag
 from bs4.element import PreformattedString
 from country_converter import convert
@@ -377,7 +376,7 @@ class WikiHtmlConverter:
         rendered = f"{prefix}{core}{suffix}"
         return _escape_markdown(rendered) if escape else rendered
 
-    async def convert(
+    def convert(
         self,
         ele: PageElement,
         *,
@@ -439,7 +438,7 @@ class WikiHtmlConverter:
         # other per-call context on the instance.
         self._refs = refs
 
-        config = await self._dispatch(
+        config = self._dispatch(
             ele, classes, list_stack=list_stack, seen_heading_texts=seen_heading_texts
         )
         if config is None:
@@ -586,7 +585,7 @@ class WikiHtmlConverter:
             process_strings = process_strings_blockquote
 
         children = tuple(ele.children)
-        soon_values, list_stack = await self._convert_children(
+        child_strings, list_stack = self._convert_children(
             ele,
             list_stack=list_stack,
             out_to_archive=out_to_archive,
@@ -601,13 +600,13 @@ class WikiHtmlConverter:
             and not self._in_list_item(ele)
         ):
             parts: list[str] = []
-            for child, sv in zip(children, soon_values, strict=True):
+            for child, rendered in zip(children, child_strings, strict=True):
                 if parts and isinstance(child, Tag) and child.name in _BLOCK_TAGS:
                     parts.append("\n\n")
-                parts.append(sv.value)
+                parts.append(rendered)
             strings = "".join(parts)
         else:
-            strings = joiner.join(sv.value for sv in soon_values)
+            strings = joiner.join(child_strings)
         # When a list (<ul>/<ol>) is followed by a display-math-only <p>,
         # strip the trailing \n from the list output AND reduce the suffix
         # from "\n\n" to "\n" so the <p> prefix (space) can join the
@@ -652,7 +651,7 @@ class WikiHtmlConverter:
             strings = _indent_block_lines(strings)
         return strings and f"{leading}{config.prefix}{strings}{config.suffix}{trailing}"
 
-    async def _dispatch(
+    def _dispatch(
         self,
         ele: Tag,
         classes: frozenset[str],
@@ -701,7 +700,7 @@ class WikiHtmlConverter:
             return self._handle_image(ele, classes)
 
         if ele.name == "a" and "mw-file-description" not in classes:
-            return await self._handle_anchor(ele, classes)
+            return self._handle_anchor(ele, classes)
 
         if ele.name == "ol":
             return self._handle_ol(ele, classes, list_stack)
@@ -719,7 +718,7 @@ class WikiHtmlConverter:
 
         return None
 
-    async def _convert_children(
+    def _convert_children(
         self,
         ele: Tag,
         *,
@@ -729,30 +728,29 @@ class WikiHtmlConverter:
         refs: bool,
         redirect_map: Mapping[str, _RedirectInfo],
         seen_heading_texts: set[str],
-    ) -> tuple[list[SoonValue[str]], tuple[int, ...]]:
-        """Process child elements concurrently using task groups."""
-        soon_values: list[SoonValue[str]] = []
-        async with create_task_group() as tg:
-            for child in ele.children:
-                if (
-                    list_stack
-                    and list_stack[-1] >= 0
-                    and isinstance(child, Tag)
-                    and child.name == "li"
-                ):
-                    list_stack = (*list_stack[:-1], list_stack[-1] + 1)
-                soon_values.append(
-                    tg.soonify(self.convert)(
-                        child,
-                        out_to_archive=out_to_archive,
-                        list_stack=list_stack,
-                        escape=escape and ele.name not in {"code", "math"},
-                        refs=refs,
-                        redirect_map=redirect_map,
-                        seen_heading_texts=seen_heading_texts,
-                    )
+    ) -> tuple[list[str], tuple[int, ...]]:
+        """Render the element's children in document order."""
+        rendered: list[str] = []
+        for child in ele.children:
+            if (
+                list_stack
+                and list_stack[-1] >= 0
+                and isinstance(child, Tag)
+                and child.name == "li"
+            ):
+                list_stack = (*list_stack[:-1], list_stack[-1] + 1)
+            rendered.append(
+                self.convert(
+                    child,
+                    out_to_archive=out_to_archive,
+                    list_stack=list_stack,
+                    escape=escape and ele.name not in {"code", "math"},
+                    refs=refs,
+                    redirect_map=redirect_map,
+                    seen_heading_texts=seen_heading_texts,
                 )
-        return soon_values, list_stack
+            )
+        return rendered, list_stack
 
     # --- Tag handlers ---
 
@@ -1861,7 +1859,7 @@ class WikiHtmlConverter:
 
     @staticmethod
     def _normalize_external_math_punctuation(container: Tag) -> None:
-        """Absorb external punct into ``alttext`` before concurrent child conversion."""
+        """Absorb external punct into ``alttext`` before the children render."""
         for child in list(container.children):
             if not isinstance(child, Tag):
                 continue
@@ -2506,7 +2504,7 @@ class WikiHtmlConverter:
             else _markdown_link_target(stem_name)
         )
 
-    async def _handle_anchor(
+    def _handle_anchor(
         self, ele: Tag, classes: frozenset[str]
     ) -> _HandlerConfig | None:
         """Handle ``<a>`` link elements."""
@@ -2589,8 +2587,8 @@ class WikiHtmlConverter:
 
     """Tag handler registry: maps simple tag names to their handler methods.
 
-    Tags in this dict require no extra parameters (no ``list_stack``,
-    ``seen_heading_texts``, or async), so ``_dispatch`` calls the entry with
+    Tags in this dict require no extra parameters (no ``list_stack`` or
+    ``seen_heading_texts``), so ``_dispatch`` calls the entry with
     ``self`` as the receiver.  The entries are the unbound methods, not their
     names: a mistyped entry then fails at import time, and the type checker
     sees every dispatch edge.  The table comes last in the class body because

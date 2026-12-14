@@ -815,7 +815,7 @@ async def wiki_html_to_plaintext(
     if converter is None:
         soup = ele if isinstance(ele, BeautifulSoup) else None
         converter = WikiHtmlConverter(image_metadata=image_metadata, soup=soup)
-    result = await converter.convert(
+    result = converter.convert(
         ele,
         out_to_archive=out_to_archive,
         list_stack=list_stack,
