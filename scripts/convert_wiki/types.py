@@ -117,9 +117,18 @@ class _ApiResponse(TypedDict, total=False):
     error: _ApiError
 
 
-@dataclass
+def _identity(strings: str) -> str:
+    """Return *strings* unchanged: the default body post-processing."""
+    return strings
+
+
+@dataclass(frozen=True)
 class _HandlerConfig:
     """Configuration for a tag handler in the WikiHtmlConverter.
+
+    A handler builds one per element and hands it to ``convert``, which
+    adjusts it only through ``dataclasses.replace``: nothing may rewrite the
+    object a handler returned.
 
     Attributes
     ----------
@@ -130,20 +139,26 @@ class _HandlerConfig:
     joiner:
         String used to join inner child results.
     process_strings:
-        Callback for post-processing the concatenated inner text.
+        Callback for post-processing the concatenated inner text.  A handler
+        that rewrites the body supplies one; the default returns it as-is.
     full_result:
         Whether to return the processed result as-is, bypassing the
         ``prefix``/``suffix`` wrapping in ``WikiHtmlConverter.convert()``.
     list_stack:
         Override for the list nesting stack.
+    push_boundary_whitespace:
+        Whether ``WikiHtmlConverter.convert()`` moves the body's leading and
+        trailing whitespace outside ``prefix``/``suffix``.  Emphasis markers
+        need this: ``_ text_`` does not render as emphasis.
     """
 
     prefix: str = ""
     suffix: str = ""
     joiner: str = ""
-    process_strings: Callable[[str], str] = staticmethod(lambda s: s)
+    process_strings: Callable[[str], str] = _identity
     full_result: bool = False
     list_stack: tuple[int, ...] | None = None
+    push_boundary_whitespace: bool = False
 
 
 class _SymlinkActionKind(Enum):

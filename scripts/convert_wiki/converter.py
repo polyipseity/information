@@ -40,6 +40,7 @@ Related modules
 import html
 import re
 from collections.abc import Callable, Mapping, MutableSet
+from dataclasses import replace
 from os import PathLike
 from urllib.parse import quote, unquote
 
@@ -104,8 +105,8 @@ _COLLAPSE_EMPTY_BLOCKQUOTE_RE = re.compile(r">\n(?:>\n)+")
 _COLLAPSE_SPACES_REGEX = re.compile(r" {2,}")
 """Whitespace runs except hair space (U+200A)."""
 _WHITESPACE_EXCEPT_HAIR_RE = re.compile(r"[^\S\u200a]+")
-"""Captures the separator-prefixed display text in bold/italic processing."""
-_PROCESS_STRINGS_BI_REGEX = re.compile(r"^( *)(.*?)([\n ]*)$", re.DOTALL)
+"""Trailing whitespace run except hair space (U+200A)."""
+_TRAILING_WHITESPACE_EXCEPT_HAIR_RE = re.compile(r"[^\S\u200a]+\Z")
 """Matches bare URLs for autolink wrapping."""
 _BARE_URL_REGEX = re.compile(r"(?:https?://|www\.)[^\s<>]+")
 """Whitespace and separator chars for sidebar tight wrapping."""
@@ -139,6 +140,23 @@ def _wrap_bare_url(text: str) -> str:
     if _BARE_URL_REGEX.fullmatch(text):
         return f"<{text}>"
     return text
+
+
+def _split_boundary_whitespace(strings: str) -> tuple[str, str, str]:
+    """Split rendered text into leading whitespace, core, and trailing whitespace.
+
+    Emphasis markers cannot hold a space at their inner edge (``_ text_`` does
+    not render as emphasis), so the whitespace runs move outside the markers.
+    A hair space (U+200A) stays in the core because it is a deliberate visual
+    separator, not layout whitespace.
+    """
+    leading_match = _WHITESPACE_EXCEPT_HAIR_RE.match(strings)
+    leading = leading_match[0] if leading_match else ""
+    remainder = strings[len(leading) :]
+    trailing_match = _TRAILING_WHITESPACE_EXCEPT_HAIR_RE.search(remainder)
+    if trailing_match is None:
+        return leading, remainder, ""
+    return leading, remainder[: trailing_match.start()], trailing_match[0]
 
 
 def _paragraph_has_prose(ele: Tag) -> bool:
@@ -434,7 +452,7 @@ class WikiHtmlConverter:
                 _HEADER_REGEX.match(nxt.name)
                 or "mw-heading" in frozenset(nxt.get_attribute_list("class"))
             ):
-                config.suffix = "\n\n"
+                config = replace(config, suffix="\n\n")
 
         joiner = config.joiner
         process_strings = config.process_strings
@@ -442,7 +460,7 @@ class WikiHtmlConverter:
             list_stack = config.list_stack
 
         if "hatnote" in classes:
-            config.prefix = f"- {config.prefix.removesuffix('_')}"
+            config = replace(config, prefix=f"- {config.prefix.removesuffix('_')}")
             # Find the next non-empty sibling, skipping whitespace, empty
             # spans, and <link>/<style> elements.
             nxt = ele.find_next_sibling()
@@ -456,11 +474,15 @@ class WikiHtmlConverter:
                 or nxt.name == "blockquote"
                 or _BOXED_CLASSES & frozenset(nxt.get_attribute_list("class"))
             ):
-                config.suffix = f"{config.suffix.removeprefix('_')}\n\n"
+                config = replace(
+                    config, suffix=f"{config.suffix.removeprefix('_')}\n\n"
+                )
             elif spacing._effective_sibling_is_heading(ele):
-                config.suffix = f"{config.suffix.removeprefix('_')}\n\n"
+                config = replace(
+                    config, suffix=f"{config.suffix.removeprefix('_')}\n\n"
+                )
             else:
-                config.suffix = f"{config.suffix.removeprefix('_')}\n"
+                config = replace(config, suffix=f"{config.suffix.removeprefix('_')}\n")
             original_process = process_strings
 
             def _hatnote_process(strings: str) -> str:
@@ -477,7 +499,10 @@ class WikiHtmlConverter:
             # line break.  Applied after dispatch so it composes with the
             # emphasis handler when the caption has an inline italic/bold
             # style (which otherwise suppresses the div handler).
-            config.prefix = f" <br/> {config.prefix}" if config.prefix else " <br/> "
+            config = replace(
+                config,
+                prefix=f" <br/> {config.prefix}" if config.prefix else " <br/> ",
+            )
 
         blockquote_join_blocks = False
         if {"sidebar-navbar", "navbar"} & classes:
@@ -496,8 +521,7 @@ class WikiHtmlConverter:
                     return f"<!-- {result} --> " if result else result
 
                 process_strings = process_strings_comment
-                config.prefix = ""
-                config.suffix = ""
+                config = replace(config, prefix="", suffix="")
 
         has_thumb_with_caption = (
             "thumb" in classes
@@ -517,7 +541,7 @@ class WikiHtmlConverter:
                 collapsed = " ".join(strings.split())
                 return f"> {collapsed}"
 
-            config.suffix = "\n\n"
+            config = replace(config, suffix="\n\n")
             process_strings = process_strings_sistersitebox
         elif (
             ele.name == "figure"
@@ -552,7 +576,7 @@ class WikiHtmlConverter:
                     )
                 return result
 
-            config.suffix = "\n\n"
+            config = replace(config, suffix="\n\n")
             process_strings = process_strings_blockquote
 
         children = tuple(ele.children)
@@ -595,12 +619,12 @@ class WikiHtmlConverter:
             )
             if isinstance(nxt, Tag) and nxt.name == "p" and _is_display_math_only(nxt):
                 strings = strings.rstrip("\n")
-                config.suffix = ""
+                config = replace(config, suffix="")
             elif isinstance(nxt, Tag) and nxt.name == "dl":
                 prev_of_dl = self._content_sibling(nxt, following=False)
                 if prev_of_dl is ele:
                     strings = strings.rstrip("\n")
-                    config.suffix = ""
+                    config = replace(config, suffix="")
         # When a <p> is followed by a display-math-only <dl>, strip the
         # trailing \n\n from the <p> output so the <dl> content (with its
         # " <p> " prefix) joins inline on the same line.
@@ -610,13 +634,17 @@ class WikiHtmlConverter:
             )
             if isinstance(nxt, Tag) and _is_display_formula_dl(nxt):
                 strings = strings.rstrip("\n")
-                config.suffix = ""
+                config = replace(config, suffix="")
         if config.full_result:
             return process_strings(strings) or ""
+        leading = ""
+        trailing = ""
+        if config.push_boundary_whitespace:
+            leading, strings, trailing = _split_boundary_whitespace(strings)
         strings = process_strings(strings)
         if indent_dd and strings:
             strings = _indent_block_lines(strings)
-        return strings and f"{config.prefix}{strings}{config.suffix}"
+        return strings and f"{leading}{config.prefix}{strings}{config.suffix}{trailing}"
 
     async def _dispatch(
         self,
@@ -1068,12 +1096,11 @@ class WikiHtmlConverter:
                 if isinstance(child, Tag) and child.name not in _LIST_TAGS:
                     table_normalize._wrap_children(child, self._soup, "b")
             bold = False
+
             # Apply blockquote wrapping: emphasis is already at content level,
             # blockquote wraps outside.  ``process_strings`` runs on inner
             # content BEFORE prefix/suffix, so ``> `` wraps the inner content
             # and the (empty) prefix stays outside.
-            config = _HandlerConfig(prefix="", suffix="\n\n")
-
             def _portal_blockquote_process(strings: str) -> str:
                 """Wrap portal-bar content lines in blockquote prefix."""
                 lines = strings.strip().split("\n")
@@ -1083,8 +1110,9 @@ class WikiHtmlConverter:
                     result.append(f"> {stripped}" if stripped else ">")
                 return "\n".join(result)
 
-            config.process_strings = _portal_blockquote_process
-            return config
+            return _HandlerConfig(
+                prefix="", suffix="\n\n", process_strings=_portal_blockquote_process
+            )
         if bold and self._has_emphasis_ancestor(ele, bold=True):
             bold = False
         if italic and self._has_emphasis_ancestor(ele, bold=False):
@@ -1111,38 +1139,19 @@ class WikiHtmlConverter:
         # span through here, so this is the single unified fix point.
         prefix = self._apply_equation_reference_fixes(ele, prefix)
 
-        config = _HandlerConfig(prefix=prefix, suffix=suffix, full_result=False)
+        in_cell = ele.name in table_dom._TD_OR_TH
 
         def process(strings: str) -> str:
-            """Handle separator characters around bold/italic regions."""
-            match = _PROCESS_STRINGS_BI_REGEX.match(strings)
-            if not match:
-                return _wrap_bare_url(strings)
-            leading = match[1]
-            inner = match[2]
-            trailing = match[3]
-            # Move collapsible whitespace (except hair space U+200A) outside the
-            # emphasis markers so boundary spacing doesn't become `_ text_`.
-            while inner and inner[0].isspace() and inner[0] != "\u200a":
-                leading += inner[0]
-                inner = inner[1:]
-            while inner and inner[-1].isspace() and inner[-1] != "\u200a":
-                trailing = inner[-1] + trailing
-                inner = inner[:-1]
-            config.prefix = f"{leading}{config.prefix}"
-            config.suffix += trailing
-            return _wrap_bare_url(inner)
+            """Wrap a bare URL, applying table cell processing inside a cell."""
+            body = _wrap_bare_url(strings)
+            return TableConverter.process_table_cell(body) if in_cell else body
 
-        config.process_strings = process
-        if ele.name in table_dom._TD_OR_TH:
-            original_process = config.process_strings
-
-            def cell_process(strings: str) -> str:
-                """Apply table cell processing for bold headers/cells."""
-                return TableConverter.process_table_cell(original_process(strings))
-
-            config.process_strings = cell_process
-        return config
+        return _HandlerConfig(
+            prefix=prefix,
+            suffix=suffix,
+            process_strings=process,
+            push_boundary_whitespace=True,
+        )
 
     def _handle_s(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig:
         """Render <s> as strikethrough Markdown."""

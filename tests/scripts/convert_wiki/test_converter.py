@@ -2034,6 +2034,130 @@ class TestMathOnlyEmphasis:
 
 # ---------------------------------------------------------------------------
 
+# Handler configs are values
+
+# ---------------------------------------------------------------------------
+
+
+class TestEmphasisBoundaryWhitespace:
+    """Boundary whitespace moves outside the emphasis markers, not inside."""
+
+    @pytest.mark.anyio
+    async def test_trailing_newlines_leave_the_markers(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A bold-styled heading div keeps its block break outside ``__``."""
+        result = await _convert(
+            converter, '<div style="font-weight: bold;"><h3>x</h3></div>'
+        )
+        assert result == "__### x__\n\n"
+
+    @pytest.mark.anyio
+    async def test_leading_space_leaves_the_markers(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A leading thin space sits before ``__``, not after it."""
+        result = await _convert(converter, "<p><b>\u2009x</b></p>")
+        assert " __x__" in result
+        assert "__ x__" not in result
+
+    @pytest.mark.anyio
+    async def test_cell_class_prefix_stays_outside_the_markers(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """The table-cell ``<br/>`` prefix composes outside the emphasis markers."""
+        html = (
+            '<table class="infobox"><tbody><tr><td class="infobox-image">'
+            '<div class="infobox-caption" style="font-weight: bold;">cap</div>'
+            "</td></tr></tbody></table>"
+        )
+        result = await _convert(converter, html)
+        assert "<br/> __cap__" in result
+
+    @pytest.mark.parametrize(
+        ("strings", "leading", "core", "trailing"),
+        [
+            ("", "", "", ""),
+            ("a", "", "a", ""),
+            (" a ", " ", "a", " "),
+            ("\t\na\n", "\t\n", "a", "\n"),
+            ("\u2009a", "\u2009", "a", ""),
+            ("a\u200a", "", "a\u200a", ""),
+            ("  ", "  ", "", ""),
+        ],
+    )
+    def test_split_moves_whitespace_runs_but_keeps_hair_space(
+        self, strings: str, leading: str, core: str, trailing: str
+    ) -> None:
+        """Every whitespace run moves out; the hair space stays in the core."""
+        assert _converter_module._split_boundary_whitespace(strings) == (
+            leading,
+            core,
+            trailing,
+        )
+
+
+class TestHandlerConfigIsAValue:
+    """A dispatched config is a value: fresh per element, never rewritten."""
+
+    @pytest.mark.anyio
+    async def test_dispatch_builds_a_fresh_config_per_element(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Two elements that reach one handler share no config object."""
+        soup = BeautifulSoup("<div><p>a</p><p>b</p></div>", "html.parser")
+        _preprocess_html(soup)
+        configs = [
+            await converter._dispatch(
+                ele, frozenset(), list_stack=(), seen_heading_texts=set()
+            )
+            for ele in soup.find_all("p")
+        ]
+        first, second = configs
+        assert first is not None
+        assert second is not None
+        assert (first.prefix, first.suffix) == (second.prefix, second.suffix)
+        assert first is not second
+
+    @pytest.mark.anyio
+    async def test_convert_adjusts_a_copy_not_the_dispatched_config(
+        self, converter: WikiHtmlConverter, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """A hatnote's prefix/suffix rewrite leaves the handler's config alone."""
+        dispatched: list[tuple[str, _HandlerConfig]] = []
+        original_dispatch = WikiHtmlConverter._dispatch
+
+        async def recording(
+            self: WikiHtmlConverter,
+            ele: Tag,
+            classes: frozenset[str],
+            *,
+            list_stack: tuple[int, ...],
+            seen_heading_texts: set[str],
+        ) -> _HandlerConfig | None:
+            """Record every dispatched config and pass it through."""
+            config = await original_dispatch(
+                self,
+                ele,
+                classes,
+                list_stack=list_stack,
+                seen_heading_texts=seen_heading_texts,
+            )
+            if config is not None:
+                dispatched.append((ele.name, config))
+            return config
+
+        monkeypatch.setattr(WikiHtmlConverter, "_dispatch", recording)
+        result = await _convert(
+            converter, '<div class="hatnote">See also</div><p>body</p>'
+        )
+        assert result == "- See also\n\nbody\n\n"
+        hatnote = next(config for name, config in dispatched if name == "div")
+        assert (hatnote.prefix, hatnote.suffix) == ("", "")
+
+
+# ---------------------------------------------------------------------------
+
 # Inline formatting handlers
 
 # ---------------------------------------------------------------------------
