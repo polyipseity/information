@@ -226,8 +226,8 @@ class _ReprocessPlan:
     rename_actions: tuple[_RenameAction, ...]
     rewrite_targets: tuple[PathLike[str], ...]
     heading_updates: Mapping[str, str]
+    listed_paths: tuple[PathLike[str], ...]
     wiki_dir: PathLike[str]
-    cache_path: PathLike[str]
     name_map_path: PathLike[str]
     repair_illegal_names: bool = False
 

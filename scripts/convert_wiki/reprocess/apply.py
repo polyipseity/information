@@ -49,6 +49,12 @@ async def _apply_rename(
         msg = f"article not found for rename: {lang_dir / old_name}"
         raise FileNotFoundError(msg)
     new_note = lang_dir / new_name
+    # Planning compared the two names it saw; a note created at the target
+    # since then must not be replaced, so the check runs where the write does.
+    occupant = await _find_child_exact(lang_dir, new_name)
+    if occupant is not None and not await occupant.is_symlink():
+        msg = f"rename target already exists: {new_note}"
+        raise ValueError(msg)
     tmp_note = lang_dir / f"{old_stem}.md.tmp"
     await old_note.rename(tmp_note)
     rename(fspath(tmp_note), fspath(new_note))
@@ -163,8 +169,14 @@ async def apply_reprocess_plan(
 ) -> _ReprocessReport:
     """Execute *plan* and return a summary report.
 
-    Dry runs and real runs share the same report computation, so their
-    reports match except for the ``dry_run`` flag.
+    The moves come first and the name map is written last: the map is what a
+    later plan reads to learn which stems have moved, so writing it before
+    the moves would leave every file a failed run did not reach with no path
+    back into the tool.
+
+    A dry run performs no writes and counts the actions the plan holds.
+    ``symlinks_skipped`` counts writes that were refused, so a dry run
+    reports zero: nothing was attempted.
     """
     wiki_dir = Path(plan.wiki_dir)
     migrations = _stem_migration_map(plan.stem_migrations)
@@ -182,7 +194,8 @@ async def apply_reprocess_plan(
             )
             for target, rewritten in rewrites.items()
         )
-    listed_paths = set(plan.heading_updates)
+    listed_paths = {fspath(Path(path)) for path in plan.listed_paths}
+    links_updated_corpus = sum(1 for target in rewrites if target not in listed_paths)
     changed = tuple(
         dict.fromkeys(
             [
@@ -214,16 +227,11 @@ async def apply_reprocess_plan(
             ),
             files_renamed=len(plan.rename_actions),
             articles_rewritten=len(rewrites),
-            links_updated_corpus=sum(
-                1 for target in rewrites if target not in listed_paths
-            ),
+            links_updated_corpus=links_updated_corpus,
             dry_run=True,
             changed=changed,
             names_repaired=names_repaired,
         )
-
-    await _save_names_map(plan.effective_map, path=plan.name_map_path)
-    _reload_names_map()
 
     symlinks_skipped = 0
     for rename_action in plan.rename_actions:
@@ -261,12 +269,12 @@ async def apply_reprocess_plan(
                     action.from_stem,
                     action.to_stem,
                 )
-                if action.kind == _SymlinkActionKind.CREATE:
+                if not pointed:
+                    symlinks_skipped += 1
+                elif action.kind == _SymlinkActionKind.CREATE:
                     symlinks_created += 1
                 else:
                     symlinks_retargeted += 1
-                if not pointed:
-                    symlinks_skipped += 1
             case _SymlinkActionKind.REMOVE:
                 await _remove_redirect_symlinks(
                     wiki_dir,
@@ -283,6 +291,9 @@ async def apply_reprocess_plan(
         await tmp.write_text(rewritten, encoding="UTF-8")
         await tmp.replace(target_path)
 
+    await _save_names_map(plan.effective_map, path=plan.name_map_path)
+    _reload_names_map()
+
     return _ReprocessReport(
         mappings_added=len(plan.new_mapping_keys),
         symlinks_created=symlinks_created,
@@ -290,9 +301,7 @@ async def apply_reprocess_plan(
         symlinks_retargeted=symlinks_retargeted,
         files_renamed=len(plan.rename_actions),
         articles_rewritten=len(rewrites),
-        links_updated_corpus=sum(
-            1 for target in rewrites if target not in listed_paths
-        ),
+        links_updated_corpus=links_updated_corpus,
         dry_run=False,
         changed=changed,
         symlinks_skipped=symlinks_skipped,

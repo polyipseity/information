@@ -174,10 +174,15 @@ class TestReprocessSymlinkRename:
         )
 
     @pytest.mark.anyio
-    async def test_dry_run_report_matches_apply_report(
+    async def test_dry_run_report_matches_apply_report_when_nothing_is_refused(
         self, tmp_path: PathLike[str]
     ) -> None:
-        """Dry-run and apply reports should match except for the dry_run flag."""
+        """A dry run counts the same work an apply run does.
+
+        The one field it cannot know is ``symlinks_skipped``: a skip is only
+        known once a write is attempted, so a dry run reports zero and this
+        fixture refuses no write.
+        """
         wiki_dir = AnyioPath(tmp_path)
         lang_dir = wiki_dir / "eng"
         await lang_dir.mkdir()
@@ -216,6 +221,7 @@ class TestReprocessSymlinkRename:
 
         assert dry_report.dry_run is True
         assert apply_report.dry_run is False
+        assert apply_report.symlinks_skipped == 0
         assert dry_report == replace(apply_report, dry_run=True)
 
     @pytest.mark.anyio

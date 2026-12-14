@@ -186,10 +186,20 @@ async def plan_reprocess(
                 )
             )
 
-    scanned_lookup = {
-        (_planned_stem(from_stem), lang_dir.name): (from_stem, lang_dir, symlink)
-        for from_stem, lang_dir, symlink in scanned
-    }
+    scanned_lookup: dict[tuple[str, str], tuple[str, Path, Path]] = {}
+    for from_stem, lang_dir, symlink in scanned:
+        planned_stem = _planned_stem(from_stem)
+        key = (planned_stem, lang_dir.name)
+        previous = scanned_lookup.get(key)
+        if previous is not None:
+            # Both symlinks would answer to one name, so one of them would be
+            # silently dropped and the other retargeted or removed for it.
+            msg = (
+                f"redirect symlinks {previous[0]!r} and {from_stem!r} in "
+                f"{lang_dir.name} both plan the stem {planned_stem!r}"
+            )
+            raise ValueError(msg)
+        scanned_lookup[key] = (from_stem, lang_dir, symlink)
     for title, info in redirect_cache.items():
         if title in _cfg._CITATION_UI_TITLES:
             continue
@@ -298,8 +308,8 @@ async def plan_reprocess(
         rename_actions=tuple(rename_actions),
         rewrite_targets=rewrite_targets,
         heading_updates=heading_updates,
+        listed_paths=tuple(listed_paths),
         wiki_dir=wiki_dir,
-        cache_path=cache_path,
         name_map_path=name_map_path,
         repair_illegal_names=request.repair_illegal_names,
     )
