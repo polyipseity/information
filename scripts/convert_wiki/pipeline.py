@@ -823,8 +823,10 @@ async def wiki_html_to_plaintext(
         refs=refs,
         redirect_map=redirect_map,
     )
-    # Create redirect symlinks collected during conversion.
-    for from_name, to_name in converter._pending_redirects:
+    # Create redirect symlinks collected during conversion.  The drain takes
+    # the actions off the converter, so a document converted next on the same
+    # instance cannot replay them.
+    for from_name, to_name in converter._drain_pending_redirects():
         await _create_redirect_symlinks(
             converter._converted_wiki_dir,
             converter._converted_wiki_lang_dir,

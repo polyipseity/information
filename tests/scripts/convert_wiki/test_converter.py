@@ -2119,7 +2119,11 @@ class TestHandlerConfigIsAValue:
         _preprocess_html(soup)
         configs = [
             converter._dispatch(
-                ele, frozenset(), list_stack=(), seen_heading_texts=set()
+                ele,
+                frozenset(),
+                list_stack=(),
+                seen_heading_texts=set(),
+                refs=True,
             )
             for ele in soup.find_all("p")
         ]
@@ -2144,6 +2148,7 @@ class TestHandlerConfigIsAValue:
             *,
             list_stack: tuple[int, ...],
             seen_heading_texts: set[str],
+            refs: bool,
         ) -> _HandlerConfig | None:
             """Record every dispatched config and pass it through."""
             config = original_dispatch(
@@ -2152,6 +2157,7 @@ class TestHandlerConfigIsAValue:
                 classes,
                 list_stack=list_stack,
                 seen_heading_texts=seen_heading_texts,
+                refs=refs,
             )
             if config is not None:
                 dispatched.append((ele.name, config))
@@ -4025,7 +4031,11 @@ class TestSimpleTagHandlerRegistry:
         assert isinstance(ele, Tag)
         assert (
             converter._dispatch(
-                ele, frozenset(), list_stack=(), seen_heading_texts=set()
+                ele,
+                frozenset(),
+                list_stack=(),
+                seen_heading_texts=set(),
+                refs=True,
             )
             is None
         )
@@ -4042,7 +4052,11 @@ class TestSimpleTagHandlerRegistry:
         assert isinstance(ele, Tag)
         assert (
             converter._dispatch(
-                ele, frozenset(), list_stack=(), seen_heading_texts=set()
+                ele,
+                frozenset(),
+                list_stack=(),
+                seen_heading_texts=set(),
+                refs=True,
             )
             is None
         )
@@ -4982,3 +4996,71 @@ class TestBlockquoteBlockChildBoundaries:
         html = '<div class="unsolved"><p>first</p><div>second</div></div>'
         result = _convert(converter, html)
         assert result == "> first\n>\n> second\n\n"
+
+
+# ---------------------------------------------------------------------------
+
+# State reachable from ordinary callers
+
+# ---------------------------------------------------------------------------
+
+
+class TestConverterStateDefaults:
+    """State a caller can reach without having run a whole conversion."""
+
+    def test_empty_names_map_override_is_honoured(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """An explicitly empty names map stays empty instead of falling back."""
+        assert _cfg._NAMES_MAP, "the production map must be populated here"
+        tmp = AnyioPath(tmp_path)
+        converter = WikiHtmlConverter(
+            converted_wiki_dir=tmp / "general",
+            converted_wiki_lang_dir=tmp / "general" / "eng",
+            names_map={},
+        )
+        assert converter._names_map is not _cfg._NAMES_MAP, (
+            "an empty override was replaced by the production map"
+        )
+        assert converter._names_map == {}
+
+    def test_handlers_do_not_depend_on_convert_having_run(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A handler called before any conversion reads its own defaults."""
+        tmp = AnyioPath(tmp_path)
+        converter = WikiHtmlConverter(
+            converted_wiki_dir=tmp / "general",
+            converted_wiki_lang_dir=tmp / "general" / "eng",
+        )
+        bold = BeautifulSoup("<b>x</b>", "html.parser").b
+        assert isinstance(bold, Tag)
+        config = converter._handle_bold_italic(bold, frozenset(), refs=True)
+        assert (config.prefix, config.suffix) == ("__", "__")
+
+        selflink = BeautifulSoup(
+            '<a href="./Target_page" class="mw-selflink">Target page</a>',
+            "html.parser",
+        ).a
+        assert isinstance(selflink, Tag)
+        selflink_config = converter._handle_selflink(
+            selflink, frozenset({"mw-selflink"})
+        )
+        assert selflink_config.suffix == "](target%20page.md)"
+
+        archive = converter._process_archive_url(
+            "https://upload.wikimedia.org/wikipedia/commons/a/ab/Foo.svg"
+        )
+        assert archive == "../../archives/Wikimedia%20Commons/Foo.svg"
+        assert converter._out_to_archive == {"File:Foo.svg"}
+
+    @pytest.mark.anyio
+    async def test_empty_body_drops_its_configured_affixes(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """An empty body renders nothing, so its link markers go with it."""
+        assert (
+            _convert(converter, '<p><a href="https://example.com/x">text</a></p>')
+            == "\n[text](https://example.com/x)\n\n"
+        )
+        assert _convert(converter, '<p><a href="https://example.com/x"></a></p>') == ""

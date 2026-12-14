@@ -286,13 +286,33 @@ class WikiHtmlConverter:
         self._converted_wiki_dir = Path(converted_wiki_dir)
         self._converted_wiki_lang_dir = Path(converted_wiki_lang_dir)
         self._image_metadata = image_metadata or {}
-        self._names_map = names_map or _cfg._NAMES_MAP
+        # An empty map is a caller's deliberate override, so only a missing one
+        # falls back to the production map; ``utils._fix_name_maybe`` asks the
+        # same question the same way.
+        self._names_map = names_map if names_map is not None else _cfg._NAMES_MAP
         self._soup: BeautifulSoup = (
             soup if soup is not None else BeautifulSoup("", "html.parser")
         )
         self._page_name = page_name
         self._known_fragments: frozenset[str] = frozenset()
         self._pending_redirects: list[tuple[str, str]] = []
+        # Per-document context: ``convert`` replaces both on entry, so a
+        # handler reached outside a conversion reads the empty defaults
+        # instead of raising ``AttributeError``.
+        self._out_to_archive: MutableSet[str] = set()
+        self._redirect_map: Mapping[str, _RedirectInfo] = {}
+
+    def _drain_pending_redirects(self) -> list[tuple[str, str]]:
+        """Return the redirect actions collected so far and clear them.
+
+        Conversion appends one action per redirect link it renders, and the
+        caller creates the symlinks once the document is converted.  Taking
+        the list off the converter keeps a second document on the same
+        converter from replaying the first one's actions.
+        """
+        pending = self._pending_redirects
+        self._pending_redirects = []
+        return pending
 
     def _decode_fragment(self, fragment: str) -> str:
         """Decode an ``href`` fragment into plain text."""
@@ -433,13 +453,13 @@ class WikiHtmlConverter:
 
         self._out_to_archive = out_to_archive
         self._redirect_map = redirect_map
-        # Handlers are reached through the generic ``_handle_*`` protocol, which
-        # cannot take per-handler arguments, so the rendering mode joins the
-        # other per-call context on the instance.
-        self._refs = refs
 
         config = self._dispatch(
-            ele, classes, list_stack=list_stack, seen_heading_texts=seen_heading_texts
+            ele,
+            classes,
+            list_stack=list_stack,
+            seen_heading_texts=seen_heading_texts,
+            refs=refs,
         )
         if config is None:
             config = _HandlerConfig()
@@ -649,7 +669,15 @@ class WikiHtmlConverter:
         strings = process_strings(strings)
         if indent_dd and strings:
             strings = _indent_block_lines(strings)
-        return strings and f"{leading}{config.prefix}{strings}{config.suffix}{trailing}"
+        if not strings:
+            # An empty body renders nothing, and the affixes belong to the
+            # content they wrap: a kept prefix would leave a stray marker
+            # (``[](url)`` for a link whose content rendered empty, ``- `` for
+            # an empty list item, a bare separator row for an empty table
+            # row) and a kept suffix a dangling newline.  Every fixture in the
+            # snapshot corpus that reaches this point renders nothing.
+            return ""
+        return f"{leading}{config.prefix}{strings}{config.suffix}{trailing}"
 
     def _dispatch(
         self,
@@ -658,6 +686,7 @@ class WikiHtmlConverter:
         *,
         list_stack: tuple[int, ...],
         seen_heading_texts: set[str],
+        refs: bool,
     ) -> _HandlerConfig | None:
         """Dispatch to a handler for the given element."""
         if header_match := _HEADER_REGEX.match(ele.name):
@@ -684,7 +713,7 @@ class WikiHtmlConverter:
             return self._handle_selflink(ele, classes)
 
         if "hatnote" not in classes and spacing._renders_emphasis(ele):
-            return self._handle_bold_italic(ele, classes)
+            return self._handle_bold_italic(ele, classes, refs=refs)
 
         if {"mw-tmh-play", "oo-ui-buttonElement-button"} & classes:
             return self._handle_audio(ele, classes)
@@ -1062,7 +1091,9 @@ class WikiHtmlConverter:
                 return False
         return True
 
-    def _handle_bold_italic(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig:
+    def _handle_bold_italic(
+        self, ele: Tag, classes: frozenset[str], *, refs: bool
+    ) -> _HandlerConfig:
         """Render bold/italic text with Markdown emphasis markers.
 
         Emphasis already opened by an ancestor is not re-opened: Markdown has
@@ -1070,6 +1101,10 @@ class WikiHtmlConverter:
         containers (e.g. a CSS-bold ``sidebar-list-title`` around a
         presenter-synthesised ``<b>``), which would otherwise render as the
         meaningless ``____text____``.
+
+        *refs* is the rendering mode ``convert`` carries: it decides whether a
+        citation's markup counts as content when the neighbour search looks
+        for what actually abuts the emphasis run.
         """
         if self._is_math_only_emphasis(ele):
             return _HandlerConfig()
@@ -1126,11 +1161,11 @@ class WikiHtmlConverter:
         prefix = f"{bold_str}{italic_str}"
         suffix = f"{italic_str}{bold_str}"
         if spacing._needs_separator_before(
-            spacing._rendered_neighbour(ele, following=False, refs=self._refs)
+            spacing._rendered_neighbour(ele, following=False, refs=refs)
         ):
             prefix = f"{_cfg._MARKDOWN_SEPARATOR}{prefix}"
         if spacing._needs_separator_after(
-            spacing._rendered_neighbour(ele, following=True, refs=self._refs)
+            spacing._rendered_neighbour(ele, following=True, refs=refs)
         ):
             suffix += _cfg._MARKDOWN_SEPARATOR
 

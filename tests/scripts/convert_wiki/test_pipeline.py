@@ -801,6 +801,52 @@ async def test_block_math_precedes_table_padding() -> None:
     )
 
 
+class TestPendingRedirectDrain:
+    """A conversion drains the redirect actions it collected exactly once."""
+
+    @pytest.mark.anyio
+    async def test_pending_redirects_are_cleared_after_drain(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """A reused converter does not replay an earlier document's actions."""
+        created: list[tuple[str, str]] = []
+
+        async def record(
+            converted_wiki_dir: Path,
+            converted_wiki_lang_dir: Path,
+            from_name: str,
+            to_name: str,
+        ) -> None:
+            """Record a symlink action instead of creating the link."""
+            created.append((from_name, to_name))
+
+        monkeypatch.setattr(pipeline, "_create_redirect_symlinks", record)
+        tmp = Path(tmp_path)
+        converter = WikiHtmlConverter(
+            converted_wiki_dir=tmp / "general",
+            converted_wiki_lang_dir=tmp / "general" / "eng",
+        )
+        redirect_map = {
+            "Alpha": _RedirectInfo(to="Beta", tofragment=""),
+            "Gamma": _RedirectInfo(to="Delta", tofragment=""),
+        }
+
+        for title in ("Alpha", "Gamma"):
+            await wiki_html_to_plaintext(
+                BeautifulSoup(
+                    f'<p><a title="{title}" '
+                    f'href="https://en.wikipedia.org/wiki/{title}">{title}</a></p>',
+                    "html.parser",
+                ),
+                out_to_archive=set(),
+                redirect_map=redirect_map,
+                refs=True,
+                converter=converter,
+            )
+
+        assert created == [("alpha", "beta"), ("gamma", "delta")]
+
+
 class TestWikiHtmlToPlaintext:
     """Integration tests for ``wiki_html_to_plaintext``.
 
