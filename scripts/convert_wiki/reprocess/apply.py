@@ -56,10 +56,10 @@ async def _apply_rename(
     if occupant is not None and not await occupant.is_symlink():
         msg = f"rename target already exists: {new_note}"
         raise FileExistsError(msg)
-    # The rename runs in two steps so a case-only rename also works on a
-    # case-insensitive filesystem, where the target name already names the
-    # source.  The second step reads the temporary's path from this variable,
-    # so its name carries no meaning and can be unique to this writer.
+    # The rename runs in two steps, so the note vacates its old name before it
+    # takes the new one.  All this code needs of the temporary is a distinct
+    # sibling name: the second step takes the path from this variable, so the
+    # extension is never read back.
     tmp_note = new_note.with_name(_unique_temp_name(new_name))
     await old_note.rename(tmp_note)
     rename(fspath(tmp_note), fspath(new_note))

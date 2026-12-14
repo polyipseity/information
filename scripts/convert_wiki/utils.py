@@ -137,6 +137,9 @@ async def _replace_symlink(path: Path, target: str) -> None:
     dying before the replacement exists.
     """
     temporary = path.with_name(_unique_temp_name(path.name))
+    # Only a killed predecessor whose process id the OS later recycled, and
+    # which reached this same counter value for this same destination, can
+    # occupy the name; clearing it keeps the retarget idempotent then.
     if await temporary.is_symlink():
         await temporary.unlink()
     await temporary.symlink_to(target, target_is_directory=False)
@@ -217,14 +220,17 @@ async def _create_redirect_symlinks(
     real file that owns the name — exactly or differing only by letter case
     — is never replaced.  The language-directory link ``{from_filename}.md``
     points at ``{to_filename}.md``; the top-level mirror points at that link,
-    named by the language directory's own name, so it needs no parent
-    relationship between the wiki root and the language directory.  A real
-    file at the language path stays in place and is still mirrored, since
-    the mirror then names that file.  When a real file differing only in
-    letter case occupies the language-directory path, no symlink is created
-    there and the mirror is left alone, since there is nothing left to
-    mirror.  Neither link is written when it would resolve to itself; the
-    return value says whether both were pointed at their target.
+    named by the language directory's own name, which is exact only while the
+    language directory is a direct child of the wiki root.  A language
+    directory nested deeper keeps just its last component, so such a mirror
+    may dangle or resolve to another page where a relative path would have
+    raised.  A real file at the language path stays in place and is still
+    mirrored, since the mirror then names that file.  When a real file
+    differing only in letter case occupies the language-directory path, no
+    symlink is created there and the mirror is left alone, since there is
+    nothing left to mirror.  Neither link is written when it would resolve
+    to itself; the return value says whether both were pointed at their
+    target.
     """
     wiki_dir_path = Path(wiki_dir)
     wiki_lang_dir_path = Path(wiki_lang_dir)

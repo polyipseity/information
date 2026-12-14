@@ -58,6 +58,18 @@ class TestFindChildExact:
         assert await _mod._find_child_exact(parent, "exponential map.md") is None  # noqa: SLF001
 
 
+class TestUniqueTempName:
+    """Tests for the _unique_temp_name helper."""
+
+    def test_one_destination_gets_distinct_names(self) -> None:
+        """Two writers of one destination must never share a temp name."""
+        first = _mod._unique_temp_name("page.md")  # noqa: SLF001
+        second = _mod._unique_temp_name("page.md")  # noqa: SLF001
+
+        assert first != second
+        assert first.endswith(".tmp") and second.endswith(".tmp")
+
+
 class TestCreateRedirectSymlinks:
     """Tests for the _create_redirect_symlinks function."""
 
