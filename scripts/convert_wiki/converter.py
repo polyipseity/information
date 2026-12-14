@@ -205,6 +205,32 @@ def _collect_anchor_fragments(ele: PageElement) -> frozenset[str]:
     return frozenset(fragments)
 
 
+def _collect_heading_underscore_spellings(ele: PageElement) -> frozenset[str]:
+    """Collect exact heading-text spellings that contain an underscore.
+
+    A fragment that exactly names a heading of this document keeps that
+    heading's spelling because the heading text is the authority. Only the
+    heading's own text (and the document title text) is collected; heading
+    ids are not, so an id whose underscores merely stand in for spaces keeps
+    normalising as before.
+    """
+    if not isinstance(ele, Tag):
+        return frozenset()
+    spellings: set[str] = set()
+    for heading in ele.find_all(re.compile(r"^h[1-6]$", re.I)):
+        text = heading.get_text(" ", strip=True)
+        if "_" in text:
+            spellings.add(text)
+    head = ele.find("head")
+    if isinstance(head, Tag):
+        title = head.find("title")
+        if isinstance(title, Tag):
+            text = title.get_text(" ", strip=True)
+            if "_" in text:
+                spellings.add(text)
+    return frozenset(spellings)
+
+
 def _syntaxhighlight_source(ele: Tag) -> tuple[str, str] | None:
     """Return ``(lang, source)`` for a ``syntaxhighlight`` extension wrapper.
 
@@ -295,6 +321,7 @@ class WikiHtmlConverter:
         )
         self._page_name = page_name
         self._known_fragments: frozenset[str] = frozenset()
+        self._heading_fragment_spellings: frozenset[str] = frozenset()
         self._pending_redirects: list[tuple[str, str]] = []
         # Per-document context: ``convert`` replaces both on entry, so a
         # handler reached outside a conversion reads the empty defaults
@@ -317,6 +344,23 @@ class WikiHtmlConverter:
     def _decode_fragment(self, fragment: str) -> str:
         """Decode an ``href`` fragment into plain text."""
         return _plain_fragment(fragment, known_fragments=self._known_fragments)
+
+    def _normalise_fragment(self, fragment: str, *, same_page: bool) -> str:
+        """Normalise a link fragment, preserving an exact heading spelling.
+
+        A same-page fragment that exactly names a heading of this document keeps
+        that heading's spelling (the heading is the authority). Every other
+        fragment keeps the usual normalisation (underscores to spaces, then
+        lowercase-first-character fallback), so cross-document links and
+        equation anchors like ``math_1`` stay unchanged.
+        """
+        if same_page and fragment in self._heading_fragment_spellings:
+            return fragment
+        return _fix_name_maybe(
+            fragment,
+            replace_underscores=True,
+            names_map=self._names_map,
+        )
 
     def _convert_text_node(
         self,
@@ -415,6 +459,9 @@ class WikiHtmlConverter:
         if seen_heading_texts is None:
             seen_heading_texts = set()
             self._known_fragments = _collect_anchor_fragments(ele)
+            self._heading_fragment_spellings = _collect_heading_underscore_spellings(
+                ele
+            )
 
         # ---- Formatting-agnostic principle ----
         # HTML-to-Markdown conversion must be invariant under formatting
@@ -849,7 +896,11 @@ class WikiHtmlConverter:
                     s = s[: m.start()]
                 else:
                     break
-            text = _fix_name_maybe(s.strip(), names_map=self._names_map)
+            text = _fix_name_maybe(
+                s.strip(),
+                names_map=self._names_map,
+                lowercase_fallback=True,
+            )
             key = text.casefold()
             heading = f"{prefix}{text}"
             if key in seen_heading_texts:
@@ -892,13 +943,6 @@ class WikiHtmlConverter:
         to_filename = _fix_name_maybe(
             to, replace_underscores=True, names_map=self._names_map
         )
-        norm_frag = (
-            _fix_name_maybe(
-                to_fragment, replace_underscores=True, names_map=self._names_map
-            )
-            if to_fragment
-            else ""
-        )
 
         # Same-page detection: use fragment-only.
         normalized_page = (
@@ -915,6 +959,11 @@ class WikiHtmlConverter:
         # did not supply ``page_name`` (e.g. clipboard conversion).
         same_page = "mw-selflink-fragment" in classes or bool(
             normalized_page and _fix_stem(to_filename) == _fix_stem(normalized_page)
+        )
+        norm_frag = (
+            self._normalise_fragment(to_fragment, same_page=same_page)
+            if to_fragment
+            else ""
         )
         if same_page:
             target = (
@@ -2470,7 +2519,7 @@ class WikiHtmlConverter:
                 prefix="[",
                 suffix=(
                     f"]"
-                    f"(../{lang_code}/{_markdown_link_target(from_filename, _fix_name_maybe(to_fragment, replace_underscores=True, names_map=self._names_map))})"
+                    f"(../{lang_code}/{_markdown_link_target(from_filename, self._normalise_fragment(to_fragment, same_page=False))})"
                 ),
                 process_strings=_process_link_text,
             )
@@ -2490,7 +2539,7 @@ class WikiHtmlConverter:
             prefix="[",
             suffix=(
                 f"]"
-                f"({_markdown_link_target(from_filename, _fix_name_maybe(to_fragment, replace_underscores=True, names_map=self._names_map))})"
+                f"({_markdown_link_target(from_filename, self._normalise_fragment(to_fragment, same_page=False))})"
             ),
             process_strings=_process_link_text,
         )
@@ -2516,11 +2565,6 @@ class WikiHtmlConverter:
             replace_underscores=True,
             names_map=self._names_map,
         )
-        new_frag = (
-            _fix_name_maybe(frag, replace_underscores=True, names_map=self._names_map)
-            if frag
-            else ""
-        )
         # Same-page link: use fragment-only.
         normalized_page = (
             _fix_name_maybe(
@@ -2531,7 +2575,11 @@ class WikiHtmlConverter:
             if self._page_name
             else None
         )
-        if normalized_page and _fix_stem(stem_name) == _fix_stem(normalized_page):
+        same_page = bool(
+            normalized_page and _fix_stem(stem_name) == _fix_stem(normalized_page)
+        )
+        new_frag = self._normalise_fragment(frag, same_page=same_page) if frag else ""
+        if same_page:
             return f"#{_encode_fragment(new_frag)}" if new_frag else ""
         return (
             _markdown_link_target(stem_name, new_frag)
@@ -2568,18 +2616,16 @@ class WikiHtmlConverter:
             href = str(ele_href)
             if href.startswith(f"{_cfg._WIKI_HOST_URL}/wiki/") and "#" in href:
                 href = _markdown_fragment(
-                    _fix_name_maybe(
+                    self._normalise_fragment(
                         self._decode_fragment(href[href.index("#") + 1 :]),
-                        replace_underscores=True,
-                        names_map=self._names_map,
+                        same_page=True,
                     )
                 )
             elif href.startswith("#") and len(href) > 1:
                 href = _markdown_fragment(
-                    _fix_name_maybe(
+                    self._normalise_fragment(
                         self._decode_fragment(href[1:]),
-                        replace_underscores=True,
-                        names_map=self._names_map,
+                        same_page=True,
                     )
                 )
             elif href.startswith("./") and "#" in href:

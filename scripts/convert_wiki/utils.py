@@ -89,6 +89,12 @@ def _fix_name_maybe(
        If still not found, apply the lowercase-first-char fallback:
        ``name[1:].islower() or len(name) <= 1`` → lowercase first character.
 
+    A heading keeps the spelling its own text carries; a fragment naming that
+    heading keeps it too. A cross-document fragment is normalised because the
+    target's spelling is not available. The heading handler states the fallback
+    choice explicitly (``lowercase_fallback=True``), so callers never rely on
+    the default by accident.
+
     Set *lowercase_fallback* to False where the text is prose rather than a
     page title, as for a heading: a name in the map is worth adopting, but
     guessing a heading's case from the map lowercases every proper noun it
@@ -105,9 +111,7 @@ def _fix_name_maybe(
             return names_map[name]
     if lowercase_fallback and len(name) > 1 and name[1:].islower():
         lowered = name[0].lower() + name[1:]
-        if lowered in names_map:
-            return names_map[lowered]
-        return lowered
+        return names_map.get(lowered, lowered)
     return name
 
 

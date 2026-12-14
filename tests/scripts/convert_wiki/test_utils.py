@@ -3,6 +3,7 @@
 These tests cover the pure helper functions used throughout the package.
 """
 
+import inspect
 import logging
 import os
 from os import PathLike
@@ -1330,3 +1331,22 @@ class TestCorpusNamesAreCanonical:
                 if _fix_stem(stem) != stem:
                     offenders.append(os.path.join(root, name))
         assert offenders == []
+
+
+class TestFixNameMaybe:
+    """Tests for the _fix_name_maybe function."""
+
+    def test_dead_lowercase_names_map_branch_removed(self) -> None:
+        """The duplicate lowered-names_map return branch must not exist."""
+        source = inspect.getsource(_mod._fix_name_maybe)
+        assert (
+            "if lowered in names_map:\n            return names_map[lowered]"
+            not in source
+        )
+
+    def test_docstring_documents_heading_fragment_authority(self) -> None:
+        """Docstring states heading spelling authority and fragment normalization."""
+        doc = " ".join((_mod._fix_name_maybe.__doc__ or "").lower().split())
+        assert "heading keeps the spelling its own text carries" in doc
+        assert "fragment naming that heading keeps it too" in doc
+        assert "cross-document fragment is normalised" in doc

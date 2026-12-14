@@ -677,6 +677,64 @@ class TestLinkHandling:
     """Tests for ``_handle_anchor`` and ``_handle_selflink``."""
 
     @pytest.mark.anyio
+    async def test_link_to_a_heading_keeps_the_heading_spelling(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A self-link to a heading whose text has an underscore keeps the underscore."""
+        html = (
+            "<html><head><title>Page</title></head><body>"
+            '<h2 id="BEFORE_ONLY">BEFORE_ONLY</h2>'
+            '<p><a class="mw-selflink-fragment" href="#BEFORE_ONLY">link</a></p>'
+            "</body></html>"
+        )
+        result = _convert(converter, html)
+        assert "(#BEFORE_ONLY)" in result
+        assert "#BEFORE%20ONLY" not in result
+
+    @pytest.mark.anyio
+    async def test_link_to_a_spaced_heading_still_normalises(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """An id with an underscore and text with a space keeps emitting the space form."""
+        html = (
+            "<html><head><title>Page</title></head><body>"
+            '<h2 id="Principle_of_relativity">'
+            '<span class="mw-headline" id="Principle_of_relativity">Principle of relativity</span>'
+            "</h2>"
+            '<p><a class="mw-selflink-fragment" href="#Principle_of_relativity">link</a></p>'
+            "</body></html>"
+        )
+        result = _convert(converter, html)
+        assert "(#principle%20of%20relativity)" in result
+        assert "(#Principle_of_relativity)" not in result
+
+    @pytest.mark.anyio
+    async def test_heading_text_is_not_rewritten(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        r"""`## BEFORE\_ONLY` survives unchanged: the heading is the authority."""
+        result = _convert(
+            converter,
+            "<html><head><title>Page</title></head><body><h2>BEFORE_ONLY</h2></body></html>",
+        )
+        assert "## BEFORE\\_ONLY" in result
+
+    @pytest.mark.anyio
+    async def test_cross_document_fragment_is_normalised_even_when_current_heading_matches(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A cross-document fragment is normalised even if current page has that heading spelling."""
+        html = (
+            "<html><head><title>Page</title></head><body>"
+            "<h2>BEFORE_ONLY</h2>"
+            '<p><a title="Other page" href="/wiki/Other_page#BEFORE_ONLY">x</a></p>'
+            "</body></html>"
+        )
+        result = _convert(converter, html)
+        assert "(other%20page.md#BEFORE%20ONLY)" in result
+        assert "#BEFORE_ONLY" not in result.split("## BEFORE\\_ONLY", 1)[-1]
+
+    @pytest.mark.anyio
     async def test_simple_link(self, converter: WikiHtmlConverter) -> None:
         """A plain internal link should render as Markdown link."""
         html = '<a title="Target Page" href="/wiki/Target_Page">link text</a>'
