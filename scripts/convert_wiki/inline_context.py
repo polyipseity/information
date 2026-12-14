@@ -1,9 +1,14 @@
-"""Structural queries on the HTML tree for inline/display-math and box context.
+"""Context queries a converter handler asks before it chooses spacing.
 
-These pure functions inspect the tree to determine whether an element is
-in an inline context, contains display-math-only content, or is adjacent
-to display-math nodes.  They are used by converter handlers to adjust
-prefix/suffix spacing without duplicating the same tree walks.
+The questions live in one place so two handlers cannot answer them
+differently: does an ancestor already supply block spacing
+(``_in_inline_context``); is a node or a ``<dl>`` display math
+(``_is_display_math_only``, ``_is_display_formula_dl``); and does a prose
+``<dd>`` row or a borderless box ``<blockquote>`` carry an indent
+(``_is_indented_dd_row``, ``_is_indented_box_blockquote``).
+
+The answers are spacing policy, not only structure: they decide a prefix or
+suffix, the inline join used for ``<dl>`` rows, and indentation.
 """
 
 from __future__ import annotations
@@ -24,16 +29,17 @@ __all__ = ()
 
 
 def _in_inline_context(ele: Tag) -> bool:
-    """Check if element is inside a handler that provides block spacing.
+    """Return whether *ele* already sits inside a block that spaces it.
 
-    Returns True when the image/audio appears inside an element whose
-    handler already injects its own block-level spacing (``\\n`` or
-    ``\\n\\n``), so the image/audio should NOT add its own ``\\n\\n``.
-
-    Excludes ``<p>`` because the ``<p>`` handler's ``\\n\\n`` suffix
-    goes *after* the entire element, not between its children.
-    Excludes ``<div>`` and ``<figure>`` for similar block-level
-    separation reasons.
+    Walks ancestors from the nearest outward and stops at the first one named
+    ``li``, ``td``, ``th``, ``div``, or ``figure``: the first three answer True
+    (their handler already injects the block spacing, so an image or audio
+    embed adds no ``\\n\\n`` of its own), the last two answer False.  Because
+    the nearest match decides, a ``<div>`` inside a ``<li>`` is False while a
+    ``<li>`` inside a ``<div>`` is True.  ``<p>`` is not consulted: its
+    ``\\n\\n`` suffix follows the whole element instead of separating its
+    children, so a ``<p>`` between the embed and its list item leaves the
+    ``<li>`` to decide.  No matching ancestor means False.
     """
     for p in ele.parents:
         if not isinstance(p, Tag):

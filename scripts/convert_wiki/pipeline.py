@@ -3,26 +3,27 @@
 This module orchestrates the full Wikipedia HTML-to-Markdown pipeline.
 The pipeline has three logical phases:
 
-1. **Preprocess** (``_preprocess_html``): mutate the HTML tree before
-   conversion.  ``_PREPROCESS_STEPS`` names each pass and fixes the order
-   they run in.
+1. **Preprocess** (``_preprocess_html``): the document-level HTML tree
+   rewrites, run once before conversion.  ``_PREPROCESS_STEPS`` names each
+   pass and fixes the order they run in.
 
-2. **Convert** (``WikiHtmlConverter.convert``): walk the (now-clean) HTML
-   tree and emit Markdown text.  The converter must not perform tree
-   mutations; it only reads the tree and produces text.
+2. **Convert** (``WikiHtmlConverter.convert``): walk the tree and emit
+   Markdown text.  The walk performs a few in-place rewrites of its own;
+   ``converter``'s module docstring says which, and new document-level
+   cleanup belongs in preprocess instead.
 
-3. **Postprocess** (``wiki_html_to_plaintext``): fix Markdown text —
-   math spacing, table column padding, blockquote MD028 separation,
-   blank-line collapsing.  The math-spacing and blockquote passes live in
-   ``md_postprocess``.
+3. **Postprocess** (``wiki_html_to_plaintext``): fix the Markdown text the
+   walk produced — whitespace normalization, then the ``md_postprocess``
+   and ``table_markdown`` passes.  That function's body is the order the
+   passes run in, so read it there rather than a copy here.
 
 Key functions:
 
-- ``run_pipeline``: top-level entry point; handles redirect resolution,
-  image metadata fetching, and delegates to ``wiki_html_to_plaintext``.
+- ``run_pipeline``: top-level entry point; resolves redirects, fetches
+  image metadata, and delegates to ``wiki_html_to_plaintext``.
 - ``wiki_html_to_plaintext``: converts a parsed HTML tree to Markdown,
   applying preprocessing, conversion, and postprocessing.
-- ``_preprocess_html``: all HTML tree mutations before conversion.
+- ``_preprocess_html``: runs ``_PREPROCESS_STEPS`` over the tree.
 """
 
 import re
@@ -775,8 +776,10 @@ _PREPROCESS_STEPS: tuple[tuple[str, Callable[[BeautifulSoup | Tag], None]], ...]
 def _preprocess_html(soup: BeautifulSoup | Tag) -> None:
     """Run each preprocess pass over the HTML tree in ``_PREPROCESS_STEPS`` order.
 
-    The converter receives the cleaned tree and must not perform any mutations
-    during its walk.
+    A document-level tree rewrite belongs in the tuple, so it can be inserted
+    or reordered without editing this function.  The converter's handlers also
+    rewrite a few nodes in place while rendering (see ``converter``'s module
+    docstring); that is not where document-level cleanup goes.
     """
     if not isinstance(soup, (BeautifulSoup, Tag)):
         return

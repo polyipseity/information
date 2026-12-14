@@ -21,9 +21,15 @@ Dispatch is split into three tiers:
 3. **Simple tag registry** (``_SIMPLE_TAG_HANDLERS``): 22 tags mapped to
    their handler methods via a class-level dict lookup.
 
-The converter must not mutate the HTML tree — all mutations belong in
-``pipeline._preprocess_html``.  The converter only reads the tree and
-produces text.
+Document-level tree mutations belong in ``pipeline._preprocess_html``, which
+runs ``_PREPROCESS_STEPS`` once before the walk.  The walk itself is not
+read-only: a few handlers rewrite their own node in place while rendering it.
+``_handle_math`` replaces a ``<math>`` element's children with its LaTeX
+source, ``_handle_dl`` drops a definition list's whitespace-only text
+children before joining its rows, ``_wrap_bare_integer_number`` rewrites an
+equation-reference span, and the table handlers (``table_normalize``,
+``TableConverter``) normalize the table they are about to render.  A caller
+must not expect the tree it passes to ``convert`` to come back unchanged.
 
 Related modules
 ---------------

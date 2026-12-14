@@ -1,8 +1,14 @@
 """LaTeX conversion for the convert_wiki pipeline.
 
-Converts HTML fragments from Wikipedia texhtml spans (``<math>`` alttext,
-``<span class="sfrac">``, radical notations, and nested formatting) into
-LaTeX strings.
+Converts HTML fragments into LaTeX strings: the contents of a Wikipedia
+texhtml span, an ``sfrac`` span, a radical notation, and the nested formatting
+inside them.
+
+``<math>`` ``alttext`` is not an input here.  It already holds LaTeX, and
+``WikiHtmlConverter._handle_math`` reads it in ``converter``, preparing it
+with ``_prepare_math_alttext``.  This module only writes ``alttext``, when it
+replaces a texhtml or ``sfrac`` span with a ``<math>`` element
+(``replace_texhtml_math_with_math``, ``replace_sfrac_with_math``).
 """
 
 import re
