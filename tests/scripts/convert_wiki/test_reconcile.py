@@ -14,6 +14,7 @@ import pytest
 from aiohttp import ClientSession
 from anyio import Path as AnyioPath
 
+from scripts.convert_wiki import config as _convert_config
 from scripts.convert_wiki import reconcile as _mod
 from scripts.convert_wiki.types import _RedirectStatus
 
@@ -339,6 +340,62 @@ class TestReconcile:
         assert str(await lang_link.readlink()) == "middle.md"
         assert report.retargeted == 1
         assert report.changed == ("from page",)
+
+    @pytest.mark.anyio
+    async def test_retargets_redirect_target_title_ending_with_period(
+        self,
+        tmp_path: PathLike[str],
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """A trailing-period title keeps the dot, so the filename is ``name..md``."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        lang_link = lang_dir / "richard l. liboff.md"
+        await lang_link.symlink_to("old target.md", target_is_directory=False)
+        await (lang_dir / "Liboff, Richard L..md").write_text("converted article")
+        cache_path = wiki_dir / "cache.json"
+        _stub_probe(
+            monkeypatch,
+            {"richard l. liboff": _RedirectStatus(to="Liboff, Richard L.")},
+        )
+
+        report = await _mod.reconcile_redirect_symlinks(  # noqa: SLF001
+            cast(ClientSession, _MockSession()),
+            wiki_dir=wiki_dir,
+            cache_path=cache_path,
+        )
+
+        assert str(await lang_link.readlink()) == "Liboff, Richard L..md"
+        assert not await (lang_dir / "Liboff, Richard L.md").exists()
+        assert report.retargeted == 1
+        assert report.dangling == 0
+
+    @pytest.mark.anyio
+    async def test_defaults_do_not_write_outside_wiki_dir(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """Defaults use configured paths and must not touch the real ``general/``."""
+        lang_dir = AnyioPath(_convert_config._CONVERTED_WIKI_LANGUAGE_DIRECTORY)
+        cache_path = _convert_config._REDIRECT_CACHE_PATH
+        assert await lang_dir.is_dir()
+        lang_link = lang_dir / "from page.md"
+        await lang_link.symlink_to("old target.md", target_is_directory=False)
+        await (lang_dir / "new target.md").write_text("converted article")
+        _stub_probe(monkeypatch, {"from page": _RedirectStatus(to="New target")})
+
+        report = await _mod.reconcile_redirect_symlinks(  # noqa: SLF001
+            cast(ClientSession, _MockSession()),
+        )
+
+        assert str(await lang_link.readlink()) == "new target.md"
+        assert report.retargeted == 1
+        assert await AnyioPath(cache_path).exists()
+        real_general = AnyioPath("general")
+        assert not await (real_general / "eng" / "from page.md").exists()
+        assert not await (real_general / "eng" / "new target.md").exists()
+        assert AnyioPath(_convert_config._CONVERTED_WIKI_DIRECTORY) != real_general
 
     @pytest.mark.anyio
     async def test_cache_written_with_status(

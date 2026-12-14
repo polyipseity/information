@@ -141,3 +141,27 @@ def _patch_reload_names_map(monkeypatch: pytest.MonkeyPatch) -> None:
         "scripts.convert_wiki.reprocess.apply._reload_names_map",
         lambda: None,
     )
+
+
+@pytest.fixture(autouse=True)
+def _isolate_convert_wiki_paths(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: PathlibPath
+) -> None:
+    """Redirect convert_wiki write targets to tmp_path.
+
+    Tests that forget to pass explicit dirs/cache paths must not write into
+    the real ``general/`` tree or ``scripts/assets``.  Read-only inputs
+    (``_DATA_DIRECTORY``, ``_ARCHIVES_COMMONS_*``) keep their real defaults so
+    snapshot rendering sees the real archive index and name-map data.
+    """
+    wiki_dir = tmp_path / "wiki"
+    lang_dir = wiki_dir / "eng"
+    lang_dir.mkdir(parents=True)
+
+    monkeypatch.setattr(config, "_CONVERTED_WIKI_DIRECTORY", wiki_dir)
+    monkeypatch.setattr(config, "_CONVERTED_WIKI_LANGUAGE_DIRECTORY", lang_dir)
+    monkeypatch.setattr(
+        config,
+        "_REDIRECT_CACHE_PATH",
+        tmp_path / f"{config._NAMES_MAP_NAME}.redirect_cache.json",
+    )

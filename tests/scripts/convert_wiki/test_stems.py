@@ -17,7 +17,16 @@ class TestUnrepresentableStem:
         with pytest.raises(ValueError, match="no usable filename stem"):
             _stem_for_title(title, {})
 
-    def test_a_dotted_title_keeps_its_dot(self) -> None:
-        """A dotted title keeps its dot."""
+    def test_a_trailing_period_is_kept(self) -> None:
+        """A trailing period is kept, so the filename becomes ``name..md``."""
+        assert _stem_for_title("Liboff, Richard L.", {}) == "Liboff, Richard L."
+        assert (
+            f"{_stem_for_title('Liboff, Richard L.', {})}.md" == "Liboff, Richard L..md"
+        )
+
+    def test_a_dotted_abbreviation_keeps_its_dots(self) -> None:
+        """Dots in an abbreviation are preserved, including a trailing one."""
         assert _stem_for_title("Q.E.D.", {}) == "Q.E.D."
         assert _stem_for_title("I.i.d.", {"I.i.d.": "i.i.d."}) == "i.i.d."
+        assert _stem_for_title("U.S.", {}) == "U.S."
+        assert _stem_for_title("Ph.D.", {}) == "Ph.D."

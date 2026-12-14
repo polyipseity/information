@@ -282,9 +282,8 @@ def _fix_stem(stem: str) -> str:
     """Replace filesystem-unsafe characters in a filename stem.
 
     The sanitiser polices a whole filename, so the suffix is appended before
-    the call and removed afterwards: a trailing dot or space is legal once
-    ``.md`` follows it (``i.i.d..md`` ends in ``d``), while a character
-    Windows forbids anywhere (``: * ? " < > |``) is still replaced.
+    the call and removed afterwards.  A character Windows forbids anywhere
+    (``: * ? " < > |``) is still replaced.
 
     ``pathvalidate`` truncates at 255 characters, so the stem is capped
     first and the extension is guaranteed to survive.  A device name such as
