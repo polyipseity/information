@@ -7,7 +7,11 @@ own.  These predicates answer those questions from the tree alone, so the
 converter can ask them without carrying the answers on the instance.  The
 transparency model and the emphasis-routing decision share one vocabulary
 (``_renders_emphasis``), which is why the bold/italic constants live here
-beside it rather than inside the dispatch class.
+beside it rather than inside the dispatch class.  Two structural constants
+live here as well: ``_HEADER_REGEX``, which the dispatch table and the
+heading logic both read to recognize a heading tag, and
+``_NEWLINE_TO_SPACE_MAP``, the structural-whitespace translation
+``_convert_text_node`` applies before collapsing spaces.
 """
 
 import re

@@ -144,6 +144,9 @@ class _HandlerConfig:
     full_result:
         Whether to return the processed result as-is, bypassing the
         ``prefix``/``suffix`` wrapping in ``WikiHtmlConverter.convert()``.
+        ``full_result`` wins over ``push_boundary_whitespace``: the early
+        return happens before the boundary-whitespace split, so a config
+        setting both flags gets no push-out and its body back unwrapped.
     list_stack:
         Override for the list nesting stack.
     push_boundary_whitespace:

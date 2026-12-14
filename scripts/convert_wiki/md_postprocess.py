@@ -47,7 +47,7 @@ def _determine_needs_before(
     For inline math (``inline=True``), zero-width characters are stripped
     from the neighbor text first, then the text is tested against
     ``separator_chars`` (the same list and test as the emphasis separator in
-    ``converter._needs_separator_before``, except inline math passes
+    ``spacing._needs_separator_before``, except inline math passes
     ``_MATH_SEPARATOR_CHARACTERS`` so a straight apostrophe is not mistaken
     for a separator), so inline math gets spacing guaranteed in exactly the
     same situations as emphasis.
@@ -446,8 +446,9 @@ def _separate_block_math(text: str) -> str:
     opening ``$`` of inline math), a space is inserted before it.  If
     non-whitespace text immediately follows the closing delimiter, a space
     is inserted after it.  Inline math uses the same character list and
-    test as the emphasis separator (``converter._needs_separator_before`` /
-    ``_needs_separator_after``), with zero-width characters stripped first.
+    test as the emphasis separator (``spacing._needs_separator_before`` /
+    ``spacing._needs_separator_after``), with zero-width characters
+    stripped first.
 
     Uses mistune AST to correctly distinguish ``block_math`` / ``inline_math``
     nodes from ``$`` that appears inside code spans, fenced code blocks, or
