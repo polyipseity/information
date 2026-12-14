@@ -44,6 +44,7 @@ from bs4 import BeautifulSoup
 from scripts.convert_wiki import api as _api
 from scripts.convert_wiki.pipeline import _make_session, run_pipeline
 from scripts.convert_wiki.types import _RedirectInfo
+from scripts.convert_wiki.utils import _unique_temp_name
 
 """Public API of this module (empty: no symbols are exported)."""
 __all__ = ()
@@ -311,7 +312,7 @@ async def _write_expected(name: str) -> int:
         )
 
     expected_path = _SNAPSHOT_DIR / f"{name}.expected.md"
-    tmp_path = expected_path.with_suffix(".tmp")
+    tmp_path = expected_path.with_name(_unique_temp_name(expected_path.name))
     try:
         tmp_path.write_text(output, encoding="UTF-8")
         tmp_path.replace(expected_path)

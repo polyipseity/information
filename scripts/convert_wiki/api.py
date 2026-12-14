@@ -12,14 +12,14 @@ from datetime import datetime, timezone
 from os import PathLike
 
 from aiohttp_retry.types import ClientType
-from anyio import Path
+from anyio import Path, to_thread
 from bs4 import BeautifulSoup, Tag
 from yarl import URL
 
 from . import config as _cfg
 from .converter import WikiHtmlConverter
 from .types import _ApiResponse, _RedirectInfo, _RedirectStatus
-from .utils import _get_image_filename
+from .utils import _get_image_filename, _unique_temp_name
 
 """Exported names from this module."""
 __all__ = ()
@@ -127,11 +127,22 @@ def _load_redirect_cache(
         return {}
 
 
+def _write_redirect_cache(
+    path: PathLike[str], data: Mapping[str, Mapping[str, str]]
+) -> None:
+    """Encode *data* and write it to *path*; runs in a worker thread."""
+    with open(path, "w", encoding="UTF-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
 async def _save_redirect_cache(
     cache: MutableMapping[str, _RedirectInfo],
     cache_path: PathLike[str],
 ) -> None:
     """Atomically save the redirect cache.
+
+    The encode and the write run in a worker thread, so a batch query in
+    flight keeps progressing while the cache is written.
 
     Parameters
     ----------
@@ -149,10 +160,9 @@ async def _save_redirect_cache(
         for k, v in cache.items()
     }
     resolved_path = Path(cache_path)
-    tmp = resolved_path.with_suffix(".tmp")
+    tmp = resolved_path.with_name(_unique_temp_name(resolved_path.name))
     try:
-        with open(tmp, "w", encoding="UTF-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
+        await to_thread.run_sync(_write_redirect_cache, tmp, data)
         await tmp.replace(resolved_path)
     except BaseException:
         with suppress(FileNotFoundError):

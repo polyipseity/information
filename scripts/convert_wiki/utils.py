@@ -9,7 +9,8 @@ import json
 import re
 from collections.abc import Collection, Mapping
 from dataclasses import dataclass
-from os import PathLike, fspath, replace
+from itertools import count
+from os import PathLike, fspath, getpid, replace
 from os.path import dirname, isabs, join, realpath, split
 from unicodedata import normalize as _normalize_unicode
 from urllib.parse import unquote
@@ -110,6 +111,24 @@ def _fix_name_maybe(
     return name
 
 
+"""Counter that keeps every temporary name distinct within one process."""
+_TEMP_NAME_COUNTER = count()
+
+
+def _unique_temp_name(name: str) -> str:
+    """Return an unused temporary name for a sibling of the file named *name*.
+
+    Two writers of one destination would otherwise share a temporary file:
+    the second truncates the first's, and one of the two ``replace`` calls
+    then fails with ``FileNotFoundError`` or publishes a half-written merge.
+    The process id and a per-process counter make each temporary name
+    distinct, so the last complete write wins instead.  Callers place it with
+    ``with_name``, which keeps the temporary file beside its destination
+    whether the path object is ``pathlib``'s or ``anyio``'s.
+    """
+    return f".{name}.{getpid()}.{next(_TEMP_NAME_COUNTER)}.tmp"
+
+
 async def _replace_symlink(path: Path, target: str) -> None:
     """Point _path_ at _target_, replacing the link that was there.
 
@@ -117,7 +136,7 @@ async def _replace_symlink(path: Path, target: str) -> None:
     interruption leaves the old redirect intact instead of deleting it and
     dying before the replacement exists.
     """
-    temporary = path.with_name(f".{path.name}.link")
+    temporary = path.with_name(_unique_temp_name(path.name))
     if await temporary.is_symlink():
         await temporary.unlink()
     await temporary.symlink_to(target, target_is_directory=False)
@@ -193,16 +212,19 @@ async def _create_redirect_symlinks(
 ) -> bool:
     """Create or retarget redirect symlinks for a renamed page.
 
-    The language-directory symlink ``{from_filename}.md`` is retargeted when
-    it already exists as a symlink pointing at a different file, left
-    untouched when it already points at ``{to_filename}.md``, and never
-    replaced when it is a real file.  The top-level mirror is created only
-    if missing; an existing mirror (symlink or real file) is never touched.
-    When a real file differing only in letter case occupies the
-    language-directory path, no symlink is created there and the mirror is
-    left alone, since there is nothing left to mirror.  Neither link is
-    written when it would resolve to itself; the return value says whether
-    both were pointed at their target.
+    Both links are written the same way: an existing symlink naming another
+    target is retargeted, one already naming the target is left alone, and a
+    real file that owns the name — exactly or differing only by letter case
+    — is never replaced.  The language-directory link ``{from_filename}.md``
+    points at ``{to_filename}.md``; the top-level mirror points at that link,
+    named by the language directory's own name, so it needs no parent
+    relationship between the wiki root and the language directory.  A real
+    file at the language path stays in place and is still mirrored, since
+    the mirror then names that file.  When a real file differing only in
+    letter case occupies the language-directory path, no symlink is created
+    there and the mirror is left alone, since there is nothing left to
+    mirror.  Neither link is written when it would resolve to itself; the
+    return value says whether both were pointed at their target.
     """
     wiki_dir_path = Path(wiki_dir)
     wiki_lang_dir_path = Path(wiki_lang_dir)
@@ -217,9 +239,7 @@ async def _create_redirect_symlinks(
         # by case still owns the path, or the link was refused as circular.
         return False
     mirror_name = redirect_name
-    expected_mirror_target = str(
-        wiki_lang_dir_path.relative_to(wiki_dir_path) / mirror_name
-    )
+    expected_mirror_target = join(wiki_lang_dir_path.name, mirror_name)
     return (
         await _point_symlink(wiki_dir_path, mirror_name, expected_mirror_target)
         and lang_ok

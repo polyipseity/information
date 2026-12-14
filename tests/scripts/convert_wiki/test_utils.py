@@ -82,6 +82,25 @@ class TestCreateRedirectSymlinks:
         assert str(await mirror.readlink()) == "eng/from page.md"
 
     @pytest.mark.anyio
+    async def test_mirror_target_does_not_require_a_parent_relationship(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """The mirror builds its target from the language directory name."""
+        wiki_dir = AnyioPath(tmp_path) / "wiki"
+        lang_dir = AnyioPath(tmp_path) / "notes" / "eng"
+        await wiki_dir.mkdir()
+        await lang_dir.mkdir(parents=True)
+
+        pointed = await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        mirror = wiki_dir / "from page.md"
+        assert pointed is True
+        assert await mirror.is_symlink()
+        assert str(await mirror.readlink()) == "eng/from page.md"
+
+    @pytest.mark.anyio
     async def test_retargets_stale_symlink(self, tmp_path: PathLike[str]) -> None:
         """Should retarget an existing symlink pointing elsewhere."""
         wiki_dir = AnyioPath(tmp_path)
@@ -1189,7 +1208,7 @@ class TestSymlinkCycleGuard:
 
         assert pointed is True
         assert str(await link.readlink()) == "new.md"
-        assert not await (lang_dir / ".redirect.md.link").is_symlink()
+        assert os.listdir(os.fspath(lang_dir)) == ["redirect.md"]
 
     @pytest.mark.anyio
     async def test_cycle_through_a_symlinked_directory_is_refused(

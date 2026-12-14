@@ -26,6 +26,7 @@ from ..utils import (
     _fold_text,
     _point_symlink,
     _remove_redirect_symlinks,
+    _unique_temp_name,
 )
 from .plan import _migrated_stem, _stem_migration_map, plan_reprocess
 
@@ -55,7 +56,11 @@ async def _apply_rename(
     if occupant is not None and not await occupant.is_symlink():
         msg = f"rename target already exists: {new_note}"
         raise FileExistsError(msg)
-    tmp_note = lang_dir / f"{old_stem}.md.tmp"
+    # The rename runs in two steps so a case-only rename also works on a
+    # case-insensitive filesystem, where the target name already names the
+    # source.  The second step reads the temporary's path from this variable,
+    # so its name carries no meaning and can be unique to this writer.
+    tmp_note = new_note.with_name(_unique_temp_name(new_name))
     await old_note.rename(tmp_note)
     rename(fspath(tmp_note), fspath(new_note))
     old_mirror = await _find_child_exact(wiki_dir, old_name)
@@ -287,7 +292,7 @@ async def apply_reprocess_plan(
 
     for target, rewritten in rewrites.items():
         target_path = Path(target)
-        tmp = target_path.with_suffix(".md.tmp")
+        tmp = target_path.with_name(_unique_temp_name(target_path.name))
         await tmp.write_text(rewritten, encoding="UTF-8")
         await tmp.replace(target_path)
 

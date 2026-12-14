@@ -5,9 +5,10 @@ from collections.abc import Mapping, Sequence
 from contextlib import suppress
 from os import PathLike
 
-from anyio import Path
+from anyio import Path, to_thread
 
 from . import config as _cfg
+from .utils import _unique_temp_name
 
 """Exported names from this module."""
 __all__ = ()
@@ -39,18 +40,8 @@ def _new_mapping_keys(
     )
 
 
-async def _save_names_map(
-    names_map: Mapping[str, str],
-    *,
-    path: PathLike[str] | None = None,
-) -> None:
-    """Atomically persist the name map as sorted JSONC-compatible JSON."""
-    resolved_path = Path(
-        path
-        if path is not None
-        else _cfg._DATA_DIRECTORY / f"{_cfg._NAMES_MAP_NAME}.name_map.jsonc"
-    )
-    tmp = resolved_path.with_suffix(".tmp")
+def _encode_names_map(names_map: Mapping[str, str]) -> str:
+    """Serialise *names_map* as the sorted, prettier-compatible JSONC text."""
     payload = json.dumps(dict(names_map), ensure_ascii=False, indent=2, sort_keys=True)
     if names_map and payload.endswith("\n}"):
         # Prettier formats ``.jsonc`` with ``trailingComma: "all"``, so the last
@@ -58,8 +49,33 @@ async def _save_names_map(
         # the parser that reads this file, accepts it.
         closing = "\n}"
         payload = f"{payload.removesuffix(closing)},{closing}"
+    return f"{payload}\n"
+
+
+def _write_names_map(path: PathLike[str], names_map: Mapping[str, str]) -> None:
+    """Encode *names_map* and write it to *path*; runs in a worker thread."""
+    with open(path, "w", encoding="UTF-8") as f:
+        f.write(_encode_names_map(names_map))
+
+
+async def _save_names_map(
+    names_map: Mapping[str, str],
+    *,
+    path: PathLike[str] | None = None,
+) -> None:
+    """Atomically persist the name map as sorted JSONC-compatible JSON.
+
+    The encode and the write run in a worker thread, so a batch query in
+    flight keeps progressing while the map is written.
+    """
+    resolved_path = Path(
+        path
+        if path is not None
+        else _cfg._DATA_DIRECTORY / f"{_cfg._NAMES_MAP_NAME}.name_map.jsonc"
+    )
+    tmp = resolved_path.with_name(_unique_temp_name(resolved_path.name))
     try:
-        await tmp.write_text(f"{payload}\n", encoding="UTF-8")
+        await to_thread.run_sync(_write_names_map, tmp, names_map)
         await tmp.replace(resolved_path)
     except BaseException:
         with suppress(FileNotFoundError):

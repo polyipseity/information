@@ -187,6 +187,51 @@ class TestRedirectCache:
         # cached_at should be set on round-trip
         assert isinstance(loaded["A"].cached_at, str) and loaded["A"].cached_at
 
+    @pytest.mark.anyio
+    async def test_two_concurrent_saves_both_succeed(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A second writer must not corrupt or block on the first's temp file."""
+        path = Path(tmp_path) / "concurrent.json"
+        cache_a = {"A": _RedirectInfo(to="B")}  # noqa: SLF001
+        cache_b = {"C": _RedirectInfo(to="D")}  # noqa: SLF001
+
+        async with anyio.create_task_group() as tg:
+            tg.start_soon(_mod._save_redirect_cache, cache_a, path)  # noqa: SLF001
+            tg.start_soon(_mod._save_redirect_cache, cache_b, path)  # noqa: SLF001
+
+        published = json.loads(
+            (PathlibPath(tmp_path) / "concurrent.json").read_text(encoding="UTF-8")
+        )
+        assert set(published) in ({"A"}, {"C"})
+
+    @pytest.mark.anyio
+    async def test_save_does_not_block_the_event_loop(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A big cache is encoded off the loop, so a ticker keeps ticking."""
+        path = Path(tmp_path) / "large.json"
+        cache = {
+            f"Title {index}": _RedirectInfo(to=f"Target {index}")  # noqa: SLF001
+            for index in range(20_000)
+        }
+        ticks = 0
+
+        async def ticker() -> None:
+            """Count how often the loop gets to run while the save awaits."""
+            nonlocal ticks
+            while True:
+                ticks += 1
+                await anyio.sleep(0.005)
+
+        async with anyio.create_task_group() as tg:
+            tg.start_soon(ticker)
+            await _mod._save_redirect_cache(cache, cache_path=path)  # noqa: SLF001
+            tg.cancel_scope.cancel()
+
+        assert ticks >= 3
+        assert "Title 1" in _mod._load_redirect_cache(cache_path=path)  # noqa: SLF001
+
     def test_load_missing_file(self, tmp_path: PathLike[str]) -> None:
         """Should return empty dict when cache file does not exist."""
         path = Path(tmp_path) / "nonexistent.json"
