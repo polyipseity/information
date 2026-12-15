@@ -366,6 +366,8 @@ async def _fetch_redirect_status(
 async def _resolve_image_metadata(
     session: ClientType,
     filenames: set[str],
+    *,
+    names_map: Mapping[str, str] | None = None,
 ) -> dict[str, str]:
     """Fetch image description metadata from Wikimedia Commons API.
 
@@ -414,7 +416,7 @@ async def _resolve_image_metadata(
                     if a_tag.has_attr("title"):
                         del a_tag["title"]
 
-                desc_converter = WikiHtmlConverter()
+                desc_converter = WikiHtmlConverter(names_map=names_map)
                 desc = fragment.div
                 if desc is not None:
                     converted = desc_converter.convert(

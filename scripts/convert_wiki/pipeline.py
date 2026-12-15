@@ -979,7 +979,9 @@ async def run_pipeline(
     # Resolve image metadata if needed.
     if image_metadata is None:
         image_filenames = _collect_image_filenames(html)
-        image_metadata = await _resolve_image_metadata(session, image_filenames)
+        image_metadata = await _resolve_image_metadata(
+            session, image_filenames, names_map=names_map
+        )
 
     # Convert.
     output = await wiki_html_to_plaintext(

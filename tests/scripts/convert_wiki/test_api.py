@@ -706,6 +706,40 @@ class TestResolveRedirects:
         anyio.run(run, backend="asyncio")
 
 
+class TestResolveImageMetadata:
+    """Tests for _resolve_image_metadata."""
+
+    @pytest.mark.anyio
+    async def test_names_map_rewrites_internal_link_target(self) -> None:
+        """A run names_map override must be used for description conversion."""
+
+        description_html = '<a href="./Foo" title="Foo">Foo</a>'
+        response = {
+            "query": {
+                "pages": [
+                    {
+                        "title": "File:Example.svg",
+                        "imageinfo": [
+                            {
+                                "extmetadata": {
+                                    "ImageDescription": {"value": description_html}
+                                }
+                            }
+                        ],
+                    }
+                ]
+            }
+        }
+
+        result = await _mod._resolve_image_metadata(  # noqa: SLF001
+            _fake_session(response),
+            {"File:Example.svg"},
+            names_map={"Foo": "bar"},
+        )
+
+        assert result["File:Example.svg"] == "[Foo](bar.md)"
+
+
 class TestResolveRedirectsWithRealResponses:
     """Parsing-correctness tests using real Wikipedia API responses.
 
