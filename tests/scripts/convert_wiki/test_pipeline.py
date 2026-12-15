@@ -25,6 +25,7 @@ from bs4 import BeautifulSoup, Tag
 
 from scripts.convert_wiki import pipeline, template_config
 from scripts.convert_wiki.converter import WikiHtmlConverter, _syntaxhighlight_source
+from scripts.convert_wiki.inline_context import _is_display_formula_dl
 from scripts.convert_wiki.pipeline import (
     _MATH_ENV_ALIASES,
     _math_source_from_data_mw,
@@ -1282,3 +1283,45 @@ def test_promote_display_formula_texhtml_dl_adds_fallback_image_parity_attrs() -
     assert math.get("display") == "block"
     assert img.get("aria-hidden") == "true"
     assert img.get("alt") == math.get("alttext")
+
+
+class TestIsDisplayFormulaDlMultiRow:
+    """Multi-row ``<dl>`` display-formula detection requires every row to qualify."""
+
+    def test_multi_row_mixed_prose_rows_are_not_display_formula_block(self) -> None:
+        """Multi-row ``<dl>`` with formula+prose rows is not a display-formula block."""
+        soup = BeautifulSoup(
+            "<dl>"
+            "<dd>"
+            '<span class="mwe-math-element mwe-math-element-inline"'
+            '><math alttext="N_{kl}"></math></span>'
+            " is a normalization constant; "
+            '<span class="mwe-math-element mwe-math-element-inline"'
+            '><math alttext="\\nu"></math></span>'
+            ";</dd>"
+            "<dd>"
+            '<span class="mwe-math-element mwe-math-element-inline"'
+            '><math alttext="L_{k}"></math></span>'
+            " are generalized Laguerre polynomials"
+            "</dd>"
+            "</dl>",
+            "html.parser",
+        )
+        dl = soup.find("dl")
+        assert isinstance(dl, Tag)
+        assert _is_display_formula_dl(dl) is False
+
+    def test_multi_row_display_formula_rows_are_display_formula_block(self) -> None:
+        """Multi-row ``<dl>`` whose rows are display formulas is a display-formula block."""
+        soup = BeautifulSoup(
+            "<dl>"
+            '<dd><span class="mwe-math-element mwe-math-element-block"'
+            '><math alttext="a=b"></math></span></dd>'
+            '<dd><span class="mwe-math-element mwe-math-element-block"'
+            '><math alttext="c=d"></math></span></dd>'
+            "</dl>",
+            "html.parser",
+        )
+        dl = soup.find("dl")
+        assert isinstance(dl, Tag)
+        assert _is_display_formula_dl(dl) is True

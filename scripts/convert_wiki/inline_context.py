@@ -125,6 +125,29 @@ def _dd_display_formula_element(dd: Tag) -> Tag | None:
     return None
 
 
+def _is_display_formula_dl_row(dd: Tag, *, dl_has_join: bool) -> bool:
+    """Return True when *dd* qualifies as a row of a multi-row display-formula ``<dl>``.
+
+    A row qualifies when it is a sole/primary formula row (including sole
+    inline ``mwe-math`` rows) or a merged/marked display-math row.  Mixed rows
+    that contain formula and prose text do not qualify.
+    """
+    first_formula = _dd_first_formula_element(dd)
+    if first_formula is None:
+        return False
+    if _is_texhtml_formula_element(first_formula):
+        return _dd_display_formula_element(dd) is not None
+    if _is_mwe_math_element(first_formula):
+        class_str = " ".join(first_formula.get_attribute_list("class"))
+        if "mwe-math-element-block" in class_str:
+            return True
+        if first_formula.get("data-merged-inline") is not None:
+            return True
+    if _dd_display_formula_element(dd) is not None:
+        return True
+    return dl_has_join
+
+
 def _is_display_formula_dl(ele: Tag) -> bool:
     """Return True if *ele* is a display-formula ``<dl>``.
 
@@ -146,11 +169,14 @@ def _is_display_formula_dl(ele: Tag) -> bool:
     first_formula = _dd_first_formula_element(first_row)
     if first_formula is None:
         return False
-    # Multi-row display-formula blocks: preserve existing display-math-only
-    # behavior (a math-leading first row makes the whole all-<dd> block one
-    # equation block).
+    # Multi-row display-formula blocks: every row must qualify as a
+    # display-formula row.  This keeps sole/primary formula rows (including
+    # sole inline mwe-math rows) while rejecting mixed formula+prose rows.
     if len(children) > 1:
-        return True
+        dl_has_join = ele.get("data-dl-display-math-join") is not None
+        return all(
+            _is_display_formula_dl_row(row, dl_has_join=dl_has_join) for row in children
+        )
     # Single-row: accept sole/primary display formulas, merged inline math,
     # and rows that carry trailing content (formula + punctuation/prose).
     dd_children = _significant_children(first_row)
