@@ -1364,3 +1364,36 @@ class TestIsDisplayFormulaDlMultiRow:
         dl = soup.find("dl")
         assert isinstance(dl, Tag)
         assert _is_display_formula_dl(dl) is True
+
+
+@pytest.mark.anyio
+async def test_session_branch_forwards_page_name(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The branch that builds its own session still gets the page name."""
+    seen: dict[str, object] = {}
+
+    class _FakeSession:
+        async def close(self) -> None:
+            """Match RetryClient.close."""
+
+    class _FakeCM:
+        async def __aenter__(self) -> object:
+            return object()
+
+        async def __aexit__(self, *exc: object) -> bool:
+            return False
+
+    async def fake_run_pipeline(html: object, **kwargs: object) -> tuple[str, set[str]]:
+        seen.update(kwargs)
+        return "", set()
+
+    monkeypatch.setattr(pipeline, "ClientSession", lambda **kwargs: _FakeCM())
+    monkeypatch.setattr(pipeline, "RetryClient", lambda **kwargs: _FakeSession())
+    monkeypatch.setattr(pipeline, "run_pipeline", fake_run_pipeline)
+
+    await pipeline._create_session_and_run(
+        BeautifulSoup("<html></html>", "html.parser"), page_name="Moment of inertia"
+    )
+
+    assert seen["page_name"] == "Moment of inertia"

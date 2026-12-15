@@ -954,6 +954,9 @@ async def run_pipeline(
 
     # Create a session if needed for API calls.
     if session is None:
+        # soup is deliberately not forwarded: converting with soup=html vs
+        # soup=None produced identical bytes on six fixtures (soup uses are
+        # tag factories only).
         return await _create_session_and_run(
             html,
             redirect_map=redirect_map,
@@ -963,6 +966,7 @@ async def run_pipeline(
             wiki_dir=wiki_dir,
             wiki_lang_dir=wiki_lang_dir,
             refs=refs,
+            page_name=page_name,
         )
 
     # Resolve redirects if needed.
@@ -1057,6 +1061,7 @@ async def _create_session_and_run(
     wiki_dir: PathLike[str] | None = None,
     wiki_lang_dir: PathLike[str] | None = None,
     refs: bool = True,
+    page_name: str | None = None,
 ) -> tuple[str, set[str]]:
     """Create a ClientSession and run the full pipeline."""
     async with _make_session() as session:
@@ -1070,4 +1075,5 @@ async def _create_session_and_run(
             wiki_dir=wiki_dir,
             wiki_lang_dir=wiki_lang_dir,
             refs=refs,
+            page_name=page_name,
         )
