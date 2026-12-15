@@ -4069,11 +4069,14 @@ class TestDispatchEdgeCases:
         assert "content" in result
 
 
-"""The 22 tags routed through ``_SIMPLE_TAG_HANDLERS``."""
+"""The tags routed through ``_SIMPLE_TAG_HANDLERS``.
+
+``blockquote`` is handled by the blockquote-box emitter in ``convert()``
+(one predicate, one emitter), not by a simple tag handler.
+"""
 _SIMPLE_TAG_NAMES = frozenset(
     {
         "big",
-        "blockquote",
         "br",
         "cite",
         "code",
@@ -5024,6 +5027,88 @@ class TestIndentedBoxBlockquote:
         """The renamed helper keeps ``<dd>`` row output identical."""
         result = _convert(converter, "<dl><dd>first row</dd></dl>")
         assert result == "&nbsp;&nbsp;&nbsp;&nbsp; first row\n\n"
+
+
+class TestBlockquoteCharacterisation:
+    """Characterisation: current blockquote-handler output per shape (Task 44)."""
+
+    @pytest.mark.anyio
+    async def test_classless_indented_box(self, converter: WikiHtmlConverter) -> None:
+        """Borderless classless blockquote: indented, not `>`-quoted."""
+        html = (
+            '<blockquote style="border-left-style: none; padding: 8px 32px;">'
+            "<p>Alpha.</p><p>Beta.</p></blockquote>"
+        )
+        result = _convert(converter, html)
+        assert result == (
+            "\n"
+            "&nbsp;&nbsp;&nbsp;&nbsp; Alpha.\n"
+            "\n"
+            "\n"
+            "&nbsp;&nbsp;&nbsp;&nbsp; Beta.\n"
+            "\n"
+            "\n"
+            "\n"
+        )
+
+    @pytest.mark.anyio
+    async def test_figure_blockquote(self, converter: WikiHtmlConverter) -> None:
+        """Figure renders as a `>` blockquote."""
+        html = "<figure><p>Caption text.</p></figure>"
+        result = _convert(converter, html)
+        assert result == "> Caption text.\n\n"
+
+    @pytest.mark.anyio
+    async def test_classed_blockquote_templatequote(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Classed blockquote (`templatequote`) renders as `>` blockquote."""
+        html = '<blockquote class="templatequote"><p>Quoted text.</p></blockquote>'
+        result = _convert(converter, html)
+        assert result == "> Quoted text.\n\n"
+
+    @pytest.mark.anyio
+    async def test_classed_blockquote_math_theorem_div(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Classed div blockquote (`math_theorem`) renders as `>` blockquote."""
+        html = '<div class="math_theorem">Thm.</div>'
+        result = _convert(converter, html)
+        assert result == "> Thm.\n\n"
+
+    @pytest.mark.anyio
+    async def test_nested_borderless_inside_classed(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Borderless box nested inside classed blockquote keeps inner indent."""
+        html = (
+            '<div class="math_theorem"><p>Outer.</p>'
+            '<blockquote style="border-left-style: none; padding: 8px 32px;">'
+            "<p>Inner.</p></blockquote></div>"
+        )
+        result = _convert(converter, html)
+        assert result == "> Outer.\n>\n> &nbsp;&nbsp;&nbsp;&nbsp; Inner.\n\n"
+
+    @pytest.mark.anyio
+    async def test_nested_classed_inside_classed(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Classed blockquote nested inside classed blockquote nests `>` markers."""
+        html = (
+            '<div class="math_theorem"><p>Outer.</p>'
+            '<div class="math_proof"><p>Inner.</p></div></div>'
+        )
+        result = _convert(converter, html)
+        assert result == "> Outer.\n>\n> > Inner.\n\n"
+
+    @pytest.mark.anyio
+    async def test_plain_blockquote_falls_through(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Plain blockquote (no class, no borderless style) is not quoted/indented."""
+        html = "<blockquote><p>Quote.</p></blockquote>"
+        result = _convert(converter, html)
+        assert result == "\nQuote.\n\n"
 
 
 class TestBlockquoteBlockChildBoundaries:

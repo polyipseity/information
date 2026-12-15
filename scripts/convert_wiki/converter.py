@@ -60,11 +60,12 @@ from yarl import URL
 from . import config as _cfg
 from . import spacing, table_dom, table_equation, table_normalize
 from .inline_context import (
+    _blockquote_box_kind,
+    _BlockquoteBoxKind,
     _dl_follows_p,
     _in_inline_context,
     _is_display_formula_dl,
     _is_display_math_only,
-    _is_indented_box_blockquote,
     _is_indented_dd_row,
 )
 from .spacing import (
@@ -601,61 +602,64 @@ class WikiHtmlConverter:
                 process_strings = process_strings_comment
                 config = replace(config, prefix="", suffix="")
 
-        has_thumb_with_caption = (
-            "thumb" in classes
-            and isinstance(ele, Tag)
-            and ele.find("div", class_="thumbcaption") is not None
-        )
-        has_box_title = _BLOCKQUOTE_CLASSES & classes and bool(
-            table_equation._find_box_title(ele, has_numblk=False)
-        )
-        if "sistersitebox" in classes:
-            blockquote_join_blocks = False
+        box_kind = _blockquote_box_kind(ele)
+        if box_kind is not None:
             original_process = process_strings
+            if box_kind is _BlockquoteBoxKind.SISTER:
 
-            def process_strings_sistersitebox(strings: str) -> str:
-                """Collapse sistersitebox image + text onto one blockquote line."""
-                strings = original_process(strings)
-                collapsed = " ".join(strings.split())
-                return f"> {collapsed}"
+                def process_strings_sistersitebox(strings: str) -> str:
+                    """Collapse sistersitebox image + text onto one blockquote line."""
+                    strings = original_process(strings)
+                    collapsed = " ".join(strings.split())
+                    return f"> {collapsed}"
 
-            config = replace(config, suffix="\n\n")
-            process_strings = process_strings_sistersitebox
-        elif (
-            ele.name == "figure"
-            or _BLOCKQUOTE_CLASSES & classes
-            or has_thumb_with_caption
-        ):
-            blockquote_join_blocks = True
-            original_process = process_strings
-
-            def process_strings_blockquote(strings: str) -> str:
-                """Collapse whitespace runs within blockquote content."""
-                strings = original_process(strings)
-                # Collapse per line, preserving newlines between the box
-                # title and its paragraphs (e.g. ``__Proof__`` gets its own
-                # ``> `` line inside the blockquote).
-                strings = "\n\n".join(
-                    "\n".join(_collapse_whitespace(line) for line in para.split("\n"))
-                    for para in strings.split("\n\n")
+                config = replace(config, suffix="\n\n")
+                process_strings = process_strings_sistersitebox
+            elif box_kind is _BlockquoteBoxKind.QUOTE:
+                has_box_title = _BLOCKQUOTE_CLASSES & classes and bool(
+                    table_equation._find_box_title(ele, has_numblk=False)
                 )
-                result = "\n".join(
-                    f">{content and ' '}{content}"
-                    for content in (
-                        _collapse_whitespace(line).strip()
-                        for line in strings.strip().splitlines()
-                    )
-                )
-                result = _COLLAPSE_EMPTY_BLOCKQUOTE_RE.sub(">\n", result)
-                # Separate the box title from its body with a blank ``> `` line.
-                if has_box_title:
-                    result = re.sub(
-                        r"^(> [^\n]+)\n(> \S)", r"\1\n>\n\2", result, count=1
-                    )
-                return result
+                blockquote_join_blocks = True
 
-            config = replace(config, suffix="\n\n")
-            process_strings = process_strings_blockquote
+                def process_strings_blockquote(strings: str) -> str:
+                    """Collapse whitespace runs within blockquote content."""
+                    strings = original_process(strings)
+                    # Collapse per line, preserving newlines between the box
+                    # title and its paragraphs (e.g. ``__Proof__`` gets its own
+                    # ``> `` line inside the blockquote).
+                    strings = "\n\n".join(
+                        "\n".join(
+                            _collapse_whitespace(line) for line in para.split("\n")
+                        )
+                        for para in strings.split("\n\n")
+                    )
+                    result = "\n".join(
+                        f">{content and ' '}{content}"
+                        for content in (
+                            _collapse_whitespace(line).strip()
+                            for line in strings.strip().splitlines()
+                        )
+                    )
+                    result = _COLLAPSE_EMPTY_BLOCKQUOTE_RE.sub(">\n", result)
+                    # Separate the box title from its body with a blank ``> `` line.
+                    if has_box_title:
+                        result = re.sub(
+                            r"^(> [^\n]+)\n(> \S)", r"\1\n>\n\2", result, count=1
+                        )
+                    return result
+
+                config = replace(config, suffix="\n\n")
+                process_strings = process_strings_blockquote
+            else:
+                # _BlockquoteBoxKind.INDENT: indent borderless box content as
+                # an inner detail of the blockquote-box emitter.
+
+                def process_strings_indented_box(strings: str) -> str:
+                    """Indent borderless box blockquote content."""
+                    return _indent_block_lines(original_process(strings))
+
+                config = replace(config, suffix="\n\n")
+                process_strings = process_strings_indented_box
 
         children = tuple(ele.children)
         child_strings, list_stack = self._convert_children(
@@ -838,21 +842,6 @@ class WikiHtmlConverter:
         return rendered, list_stack
 
     # --- Tag handlers ---
-
-    def _handle_blockquote(
-        self, ele: Tag, classes: frozenset[str]
-    ) -> _HandlerConfig | None:
-        """Indent a borderless box blockquote; leave other quotes alone.
-
-        A classless ``<blockquote>`` whose inline style suppresses the left
-        border is how Wikipedia draws a theorem or linear-programme box, so
-        its content sits one indentation level in from the surrounding
-        prose.  A classed box keeps the ``>`` prefix, which already indents,
-        and a plain blockquote falls through to generic block handling.
-        """
-        if not _is_indented_box_blockquote(ele):
-            return None
-        return _HandlerConfig(suffix="\n\n", process_strings=_indent_block_lines)
 
     def _handle_br(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig | None:
         """Render a <br> tag as a newline, except Safari's interchange marker.
@@ -2688,7 +2677,6 @@ class WikiHtmlConverter:
         str, Callable[["WikiHtmlConverter", Tag, frozenset[str]], _HandlerConfig | None]
     ] = {
         "big": _handle_big,
-        "blockquote": _handle_blockquote,
         "br": _handle_br,
         "cite": _handle_cite,
         "code": _handle_code,

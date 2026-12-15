@@ -3,9 +3,9 @@
 The questions live in one place so two handlers cannot answer them
 differently: does an ancestor already supply block spacing
 (``_in_inline_context``); is a node or a ``<dl>`` display math
-(``_is_display_math_only``, ``_is_display_formula_dl``); and does a prose
-``<dd>`` row or a borderless box ``<blockquote>`` carry an indent
-(``_is_indented_dd_row``, ``_is_indented_box_blockquote``).
+(``_is_display_math_only``, ``_is_display_formula_dl``); does a prose
+``<dd>`` row carry an indent (``_is_indented_dd_row``); and which
+blockquote-box rendering a node needs (``_blockquote_box_kind``).
 
 The answers are spacing policy, not only structure: they decide a prefix or
 suffix, the inline join used for ``<dl>`` rows, and indentation.
@@ -14,15 +14,30 @@ suffix, the inline join used for ``<dl>`` rows, and indentation.
 from __future__ import annotations
 
 import re
+from enum import Enum
 
 from bs4 import NavigableString, PageElement, Tag
 
-from .template_config import _BOXED_CLASSES
+from .template_config import _BLOCKQUOTE_CLASSES, _BOXED_CLASSES
 
 """Matches a suppressed left border in an inline ``style`` attribute."""
 _BORDERLESS_STYLE_RE = re.compile(r"\bborder-left-style\s*:\s*none\b", re.IGNORECASE)
 """Ancestors whose layout a box indent would break."""
 _BOX_HOST_TAGS = ("li", "td", "th", "dd", "dt")
+
+
+class _BlockquoteBoxKind(Enum):
+    """Rendering kind for a blockquote box.
+
+    ``QUOTE`` emits ``> ``-prefixed lines.  ``SISTER`` emits one collapsed
+    ``> `` line.  ``INDENT`` emits definition-list indentation; it is an inner
+    detail of the blockquote-box emitter, not a separate handler.
+    """
+
+    QUOTE = "quote"
+    SISTER = "sister"
+    INDENT = "indent"
+
 
 """Exported names from this module."""
 __all__ = ()
@@ -300,6 +315,32 @@ def _is_indented_box_blockquote(ele: Tag) -> bool:
     if not ele.get_text(strip=True):
         return False
     return ele.find(["ul", "ol", "table", "blockquote", "pre"]) is None
+
+
+def _blockquote_box_kind(ele: Tag) -> _BlockquoteBoxKind | None:
+    """Return the blockquote-box rendering kind for *ele*, or ``None``.
+
+    One predicate for blockquote-box handling: ``SISTER`` for
+    ``sistersitebox``; ``QUOTE`` for ``<figure>``, any ``_BLOCKQUOTE_CLASSES``
+    class, or a thumbnail carrying a caption; ``INDENT`` for a borderless
+    classless ``<blockquote>`` box (an inner emitter detail).  Everything else
+    returns ``None``.
+    """
+    classes = frozenset(ele.get_attribute_list("class"))
+    if "sistersitebox" in classes:
+        return _BlockquoteBoxKind.SISTER
+    has_thumb_with_caption = "thumb" in classes and bool(
+        ele.find("div", class_="thumbcaption")
+    )
+    if (
+        ele.name == "figure"
+        or bool(_BLOCKQUOTE_CLASSES & classes)
+        or has_thumb_with_caption
+    ):
+        return _BlockquoteBoxKind.QUOTE
+    if _is_indented_box_blockquote(ele):
+        return _BlockquoteBoxKind.INDENT
+    return None
 
 
 def _dl_follows_p(ele: Tag) -> bool:
