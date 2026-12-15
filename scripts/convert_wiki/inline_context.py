@@ -125,7 +125,7 @@ def _dd_display_formula_element(dd: Tag) -> Tag | None:
     return None
 
 
-def _is_display_formula_dl_row(dd: Tag, *, dl_has_join: bool) -> bool:
+def _is_display_formula_dl_row(dd: Tag) -> bool:
     """Return True when *dd* qualifies as a row of a multi-row display-formula ``<dl>``.
 
     A row qualifies when it is a sole/primary formula row (including sole
@@ -143,9 +143,7 @@ def _is_display_formula_dl_row(dd: Tag, *, dl_has_join: bool) -> bool:
             return True
         if first_formula.get("data-merged-inline") is not None:
             return True
-    if _dd_display_formula_element(dd) is not None:
-        return True
-    return dl_has_join
+    return _dd_display_formula_element(dd) is not None
 
 
 def _is_display_formula_dl(ele: Tag) -> bool:
@@ -173,10 +171,7 @@ def _is_display_formula_dl(ele: Tag) -> bool:
     # display-formula row.  This keeps sole/primary formula rows (including
     # sole inline mwe-math rows) while rejecting mixed formula+prose rows.
     if len(children) > 1:
-        dl_has_join = ele.get("data-dl-display-math-join") is not None
-        return all(
-            _is_display_formula_dl_row(row, dl_has_join=dl_has_join) for row in children
-        )
+        return all(_is_display_formula_dl_row(row) for row in children)
     # Single-row: accept sole/primary display formulas, merged inline math,
     # and rows that carry trailing content (formula + punctuation/prose).
     dd_children = _significant_children(first_row)

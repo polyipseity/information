@@ -1325,3 +1325,42 @@ class TestIsDisplayFormulaDlMultiRow:
         dl = soup.find("dl")
         assert isinstance(dl, Tag)
         assert _is_display_formula_dl(dl) is True
+
+    def test_multi_row_mixed_prose_rows_rejected_even_when_dl_has_join_marker(
+        self,
+    ) -> None:
+        """A mixed formula+prose row is rejected even when the DL is join-marked."""
+        soup = BeautifulSoup(
+            '<dl data-dl-display-math-join="true">'
+            "<dd>"
+            '<span class="mwe-math-element mwe-math-element-inline"'
+            '><math alttext="N_{kl}"></math></span>'
+            " is a normalization constant; "
+            '<span class="mwe-math-element mwe-math-element-inline"'
+            '><math alttext="\\nu"></math></span>'
+            ";</dd>"
+            '<dd><span class="mwe-math-element mwe-math-element-block"'
+            '><math alttext="c=d"></math></span></dd>'
+            "</dl>",
+            "html.parser",
+        )
+        dl = soup.find("dl")
+        assert isinstance(dl, Tag)
+        assert _is_display_formula_dl(dl) is False
+
+    def test_multi_row_sole_inline_mwe_math_rows_are_display_formula_block(
+        self,
+    ) -> None:
+        """Sole inline mwe-math rows qualify as a multi-row display-formula block."""
+        soup = BeautifulSoup(
+            "<dl>"
+            '<dd><span class="mwe-math-element mwe-math-element-inline"'
+            '><math alttext="R=L-T"></math></span></dd>'
+            '<dd><span class="mwe-math-element mwe-math-element-inline"'
+            '><math alttext="H=p\\dot{q}-L"></math></span></dd>'
+            "</dl>",
+            "html.parser",
+        )
+        dl = soup.find("dl")
+        assert isinstance(dl, Tag)
+        assert _is_display_formula_dl(dl) is True
