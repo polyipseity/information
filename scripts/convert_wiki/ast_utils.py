@@ -17,7 +17,7 @@ This is the same approach taken by ``md_postprocess._separate_block_math``.
 """
 
 import re
-from collections.abc import Generator, Iterable, Sequence
+from collections.abc import Callable, Generator, Iterable, Sequence
 from typing import Any
 
 import mistune
@@ -34,6 +34,7 @@ __all__ = (
     "_replace_pipes_outside_math",
     "_all_math_ranges",
     "_all_code_span_ranges",
+    "_span_ranges",
     "_is_in_span",
     "_find_table_blocks",
     "_find_link_destination_ranges",
@@ -196,6 +197,48 @@ def _split_block_math_range(text: str, start: int, end: int) -> list[tuple[int, 
     return ranges
 
 
+def _span_ranges(
+    text: str,
+    token_types: frozenset[str],
+    transform: Callable[[str, int, int], list[tuple[int, int]]] | None = None,
+) -> list[tuple[int, int]]:
+    """Return byte ranges of matching tokens in *text*.
+
+    Parses *text* with ``_MISTUNE_PARSER``, walks the AST for tokens whose
+    type is in *token_types*, and maps each token's raw text back to its byte
+    position in *text*.  When *transform* is given, it receives ``(text,
+    start, end)`` for each match and may split the mapped range; otherwise the
+    mapped range is returned as-is.
+
+    Returns an empty list if no matching tokens are found or parsing fails.
+    """
+    parse_result, _state = _MISTUNE_PARSER.parse(text)
+    del _state
+    if isinstance(parse_result, str):
+        return []
+
+    raws: list[str] = [
+        token["raw"]
+        for token, _depth, _parents in _walk_tokens(parse_result)
+        if token.get("type") in token_types and token.get("raw") is not None
+    ]
+    if not raws:
+        return []
+
+    ranges: list[tuple[int, int]] = []
+    pos = 0
+    for raw in raws:
+        found = text.find(raw, pos)
+        if found >= 0:
+            end = found + len(raw)
+            if transform is None:
+                ranges.append((found, end))
+            else:
+                ranges.extend(transform(text, found, end))
+            pos = end
+    return ranges
+
+
 def _all_math_ranges(text: str) -> list[tuple[int, int]]:
     """Return byte ranges of all math spans (inline and block) in *text*.
 
@@ -206,33 +249,9 @@ def _all_math_ranges(text: str) -> list[tuple[int, int]]:
 
     Returns an empty list if no math is found or parsing fails.
     """
-    parse_result, _state = _MISTUNE_PARSER.parse(text)
-    del _state
-    if isinstance(parse_result, str):
-        return []
-
-    math_raws: list[tuple[str, bool]] = [
-        (token["raw"], token.get("type") == "block_math")
-        for token, _depth, _parents in _walk_tokens(parse_result)
-        if token.get("type") in ("inline_math", "block_math")
-        and token.get("raw") is not None
-    ]
-    if not math_raws:
-        return []
-
-    ranges: list[tuple[int, int]] = []
-    pos = 0
-    for raw, is_block in math_raws:
-        found = text.find(raw, pos)
-        if found >= 0:
-            end = found + len(raw)
-            ranges.extend(
-                _split_block_math_range(text, found, end)
-                if is_block
-                else [(found, end)]
-            )
-            pos = end
-    return ranges
+    return _span_ranges(
+        text, frozenset({"inline_math", "block_math"}), _split_block_math_range
+    )
 
 
 def _all_code_span_ranges(text: str) -> list[tuple[int, int]]:
@@ -243,27 +262,7 @@ def _all_code_span_ranges(text: str) -> list[tuple[int, int]]:
 
     Returns an empty list if no code spans are found or parsing fails.
     """
-    parse_result, _state = _MISTUNE_PARSER.parse(text)
-    del _state
-    if isinstance(parse_result, str):
-        return []
-
-    code_raws: list[str] = [
-        token["raw"]
-        for token, _depth, _parents in _walk_tokens(parse_result)
-        if token.get("type") == "codespan" and token.get("raw") is not None
-    ]
-    if not code_raws:
-        return []
-
-    ranges: list[tuple[int, int]] = []
-    pos = 0
-    for raw in code_raws:
-        found = text.find(raw, pos)
-        if found >= 0:
-            ranges.append((found, found + len(raw)))
-            pos = found + len(raw)
-    return ranges
+    return _span_ranges(text, frozenset({"codespan"}), None)
 
 
 def _is_in_span(pos: int, ranges: list[tuple[int, int]]) -> bool:

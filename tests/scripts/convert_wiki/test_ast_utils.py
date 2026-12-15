@@ -25,6 +25,8 @@ from scripts.convert_wiki.ast_utils import (
     _find_top_level_adjacent,
     _is_in_span,
     _replace_pipes_outside_math,
+    _span_ranges,
+    _split_block_math_range,
     _walk_tokens,
 )
 
@@ -540,6 +542,21 @@ class TestFindTableBlocks:
         assert "after" not in text[start:end]
 
 
+class TestSpanScanners:
+    """Parameterised span scanner equivalence."""
+
+    def test_span_scanners_agree_with_the_parameterised_call(self) -> None:
+        """Both public scanners are the one parameterised implementation."""
+        text = "a $x$ b `code` c $$y$$"
+
+        assert _all_math_ranges(text) == _span_ranges(
+            text, frozenset({"inline_math", "block_math"}), _split_block_math_range
+        )
+        assert _all_code_span_ranges(text) == _span_ranges(
+            text, frozenset({"codespan"}), None
+        )
+
+
 # =========================================================================
 # _replace_pipes_outside_math
 # =========================================================================
@@ -663,6 +680,7 @@ class TestModuleSurface:
             "_replace_pipes_outside_math",
             "_all_math_ranges",
             "_all_code_span_ranges",
+            "_span_ranges",
             "_is_in_span",
             "_find_table_blocks",
             "_find_link_destination_ranges",

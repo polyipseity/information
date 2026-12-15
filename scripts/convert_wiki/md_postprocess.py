@@ -15,7 +15,7 @@ locate the constructs that need a text patch.
 
 import re
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, Literal
 
 from . import config as _cfg
 from .ast_utils import (
@@ -29,48 +29,61 @@ from .utils import _ZERO_WIDTH_CHARS_RE
 __all__ = ()
 
 
+def _determine_needs(
+    node: dict[str, Any] | None,
+    *,
+    direction: Literal["before", "after"],
+    inline: bool = False,
+    separator_chars: str = _cfg._MARKDOWN_SEPARATOR_CHARACTERS,
+) -> bool:
+    """Return whether a space is needed on *direction* of a math delimiter.
+
+    Examines the AST sibling node immediately before/after a ``block_math``
+    (or ``inline_math`` when ``inline`` is set) node.  A text sibling whose
+    adjacent edge is non-whitespace (and, for inline math, not a separator)
+    needs a space.  A non-text sibling is adjacent by default.  Inline HTML
+    and line-break siblings do not create word adjacency for inline math.
+    """
+    if node is None:
+        return False
+    if node["type"] == "text":
+        raw = node["raw"]
+        if inline:
+            stripped = _ZERO_WIDTH_CHARS_RE.sub("", raw)
+            if not stripped:
+                return False
+            return (
+                stripped.rstrip(separator_chars) == stripped
+                if direction == "before"
+                else stripped.lstrip(separator_chars) == stripped
+            )
+        if not raw:
+            return False
+        edge = raw[-1] if direction == "before" else raw[0]
+        return not edge.isspace()
+    if inline and node["type"] in ("softbreak", "linebreak"):
+        # A line break is already whitespace separation.
+        return False
+    if inline and node["type"] == "inline_html":
+        # Inline HTML (e.g. <sub>/<sup> tags or our own separator marker)
+        # does not create word adjacency, so no space is needed.
+        return False
+    return True
+
+
 def _determine_needs_before(
     prev: dict[str, Any] | None,
     *,
     inline: bool = False,
     separator_chars: str = _cfg._MARKDOWN_SEPARATOR_CHARACTERS,
 ) -> bool:
-    """Return ``True`` if a space should be inserted before a math delimiter.
-
-    Examines the AST sibling node immediately before a ``block_math`` (or
-    ``inline_math`` when ``inline`` is set) node.  If the sibling is a text
-    node ending with a non-whitespace character, the delimiter is directly
-    adjacent to text in the source — a space is needed.  If the sibling is a
-    non-text node (emphasis, code span, etc.), there is no text-node buffer,
-    so the delimiter is adjacent by default.
-
-    For inline math (``inline=True``), zero-width characters are stripped
-    from the neighbor text first, then the text is tested against
-    ``separator_chars`` (the same list and test as the emphasis separator in
-    ``spacing._needs_separator_before``, except inline math passes
-    ``_MATH_SEPARATOR_CHARACTERS`` so a straight apostrophe is not mistaken
-    for a separator), so inline math gets spacing guaranteed in exactly the
-    same situations as emphasis.
-
-    Inline HTML siblings (e.g. ``<sub>``/``<sup>`` tags or the marker comment
-    inserted by ``_separate_block_math``) do not create word adjacency, so
-    they are skipped the same way as line breaks.
-    """
-    if prev is None:
-        return False
-    if prev["type"] == "text":
-        if inline:
-            stripped = _ZERO_WIDTH_CHARS_RE.sub("", prev["raw"])
-            return bool(stripped) and (stripped.rstrip(separator_chars) == stripped)
-        return bool(prev["raw"]) and not prev["raw"][-1].isspace()
-    if inline and prev["type"] in ("softbreak", "linebreak"):
-        # A line break is already whitespace separation.
-        return False
-    if inline and prev["type"] == "inline_html":
-        # Inline HTML (e.g. <sub>/<sup> tags or our own separator marker)
-        # does not create word adjacency, so no space is needed.
-        return False
-    return True
+    """Return ``True`` if a space should be inserted before a math delimiter."""
+    return _determine_needs(
+        prev,
+        direction="before",
+        inline=inline,
+        separator_chars=separator_chars,
+    )
 
 
 def _determine_needs_after(
@@ -79,29 +92,13 @@ def _determine_needs_after(
     inline: bool = False,
     separator_chars: str = _cfg._MARKDOWN_SEPARATOR_CHARACTERS,
 ) -> bool:
-    """Return ``True`` if a space should be inserted after a math delimiter.
-
-    Mirror of ``_determine_needs_before`` for the sibling that follows a
-    ``block_math`` (or ``inline_math`` when ``inline`` is set) node.  Inline
-    HTML siblings (e.g. ``<sub>``/``<sup>`` tags or the marker comment
-    inserted by ``_separate_block_math``) do not create word adjacency, so
-    they are skipped the same way as line breaks.
-    """
-    if next_ is None:
-        return False
-    if next_["type"] == "text":
-        if inline:
-            stripped = _ZERO_WIDTH_CHARS_RE.sub("", next_["raw"])
-            return bool(stripped) and (stripped.lstrip(separator_chars) == stripped)
-        return bool(next_["raw"]) and not next_["raw"][0].isspace()
-    if inline and next_["type"] in ("softbreak", "linebreak"):
-        # A line break is already whitespace separation.
-        return False
-    if inline and next_["type"] == "inline_html":
-        # Inline HTML (e.g. <sub>/<sup> tags or our own separator marker)
-        # does not create word adjacency, so no space is needed.
-        return False
-    return True
+    """Return ``True`` if a space should be inserted after a math delimiter."""
+    return _determine_needs(
+        next_,
+        direction="after",
+        inline=inline,
+        separator_chars=separator_chars,
+    )
 
 
 def _collect_block_math_info(
@@ -154,12 +151,14 @@ def _collect_block_math_info(
                             next_sib = (
                                 children[idx + 1] if idx + 1 < len(children) else None
                             )
-                            needs_before = _determine_needs_before(prev_sib)
+                            needs_before = _determine_needs(
+                                prev_sib, direction="before"
+                            )
                             if prev_is_block_math:
                                 # Previous block_math already adds the
                                 # separator space — avoid double spacing.
                                 needs_before = False
-                            needs_after = _determine_needs_after(next_sib)
+                            needs_after = _determine_needs(next_sib, direction="after")
                             info.append(
                                 (child["raw"], needs_before, needs_after, False)
                             )
@@ -191,13 +190,15 @@ def _collect_block_math_info(
             info.append(
                 (
                     token["raw"],
-                    _determine_needs_before(
+                    _determine_needs(
                         prev_sib,
+                        direction="before",
                         inline=is_inline,
                         separator_chars=_cfg._MATH_SEPARATOR_CHARACTERS,
                     ),
-                    _determine_needs_after(
+                    _determine_needs(
                         next_sib,
+                        direction="after",
                         inline=is_inline,
                         separator_chars=_cfg._MATH_SEPARATOR_CHARACTERS,
                     ),
