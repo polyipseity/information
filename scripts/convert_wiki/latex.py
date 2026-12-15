@@ -30,7 +30,7 @@ _ACCENT_COMMANDS: dict[str, str] = {
     "\u22c5": "\\dot",  # dot operator
     "\u02d9": "\\dot",  # dot above
     "\u00af": "\\bar",  # macron
-    "\u203e": "\\bar",  # overline
+    "\u203e": "\\overline",  # overline
     "\u02c6": "\\hat",  # modifier letter circumflex
     "\u02dc": "\\tilde",  # small tilde
     "\u02c7": "\\check",  # caron
@@ -149,7 +149,7 @@ _LATEX_GREEK: dict[str, str] = {
 """LaTeX special-character escapes for plain text segments."""
 _LATEX_SPECIAL = str.maketrans(
     {
-        "\\": "\\textbackslash{}",
+        "\\": "\\backslash{}",
         "&": "\\&",
         "%": "\\%",
         "$": "\\$",
@@ -157,7 +157,7 @@ _LATEX_SPECIAL = str.maketrans(
         "_": "\\_",
         "{": "\\{",
         "}": "\\}",
-        "~": "\\textasciitilde{}",
+        "~": "\\sim{}",
     }
 )
 

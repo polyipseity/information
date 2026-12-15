@@ -532,7 +532,17 @@ class WikiHtmlConverter:
             list_stack = config.list_stack
 
         if "hatnote" in classes:
-            config = replace(config, prefix=f"- {config.prefix.removesuffix('_')}")
+            # Hatnotes render as list items. Strip the hatnote's own emphasis
+            # markers, but keep them when the hatnote element itself is an
+            # emphasis tag (<b>/<i>/<em>/<strong>) rendered as emphasis.
+            strip_own_emphasis = ele.name not in _BOLD_OR_ITALIC
+            prefix = (
+                config.prefix.removesuffix("_") if strip_own_emphasis else config.prefix
+            )
+            suffix = (
+                config.suffix.removeprefix("_") if strip_own_emphasis else config.suffix
+            )
+            config = replace(config, prefix=f"- {prefix}")
             # Find the next non-empty sibling, skipping whitespace, empty
             # spans, and <link>/<style> elements.
             nxt = ele.find_next_sibling()
@@ -546,15 +556,11 @@ class WikiHtmlConverter:
                 or nxt.name == "blockquote"
                 or _BOXED_CLASSES & frozenset(nxt.get_attribute_list("class"))
             ):
-                config = replace(
-                    config, suffix=f"{config.suffix.removeprefix('_')}\n\n"
-                )
+                config = replace(config, suffix=f"{suffix}\n\n")
             elif spacing._effective_sibling_is_heading(ele):
-                config = replace(
-                    config, suffix=f"{config.suffix.removeprefix('_')}\n\n"
-                )
+                config = replace(config, suffix=f"{suffix}\n\n")
             else:
-                config = replace(config, suffix=f"{config.suffix.removeprefix('_')}\n")
+                config = replace(config, suffix=f"{suffix}\n")
             original_process = process_strings
 
             def _hatnote_process(strings: str) -> str:
@@ -759,7 +765,10 @@ class WikiHtmlConverter:
         if any(c.startswith("mw-selflink") for c in classes):
             return self._handle_selflink(ele, classes)
 
-        if "hatnote" not in classes and spacing._renders_emphasis(ele):
+        is_hatnote = "hatnote" in classes
+        if (
+            not is_hatnote or ele.name in _BOLD_OR_ITALIC
+        ) and spacing._renders_emphasis(ele):
             return self._handle_bold_italic(ele, classes, refs=refs)
 
         if {"mw-tmh-play", "oo-ui-buttonElement-button"} & classes:

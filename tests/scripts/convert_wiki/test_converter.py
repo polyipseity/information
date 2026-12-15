@@ -2037,6 +2037,22 @@ class TestBoldItalicHandling:
         )
         assert "- See __also__" in result
 
+    @pytest.mark.anyio
+    async def test_bold_hatnote_tag_renders_emphasis(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A bold tag that is itself a hatnote still renders as emphasis."""
+        result = _convert(converter, '<b class="hatnote">bold</b>')
+        assert "__bold__" in result
+
+    @pytest.mark.anyio
+    async def test_span_hatnote_tag_stays_plain(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A non-emphasis hatnote span must not gain emphasis markers."""
+        result = _convert(converter, '<span class="hatnote">note</span>')
+        assert result == "- note\n"
+
 
 class TestMathOnlyEmphasis:
     """Tests for dropping emphasis that wraps only math and optional dash.

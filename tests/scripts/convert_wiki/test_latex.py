@@ -49,6 +49,26 @@ class TestSfrac:
         )
         assert LatexConverter.texhtml_to_latex_sfrac(ele) == r"\dot{q}"
 
+    def test_style_based_overline_accent(self) -> None:
+        """A U+203E accent block over a base block is an overline."""
+        ele = _soup(
+            '<span class="sfrac nowrap"><span style="display: inline-block">'
+            '<span style="display: block; line-height: 0.3; font-size: 70%">\u203e</span>'
+            '<span style="display: block; line-height: 0.3"><i>x</i></span>'
+            "</span></span>"
+        )
+        assert LatexConverter.texhtml_to_latex_sfrac(ele) == r"\overline{x}"
+
+    def test_style_based_macron_accent(self) -> None:
+        """A U+00AF macron accent block over a base block is a bar."""
+        ele = _soup(
+            '<span class="sfrac nowrap"><span style="display: inline-block">'
+            '<span style="display: block; line-height: 0.3; font-size: 70%">\u00af</span>'
+            '<span style="display: block; line-height: 0.3"><i>x</i></span>'
+            "</span></span>"
+        )
+        assert LatexConverter.texhtml_to_latex_sfrac(ele) == r"\bar{x}"
+
     def test_style_based_fraction(self) -> None:
         """``0.3`` over ``0.7`` line-heights is a fraction."""
         ele = _soup(
@@ -145,7 +165,24 @@ class TestOperatorNames:
         not fire on the name behind it, which would yield
         ``\textbackslash{}\sin``.
         """
-        assert LatexConverter._escape_latex_text(r"\sin") == r"\textbackslash{}sin"
+        assert LatexConverter._escape_latex_text(r"\sin") == r"\backslash{}sin"
+
+
+class TestLatexSpecials:
+    """Tests for math-safe escaping of LaTeX special characters."""
+
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            ("\\", r"\backslash{}"),
+            ("~", r"\sim{}"),
+            ("a\\b", r"a\backslash{}b"),
+            ("a~b", r"a\sim{}b"),
+        ],
+    )
+    def test_math_safe_specials(self, text: str, expected: str) -> None:
+        """Backslash and tilde render as math-safe commands."""
+        assert LatexConverter._escape_latex_text(text) == expected
 
 
 def _children(fragment: str) -> str:
