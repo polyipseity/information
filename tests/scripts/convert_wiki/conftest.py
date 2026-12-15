@@ -24,12 +24,26 @@ snapshot_dir = PathlibPath(__file__).resolve(strict=True).with_name("snapshots")
 repo_root = PathlibPath(__file__).resolve(strict=True).parents[3]
 """Absolute path to the repository root (markdownlint invocation cwd)."""
 
+_snapshot_names_map_cache: dict[str, str] | None = None
+
 
 def load_snapshot_names_map() -> dict[str, str]:
-    """Load the shared snapshot name map (symlink to production JSONC)."""
-    path = snapshot_dir / "name_map.jsonc"
-    with path.open(encoding="UTF-8") as names_map_file:
-        return json5.load(names_map_file)
+    """Load the shared snapshot name map (symlink to production JSONC).
+
+    The production map is large JSONC and parsing it dominates snapshot test
+    setup; cache the parsed mapping for the process. Callers must not mutate
+    the returned mapping.
+    """
+    global _snapshot_names_map_cache
+    if _snapshot_names_map_cache is None:
+        path = snapshot_dir / "name_map.jsonc"
+        with path.open(encoding="UTF-8") as names_map_file:
+            loaded = json5.load(names_map_file)
+        if not isinstance(loaded, dict):
+            msg = f"snapshot name map must contain a JSON object: {path}"
+            raise TypeError(msg)
+        _snapshot_names_map_cache = loaded
+    return _snapshot_names_map_cache
 
 
 def categorize_block_math_blocks(output: str) -> dict[str, int]:
