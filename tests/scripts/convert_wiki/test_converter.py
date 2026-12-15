@@ -1883,6 +1883,32 @@ class TestBoldItalicHandling:
         soup = BeautifulSoup("<p><sup>2</sup></p>", "html.parser")
         assert spacing._needs_separator_before(soup.sup) is False
 
+    def test_separator_directions_symmetrical_for_tight_math_sign(
+        self,
+    ) -> None:
+        """Before/after answer the same question for the same character.
+
+        ``+_i_`` and ``_i_+`` both need a separator (tight-math sign).
+        ``1`` next to ``_d_`` needs a marker in both directions (word char).
+        """
+        plus_before = BeautifulSoup("<p>+<i>i</i></p>", "html.parser").find("i")
+        assert plus_before is not None
+        assert plus_before.previous_sibling is not None
+        plus_after = BeautifulSoup("<p><i>i</i>+</p>", "html.parser").find("i")
+        assert plus_after is not None
+        assert plus_after.next_sibling is not None
+        assert spacing._needs_separator_before(plus_before.previous_sibling) is True
+        assert spacing._needs_separator_after(plus_after.next_sibling) is True
+
+        one_before = BeautifulSoup("<p>1<i>d</i></p>", "html.parser").find("i")
+        assert one_before is not None
+        assert one_before.previous_sibling is not None
+        one_after = BeautifulSoup("<p><i>d</i>1</p>", "html.parser").find("i")
+        assert one_after is not None
+        assert one_after.next_sibling is not None
+        assert spacing._needs_separator_before(one_before.previous_sibling) is True
+        assert spacing._needs_separator_after(one_after.next_sibling) is True
+
     @pytest.mark.anyio
     async def test_nested_bold_deduped(self, converter: WikiHtmlConverter) -> None:
         """Nested bold must not render as the meaningless ``____text____``."""

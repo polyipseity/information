@@ -104,6 +104,11 @@ def _needs_marker(character: str) -> bool:
     return unicodedata.category(character)[0] != "P"
 
 
+def _binds_tightly(character: str) -> bool:
+    """Whether *character* is a math sign that binds tightly to adjacent emphasis."""
+    return character in _cfg._TIGHT_MATH_SIGN_CHARACTERS
+
+
 def _needs_separator_before(sibling: PageElement | None) -> bool:
     """Whether a separator is needed before the block."""
     if isinstance(sibling, Tag):
@@ -123,7 +128,7 @@ def _needs_separator_before(sibling: PageElement | None) -> bool:
         return True
     # A math sign binds tightly to what follows it (``−t``, ``±c``),
     # so an emphasis marker abutting it needs a separator of its own.
-    return text.endswith(tuple(_cfg._TIGHT_MATH_SIGN_CHARACTERS))
+    return _binds_tightly(text[-1])
 
 
 def _needs_separator_after(sibling: PageElement | None) -> bool:
@@ -162,7 +167,9 @@ def _needs_separator_after(sibling: PageElement | None) -> bool:
     if not isinstance(first, NavigableString):
         return False
     text = str(first)
-    return bool(text) and _needs_marker(text[0])
+    if not text:
+        return False
+    return _needs_marker(text[0]) or _binds_tightly(text[0])
 
 
 def _rendered_edge_node(
