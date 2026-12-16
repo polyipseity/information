@@ -690,6 +690,44 @@ class TestResolveRedirects:
         assert "beta" not in cache
         assert result["beta"].to == "Beta target"
 
+    @pytest.mark.anyio
+    async def test_normalized_requested_title_uses_canonical_redirect_hit(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A normalized title resolves through a redirect entry keyed by canonical."""
+
+        response = {
+            "batchcomplete": True,
+            "query": {
+                "normalized": [{"from": "beta", "to": "Beta"}],
+                "redirects": [
+                    {"from": "Beta", "to": "Beta target", "tofragment": "History"},
+                ],
+                "pages": [{"title": "Beta target"}],
+            },
+        }
+        cache: dict[str, _RedirectInfo] = {}  # noqa: SLF001
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            result = await _mod._resolve_redirects(  # noqa: SLF001
+                _fake_session(response),
+                {"beta"},
+                cache,
+                cache_path=Path(tmp_path) / "c.json",
+            )
+
+        assert not [
+            str(w.message)
+            for w in caught
+            if "unanswered redirect titles" in str(w.message)
+        ]
+        assert "Beta" in cache
+        assert "beta" not in cache
+        assert cache["Beta"].to == "Beta target"
+        assert cache["Beta"].tofragment == "History"
+        assert result["beta"].to == "Beta target"
+        assert result["beta"].tofragment == "History"
+
     def test_expired_cache_triggers_redirect_resolution(
         self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
     ) -> None:
@@ -885,12 +923,16 @@ class TestResolveRedirectsWithRealResponses:
             for entry in cast("list[dict[str, object]]", query.get("redirects") or []):
                 redirects_by_from[str(entry["from"])] = entry
 
+        call_count = 0
+
         class MockGet:
             """Mock aiohttp get callable."""
 
             @staticmethod
             def __call__(url: object) -> MockResponse:
                 """Return a response body carrying the requested titles."""
+                nonlocal call_count
+                call_count += 1
                 requested = URL(str(url)).query.get("titles", "").split("|")
                 return MockResponse(
                     {
@@ -921,12 +963,23 @@ class TestResolveRedirectsWithRealResponses:
         api_titles = aux.get("api_titles")
         titles = set(aux["redirect_cache"] if api_titles is None else api_titles)
 
-        result = await _mod._resolve_redirects(  # noqa: SLF001
-            cast(ClientSession, MockSession()),
-            titles,
-            {},
-            cache_path=cache_path,
-        )
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            result = await _mod._resolve_redirects(  # noqa: SLF001
+                cast(ClientSession, MockSession()),
+                titles,
+                {},
+                cache_path=cache_path,
+            )
+
+        expected_calls = -(-len(titles) // config._API_MAX_TITLES_PER_REQUEST)  # noqa: SLF001
+        assert call_count == expected_calls
+        unanswered_warnings = [
+            str(warning.message)
+            for warning in caught
+            if "unanswered redirect titles" in str(warning.message)
+        ]
+        assert not unanswered_warnings, unanswered_warnings
 
         # Load the expected cache from the consolidated aux fixture.
         # Strips cached_at from both sides — snapshot data has old timestamps
