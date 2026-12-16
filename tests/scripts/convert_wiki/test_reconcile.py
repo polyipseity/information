@@ -6,7 +6,7 @@ symlink mutation, and cache-update logic is exercised.
 """
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from os import PathLike
 from typing import cast
 
@@ -210,19 +210,41 @@ class TestReconcile:
         lang_link = lang_dir / "from page.md"
         await lang_link.symlink_to("old target.md", target_is_directory=False)
         cache_path = wiki_dir / "cache.json"
+        original_cached_at = (
+            datetime.now(timezone.utc) - timedelta(hours=1)
+        ).isoformat()
+        await cache_path.write_text(
+            json.dumps(
+                {
+                    "from page": {
+                        "to": "Old target",
+                        "cached_at": original_cached_at,
+                    }
+                }
+            ),
+            encoding="UTF-8",
+        )
         _stub_probe(monkeypatch, {"from page": _RedirectStatus(to="Ghost")})
 
         report = await _mod.reconcile_redirect_symlinks(  # noqa: SLF001
             cast(ClientSession, _MockSession()),
             wiki_dir=wiki_dir,
             cache_path=cache_path,
+            dry_run=False,
         )
 
         assert report.dangling == 1
         assert report.retargeted == 0
+        assert report.failed == 0
+        assert report.changed == ()
         assert str(await lang_link.readlink()) == "old target.md"
         assert not await (lang_dir / "ghost.md").exists()
         assert not await (wiki_dir / "from page.md").is_symlink()
+
+        with open(cache_path, "r", encoding="UTF-8") as f:  # noqa: ASYNC230
+            data = json.load(f)
+        assert data["from page"]["to"] == "Old target"
+        assert data["from page"]["cached_at"] == original_cached_at
 
     @pytest.mark.anyio
     async def test_equivalent_target_is_not_retargeted(
@@ -403,14 +425,16 @@ class TestReconcile:
         tmp_path: PathLike[str],
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        """Should write fresh cache entries for every scanned title."""
+        """Should write fresh cache entries for a title the API classified.
+
+        The cached target is present locally, so the retarget is not dangling.
+        """
         wiki_dir = AnyioPath(tmp_path)
         lang_dir = wiki_dir / "eng"
         await lang_dir.mkdir()
         lang_link = lang_dir / "from page.md"
-        await lang_link.symlink_to("target.md", target_is_directory=False)
-        # The new target is absent on purpose: the cache records the API's
-        # answer whether or not the local symlink could be written.
+        await lang_link.symlink_to("old target.md", target_is_directory=False)
+        await (lang_dir / "new target.md").write_text("converted article")
         cache_path = wiki_dir / "cache.json"
         _stub_probe(
             monkeypatch,
@@ -446,12 +470,13 @@ class TestReconcile:
             "target.md", target_is_directory=False
         )
         cache_path = wiki_dir / "cache.json"
+        original_cached_at = datetime.now(timezone.utc).isoformat()
         await cache_path.write_text(
             json.dumps(
                 {
                     "from page": {
                         "to": "Target",
-                        "cached_at": datetime.now(timezone.utc).isoformat(),
+                        "cached_at": original_cached_at,
                     }
                 }
             ),
@@ -471,6 +496,7 @@ class TestReconcile:
         with open(cache_path, "r", encoding="UTF-8") as f:  # noqa: ASYNC230
             data = json.load(f)
         assert data["from page"]["to"] == "Target"
+        assert data["from page"]["cached_at"] == original_cached_at
         assert "other page" not in data
 
     @pytest.mark.anyio
