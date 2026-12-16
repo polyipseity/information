@@ -13,7 +13,7 @@ from scripts.convert_wiki.types import _ReprocessRequest
 __all__ = ()
 
 
-class TestRepairIllegalNames:
+class TestRepairIllegalNamesReprocess:
     """Only a name no filesystem can hold is rewritten."""
 
     @pytest.mark.anyio

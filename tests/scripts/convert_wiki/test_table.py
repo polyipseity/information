@@ -1081,6 +1081,106 @@ class TestSmartSplitRow:
 
         assert _smart_split_row(line) == [r"$$\lvert b \rvert$$", "B"]
 
+    def test_simple_row(self) -> None:
+        """Standard pipe-table row."""
+        result = _smart_split_row("| a | b |")  # noqa: SLF001
+        assert result == ["a", "b"]
+
+    def test_row_with_spaces(self) -> None:
+        """Row with varying whitespace."""
+        result = _smart_split_row("|  foo  |  bar  |")  # noqa: SLF001
+        assert result == ["foo", "bar"]
+
+    def test_row_not_starting_with_pipe(self) -> None:
+        """Line not starting with | → returns None."""
+        assert _smart_split_row("a | b") is None  # noqa: SLF001
+
+    def test_row_not_ending_with_pipe(self) -> None:
+        """Line not ending with | → returns None."""
+        assert _smart_split_row("| a | b") is None  # noqa: SLF001
+
+    def test_empty_cell(self) -> None:
+        """Row with empty cell (double pipe)."""
+        result = _smart_split_row("| a |  |")  # noqa: SLF001
+        assert result == ["a", ""]
+
+    def test_empty_row(self) -> None:
+        """Row with just two pipes."""
+        result = _smart_split_row("||")  # noqa: SLF001
+        assert result == [""]
+
+    def test_separator_row(self) -> None:
+        """Separator row parsed as cells."""
+        result = _smart_split_row("| --- | :-- |")  # noqa: SLF001
+        assert result == ["---", ":--"]
+
+    def test_row_with_zero_width_chars(self) -> None:
+        """Zero-width characters are stripped from cell content."""
+        result = _smart_split_row("| a\u200bb |")  # noqa: SLF001
+        assert result == ["ab"]
+
+    def test_row_with_multiple_cells(self) -> None:
+        """Row with many cells."""
+        result = _smart_split_row("| a | b | c | d |")  # noqa: SLF001
+        assert result == ["a", "b", "c", "d"]
+
+    def test_pipe_in_math_inline(self) -> None:
+        """Pipe inside $...$ should not split cells.
+
+        The $...$ span is treated atomically: the ``|`` inside it is a
+        protected pipe character, not a cell separator.
+        """
+        result = _smart_split_row("| $a | b$ | c |")  # noqa: SLF001
+        # The pipe inside $...$ is protected; the outer pipes delimit 2 cells
+        assert result == ["$a | b$", "c"]
+
+    def test_pipe_in_math_display(self) -> None:
+        """Pipe inside $$...$$ should not split cells."""
+        result = _smart_split_row("| $$a | b$$ | c |")  # noqa: SLF001
+        # The pipe inside $$...$$ is protected; outer pipes delimit 2 cells
+        assert result == ["$$a | b$$", "c"]
+
+    def test_pipe_in_code_span(self) -> None:
+        """Pipe inside backtick code span should not split cells."""
+        result = _smart_split_row("| `a | b` | c |")  # noqa: SLF001
+        # The | inside the code span is protected; outer pipes delimit 2 cells
+        assert result == ["`a | b`", "c"]
+
+    def test_escaped_pipe(self) -> None:
+        """Backslash-escaped pipe should not split cells."""
+        result = _smart_split_row("| a \\| b | c |")  # noqa: SLF001
+        assert result == ["a \\| b", "c"]
+
+    def test_nested_math_and_code(self) -> None:
+        """Mixed math and code spans in one table row."""
+        result = _smart_split_row(  # noqa: SLF001
+            "| $x|y$ | `code|here` | normal |"
+        )
+        # $...$ and `...` spans protect their internal pipes
+        assert result == ["$x|y$", "`code|here`", "normal"]
+
+    def test_consecutive_pipes_empty_cells(self) -> None:
+        """Consecutive pipe characters create empty cells."""
+        result = _smart_split_row("| a || b |")  # noqa: SLF001
+        assert result == ["a", "", "b"]
+
+    def test_leading_trailing_spaces_stripped(self) -> None:
+        """Leading/trailing spaces in cells are stripped."""
+        result = _smart_split_row("|  a  |  b  |")  # noqa: SLF001
+        assert result == ["a", "b"]
+
+    def test_no_pipes_inside_cell(self) -> None:
+        """HTML-encoded pipes don't create cell boundaries."""
+        result = _smart_split_row("| a &#124; b | c |")  # noqa: SLF001
+        assert result == ["a &#124; b", "c"]
+
+    def test_multiple_math_spans(self) -> None:
+        """Multiple $...$ spans in one cell, each with a pipe."""
+        result = _smart_split_row("| $a|b$ $c|d$ | e |")  # noqa: SLF001
+        # Both $...$ spans protect their internal pipes; the whole content
+        # between outer pipes is one cell
+        assert result == ["$a|b$ $c|d$", "e"]
+
 
 class TestSectionHeaderExtraction:
     """Section labels are the bold cells that span more than one column."""
