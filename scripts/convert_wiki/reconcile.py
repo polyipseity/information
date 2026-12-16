@@ -62,9 +62,9 @@ async def reconcile_redirect_symlinks(
     Scans every language subdirectory of *wiki_dir* for ``*.md`` symlinks,
     probes the current status of each title (bypassing the cache), then:
 
-    - missing pages are kept (conservative) and their cache entries are left
-      as they were, because a partial API answer that omits a title looks
-      exactly like a verified absence,
+    - explicit missing/invalid probe results are kept (conservative) and their
+      cache entries are left as they were, because the page may return
+      (partial omissions now raise earlier in the API probe),
     - titles that became full articles have their symlinks removed,
     - stale redirects are retargeted to their current target, preferring
       the final target of a redirect chain when the first hop is not
@@ -111,10 +111,10 @@ async def reconcile_redirect_symlinks(
         scanned += 1
         status = statuses[title]
         if status.missing:
-            # Missing — keep (page may return).  A partial API answer omits the
-            # title exactly like a verified absence, so the cache is left as it
-            # was: recording the title as a non-redirect would let the next
-            # reprocess plan delete the symlink kept here.
+            # Explicit missing/invalid probe result — keep (page may return).
+            # The cache is left as it was: recording the title as a
+            # non-redirect would let the next reprocess plan delete the
+            # symlink kept here.
             kept += 1
             continue
         if status.to == title:

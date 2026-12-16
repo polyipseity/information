@@ -315,14 +315,18 @@ async def _fetch_redirect_status(
       first hop and ``final_to`` is the chain terminal,
     - a full article (entry present in ``query.pages`` without
       ``missing``/``invalid``),
-    - missing or invalid — conservatively reported as missing.
+    - missing or invalid — a page entry explicitly marked ``missing`` or
+      ``invalid``, conservatively reported as missing.
 
     Raises
     ------
     ValueError:
-        The response carries no ``query`` object, so no title can be
-        classified.  Treating that as "all missing" would report a broken
-        query as a wiki fact.
+        The response carries no ``query`` object, or a requested title is
+        absent from both ``redirects`` and ``pages`` despite a present
+        ``query`` object.  A missing query or an omitted title is no answer
+        (for example a truncated/partial response), not a confirmed missing
+        page.  Raising avoids recording a false wiki fact and avoids
+        reconcile/cache mutation on an unclassified title.
     """
     statuses: dict[str, _RedirectStatus] = {}
     titles_list = list(dict.fromkeys(titles))
@@ -364,7 +368,13 @@ async def _fetch_redirect_status(
                 )
                 continue
             page = pages_by_title.get(canonical)
-            if page is None or page.get("missing") or page.get("invalid"):
+            if page is None:
+                msg = (
+                    "API error: no page or redirect entry for requested title "
+                    f"{title!r} (canonical {canonical!r}) in a present query object"
+                )
+                raise ValueError(msg)
+            if page.get("missing") or page.get("invalid"):
                 statuses[title] = _RedirectStatus(to=title, missing=True)
             else:
                 statuses[title] = _RedirectStatus(to=title)

@@ -1349,17 +1349,35 @@ class TestFetchRedirectStatus:
 
         anyio.run(run, backend="asyncio")
 
-    def test_unclassifiable_defaults_to_missing(self) -> None:
-        """Should default conservatively when a title appears in neither list."""
+    def test_absent_title_in_present_query_raises(self) -> None:
+        """An absent title in a valid query is no answer, not a confirmed missing."""
 
         async def run() -> None:
             """Run the async test body."""
             session = self._mock_session({"query": {"redirects": [], "pages": []}})
-            result = await _mod._fetch_redirect_status(  # noqa: SLF001
-                cast(ClientSession, session), ["Page A"]
+            with pytest.raises(ValueError, match=r"no page or redirect entry"):
+                await _mod._fetch_redirect_status(  # noqa: SLF001
+                    cast(ClientSession, session), ["Page A"]
+                )
+
+        anyio.run(run, backend="asyncio")
+
+    def test_partial_query_omitting_requested_title_raises(self) -> None:
+        """A truncated/partial query that omits a title is no answer."""
+
+        async def run() -> None:
+            """Run the async test body."""
+            session = self._mock_session(
+                {
+                    "query": {
+                        "redirects": [],
+                        "pages": [{"pageid": 1, "ns": 0, "title": "Other Page"}],
+                    }
+                }
             )
-            assert result["Page A"] == _RedirectStatus(  # noqa: SLF001
-                to="Page A", missing=True
-            )
+            with pytest.raises(ValueError, match=r"no page or redirect entry"):
+                await _mod._fetch_redirect_status(  # noqa: SLF001
+                    cast(ClientSession, session), ["Page A"]
+                )
 
         anyio.run(run, backend="asyncio")
