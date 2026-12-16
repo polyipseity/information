@@ -229,7 +229,7 @@ async def _resolve_redirects(
 
     titles_list = list(uncached)
     now_iso = datetime.now(timezone.utc).isoformat()
-    unanswered = 0
+    unanswered: list[str] = []
     for i in range(0, len(titles_list), _cfg._API_MAX_TITLES_PER_REQUEST):
         batch = titles_list[i : i + _cfg._API_MAX_TITLES_PER_REQUEST]
         params: dict[str, str | int] = {
@@ -265,10 +265,11 @@ async def _resolve_redirects(
             else:
                 # A truncated or partial response leaves the title unproven;
                 # caching it as a non-redirect would hide that permanently.
-                unanswered += 1
+                unanswered.append(title)
     if unanswered:
         warnings.warn(
-            f"unanswered redirect titles: {unanswered}; "
+            "unanswered redirect titles "
+            f"({len(unanswered)}): {sorted(unanswered)!r}; "
             "left uncached so the next run queries them again",
             UserWarning,
             stacklevel=2,

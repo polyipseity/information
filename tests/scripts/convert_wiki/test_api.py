@@ -4,6 +4,7 @@ These tests cover the API request, redirect resolution, and cache functions.
 """
 
 import json
+import warnings
 from collections.abc import Mapping
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
@@ -600,7 +601,7 @@ class TestResolveRedirects:
             "query": {"pages": [{"title": "Alpha", "missing": True}]},
         }
         cache: dict[str, _RedirectInfo] = {}  # noqa: SLF001
-        with pytest.warns(UserWarning, match=r"unanswered redirect titles: 1"):
+        with pytest.warns(UserWarning, match=r"unanswered redirect titles.*Beta"):
             await _mod._resolve_redirects(  # noqa: SLF001
                 _fake_session(response),
                 {"Alpha", "Beta"},
@@ -609,6 +610,33 @@ class TestResolveRedirects:
             )
         assert "Alpha" in cache
         assert "Beta" not in cache, "an unanswered title must be retried next run"
+
+    @pytest.mark.anyio
+    async def test_unanswered_title_warnings_are_not_deduped_across_calls(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Different unanswered titles must both warn, not be collapsed as duplicates."""
+
+        cache: dict[str, _RedirectInfo] = {}  # noqa: SLF001
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            await _mod._resolve_redirects(  # noqa: SLF001
+                _fake_session({"batchcomplete": True, "query": {"pages": []}}),
+                {"Missing One"},
+                cache,
+                cache_path=Path(tmp_path) / "c1.json",
+            )
+            await _mod._resolve_redirects(  # noqa: SLF001
+                _fake_session({"batchcomplete": True, "query": {"pages": []}}),
+                {"Missing Two"},
+                cache,
+                cache_path=Path(tmp_path) / "c2.json",
+            )
+        messages = [str(warning.message) for warning in caught]
+        assert any("Missing One" in message for message in messages)
+        assert any("Missing Two" in message for message in messages)
+        unanswered = [m for m in messages if "unanswered redirect titles" in m]
+        assert len(unanswered) == 2
 
     @pytest.mark.anyio
     async def test_normalized_title_is_cached_under_canonical_title(

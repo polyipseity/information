@@ -244,7 +244,7 @@ async def test_recorded_titles_must_cover_the_input(
     monkeypatch.setattr(mod._RecordingSession, "get", _SilentSession().get)  # noqa: SLF001
 
     with (
-        pytest.warns(UserWarning, match=r"unanswered redirect titles: 1"),
+        pytest.warns(UserWarning, match=r"unanswered redirect titles \(1\):"),
         pytest.raises(RuntimeError, match="refusing to write a partial fixture"),
     ):
         await mod._record("article")
