@@ -59,7 +59,7 @@ def _row(cells: Sequence[str]) -> str:
 
 
 def _separator_row(alignments: Sequence[str]) -> str:
-    """Emit one pipe-table separator row from its alignment-marker cells."""
+    """Emit one pipe-table separator row from its pre-formatted separator cells."""
     return _row(alignments)
 
 

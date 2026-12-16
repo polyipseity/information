@@ -379,6 +379,9 @@ class TableConverter:
         soup:
             The root BeautifulSoup object used to create new tags.
         """
+        # Table row shape (prefix='| ', joiner=' | ', suffix=' |\n')
+        # is owned by table_markdown._row/_separator_row; see
+        # _HandlerConfig in types.py for the ownership note.
         joiner = " | "
         prefix = "| "
         suffix = " |\n"

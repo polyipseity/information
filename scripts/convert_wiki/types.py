@@ -153,6 +153,13 @@ class _HandlerConfig:
         Whether ``WikiHtmlConverter.convert()`` moves the body's leading and
         trailing whitespace outside ``prefix``/``suffix``.  Emphasis markers
         need this: ``_ text_`` does not render as emphasis.
+
+    Table row shape note
+    --------------------
+    The table row shape (``prefix``="| ``, ``joiner``=" | ``,
+    ``suffix``=" |\\n") is owned by ``table_markdown._row``/``_separator_row``.
+    Handlers should delegate to those emitters rather than encoding the
+    shape inline.
     """
 
     prefix: str = ""

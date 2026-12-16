@@ -1067,6 +1067,14 @@ class TestRowEmitters:
         """A separator row is the markers joined the same way."""
         assert _separator_row(["---", ":--"]) == "| --- | :-- |"
 
+    def test_row_empty_first_cell(self) -> None:
+        """An empty first cell emits an empty slot between pipes."""
+        assert _row(["", "b"]) == "|  | b |"
+
+    def test_row_no_cells(self) -> None:
+        """An empty cell list emits a bare ``|  |``."""
+        assert _row([]) == "|  |"
+
 
 class TestSmartSplitRow:
     """Tests for the pipe-aware row splitter used by the table reflow."""
