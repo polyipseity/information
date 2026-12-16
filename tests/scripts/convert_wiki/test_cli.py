@@ -305,6 +305,22 @@ class TestMainAppend:
         with pytest.raises(SystemExit):
             await main()
 
+    @pytest.mark.anyio
+    async def test_dry_run_append_without_file_does_not_raise(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """--dry-run -m append without -f must not demand a file the dry run never writes."""
+        monkeypatch.setattr("sys.argv", ["convert_wiki", "-m", "append", "--dry-run"])
+
+        with (
+            patch("scripts.convert_wiki.cli.stdin") as mock_stdin,
+            patch("scripts.convert_wiki.cli.run_pipeline") as mock_run,
+        ):
+            mock_stdin.read.return_value = "<html><body><p>hello</p></body></html>"
+            mock_run.return_value = ("hello", set())
+            await main()
+
 
 class TestMainInput:
     """Test ``main()`` with different input sources."""
@@ -506,6 +522,58 @@ class TestMainUpdateRedirects:
         assert kwargs.get("dry_run") is True
 
     @pytest.mark.anyio
+    async def test_update_redirects_rejects_reprocess_only_flags(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """--update-redirects combined with any reprocess-only flag raises SystemExit."""
+        monkeypatch.setattr(
+            "sys.argv", ["convert_wiki", "--update-redirects", "--article", "X"]
+        )
+
+        with pytest.raises(SystemExit):
+            await main()
+
+    @pytest.mark.anyio
+    async def test_update_redirects_rejects_update_links(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """--update-redirects combined with --update-links raises SystemExit."""
+        monkeypatch.setattr(
+            "sys.argv", ["convert_wiki", "--update-redirects", "--update-links"]
+        )
+
+        with pytest.raises(SystemExit):
+            await main()
+
+    @pytest.mark.anyio
+    async def test_redirect_maintenance_failed_exits_non_zero(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """redirect maintenance failed=1 raises SystemExit(1)."""
+        report = _ReconcileReport(
+            scanned=2,
+            retargeted=1,
+            failed=1,
+            dangling=0,
+            removed=0,
+            kept=1,
+            changed=(),
+        )
+        monkeypatch.setattr("sys.argv", ["convert_wiki", "--update-redirects"])
+
+        with patch(
+            "scripts.convert_wiki.cli.reconcile_redirect_symlinks"
+        ) as mock_reconcile:
+            mock_reconcile.return_value = report
+            with pytest.raises(SystemExit) as excinfo:
+                await main()
+
+        assert excinfo.value.code == 1
+
+    @pytest.mark.anyio
     async def test_dry_run_without_update_redirects_converts_markdown(
         self,
         minimal_html: str,
@@ -655,6 +723,17 @@ class TestMainReprocess:
         )
 
         with pytest.raises(SystemExit):
+            await main()
+
+    @pytest.mark.anyio
+    async def test_reprocess_no_action_names_repair_flag(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """--reprocess with no action raises ValueError naming --repair-illegal-names."""
+        monkeypatch.setattr("sys.argv", ["convert_wiki", "--reprocess"])
+
+        with pytest.raises(ValueError, match="--repair-illegal-names"):
             await main()
 
     @pytest.mark.anyio

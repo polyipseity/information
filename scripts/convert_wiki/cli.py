@@ -126,17 +126,31 @@ async def main() -> None:
     if args.reprocess and args.update_redirects:
         parser.error("--reprocess cannot be combined with --update-redirects.")
 
-    if not args.reprocess:
-        reprocess_only = (
+    if args.update_redirects:
+        reprocess_only_flags = (
             ("--mapping", args.mapping),
             ("--mapping-file", args.mapping_file),
             ("--article", args.article),
             ("--update-links", args.update_links),
             ("--repair-illegal-names", args.repair_illegal_names),
         )
-        absent_mode = [flag for flag, value in reprocess_only if value]
-        if absent_mode:
-            parser.error(f"{', '.join(absent_mode)} requires --reprocess.")
+        invalid_with_redirects = [flag for flag, value in reprocess_only_flags if value]
+        if invalid_with_redirects:
+            parser.error(
+                f"{', '.join(invalid_with_redirects)} cannot be combined with --update-redirects."
+            )
+
+    if not args.reprocess:
+        reprocess_only_flags = (
+            ("--mapping", args.mapping),
+            ("--mapping-file", args.mapping_file),
+            ("--article", args.article),
+            ("--update-links", args.update_links),
+            ("--repair-illegal-names", args.repair_illegal_names),
+        )
+        reprocess_only_given = [flag for flag, value in reprocess_only_flags if value]
+        if reprocess_only_given:
+            parser.error(f"{', '.join(reprocess_only_given)} require --reprocess.")
 
     if args.reprocess:
         if args.mapping and args.mapping_file is not None:
@@ -155,7 +169,7 @@ async def main() -> None:
         await _run_redirect_maintenance(dry_run=args.dry_run)
         return
 
-    if args.output_mode == "append" and args.output_file is None:
+    if args.output_mode == "append" and args.output_file is None and not args.dry_run:
         parser.error("--output-file is required when --output-mode is append.")
 
     basicConfig(level=INFO)
@@ -203,6 +217,11 @@ async def main() -> None:
                 progress_callback=_on_progress,
             )
         )
+        _cfg._logger.info(
+            "Archiving done: %d downloaded, %d skipped",
+            result.downloaded,
+            result.skipped,
+        )
         if result.errors:
             for err in result.errors:
                 _cfg._logger.warning(
@@ -212,11 +231,6 @@ async def main() -> None:
                     err.message,
                 )
             raise SystemExit(1)
-        _cfg._logger.info(
-            "Archiving done: %d downloaded, %d skipped",
-            result.downloaded,
-            result.skipped,
-        )
 
     match args.output_mode:
         case "clipboard":
@@ -320,6 +334,8 @@ async def _run_redirect_maintenance(*, dry_run: bool) -> None:
     )
     if report.changed:
         print(f"Changed: {', '.join(report.changed)}")
+    if report.failed:
+        raise SystemExit(1)
 
 
 def __main__() -> None:
