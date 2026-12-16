@@ -662,6 +662,34 @@ class TestResolveRedirects:
         assert list(cache) == ["Beta"]
         assert result["beta"] == cache["Beta"]
 
+    @pytest.mark.anyio
+    async def test_redirect_lookup_drops_legacy_requested_title_key(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A normalized redirect hit should not leave the requested title cached."""
+
+        response = {
+            "batchcomplete": True,
+            "query": {
+                "normalized": [{"from": "beta", "to": "Beta"}],
+                "redirects": [
+                    {"from": "beta", "to": "Beta target", "tofragment": ""},
+                    {"from": "Beta", "to": "Beta target", "tofragment": ""},
+                ],
+                "pages": [{"title": "Beta target"}],
+            },
+        }
+        cache: dict[str, _RedirectInfo] = {}  # noqa: SLF001
+        result = await _mod._resolve_redirects(  # noqa: SLF001
+            _fake_session(response),
+            {"beta"},
+            cache,
+            cache_path=Path(tmp_path) / "c.json",
+        )
+        assert "Beta" in cache
+        assert "beta" not in cache
+        assert result["beta"].to == "Beta target"
+
     def test_expired_cache_triggers_redirect_resolution(
         self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
     ) -> None:

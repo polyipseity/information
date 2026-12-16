@@ -266,6 +266,9 @@ async def _resolve_redirects(
                 # A truncated or partial response leaves the title unproven;
                 # caching it as a non-redirect would hide that permanently.
                 unanswered.append(title)
+                continue
+            if canonical != title:
+                cache.pop(title, None)
     if unanswered:
         warnings.warn(
             "unanswered redirect titles "
