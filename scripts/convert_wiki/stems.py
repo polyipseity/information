@@ -33,6 +33,6 @@ def _stem_for_title(
         )
     )
     if stem in _UNUSABLE_STEMS:
-        msg = f"title {title!r} has no usable filename stem"
+        msg = f"title {title!r} produced stem {stem!r} which is unusable"
         raise ValueError(msg)
     return stem

@@ -16,7 +16,7 @@ class TestUnrepresentableStem:
     @pytest.mark.parametrize("title", ["", " ", "\u00a0", ".", ".."])
     def test_a_title_with_no_usable_stem_raises(self, title: str) -> None:
         """A title that cannot name anything is refused."""
-        with pytest.raises(ValueError, match="no usable filename stem"):
+        with pytest.raises(ValueError, match="produced stem.*which is unusable"):
             _stem_for_title(title, {})
 
     def test_a_trailing_period_is_kept(self) -> None:
@@ -46,6 +46,17 @@ class TestStemForTitle:
         """Should match the old reconcile _target_filename heuristic."""
         title = next(iter(_cfg._NAMES_MAP))
         assert _stem_for_title(title) == _stem_for_title(title, _cfg._NAMES_MAP)
+
+    def test_mapped_value_differs_from_title(self) -> None:
+        """A map value that differs from the title becomes the stem."""
+        assert _stem_for_title("A: b", {"A: b": "x y"}) == "x y"
+
+    def test_nbsp_map_key_pitfall(self) -> None:
+        """A map key carrying nbsp can never match: lookup titles normalise nbsp to space first."""
+        names_map = {"A\u00a0B": "x"}
+        # Both spellings normalise to "A B", which is not a key in the map.
+        assert _stem_for_title("A B", names_map) == "A B"
+        assert _stem_for_title("A\u00a0B", names_map) == "A B"
 
 
 class TestFixStem:

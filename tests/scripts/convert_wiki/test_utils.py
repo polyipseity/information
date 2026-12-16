@@ -12,7 +12,7 @@ from anyio import Path as AnyioPath
 from bs4 import BeautifulSoup, Tag
 
 from scripts.convert_wiki import utils as _mod
-from scripts.convert_wiki.utils import _fix_stem
+from scripts.convert_wiki.utils import _encode_stem, _fix_stem
 
 """Public API of this test module (empty: no symbols are exported)."""
 __all__ = ()
@@ -458,3 +458,15 @@ class TestFixNameMaybe:
         assert "heading keeps the spelling its own text carries" in doc
         assert "fragment naming that heading keeps it too" in doc
         assert "cross-document fragment is normalised" in doc
+
+
+class TestEncodeStem:
+    """Tests for _encode_stem percent-encoding of sanitised stems."""
+
+    def test_an_underscore_becomes_its_percent_escape_from_star(self) -> None:
+        """Underscore produced by _fix_stem replacing * is escaped too."""
+        assert _encode_stem("C*-algebra") == "C%5F-algebra"
+
+    def test_a_literal_underscore_becomes_its_percent_escape(self) -> None:
+        """A literal underscore is not touched by _fix_stem, so _encode_stem escapes it."""
+        assert _encode_stem("a_b") == "a%5Fb"

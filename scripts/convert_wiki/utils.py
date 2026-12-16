@@ -493,7 +493,11 @@ def _fragment_variants(fragment: str) -> tuple[str, ...]:
 
 
 def _encode_stem(stem: str) -> str:
-    """Encode a filename stem for a markdown link target."""
+    """Encode a filename stem for a markdown link target.
+
+    Runs ``_fix_stem`` first (replacing ``:``, ``?``, etc. with ``_``),
+    then percent-encodes space as ``%20`` and underscore as ``%5F``.
+    """
     return _fix_stem(stem).replace(" ", "%20").replace("_", "%5F")
 
 
