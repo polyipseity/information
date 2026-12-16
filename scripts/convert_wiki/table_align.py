@@ -24,11 +24,17 @@ _TEXT_ALIGN_REGEX = re.compile(
 
 
 def _set_text_align(cell: Tag, align: str) -> None:
-    """Append ``text-align`` to *cell*'s style unless it already declares one."""
-    style = str(cell.get("style", ""))
+    """Append ``text-align`` to *cell*'s style unless it already declares one.
+
+    A trailing semicolon is inserted when *cell* already carries a style so
+    the two declarations do not run together (``color: redtext-align``).
+    """
+    style = str(cell.get("style", "")).rstrip(";")
     if _TEXT_ALIGN_REGEX.search(style):
         return
-    cell["style"] = f"{style}text-align: {align};"
+    cell["style"] = (
+        f"{style};text-align: {align};" if style else f"text-align: {align};"
+    )
 
 
 def _cell_alignment(cell: Tag) -> str:

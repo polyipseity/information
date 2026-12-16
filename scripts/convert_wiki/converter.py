@@ -133,9 +133,6 @@ def _indent_block_lines(strings: str) -> str:
     )
 
 
-"""Inline tags that can form an equation-box title."""
-
-
 def _escape_markdown(text: str) -> str:
     """Escape Markdown special characters in text."""
     return _cfg._MARKDOWN_ESCAPE_REGEX.sub(lambda match: Rf"\{match[0]}", text)
@@ -1155,16 +1152,8 @@ class WikiHtmlConverter:
         """
         if self._is_math_only_emphasis(ele):
             return _HandlerConfig()
-        bold = (
-            ele.name in {"b", "strong"}
-            or _BOLD_FONT_STYLE_REGEX.search(str(ele.get("style", "")))
-            and "mw-heading" not in classes
-        )
-        italic = (
-            ele.name in {"em", "i"}
-            or _ITALIC_FONT_STYLE_REGEX.search(str(ele.get("style", "")))
-            or _ITALIC_CLASSES.intersection(classes)
-        )
+        bold = spacing._renders_bold(ele) and "mw-heading" not in classes
+        italic = spacing._renders_italic(ele)
         if bold and self._is_list_only(ele):
             # A bolded list is rendered by bolding each item, not by wrapping
             # the whole list (which would leave ``- `` markers inside ``__``).
@@ -2672,6 +2661,12 @@ class WikiHtmlConverter:
     names: a mistyped entry then fails at import time, and the type checker
     sees every dispatch edge.  The table comes last in the class body because
     a ``def`` name is bound in that namespace only once it has executed.
+
+    Dispatching through the class-body function object trades monkeypatch/
+    subclass override for ``ty`` coverage: an entry can no longer be replaced
+    at runtime on a per-instance basis, but every dispatch target is statically
+    known and type-checked.  That tradeoff is intentional and stated here so
+    a future change does not silently flip it.
     """
     _SIMPLE_TAG_HANDLERS: dict[
         str, Callable[["WikiHtmlConverter", Tag, frozenset[str]], _HandlerConfig | None]

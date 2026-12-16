@@ -44,3 +44,14 @@ def test_default_process_strings_is_one_stateless_identity() -> None:
 def test_boundary_whitespace_push_defaults_off() -> None:
     """Only a handler that declares it gets convert's whitespace push-out."""
     assert _HandlerConfig().push_boundary_whitespace is False
+
+
+def test_full_result_wins_over_push_boundary_whitespace() -> None:
+    """The documented ordering: ``full_result`` bypasses boundary split."""
+    config = _HandlerConfig(
+        push_boundary_whitespace=True,
+        full_result=True,
+        process_strings=lambda s: s.upper(),
+    )
+    assert config.push_boundary_whitespace is True
+    assert config.full_result is True

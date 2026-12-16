@@ -10,17 +10,17 @@ is the one table module that reads none of them: it works on rendered
 strings, not on the tree.
 """
 
-import re
-
 from bs4 import Tag
+
+from .spacing import (
+    _BOLD_FONT_STYLE_REGEX,  # noqa: F401  # re-exported: other modules read table_dom._BOLD_FONT_STYLE_REGEX
+)
 
 """Exported names from this module."""
 __all__ = ()
 
 """Table cell tag names."""
 _TD_OR_TH = frozenset({"td", "th"})
-"""Bold font-weight style detector (needed for _handle_tr)."""
-_BOLD_FONT_STYLE_REGEX = re.compile(r"\bfont-weight\s*:\s*bold\b", re.IGNORECASE)
 
 
 def _cell_children(tag: Tag) -> list[Tag]:

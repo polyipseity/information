@@ -318,6 +318,23 @@ def _renders_emphasis(ele: Tag) -> bool:
     )
 
 
+def _renders_bold(ele: Tag) -> bool:
+    """Whether *ele* renders bold emphasis (tag or CSS font-weight: bold)."""
+    return bool(
+        ele.name in {"b", "strong"}
+        or _BOLD_FONT_STYLE_REGEX.search(str(ele.get("style", "")))
+    )
+
+
+def _renders_italic(ele: Tag) -> bool:
+    """Whether *ele* renders italic emphasis (tag, CSS font-style, or mvar class)."""
+    return bool(
+        ele.name in {"em", "i"}
+        or _ITALIC_FONT_STYLE_REGEX.search(str(ele.get("style", "")))
+        or _ITALIC_CLASSES.intersection(ele.get_attribute_list("class"))
+    )
+
+
 def _is_transparent_span(ele: PageElement | None) -> bool:
     """Whether *ele* is a ``<span>`` that renders nothing of its own.
 

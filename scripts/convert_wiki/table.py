@@ -4,6 +4,11 @@
 handle HTML table conversion to Markdown (``handle_table``, ``handle_tbody``,
 ``handle_standalone_numblk``, etc.).  Extracted from ``WikiHtmlConverter``.
 
+Most methods are pure dispatch handlers (they return a ``_HandlerConfig`` and
+no more).  ``handle_table`` and ``_blockquote_wrap_split`` contain conversion
+logic beyond dispatch: they mutate the tree, build caption/header rows, and
+render blockquote-wrapped split tables respectively.
+
 The cell vocabulary (``_TD_OR_TH``, ``_BOLD_FONT_STYLE_REGEX``) and the
 row/cell predicates (``_single_cell``, ``_table_rows``) live in
 ``table_dom``; the pipe-table writer (``_reformat_table`` and its row and
