@@ -358,6 +358,28 @@ class TestApiRequest:
                 _fake_session(response), {"action": "query"}
             )
 
+    @pytest.mark.anyio
+    async def test_error_body_missing_info_omits_none(self) -> None:
+        """An error body with no info must name the present code, not 'None'."""
+
+        response = {"error": {"code": "badvalue"}}
+        with pytest.raises(ValueError, match=r"badvalue") as exc_info:
+            await _mod._api_request(  # noqa: SLF001
+                _fake_session(response), {"action": "query"}
+            )
+        assert "None" not in str(exc_info.value)
+
+    @pytest.mark.anyio
+    async def test_error_body_missing_code_and_info_omits_none(self) -> None:
+        """An error body with no code or info must not render 'None: None'."""
+
+        response = {"error": {}}
+        with pytest.raises(ValueError, match=r"API error") as exc_info:
+            await _mod._api_request(  # noqa: SLF001
+                _fake_session(response), {"action": "query"}
+            )
+        assert "None" not in str(exc_info.value)
+
 
 class TestResolveRedirects:
     """Tests for _resolve_redirects function."""

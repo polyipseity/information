@@ -194,7 +194,11 @@ async def _api_request(
             raise ValueError(f"API error: HTTP {req.status} for {url}")
         body = await req.json()
     if (error := body.get("error")) is not None:
-        msg = f"API error: {error.get('code')}: {error.get('info')}"
+        code = error.get("code")
+        info = error.get("info")
+        parts = [str(part) for part in (code, info) if part is not None]
+        detail = ": ".join(parts)
+        msg = f"API error: {detail}" if detail else "API error"
         raise ValueError(msg)
     return body
 
