@@ -109,6 +109,9 @@ async def _save_names_map(
         raise
 
 
-def _reload_names_map() -> None:
-    """Reload the module-level name map from disk."""
-    _cfg._NAMES_MAP = _cfg._load_names_map()
+def _reload_names_map(name_map_path: PathLike[str] | None = None) -> None:
+    """Reload the module-level name map from disk.
+
+    Loads *name_map_path* when given, otherwise the configured default.
+    """
+    _cfg._NAMES_MAP = _cfg._load_names_map(name_map_path)

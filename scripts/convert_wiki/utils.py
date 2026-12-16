@@ -260,20 +260,25 @@ async def _remove_redirect_symlinks(
     wiki_dir: PathLike[str],
     wiki_lang_dir: PathLike[str],
     from_filename: str,
-) -> None:
+) -> int:
     """Remove the redirect symlinks for a page that is no longer a redirect.
 
     Unlinks the language-directory symlink ``{from_filename}.md`` and its
     top-level mirror, but only when they are symlinks — a real file at
     either path is never touched (invariant).
+
+    Returns the number of symlinks actually unlinked.
     """
     wiki_dir_path = Path(wiki_dir)
     wiki_lang_dir_path = Path(wiki_lang_dir)
     redirect_name = f"{from_filename}.md"
+    removed = 0
     for parent in (wiki_lang_dir_path, wiki_dir_path):
         redirect_file = await _find_child_exact(parent, redirect_name)
         if redirect_file is not None and await redirect_file.is_symlink():
             await redirect_file.unlink()
+            removed += 1
+    return removed
 
 
 """Longest filename a Windows path component may carry."""

@@ -153,7 +153,7 @@ def _patch_reload_names_map(monkeypatch: pytest.MonkeyPatch) -> None:
     """
     monkeypatch.setattr(
         "scripts.convert_wiki.reprocess.apply._reload_names_map",
-        lambda: None,
+        lambda *args, **kwargs: None,
     )
 
 

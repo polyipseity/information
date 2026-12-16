@@ -262,22 +262,26 @@ async def _record(name: str) -> _AuxFixture:
         )
         raise RuntimeError(msg)
 
-    recorded: _AuxFixture = {
-        "api_titles": api_titles,
-        "api_responses": recorder.responses,
-        "redirect_cache": {
-            title: {"to": info.to, "tofragment": info.tofragment}
-            for title, info in cache.items()
-        },
-        "image_metadata": image_metadata,
-        "name_map_overrides": aux["name_map_overrides"],
+    # Emit keys in committed-shape order; redirect_cache keys are sorted so
+    # a re-record is byte-identical to the committed fixture.  api_titles is
+    # included only when it was already part of the fixture (re-record keeps
+    # the committed shape); a brand-new fixture gains it from the query.
+    recorded = {}
+    if "api_titles" in aux:
+        recorded["api_titles"] = api_titles
+    recorded["api_responses"] = recorder.responses
+    recorded["redirect_cache"] = {
+        title: {"to": info.to, "tofragment": info.tofragment}
+        for title, info in sorted(cache.items())
     }
+    recorded["image_metadata"] = image_metadata
+    recorded["name_map_overrides"] = aux["name_map_overrides"]
     # A fixture that describes its own rendering shape keeps that shape.
     if "page_name" in aux:
         recorded["page_name"] = aux["page_name"]
     if "refs" in aux:
         recorded["refs"] = aux["refs"]
-    return recorded
+    return cast(_AuxFixture, recorded)
 
 
 async def _write_expected(name: str) -> int:

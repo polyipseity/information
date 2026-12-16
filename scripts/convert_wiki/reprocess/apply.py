@@ -1,7 +1,7 @@
 """Apply a reprocess plan to the filesystem."""
 
 from collections.abc import Mapping
-from os import fspath, rename
+from os import fspath, replace
 
 from anyio import Path
 
@@ -56,13 +56,9 @@ async def _apply_rename(
     if occupant is not None and not await occupant.is_symlink():
         msg = f"rename target already exists: {new_note}"
         raise FileExistsError(msg)
-    # The rename runs in two steps, so the note vacates its old name before it
-    # takes the new one.  All this code needs of the temporary is a distinct
-    # sibling name: the second step takes the path from this variable, so the
-    # extension is never read back.
-    tmp_note = new_note.with_name(_unique_temp_name(new_name))
-    await old_note.rename(tmp_note)
-    rename(fspath(tmp_note), fspath(new_note))
+    # Single atomic replace: no crash window leaving a .md.tmp orphan.
+    # os.replace is atomic on POSIX and Windows (Python 3.3+).
+    replace(fspath(old_note), fspath(new_note))
     old_mirror = await _find_child_exact(wiki_dir, old_name)
     if old_mirror is not None and await old_mirror.is_symlink():
         await old_mirror.unlink()
@@ -283,12 +279,12 @@ async def apply_reprocess_plan(
                 else:
                     symlinks_retargeted += 1
             case _SymlinkActionKind.REMOVE:
-                await _remove_redirect_symlinks(
+                removed = await _remove_redirect_symlinks(
                     wiki_dir,
                     lang_dir,
                     action.from_stem,
                 )
-                symlinks_removed += 1
+                symlinks_removed += removed
             case _SymlinkActionKind.RENAME:
                 pass
 
@@ -299,7 +295,7 @@ async def apply_reprocess_plan(
         await tmp.replace(target_path)
 
     await _save_names_map(plan.effective_map, path=plan.name_map_path)
-    _reload_names_map()
+    _reload_names_map(plan.name_map_path)
 
     return _ReprocessReport(
         mappings_added=len(plan.mapping_keys_added),

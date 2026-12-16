@@ -16,7 +16,7 @@ from unicodedata import normalize
 import pycountry
 from asyncer import runnify
 
-from .convert_wiki.utils import _fix_stem
+from .convert_wiki.utils import _fix_stem, _unique_temp_name
 
 """Exported names from this module (none: standalone script, not importable as a library)."""
 __all__ = ()
@@ -114,8 +114,8 @@ This text incorporates [content](https://{wikipedia_lang}.wikipedia.org/wiki/{wi
         raise FileExistsError(msg)
 
     # --- Atomic write: temp files + atomic rename ---
-    tmp_note = note_path.with_suffix(".md.tmp")
-    tmp_link = link_path.with_suffix(".md.link.tmp")
+    tmp_note = note_path.with_name(_unique_temp_name(note_path.name))
+    tmp_link = link_path.with_name(_unique_temp_name(link_path.name))
 
     success = False
     try:
