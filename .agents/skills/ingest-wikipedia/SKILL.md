@@ -336,13 +336,13 @@ __Command__: `uv run -m scripts.convert_wiki --update-redirects`
 - Retargets symlinks whose Wikipedia redirect target changed (prefers the final target of a redirect chain when the first hop is not ingested locally)
 - Removes symlinks for titles that became full articles
 - Leaves missing pages and real files untouched — an article that became a redirect is never changed
-- Refreshes the redirect cache so subsequent ingestion stays consistent
+- Refreshes the redirect cache for reconciled titles (retargeted, removed, kept); dangling skips are not refreshed and missing probes leave the cache untouched
 
 Add `--dry-run` to report what would change without modifying anything:
 
 __Command__: `uv run -m scripts.convert_wiki --update-redirects --dry-run`
 
-The `--dry-run` flag also applies to ordinary conversion: it prints the Markdown to stdout, downloads no media, and writes nothing. The report prints scan/retarget/remove/keep counts and the list of changed titles to stdout.
+The `--dry-run` flag also applies to ordinary conversion: it prints the Markdown to stdout, downloads no media, and writes nothing. The report prints six counts — scanned, retargeted, failed, dangling, removed, kept — and the list of changed titles to stdout.
 
 ## Reference: name_map mechanism in `convert_wiki.py`
 
