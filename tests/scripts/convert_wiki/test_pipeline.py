@@ -728,7 +728,7 @@ def _texhtml_radical_and_fraction() -> str:
 
 
 @pytest.mark.anyio
-async def test_step5_precedes_step6() -> None:
+async def test_data_mw_lift_precedes_inline_math_merge() -> None:
     """The ``data-mw`` lift runs before adjacent inline math is merged.
 
     ``_merge_adjacent_math_dd`` builds its merged source out of ``alttext``,
@@ -747,7 +747,7 @@ async def test_step5_precedes_step6() -> None:
 
 
 @pytest.mark.anyio
-async def test_step9_precedes_step10() -> None:
+async def test_texhtml_replacement_precedes_sfrac() -> None:
     """Whole ``texhtml`` spans are replaced before the ``sfrac`` pass runs.
 
     Replacing the fraction first turns the span's child into its own

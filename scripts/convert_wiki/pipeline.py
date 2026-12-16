@@ -758,8 +758,14 @@ _PREPROCESS_STEPS: tuple[tuple[str, Callable[[BeautifulSoup | Tag], None]], ...]
     ("drop style elements", _drop_style_elements),
     ("drop cs1 maintenance spans", _drop_cs1_maintenance_spans),
     ("merge adjacent numblk tables", _merge_adjacent_numblk_tables),
-    ("normalize math wrappers", _normalize_math_wrappers),
-    ("lift math source from data-mw", _set_math_alttext_from_data_mw),
+    (
+        "normalize math wrappers; decompose mjx-container and unwrap a11y spans",
+        _normalize_math_wrappers,
+    ),
+    (
+        "lift math source from data-mw and annotation fallback",
+        _set_math_alttext_from_data_mw,
+    ),
     ("merge adjacent inline math spans", _merge_adjacent_math_rows),
     ("promote display-formula texhtml dls", _promote_display_formula_texhtml_dls),
     ("absorb external math punctuation", _absorb_external_math_punctuation),
@@ -857,6 +863,11 @@ async def wiki_html_to_plaintext(
     # can narrow that gap to one space before this point; ``\s*`` absorbs
     # either.
     #
+    # The collapse is idempotent: a run of three separators such as
+    # `` <p> <p> <p> `` collapses to `` <p> `` after two passes.  One pass
+    # would leave a pair, so the substitution repeats until no further
+    # change occurs.
+    #
     # The order against the math separation below is defensive: a pair split
     # across a newline would leave `` <p>`` at the start of a line, where it
     # opens a mistune HTML block that ends at the next blank line and hides
@@ -864,7 +875,10 @@ async def wiki_html_to_plaintext(
     # through unchanged).  No probed construct splits the pair across a line,
     # and either order produced identical output on every probed input, so
     # the hazard is not live on what has been measured.
-    result = re.sub(r"(<p>?)\s*<p>", r"\1", result)
+    previous = None
+    while previous != result:
+        previous = result
+        result = re.sub(r"(<p>?)\s*<p>", r"\1", result)
     # Separate math delimiters from adjacent text.  Run before table
     # reformatting so inserted spaces count toward column widths; running
     # it after would grow cells past their padding and misalign pipes
