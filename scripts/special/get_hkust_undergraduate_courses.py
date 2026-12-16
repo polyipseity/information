@@ -17,6 +17,8 @@ from asyncstdlib import tuple as a_tuple
 from bs4 import BeautifulSoup
 from yarl import URL
 
+from scripts.convert_wiki.config import _MAX_CONCURRENT_REQUESTS_PER_HOST
+
 """Exported names from this module (none: standalone script, not importable as a library)."""
 __all__ = ()
 
@@ -24,8 +26,6 @@ __all__ = ()
 _CSV_DIALECT = "excel"
 "Line terminator for CSV output."
 _CSV_LINE_TERMINATOR = "\n"
-"Maximum number of concurrent HTTP requests per host."
-_MAX_CONCURRENT_REQUESTS_PER_HOST = 2
 "URL of the HKUST undergraduate course catalog page."
 _UNDERGRADUATE_COURSES_URL = URL("https://prog-crs.hkust.edu.hk/ugcourse")
 
