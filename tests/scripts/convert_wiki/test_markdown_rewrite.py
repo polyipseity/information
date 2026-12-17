@@ -185,7 +185,9 @@ class TestBuildLinkIndex:
         """
         with pytest.raises(ValueError) as excinfo:
             _build_link_index({}, {"safe title": unusable})
-        assert str(excinfo.value) == "title 'safe title' has no usable filename stem"
+        with pytest.raises(ValueError) as expected:
+            _stem_for_title("safe title", {"safe title": unusable})
+        assert str(excinfo.value) == str(expected.value)
 
     def test_the_link_encoder_is_the_one_definition(self) -> None:
         """This module writes links with ``utils._encode_stem`` itself."""
