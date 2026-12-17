@@ -5,9 +5,11 @@ fetch_subject_courses (HTML parsing from mock response), open_dest (file vs
 stdout), main() (mocked HTTP and I/O).
 """
 
+import ast
 from collections.abc import Callable, Mapping
 from io import StringIO
 from os import PathLike, fspath
+from pathlib import Path as PathlibPath
 from sys import stdout
 from typing import Any, cast
 
@@ -15,7 +17,6 @@ import pytest
 from aiohttp import ClientSession
 from anyio import Path
 
-from scripts.convert_wiki.config import _MAX_CONCURRENT_REQUESTS_PER_HOST as shared
 from scripts.special import get_hkust_undergraduate_courses as _mod
 
 """Public API of this test module (empty: no symbols are exported)."""
@@ -47,14 +48,65 @@ class TestSubject:
 # ---------------------------------------------------------------------------
 
 
+def _assigned_target_names(target: ast.expr) -> set[str]:
+    """Return every name bound by an assignment target."""
+    if isinstance(target, ast.Name):
+        return {target.id}
+    if isinstance(target, (ast.Tuple, ast.List)):
+        names: set[str] = set()
+        for element in target.elts:
+            names |= _assigned_target_names(element)
+        return names
+    if isinstance(target, ast.Starred):
+        return _assigned_target_names(target.value)
+    return set()
+
+
 class TestConstants:
     """Tests for module-level constants."""
 
-    def test_max_concurrent_requests_per_host_reuses_shared_constant(
+    def test_max_concurrent_requests_per_host_is_imported_not_redefined(
         self,
     ) -> None:
-        """The per-host limit should be the shared convert_wiki config constant."""
-        assert _mod._MAX_CONCURRENT_REQUESTS_PER_HOST is shared
+        """The per-host limit must be imported from config, not redefined."""
+        source_path = (
+            PathlibPath(__file__).resolve(strict=True).parents[3]
+            / "scripts"
+            / "special"
+            / "get_hkust_undergraduate_courses.py"
+        )
+        tree = ast.parse(
+            source_path.read_text(encoding="UTF-8"), filename=str(source_path)
+        )
+
+        imported = [
+            alias
+            for stmt in tree.body
+            if isinstance(stmt, ast.ImportFrom)
+            and stmt.module == "scripts.convert_wiki.config"
+            for alias in stmt.names
+            if alias.name == "_MAX_CONCURRENT_REQUESTS_PER_HOST"
+            and alias.asname in (None, "_MAX_CONCURRENT_REQUESTS_PER_HOST")
+        ]
+        assert imported, (
+            "_MAX_CONCURRENT_REQUESTS_PER_HOST must be imported from "
+            "scripts.convert_wiki.config"
+        )
+
+        bound: set[str] = set()
+        for stmt in tree.body:
+            if isinstance(stmt, ast.Assign):
+                for target in stmt.targets:
+                    bound |= _assigned_target_names(target)
+            elif isinstance(stmt, (ast.AnnAssign, ast.AugAssign)):
+                bound |= _assigned_target_names(stmt.target)
+            elif isinstance(
+                stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+            ):
+                bound.add(stmt.name)
+        assert "_MAX_CONCURRENT_REQUESTS_PER_HOST" not in bound, (
+            "_MAX_CONCURRENT_REQUESTS_PER_HOST must not be redefined in the module"
+        )
 
 
 class _FakeResponse:

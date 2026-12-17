@@ -50,14 +50,22 @@ async def _apply_rename(
         msg = f"article not found for rename: {lang_dir / old_name}"
         raise FileNotFoundError(msg)
     new_note = lang_dir / new_name
-    # Planning compared the two names it saw; a note created at the target
-    # since then must not be replaced, so the check runs where the write does.
-    occupant = await _find_child_exact(lang_dir, new_name)
-    if occupant is not None and not await occupant.is_symlink():
+    # Planning compared the two names it saw; a real file created at the
+    # target since then, exactly or under a case-insensitive match, must not
+    # be replaced, so the check runs where the write does.  The source note
+    # itself matches when the rename only changes letter case.
+    new_key = _fold_text(new_name)
+    async for entry in lang_dir.iterdir():
+        if _fold_text(entry.name) != new_key:
+            continue
+        if entry == old_note or await entry.is_symlink():
+            continue
         msg = f"rename target already exists: {new_note}"
         raise FileExistsError(msg)
-    # Single atomic replace: no crash window leaving a .md.tmp orphan.
-    # os.replace is atomic on POSIX and Windows (Python 3.3+).
+    # One atomic replace swaps the name in a single step: no temporary file
+    # is created for the rename and no crash leaves a stale one behind.
+    # Rewritten text below stages in a unique sibling temp file and replaces
+    # its target for the same atomic-swap contract.
     replace(fspath(old_note), fspath(new_note))
     old_mirror = await _find_child_exact(wiki_dir, old_name)
     if old_mirror is not None and await old_mirror.is_symlink():

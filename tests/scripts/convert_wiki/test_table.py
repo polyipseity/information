@@ -1076,6 +1076,52 @@ class TestRowEmitters:
         assert _row([]) == "|  |"
 
 
+class TestTableRowShape:
+    """``handle_tr`` configures rows from ``table_markdown``'s single shape (Task 63)."""
+
+    @pytest.mark.parametrize(
+        "cells",
+        [
+            pytest.param(["alpha", "beta"], id="populated"),
+            pytest.param(["", ""], id="all-empty"),
+            pytest.param(["", "beta"], id="empty-first"),
+            pytest.param(["alpha", ""], id="empty-last"),
+        ],
+    )
+    def test_handle_tr_row_shape_matches_table_markdown_row(
+        self, cells: list[str]
+    ) -> None:
+        """The configured affixes assemble exactly ``_row`` plus the line break."""
+        html = "".join(f"<td>{cell}</td>" for cell in cells)
+        soup = BeautifulSoup(f"<table><tr>{html}</tr></table>", "html.parser")
+        tr = soup.find("tr")
+        assert tr is not None
+
+        config = TableConverter.handle_tr(tr, frozenset(), soup)
+
+        assert config.prefix == table_markdown._ROW_PREFIX
+        assert config.joiner == table_markdown._ROW_JOINER
+        assert config.suffix == table_markdown._ROW_SUFFIX + "\n"
+        body = config.process_strings(config.joiner.join(cells))
+        assert f"{config.prefix}{body}{config.suffix}" == _row(cells) + "\n"
+
+    def test_handle_tr_reads_the_shape_defined_in_table_markdown(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Changing the owner's shape changes the handler's row: no inline copy."""
+        monkeypatch.setattr(table_markdown, "_ROW_PREFIX", "(")
+        monkeypatch.setattr(table_markdown, "_ROW_JOINER", ") (")
+        monkeypatch.setattr(table_markdown, "_ROW_SUFFIX", ")")
+
+        soup = BeautifulSoup("<table><tr><td>a</td></tr></table>", "html.parser")
+        tr = soup.find("tr")
+        assert tr is not None
+
+        config = TableConverter.handle_tr(tr, frozenset(), soup)
+
+        assert (config.prefix, config.joiner, config.suffix) == ("(", ") (", ")\n")
+
+
 class TestSmartSplitRow:
     """Tests for the pipe-aware row splitter used by the table reflow."""
 

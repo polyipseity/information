@@ -888,6 +888,53 @@ class TestPendingRedirectDrain:
             )
 
     @pytest.mark.anyio
+    async def test_case_only_conflicting_redirect_stems_raise(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Pending redirects whose stems differ only by case conflict."""
+        created: list[tuple[str, str]] = []
+
+        async def record(
+            converted_wiki_dir: Path,
+            converted_wiki_lang_dir: Path,
+            from_name: str,
+            to_name: str,
+        ) -> None:
+            """Record a symlink action instead of creating the link."""
+            created.append((from_name, to_name))
+
+        monkeypatch.setattr(pipeline, "_create_redirect_symlinks", record)
+        tmp = Path(tmp_path)
+        converter = WikiHtmlConverter(
+            converted_wiki_dir=tmp / "general",
+            converted_wiki_lang_dir=tmp / "general" / "eng",
+            names_map={},
+        )
+        redirect_map = {
+            "FOO": _RedirectInfo(to="Alpha", tofragment=""),
+            "foo": _RedirectInfo(to="Beta", tofragment=""),
+        }
+        html = BeautifulSoup(
+            '<p><a title="FOO" href="https://en.wikipedia.org/wiki/FOO">FOO</a> '
+            '<a title="foo" href="https://en.wikipedia.org/wiki/foo">foo</a></p>',
+            "html.parser",
+        )
+        with pytest.raises(
+            FileExistsError, match="conflicting redirect target"
+        ) as raised:
+            await wiki_html_to_plaintext(
+                html,
+                out_to_archive=set(),
+                redirect_map=redirect_map,
+                refs=True,
+                converter=converter,
+            )
+
+        assert "'FOO'" in str(raised.value)
+        assert "'foo'" in str(raised.value)
+        assert created == []
+
+    @pytest.mark.anyio
     async def test_identical_redirect_target_is_allowed(
         self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
     ) -> None:

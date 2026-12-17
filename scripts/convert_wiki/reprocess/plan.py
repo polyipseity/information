@@ -189,7 +189,7 @@ async def plan_reprocess(
     scanned_lookup: dict[tuple[str, str], tuple[str, Path, Path]] = {}
     for from_stem, lang_dir, symlink in scanned:
         planned_stem = _planned_stem(from_stem)
-        key = (planned_stem, lang_dir.name)
+        key = (_fold_text(planned_stem), lang_dir.name)
         previous = scanned_lookup.get(key)
         if previous is not None:
             # Both symlinks would answer to one name, so one of them would be
@@ -201,30 +201,45 @@ async def plan_reprocess(
             raise ValueError(msg)
         scanned_lookup[key] = (from_stem, lang_dir, symlink)
 
-    planned_redirects: dict[tuple[str, str], tuple[str, str]] = {}
+    planned_redirects: dict[tuple[str, str], tuple[str, str, str]] = {}
+    planned_removals: dict[tuple[str, str], tuple[str, str]] = {}
 
     def _plan_redirect_write(action: _SymlinkAction, title: str) -> None:
         """Add a redirect write, refusing a name two titles claim differently.
 
-        Two titles whose stems coincide cannot both own the name, and the
-        later write would silently retarget the earlier one, so a differing
-        target stops the run before anything is written.  Two titles that
-        agree add one write rather than two.
+        Two titles whose stems coincide, case-folded, cannot both own the
+        name, and the later write would silently retarget the earlier one,
+        so a differing target stops the run before anything is written.  Two
+        titles that agree add one write rather than two.  A stem another
+        title plans to remove is refused instead of guessing an order.
         """
-        planned = planned_redirects.get((action.from_stem, action.lang_dir_name))
-        if planned is None:
-            planned_redirects[(action.from_stem, action.lang_dir_name)] = (
-                title,
-                action.to_stem,
+        key = (_fold_text(action.from_stem), action.lang_dir_name)
+        removal = planned_removals.get(key)
+        if removal is not None:
+            removed_title, removed_stem = removal
+            msg = (
+                f"redirect titles {removed_title!r} and {title!r} in "
+                f"{action.lang_dir_name} plan stems {removed_stem!r} and "
+                f"{action.from_stem!r} that collide: one removes the "
+                f"redirect and one writes it"
             )
+            raise ValueError(msg)
+        planned = planned_redirects.get(key)
+        if planned is None:
+            planned_redirects[key] = (title, action.from_stem, action.to_stem)
             symlink_actions.append(action)
             return
-        previous_title, previous_target = planned
+        previous_title, previous_from_stem, previous_target = planned
         if previous_target == action.to_stem:
             return
+        stems = (
+            repr(previous_from_stem)
+            if previous_from_stem == action.from_stem
+            else f"{previous_from_stem!r} and {action.from_stem!r}"
+        )
         msg = (
             f"redirect titles {previous_title!r} and {title!r} in "
-            f"{action.lang_dir_name} plan one stem {action.from_stem!r} with "
+            f"{action.lang_dir_name} plan one stem {stems} with "
             f"different targets, {previous_target!r} and {action.to_stem!r}"
         )
         raise ValueError(msg)
@@ -240,16 +255,33 @@ async def plan_reprocess(
                 expected.removesuffix(".md"),
             )
             expected = f"{expected_stem}.md"
-            key = (from_stem, lang_dir_name)
+            key = (_fold_text(from_stem), lang_dir_name)
             # A redirect that would name its own target carries nothing; it is
             # removed rather than written as a link to itself, which the link
             # and its target are on a case-insensitive filesystem.
             if info.to == title or _fold_text(from_stem) == _fold_text(expected_stem):
                 if key in scanned_lookup:
+                    write = planned_redirects.get(key)
+                    if write is not None:
+                        write_title, write_stem, _write_target = write
+                        msg = (
+                            f"redirect titles {write_title!r} and {title!r} in "
+                            f"{lang_dir_name} plan stems {write_stem!r} and "
+                            f"{from_stem!r} that collide: one writes the "
+                            f"redirect and one removes it"
+                        )
+                        raise ValueError(msg)
+                    if key in planned_removals:
+                        continue
+                    planned_removals[key] = (title, from_stem)
+                    # A cache title can be spelled differently from the
+                    # symlink on disk; RENAME actions run before removals,
+                    # so remove the stem the symlink carries after them.
+                    planned_from_stem = _planned_stem(scanned_lookup[key][0])
                     symlink_actions.append(
                         _SymlinkAction(
                             kind=_SymlinkActionKind.REMOVE,
-                            from_stem=from_stem,
+                            from_stem=planned_from_stem,
                             to_stem=expected_stem,
                             lang_dir_name=lang_dir_name,
                         )
@@ -279,9 +311,10 @@ async def plan_reprocess(
                     )
 
     rename_actions: list[_RenameAction] = []
+    rename_checks: list[tuple[int, _RenameAction, Path, Path]] = []
     listed_paths: list[Path] = []
     heading_updates: dict[str, str] = {}
-    for lang_dir_name, stem in resolved_articles:
+    for article_index, (lang_dir_name, stem) in enumerate(resolved_articles):
         lang_dir = wiki_dir / lang_dir_name
         current_path = lang_dir / f"{stem}.md"
         new_stem = migration_map.get(stem, _stem_for_title(stem, effective_map))
@@ -302,19 +335,14 @@ async def plan_reprocess(
                     rewrite_path = existing
                     heading_updates[fspath(existing)] = title_text
             else:
-                if (
-                    exact_target is not None
-                    and exact_target != exact_current
-                    and not await exact_target.is_symlink()
-                ):
-                    msg = f"rename target already exists: {target_path}"
-                    raise FileExistsError(msg)
-                rename_actions.append(
-                    _RenameAction(
-                        lang_dir_name=lang_dir_name,
-                        old_stem=stem,
-                        new_stem=new_stem,
-                    )
+                rename_action = _RenameAction(
+                    lang_dir_name=lang_dir_name,
+                    old_stem=stem,
+                    new_stem=new_stem,
+                )
+                rename_actions.append(rename_action)
+                rename_checks.append(
+                    (article_index, rename_action, target_path, exact_current)
                 )
                 # The heading carries the mapped title, not the sanitised
                 # stem: a title with ``:`` sanitises to ``_`` in the filename.
@@ -323,6 +351,62 @@ async def plan_reprocess(
         elif stem in {migration.old_stem for migration in stem_migrations}:
             heading_updates[fspath(current_path)] = migration_map.get(stem, stem)
         listed_paths.append(rewrite_path)
+
+    # RENAME targets are validated before any filesystem check so a target
+    # folding onto another article's stem is refused as a planning conflict,
+    # naming both articles rather than only the occupied path.
+    for article_index, action, _target_path, _source_entry in rename_checks:
+        target_key = _fold_text(action.new_stem)
+        for other_index, other_action, _other_path, _other_entry in rename_checks:
+            if (
+                other_index == article_index
+                or other_action.lang_dir_name != action.lang_dir_name
+            ):
+                continue
+            if _fold_text(other_action.new_stem) != target_key:
+                continue
+            msg = (
+                f"articles {action.old_stem!r} and {other_action.old_stem!r} "
+                f"in {action.lang_dir_name} plan rename targets "
+                f"{action.new_stem!r} and {other_action.new_stem!r} "
+                f"that collide"
+            )
+            raise ValueError(msg)
+        for other_index, (other_lang_dir_name, other_stem) in enumerate(
+            resolved_articles
+        ):
+            if (
+                other_index == article_index
+                or other_lang_dir_name != action.lang_dir_name
+            ):
+                continue
+            other_new_stem = migration_map.get(
+                other_stem, _stem_for_title(other_stem, effective_map)
+            )
+            if target_key not in {
+                _fold_text(other_stem),
+                _fold_text(other_new_stem),
+            }:
+                continue
+            msg = (
+                f"rename target {action.new_stem!r} for article "
+                f"{action.old_stem!r} in {action.lang_dir_name} collides with "
+                f"article {other_stem!r}"
+            )
+            raise ValueError(msg)
+    for _article_index, action, target_path, source_entry in rename_checks:
+        lang_dir = wiki_dir / action.lang_dir_name
+        new_key = _fold_text(target_path.name)
+        # A real file at the target, exactly or under a case-folded match,
+        # blocks the rename; the source article itself matches on a case-only
+        # rename, and a symlink occupant is replaced like apply does.
+        async for entry in lang_dir.iterdir():
+            if _fold_text(entry.name) != new_key:
+                continue
+            if entry == source_entry or await entry.is_symlink():
+                continue
+            msg = f"rename target already exists: {target_path}"
+            raise FileExistsError(msg)
 
     rewrite_targets = await _collect_rewrite_targets(
         wiki_dir,

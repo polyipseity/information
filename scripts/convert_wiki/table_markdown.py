@@ -53,9 +53,19 @@ def _format_separator_cell(width: int, alignment: str) -> str:
     return ":" + "-" * (width - 2) + ":"
 
 
+"""Prefix of every pipe-table row."""
+_ROW_PREFIX = "| "
+
+"""Joiner between the cells of every pipe-table row."""
+_ROW_JOINER = " | "
+
+"""Suffix of every pipe-table row, before its line break."""
+_ROW_SUFFIX = " |"
+
+
 def _row(cells: Sequence[str]) -> str:
     """Emit one pipe-table row from its cells."""
-    return "| " + " | ".join(cells) + " |"
+    return _ROW_PREFIX + _ROW_JOINER.join(cells) + _ROW_SUFFIX
 
 
 def _separator_row(alignments: Sequence[str]) -> str:

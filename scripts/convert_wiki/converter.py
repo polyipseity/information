@@ -94,6 +94,7 @@ from .utils import (
     _encode_fragment,
     _fix_name_maybe,
     _fix_stem,
+    _fold_text,
     _get_image_filename,
     _markdown_fragment,
     _markdown_link_target,
@@ -2336,8 +2337,8 @@ class WikiHtmlConverter:
         2. Otherwise fall back to the uploaded filename: ``File:<name>`` with
            underscores→spaces, or an ``image_metadata`` description when present.
         3. Markdown-escape the label; for a description, balance brackets instead.
-        4. Normalize paragraphs (``\\n\\n`` → `` <p> ``) and line breaks
-           (``\\n`` → `` <br/> ``).
+        4. Normalize non-empty paragraphs (``\\n\\n`` → `` <p> ``) and line
+           breaks (``\\n`` → `` <br/> ``).
         """
         alt = (explicit_alt or "").strip()
         if not alt:
@@ -2355,7 +2356,7 @@ class WikiHtmlConverter:
                 alt = _cfg._MARKDOWN_ESCAPE_REGEX.sub(lambda m: Rf"\{m[0]}", alt)
         else:
             alt = _cfg._MARKDOWN_ESCAPE_REGEX.sub(lambda m: Rf"\{m[0]}", alt)
-        paragraphs = alt.split("\n\n")
+        paragraphs = [paragraph for paragraph in alt.split("\n\n") if paragraph]
         alt = (" <p> ".join(paragraphs)).strip()
         alt = alt.replace("\n", " <br/> ")
         return alt
@@ -2538,14 +2539,19 @@ class WikiHtmlConverter:
             _fix_stem(to_filename),
         )
         if from_filename != to_filename:
+            folded_from = _fold_text(from_filename)
             for existing_from, existing_to in self._pending_redirects:
-                if existing_from == from_filename and existing_to != to_filename:
+                if _fold_text(existing_from) != folded_from:
+                    continue
+                if existing_to != to_filename:
                     msg = (
-                        f"conflicting redirect target for stem {from_filename!r}: "
+                        f"conflicting redirect target for stems "
+                        f"{existing_from!r} and {from_filename!r}: "
                         f"{existing_to!r} vs {to_filename!r}"
                     )
                     raise FileExistsError(msg)
-            if (from_filename, to_filename) not in self._pending_redirects:
+                break
+            else:
                 self._pending_redirects.append((from_filename, to_filename))
         return config
 

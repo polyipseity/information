@@ -55,6 +55,51 @@ class TestFindChildExact:
         assert await _mod._find_child_exact(parent, "exponential map.md") is None  # noqa: SLF001
 
 
+class TestFoldedCaseChildHelpers:
+    """Case-insensitive helpers match by _fold_text, not str.lower."""
+
+    @pytest.mark.parametrize(
+        ("stored", "requested"),
+        [
+            ("Straße.md", "STRASSE.md"),
+            ("Cafe\u0301.md", "CAF\u00c9.md"),
+        ],
+    )
+    @pytest.mark.anyio
+    async def test_find_child_matches_folded_spelling(
+        self, tmp_path: PathLike[str], stored: str, requested: str
+    ) -> None:
+        """A spelling only _fold_text equates is found."""
+        parent = AnyioPath(tmp_path)
+        child = parent / stored
+        await child.write_text("x", encoding="UTF-8")
+
+        found = await _mod._find_child_case_insensitive(parent, requested)  # noqa: SLF001
+
+        assert found is not None
+        assert found.name == stored
+
+    @pytest.mark.parametrize(
+        ("stored", "requested"),
+        [
+            ("Straße.md", "STRASSE.md"),
+            ("Cafe\u0301.md", "CAF\u00c9.md"),
+        ],
+    )
+    @pytest.mark.anyio
+    async def test_unlink_matches_folded_spelling(
+        self, tmp_path: PathLike[str], stored: str, requested: str
+    ) -> None:
+        """A symlink only _fold_text equates is unlinked."""
+        parent = AnyioPath(tmp_path)
+        link = parent / stored
+        await link.symlink_to("target.md", target_is_directory=False)
+
+        await _mod._unlink_case_colliding_symlinks(parent, requested)  # noqa: SLF001
+
+        assert not await link.is_symlink()
+
+
 class TestUniqueTempName:
     """Tests for the _unique_temp_name helper."""
 

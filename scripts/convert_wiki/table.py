@@ -384,12 +384,11 @@ class TableConverter:
         soup:
             The root BeautifulSoup object used to create new tags.
         """
-        # Table row shape (prefix='| ', joiner=' | ', suffix=' |\n')
-        # is owned by table_markdown._row/_separator_row; see
-        # _HandlerConfig in types.py for the ownership note.
-        joiner = " | "
-        prefix = "| "
-        suffix = " |\n"
+        # Table row shape comes from table_markdown's single definition; see
+        # the ownership note on _HandlerConfig in types.py.
+        joiner = table_markdown._ROW_JOINER
+        prefix = table_markdown._ROW_PREFIX
+        suffix = table_markdown._ROW_SUFFIX + "\n"
 
         for child in list(ele.children):
             if isinstance(child, NavigableString) and not child.strip():
@@ -498,10 +497,10 @@ class TableConverter:
     ) -> str:
         """Filter, pad, and clean table cell strings for ``_handle_tr``.
 
-        Splits the joined cell string on ``" | "``, pads to
-        *total_colspan* by appending empty cells, and re-joins.  Empty
-        cells are preserved so that column positions match the original
-        HTML structure.
+        Splits the joined cell string on the shared row joiner
+        (``table_markdown._ROW_JOINER``), pads to *total_colspan* by
+        appending empty cells, and re-joins.  Empty cells are preserved so
+        that column positions match the original HTML structure.
 
         .. note::
 
@@ -511,10 +510,10 @@ class TableConverter:
            pipe-table format; keep cell content free of bare ``" | "``
            substrings.
         """
-        cells = [s.strip() for s in strings.split(" | ")]
+        cells = [s.strip() for s in strings.split(table_markdown._ROW_JOINER)]
         while len(cells) < total_colspan:
             cells.append("")
-        result = " | ".join(cells)
+        result = table_markdown._ROW_JOINER.join(cells)
         return result
 
     @staticmethod

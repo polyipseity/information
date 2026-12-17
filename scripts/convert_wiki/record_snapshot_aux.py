@@ -154,6 +154,20 @@ def _aux_path(name: str) -> Path:
     return _SNAPSHOT_DIR / f"{name}.aux.json"
 
 
+def _write_text_atomic(path: Path, text: str) -> None:
+    """Write *text* to *path* through a unique sibling temp file.
+
+    The temporary file is replaced into place on success and unlinked on
+    failure, so no ``~`` draft is left behind.
+    """
+    tmp_path = path.with_name(_unique_temp_name(path.name))
+    try:
+        tmp_path.write_text(text, encoding="UTF-8")
+        tmp_path.replace(path)
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
 def _load_aux(name: str) -> _AuxFixture:
     """Load and validate the aux fixture for snapshot *name*.
 
@@ -316,12 +330,7 @@ async def _write_expected(name: str) -> int:
         )
 
     expected_path = _SNAPSHOT_DIR / f"{name}.expected.md"
-    tmp_path = expected_path.with_name(_unique_temp_name(expected_path.name))
-    try:
-        tmp_path.write_text(output, encoding="UTF-8")
-        tmp_path.replace(expected_path)
-    finally:
-        tmp_path.unlink(missing_ok=True)
+    _write_text_atomic(expected_path, output)
     return len(output)
 
 
@@ -334,11 +343,14 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     if args.command == "record":
         data = runnify(_record)(args.name)
-        _aux_path(args.name).write_text(
-            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="UTF-8"
+        _write_text_atomic(
+            _aux_path(args.name),
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n",
         )
+        api_titles = data.get("api_titles")
+        titles = f"{len(api_titles)} titles, " if api_titles is not None else ""
         print(
-            f"{args.name}: {len(data['api_titles'])} titles, "
+            f"{args.name}: {titles}"
             f"{len(data['api_responses'])} batches, "
             f"{len(data['redirect_cache'])} cache entries"
         )
