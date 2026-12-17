@@ -156,10 +156,11 @@ class _HandlerConfig:
 
     Table row shape note
     --------------------
-    The table row shape (``prefix``="| ``, ``joiner``=" | ``,
-    ``suffix``=" |\\n") is owned by ``table_markdown._row``/``_separator_row``.
-    Handlers should delegate to those emitters rather than encoding the
-    shape inline.
+    The pipe-table row shape is defined once in ``table_markdown`` as
+    ``_ROW_PREFIX``, ``_ROW_JOINER``, and ``_ROW_SUFFIX``; a handler row's
+    ``suffix`` adds the line break.  Handlers should use those constants or
+    the ``_row``/``_separator_row`` emitters rather than encoding the shape
+    inline.
     """
 
     prefix: str = ""
