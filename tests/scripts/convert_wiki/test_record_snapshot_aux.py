@@ -46,6 +46,13 @@ _SHAPED_INPUT_HTML = """<meta charset="utf-8" />
 </div>
 """
 
+"""Article body with two link titles recorded in non-alphabetical order."""
+_UNSORTED_INPUT_HTML = """<meta charset="utf-8" />
+<div id="mw-content-text">
+  <p>See <a href="/wiki/Zebra" title="Zebra">Zebra</a> and <a href="/wiki/Alpha" title="Alpha">Alpha</a>.</p>
+</div>
+"""
+
 """Starting point for the aux file, with every recorded field empty."""
 _SKELETON_AUX: dict[str, object] = {
     "api_titles": [],
@@ -346,3 +353,84 @@ async def test_record_preserves_fixture_shape(
 
     assert recorded["refs"] is False
     assert recorded["page_name"] == "Article (draft)"
+
+
+@pytest.mark.parametrize(
+    "with_api_titles", [True, False], ids=["with-api-titles", "without-api-titles"]
+)
+def test_cli_record_writes_committed_shape_atomically(
+    _fixture_dir: Path,
+    _requests: list[URL],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    with_api_titles: bool,
+) -> None:
+    """The CLI re-record writes the committed shape through a unique temp file."""
+    root = PathlibPath(os.fspath(_fixture_dir))
+    aux: dict[str, object] = {
+        "api_responses": [],
+        "redirect_cache": {
+            "Zebra": {"to": "Zebra"},
+            "Alpha": {"to": "Alpha"},
+        },
+        "image_metadata": {},
+        "name_map_overrides": {"Fourier transform": "fourier transform"},
+    }
+    if with_api_titles:
+        aux = {"api_titles": [], **aux}
+    (root / "article.aux.json").write_text(json.dumps(aux), encoding="UTF-8")
+    (root / "article.input.html").write_text(_UNSORTED_INPUT_HTML, encoding="UTF-8")
+
+    temp_names: list[str] = []
+    unique_temp_name = mod._unique_temp_name  # noqa: SLF001
+
+    def spy_unique_temp_name(name: str) -> str:
+        """Record the destination whose temporary name is requested."""
+        temp_names.append(name)
+        return unique_temp_name(name)
+
+    written_paths: list[str] = []
+    path_write_text = PathlibPath.write_text
+
+    def spy_write_text(
+        self: PathlibPath,
+        data: str,
+        encoding: str | None = None,
+        errors: str | None = None,
+        newline: str | None = None,
+    ) -> int:
+        """Record which paths the CLI writes text to."""
+        written_paths.append(self.name)
+        return path_write_text(
+            self, data, encoding=encoding, errors=errors, newline=newline
+        )
+
+    monkeypatch.setattr(mod, "_unique_temp_name", spy_unique_temp_name)
+    monkeypatch.setattr(PathlibPath, "write_text", spy_write_text)
+
+    mod.main(["record", "article"])
+
+    written = json.loads((root / "article.aux.json").read_text(encoding="UTF-8"))
+    expected_keys = [
+        "api_responses",
+        "redirect_cache",
+        "image_metadata",
+        "name_map_overrides",
+    ]
+    if with_api_titles:
+        expected_keys.insert(0, "api_titles")
+    assert list(written) == expected_keys
+    assert list(written["redirect_cache"]) == ["Alpha", "Zebra"]
+    if with_api_titles:
+        assert set(written["api_titles"]) == {"Alpha", "Zebra"}
+    else:
+        assert "api_titles" not in written
+
+    out = capsys.readouterr().out
+    assert "1 batches, 2 cache entries" in out
+    if not with_api_titles:
+        assert "titles" not in out
+    assert temp_names == ["article.aux.json"]
+    assert written_paths and all(path.endswith("~") for path in written_paths)
+    leftovers = [entry.name for entry in root.iterdir() if entry.name.endswith("~")]
+    assert not leftovers, leftovers
