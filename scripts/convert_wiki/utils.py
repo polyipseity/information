@@ -130,7 +130,7 @@ def _unique_temp_name(name: str) -> str:
     ``with_name``, which keeps the temporary file beside its destination
     whether the path object is ``pathlib``'s or ``anyio``'s.
     """
-    return f".{name}.{getpid()}.{next(_TEMP_NAME_COUNTER)}.tmp"
+    return f".{name}.{getpid()}.{next(_TEMP_NAME_COUNTER)}.tmp~"
 
 
 async def _replace_symlink(path: Path, target: str) -> None:

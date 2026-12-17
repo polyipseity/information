@@ -63,7 +63,7 @@ class TestUniqueTempName:
         second = _mod._unique_temp_name("page.md")  # noqa: SLF001
 
         assert first != second
-        assert first.endswith(".tmp") and second.endswith(".tmp")
+        assert first.endswith(".tmp~") and second.endswith(".tmp~")
 
 
 class TestGetImageFilename:

@@ -194,7 +194,7 @@ class TestMain:
             newline: str | None = None,
         ) -> int:
             """Simulate write failure for temp files (match new _unique_temp_name pattern)."""
-            if ".tmp" in str(self) and str(self).endswith(".tmp"):
+            if str(self).endswith(".tmp~"):
                 raise OSError("Simulated write failure")
             return original_write_text(
                 self, data, encoding=encoding, errors=errors, newline=newline
@@ -205,9 +205,11 @@ class TestMain:
         with pytest.raises(OSError, match="Simulated write failure"):
             await _mod.main()
 
-        # Verify no temp files or partial output remains (new naming pattern)
-        eng_temps = [p async for p in eng_dir.iterdir() if ".tmp" in p.name]
-        general_temps = [p async for p in general_dir.iterdir() if ".tmp" in p.name]
+        # Verify no temp files or partial output remains.
+        eng_temps = [p async for p in eng_dir.iterdir() if p.name.endswith(".tmp~")]
+        general_temps = [
+            p async for p in general_dir.iterdir() if p.name.endswith(".tmp~")
+        ]
         assert not eng_temps, f"found temp files: {[p.name for p in eng_temps]}"
         assert not general_temps, f"found temp files: {[p.name for p in general_temps]}"
         assert not await (eng_dir / "Fourier transform.md").exists()
