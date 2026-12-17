@@ -10,6 +10,7 @@ Bytes are counted from the unified patch, because a line count cannot tell a
 rewrapped paragraph from a new one.
 """
 
+import os
 from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
@@ -115,9 +116,21 @@ def _is_under(path: str, prefix: str) -> bool:
     return path == prefix or path.startswith(prefix + "/")
 
 
+def _git_env() -> dict[str, str]:
+    """Return an environment without Git's repository-selection variables.
+
+    Git exports ``GIT_DIR``, ``GIT_WORK_TREE``, ``GIT_INDEX_FILE`` and
+    related variables to hooks.  A command run with ``-C root`` must
+    discover its repository from *root*, not inherit the hook's overlay.
+    """
+    return {
+        key: value for key, value in os.environ.items() if not key.startswith("GIT_")
+    }
+
+
 async def _git(root: str, *args: str) -> tuple[int, bytes]:
     """Run one read-only git command inside *root* and return its output."""
-    result = await run_process(("git", "-C", root, *args), check=False)
+    result = await run_process(("git", "-C", root, *args), env=_git_env(), check=False)
     return result.returncode, result.stdout
 
 
