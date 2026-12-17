@@ -1,5 +1,6 @@
 """Tests for scripts.convert_wiki.reprocess."""
 
+import json
 import logging
 import os
 from dataclasses import replace
@@ -349,6 +350,52 @@ class TestCircularRedirectRefused:
         ]
         await apply_reprocess_plan(plan, dry_run=False)
         assert not await (lang_dir / "Foo.md").is_symlink()
+
+    @pytest.mark.parametrize("titles", [("ALPHA", "alpha"), ("alpha", "ALPHA")])
+    @pytest.mark.anyio
+    async def test_remove_conflicting_with_write_on_case_folded_stem_raises(
+        self, tmp_path: PathLike[str], titles: tuple[str, str]
+    ) -> None:
+        """A REMOVE and a write on one case-folded stem are refused."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "alpha.md").symlink_to("Target.md", target_is_directory=False)
+        cache_entries = {
+            "ALPHA": {
+                "to": "ALPHA",
+                "tofragment": "",
+                "cached_at": "2099-01-01T00:00:00+00:00",
+            },
+            "alpha": {
+                "to": "Beta",
+                "tofragment": "",
+                "cached_at": "2099-01-01T00:00:00+00:00",
+            },
+        }
+        ordered = {title: cache_entries[title] for title in titles}
+        await (wiki_dir / "cache.json").write_text(
+            json.dumps(ordered), encoding="UTF-8"
+        )
+        map_path = wiki_dir / "map.jsonc"
+        await map_path.write_text("{}\n", encoding="UTF-8")
+
+        with pytest.raises(ValueError, match="collide") as raised:
+            await plan_reprocess(
+                _ReprocessRequest(
+                    mappings={},
+                    articles=(),
+                    update_links=False,
+                    dry_run=True,
+                    wiki_dir=wiki_dir,
+                    cache_path=wiki_dir / "cache.json",
+                    name_map_path=map_path,
+                ),
+                base_map={},
+            )
+
+        assert "'ALPHA'" in str(raised.value)
+        assert "'alpha'" in str(raised.value)
 
     @pytest.mark.anyio
     async def test_renaming_onto_the_target_drops_the_redirect(

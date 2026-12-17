@@ -1,6 +1,7 @@
 """Tests for scripts.convert_wiki.reprocess."""
 
 import json
+from collections.abc import AsyncIterator
 from os import PathLike, fspath, listdir
 
 import json5
@@ -512,6 +513,81 @@ class TestApplyFailureLeavesAReplannableState:
         )
         assert await article.read_text(encoding="UTF-8") == "# modern physics\n"
 
+    @pytest.mark.anyio
+    async def test_case_only_rename_leaves_target_under_new_case(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Applying a case-only rename leaves the note under the new case."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "modern physics.md").write_text(
+            "# modern physics\n", encoding="UTF-8"
+        )
+        map_path = wiki_dir / "map.jsonc"
+        await map_path.write_text(
+            '{"Modern physics": "modern physics"}\n', encoding="UTF-8"
+        )
+        request = _ReprocessRequest(
+            mappings={"Modern physics": "Modern physics"},
+            articles=("modern physics",),
+            update_links=False,
+            dry_run=False,
+            wiki_dir=wiki_dir,
+            cache_path=wiki_dir / "cache.json",
+            name_map_path=map_path,
+        )
+
+        plan = await plan_reprocess(
+            request,
+            base_map={"Modern physics": "modern physics"},
+        )
+        assert [
+            (action.old_stem, action.new_stem) for action in plan.rename_actions
+        ] == [("modern physics", "Modern physics")]
+
+        await apply_reprocess_plan(plan, dry_run=False)
+
+        assert listdir(fspath(lang_dir)) == ["Modern physics.md"]
+        assert (
+            await (lang_dir / "Modern physics.md").read_text(encoding="UTF-8")
+            == "# Modern physics\n"
+        )
+
+    @pytest.mark.anyio
+    async def test_case_only_rename_refuses_case_colliding_real_file(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """A real file colliding only by case blocks the rename."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        source = lang_dir / "archive note.md"
+        await source.write_text("# archive note\n", encoding="UTF-8")
+        real_iterdir = AnyioPath.iterdir
+
+        async def fake_iterdir(self: AnyioPath) -> AsyncIterator[AnyioPath]:
+            """Simulate a case-sensitive directory holding a sibling."""
+            if self == lang_dir:
+                yield source
+                yield lang_dir / "ARCHIVE NOTE.md"
+                return
+            async for entry in real_iterdir(self):
+                yield entry
+
+        monkeypatch.setattr(AnyioPath, "iterdir", fake_iterdir)
+
+        with pytest.raises(FileExistsError, match="rename target already exists"):
+            await reprocess_apply._apply_rename(
+                wiki_dir,
+                lang_dir_name="eng",
+                old_stem="archive note",
+                new_stem="Archive note",
+            )
+
+        assert await source.read_text(encoding="UTF-8") == "# archive note\n"
+        assert listdir(fspath(lang_dir)) == ["archive note.md"]
+
 
 class TestReprocessReportCounts:
     """Every action is counted once, and only under what actually happened."""
@@ -632,21 +708,55 @@ class TestPlannedStemCollision:
         assert "'alpha'" in str(raised.value)
         assert "'beta'" in str(raised.value)
 
+    @pytest.mark.anyio
+    async def test_case_only_scanned_planned_stems_raise(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Scanned symlinks planning case-only stems are rejected."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "alpha.md").symlink_to("Target.md", target_is_directory=False)
+        await (lang_dir / "beta.md").symlink_to("Target.md", target_is_directory=False)
+        await (wiki_dir / "map.jsonc").write_text("{}\n", encoding="UTF-8")
+
+        with pytest.raises(ValueError, match="both plan the stem") as raised:
+            await plan_reprocess(
+                _ReprocessRequest(
+                    mappings={"Alpha": "Same", "Beta": "same"},
+                    articles=(),
+                    update_links=False,
+                    dry_run=True,
+                    wiki_dir=wiki_dir,
+                    cache_path=wiki_dir / "cache.json",
+                    name_map_path=wiki_dir / "map.jsonc",
+                ),
+                base_map={"Alpha": "alpha", "Beta": "beta"},
+            )
+
+        assert "'alpha'" in str(raised.value)
+        assert "'beta'" in str(raised.value)
+
     @staticmethod
     async def _cache_two_redirects(
-        wiki_dir: AnyioPath, *, foo_target: str, bar_target: str
+        wiki_dir: AnyioPath,
+        *,
+        foo_target: str,
+        bar_target: str,
+        foo_title: str = "Foo",
+        bar_title: str = "Bar",
     ) -> None:
         """Write a cache whose two titles both resolve to the stem ``Same``."""
         await (wiki_dir / "eng").mkdir()
         await (wiki_dir / "cache.json").write_text(
             json.dumps(
                 {
-                    "Foo": {
+                    foo_title: {
                         "to": foo_target,
                         "tofragment": "",
                         "cached_at": "2099-01-01T00:00:00+00:00",
                     },
-                    "Bar": {
+                    bar_title: {
                         "to": bar_target,
                         "tofragment": "",
                         "cached_at": "2099-01-01T00:00:00+00:00",
@@ -715,6 +825,53 @@ class TestPlannedStemCollision:
         ]
 
         assert created == [("Same", "alpha")]
+        report = await apply_reprocess_plan(plan, dry_run=True)
+        assert report.symlinks_created == 1
+
+    @pytest.mark.anyio
+    async def test_case_only_titles_plan_one_stem_with_different_targets_raise(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Case-only stems need one target to be legal."""
+        wiki_dir = AnyioPath(tmp_path)
+        await self._cache_two_redirects(
+            wiki_dir,
+            foo_target="Alpha",
+            bar_target="Beta",
+            foo_title="FOO",
+            bar_title="foo",
+        )
+
+        with pytest.raises(ValueError, match="plan one stem") as raised:
+            await plan_reprocess(self._request(wiki_dir), base_map={})
+
+        assert "'FOO'" in str(raised.value)
+        assert "'foo'" in str(raised.value)
+        assert "'alpha'" in str(raised.value)
+        assert "'beta'" in str(raised.value)
+
+    @pytest.mark.anyio
+    async def test_case_only_titles_plan_one_stem_with_one_target_plan_one_write(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Identical targets across case-only stems stay idempotent."""
+        wiki_dir = AnyioPath(tmp_path)
+        await self._cache_two_redirects(
+            wiki_dir,
+            foo_target="Alpha",
+            bar_target="Alpha",
+            foo_title="FOO",
+            bar_title="foo",
+        )
+
+        plan = await plan_reprocess(self._request(wiki_dir), base_map={})
+        created = [
+            (action.from_stem, action.to_stem)
+            for action in plan.symlink_actions
+            if action.kind == _SymlinkActionKind.CREATE
+        ]
+
+        assert created == [("FOO", "alpha")]
         report = await apply_reprocess_plan(plan, dry_run=True)
         assert report.symlinks_created == 1
 

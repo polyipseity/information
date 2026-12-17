@@ -189,7 +189,7 @@ async def plan_reprocess(
     scanned_lookup: dict[tuple[str, str], tuple[str, Path, Path]] = {}
     for from_stem, lang_dir, symlink in scanned:
         planned_stem = _planned_stem(from_stem)
-        key = (planned_stem, lang_dir.name)
+        key = (_fold_text(planned_stem), lang_dir.name)
         previous = scanned_lookup.get(key)
         if previous is not None:
             # Both symlinks would answer to one name, so one of them would be
@@ -201,30 +201,45 @@ async def plan_reprocess(
             raise ValueError(msg)
         scanned_lookup[key] = (from_stem, lang_dir, symlink)
 
-    planned_redirects: dict[tuple[str, str], tuple[str, str]] = {}
+    planned_redirects: dict[tuple[str, str], tuple[str, str, str]] = {}
+    planned_removals: dict[tuple[str, str], tuple[str, str]] = {}
 
     def _plan_redirect_write(action: _SymlinkAction, title: str) -> None:
         """Add a redirect write, refusing a name two titles claim differently.
 
-        Two titles whose stems coincide cannot both own the name, and the
-        later write would silently retarget the earlier one, so a differing
-        target stops the run before anything is written.  Two titles that
-        agree add one write rather than two.
+        Two titles whose stems coincide, case-folded, cannot both own the
+        name, and the later write would silently retarget the earlier one,
+        so a differing target stops the run before anything is written.  Two
+        titles that agree add one write rather than two.  A stem another
+        title plans to remove is refused instead of guessing an order.
         """
-        planned = planned_redirects.get((action.from_stem, action.lang_dir_name))
-        if planned is None:
-            planned_redirects[(action.from_stem, action.lang_dir_name)] = (
-                title,
-                action.to_stem,
+        key = (_fold_text(action.from_stem), action.lang_dir_name)
+        removal = planned_removals.get(key)
+        if removal is not None:
+            removed_title, removed_stem = removal
+            msg = (
+                f"redirect titles {removed_title!r} and {title!r} in "
+                f"{action.lang_dir_name} plan stems {removed_stem!r} and "
+                f"{action.from_stem!r} that collide: one removes the "
+                f"redirect and one writes it"
             )
+            raise ValueError(msg)
+        planned = planned_redirects.get(key)
+        if planned is None:
+            planned_redirects[key] = (title, action.from_stem, action.to_stem)
             symlink_actions.append(action)
             return
-        previous_title, previous_target = planned
+        previous_title, previous_from_stem, previous_target = planned
         if previous_target == action.to_stem:
             return
+        stems = (
+            repr(previous_from_stem)
+            if previous_from_stem == action.from_stem
+            else f"{previous_from_stem!r} and {action.from_stem!r}"
+        )
         msg = (
             f"redirect titles {previous_title!r} and {title!r} in "
-            f"{action.lang_dir_name} plan one stem {action.from_stem!r} with "
+            f"{action.lang_dir_name} plan one stem {stems} with "
             f"different targets, {previous_target!r} and {action.to_stem!r}"
         )
         raise ValueError(msg)
@@ -240,12 +255,23 @@ async def plan_reprocess(
                 expected.removesuffix(".md"),
             )
             expected = f"{expected_stem}.md"
-            key = (from_stem, lang_dir_name)
+            key = (_fold_text(from_stem), lang_dir_name)
             # A redirect that would name its own target carries nothing; it is
             # removed rather than written as a link to itself, which the link
             # and its target are on a case-insensitive filesystem.
             if info.to == title or _fold_text(from_stem) == _fold_text(expected_stem):
                 if key in scanned_lookup:
+                    write = planned_redirects.get(key)
+                    if write is not None:
+                        write_title, write_stem, _write_target = write
+                        msg = (
+                            f"redirect titles {write_title!r} and {title!r} in "
+                            f"{lang_dir_name} plan stems {write_stem!r} and "
+                            f"{from_stem!r} that collide: one writes the "
+                            f"redirect and one removes it"
+                        )
+                        raise ValueError(msg)
+                    planned_removals.setdefault(key, (title, from_stem))
                     symlink_actions.append(
                         _SymlinkAction(
                             kind=_SymlinkActionKind.REMOVE,

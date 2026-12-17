@@ -94,6 +94,7 @@ from .utils import (
     _encode_fragment,
     _fix_name_maybe,
     _fix_stem,
+    _fold_text,
     _get_image_filename,
     _markdown_fragment,
     _markdown_link_target,
@@ -2538,14 +2539,19 @@ class WikiHtmlConverter:
             _fix_stem(to_filename),
         )
         if from_filename != to_filename:
+            folded_from = _fold_text(from_filename)
             for existing_from, existing_to in self._pending_redirects:
-                if existing_from == from_filename and existing_to != to_filename:
+                if _fold_text(existing_from) != folded_from:
+                    continue
+                if existing_to != to_filename:
                     msg = (
-                        f"conflicting redirect target for stem {from_filename!r}: "
+                        f"conflicting redirect target for stems "
+                        f"{existing_from!r} and {from_filename!r}: "
                         f"{existing_to!r} vs {to_filename!r}"
                     )
                     raise FileExistsError(msg)
-            if (from_filename, to_filename) not in self._pending_redirects:
+                break
+            else:
                 self._pending_redirects.append((from_filename, to_filename))
         return config
 
