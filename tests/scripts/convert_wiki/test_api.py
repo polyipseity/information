@@ -710,6 +710,8 @@ class TestResolveRedirects:
             "batchcomplete": True,
             "query": {
                 "normalized": [{"from": "beta", "to": "Beta"}],
+                # "beta" (not "Beta") in redirects is deliberate: the response
+                # reaches the pages-hit branch, overlapping the stale requested key.
                 "redirects": [
                     {"from": "beta", "to": "Beta target", "tofragment": ""},
                 ],

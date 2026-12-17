@@ -35,10 +35,10 @@ async def _find_child_exact(parent: Path, name: str) -> Path | None:
 
 
 async def _find_child_case_insensitive(parent: Path, name: str) -> Path | None:
-    """Return the child entry whose basename equals _name_ ignoring letter case."""
-    name_lower = name.lower()
+    """Return the child entry whose basename folds to _name_."""
+    name_key = _fold_text(name)
     async for entry in parent.iterdir():
-        if entry.name != name and entry.name.lower() == name_lower:
+        if entry.name != name and _fold_text(entry.name) == name_key:
             return entry
     return None
 
@@ -62,10 +62,10 @@ def _fold_path_key(path: str) -> str:
 
 
 async def _unlink_case_colliding_symlinks(parent: Path, name: str) -> None:
-    """Remove symlink children that differ from _name_ only by letter case."""
-    name_lower = name.lower()
+    """Remove symlink children whose basenames fold to _name_."""
+    name_key = _fold_text(name)
     async for entry in parent.iterdir():
-        if entry.name != name and entry.name.lower() == name_lower:
+        if entry.name != name and _fold_text(entry.name) == name_key:
             if await entry.is_symlink():
                 await entry.unlink()
 

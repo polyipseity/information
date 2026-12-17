@@ -876,6 +876,194 @@ class TestPlannedStemCollision:
         assert report.symlinks_created == 1
 
 
+class TestFoldedRemoveRedirect:
+    """Folded-equal cache titles remove the on-disk spelling they matched."""
+
+    @pytest.mark.anyio
+    async def test_folded_remove_unlinks_stored_case_symlink(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A cache title spelled ALPHA removes the symlink stored as alpha.md."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "alpha.md").symlink_to("Target.md", target_is_directory=False)
+        await (wiki_dir / "cache.json").write_text(
+            json.dumps(
+                {
+                    "ALPHA": {
+                        "to": "ALPHA",
+                        "tofragment": "",
+                        "cached_at": "2099-01-01T00:00:00+00:00",
+                    }
+                }
+            ),
+            encoding="UTF-8",
+        )
+        await (wiki_dir / "map.jsonc").write_text("{}\n", encoding="UTF-8")
+        request = _ReprocessRequest(
+            mappings={},
+            articles=(),
+            update_links=False,
+            dry_run=True,
+            wiki_dir=wiki_dir,
+            cache_path=wiki_dir / "cache.json",
+            name_map_path=wiki_dir / "map.jsonc",
+        )
+
+        plan = await plan_reprocess(request, base_map={})
+        assert [(action.kind, action.from_stem) for action in plan.symlink_actions] == [
+            (_SymlinkActionKind.REMOVE, "alpha")
+        ]
+
+        dry_report = await apply_reprocess_plan(plan, dry_run=True)
+        apply_report = await apply_reprocess_plan(plan, dry_run=False)
+
+        assert dry_report.symlinks_removed == apply_report.symlinks_removed == 1
+        assert not await (lang_dir / "alpha.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_folded_duplicate_self_redirects_plan_one_remove(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Two self-redirect titles folding to one key plan one REMOVE action."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "alpha.md").symlink_to("Target.md", target_is_directory=False)
+        cache = {
+            title: {
+                "to": title,
+                "tofragment": "",
+                "cached_at": "2099-01-01T00:00:00+00:00",
+            }
+            for title in ("ALPHA", "alpha")
+        }
+        await (wiki_dir / "cache.json").write_text(json.dumps(cache), encoding="UTF-8")
+        await (wiki_dir / "map.jsonc").write_text("{}\n", encoding="UTF-8")
+
+        plan = await plan_reprocess(
+            _ReprocessRequest(
+                mappings={},
+                articles=(),
+                update_links=False,
+                dry_run=True,
+                wiki_dir=wiki_dir,
+                cache_path=wiki_dir / "cache.json",
+                name_map_path=wiki_dir / "map.jsonc",
+            ),
+            base_map={},
+        )
+
+        assert [(action.kind, action.from_stem) for action in plan.symlink_actions] == [
+            (_SymlinkActionKind.REMOVE, "alpha")
+        ]
+
+
+class TestRenameTargetCollisions:
+    """Rename targets must not fold onto each other before anything moves."""
+
+    @pytest.mark.anyio
+    async def test_folded_equal_rename_targets_raise(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Two articles renaming to targets folding equal are refused."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "alpha.md").write_text("# alpha\n", encoding="UTF-8")
+        await (lang_dir / "beta.md").write_text("# beta\n", encoding="UTF-8")
+        await (wiki_dir / "map.jsonc").write_text("{}\n", encoding="UTF-8")
+
+        with pytest.raises(ValueError, match="collide") as raised:
+            await plan_reprocess(
+                _ReprocessRequest(
+                    mappings={"Alpha": "Same", "Beta": "same"},
+                    articles=("alpha", "beta"),
+                    update_links=False,
+                    dry_run=False,
+                    wiki_dir=wiki_dir,
+                    cache_path=wiki_dir / "cache.json",
+                    name_map_path=wiki_dir / "map.jsonc",
+                ),
+                base_map={"Alpha": "alpha", "Beta": "beta"},
+            )
+
+        assert "'alpha'" in str(raised.value)
+        assert "'beta'" in str(raised.value)
+        assert await (lang_dir / "alpha.md").read_text(encoding="UTF-8") == "# alpha\n"
+        assert await (lang_dir / "beta.md").read_text(encoding="UTF-8") == "# beta\n"
+
+    @pytest.mark.anyio
+    async def test_rename_target_folding_real_sibling_raises_in_planning(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """A folded-equal real sibling blocks the rename before apply."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        source = lang_dir / "archive note.md"
+        await source.write_text("# archive note\n", encoding="UTF-8")
+        await (wiki_dir / "map.jsonc").write_text("{}\n", encoding="UTF-8")
+        real_iterdir = AnyioPath.iterdir
+
+        async def fake_iterdir(self: AnyioPath) -> AsyncIterator[AnyioPath]:
+            """Simulate a case-sensitive directory holding a folded sibling."""
+            if self == lang_dir:
+                yield source
+                yield lang_dir / "ARCHIVE NOTE.md"
+                return
+            async for entry in real_iterdir(self):
+                yield entry
+
+        monkeypatch.setattr(AnyioPath, "iterdir", fake_iterdir)
+
+        with pytest.raises(FileExistsError, match="rename target already exists"):
+            await plan_reprocess(
+                _ReprocessRequest(
+                    mappings={"Archive note": "Archive note"},
+                    articles=("archive note",),
+                    update_links=False,
+                    dry_run=False,
+                    wiki_dir=wiki_dir,
+                    cache_path=wiki_dir / "cache.json",
+                    name_map_path=wiki_dir / "map.jsonc",
+                ),
+                base_map={"Archive note": "archive note"},
+            )
+
+        assert await source.read_text(encoding="UTF-8") == "# archive note\n"
+
+    @pytest.mark.anyio
+    async def test_rename_target_colliding_with_other_article_stem_raises(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A rename target folding onto another article's stem is refused."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "alpha.md").write_text("# alpha\n", encoding="UTF-8")
+        await (lang_dir / "beta.md").write_text("# beta\n", encoding="UTF-8")
+        await (wiki_dir / "map.jsonc").write_text("{}\n", encoding="UTF-8")
+
+        with pytest.raises(ValueError, match="collide") as raised:
+            await plan_reprocess(
+                _ReprocessRequest(
+                    mappings={"Alpha": "beta"},
+                    articles=("alpha", "beta"),
+                    update_links=False,
+                    dry_run=False,
+                    wiki_dir=wiki_dir,
+                    cache_path=wiki_dir / "cache.json",
+                    name_map_path=wiki_dir / "map.jsonc",
+                ),
+                base_map={"Alpha": "alpha", "Beta": "beta"},
+            )
+
+        assert "'alpha'" in str(raised.value)
+        assert "'beta'" in str(raised.value)
+
+
 class TestCollidingNameMap:
     """A name map that two titles claim differently stops the run early."""
 
