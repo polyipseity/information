@@ -136,6 +136,7 @@ class TestRunPipelinePatchTarget:
         """A patched pipeline must mean no HTTP client is ever built."""
 
         def _explode(*args: object, **kwargs: object) -> object:
+            """Fail if the test reaches real transport construction."""
             msg = "a real transport was constructed"
             raise AssertionError(msg)
 
@@ -145,6 +146,7 @@ class TestRunPipelinePatchTarget:
         async def _fake_run_pipeline(
             html: object, **kwargs: object
         ) -> tuple[str, set[str]]:
+            """Return an empty pipeline result without network access."""
             return ("", set())
 
         monkeypatch.setattr(pipeline, "RetryClient", _explode)

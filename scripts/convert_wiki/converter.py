@@ -1312,6 +1312,7 @@ class WikiHtmlConverter:
             )
 
             def process(strings: str) -> str:
+                """Emit the anchor, keeping any rendered content after it."""
                 text = strings.strip()
                 if text:
                     return f'<a id="{anchor_id}"></a> {text}'

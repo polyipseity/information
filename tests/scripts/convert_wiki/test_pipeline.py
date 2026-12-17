@@ -858,6 +858,7 @@ class TestPendingRedirectDrain:
             from_name: str,
             to_name: str,
         ) -> None:
+            """Record a symlink action instead of creating the link."""
             created.append((from_name, to_name))
 
         monkeypatch.setattr(pipeline, "_create_redirect_symlinks", record)
@@ -899,6 +900,7 @@ class TestPendingRedirectDrain:
             from_name: str,
             to_name: str,
         ) -> None:
+            """Record a symlink action instead of creating the link."""
             created.append((from_name, to_name))
 
         monkeypatch.setattr(pipeline, "_create_redirect_symlinks", record)
@@ -1510,17 +1512,24 @@ async def test_session_branch_forwards_page_name(
     seen: dict[str, object] = {}
 
     class _FakeSession:
+        """Minimal fake session exposing ``close``."""
+
         async def close(self) -> None:
             """Match RetryClient.close."""
 
     class _FakeCM:
+        """Minimal async context manager returning a fake session."""
+
         async def __aenter__(self) -> object:
+            """Enter the fake session context."""
             return object()
 
         async def __aexit__(self, *exc: object) -> bool:
+            """Exit the fake session context without suppressing errors."""
             return False
 
     async def fake_run_pipeline(html: object, **kwargs: object) -> tuple[str, set[str]]:
+        """Capture forwarded kwargs and return an empty pipeline result."""
         seen.update(kwargs)
         return "", set()
 

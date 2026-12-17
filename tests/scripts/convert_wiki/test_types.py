@@ -10,6 +10,7 @@ from scripts.convert_wiki.types import _HandlerConfig
 """Public API of this test module (empty: no symbols are exported)."""
 __all__ = ()
 
+"""Field names of ``_HandlerConfig``, used to parameterize mutation tests."""
 _HANDLER_CONFIG_FIELD_NAMES = tuple(
     field.name for field in dataclasses.fields(_HandlerConfig)
 )

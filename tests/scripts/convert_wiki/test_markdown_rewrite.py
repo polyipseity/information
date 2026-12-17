@@ -205,6 +205,7 @@ class TestBuildLinkIndex:
         calls: list[tuple[str, Mapping[str, str] | None]] = []
 
         def spy(title: str, names_map: Mapping[str, str] | None = None) -> str:
+            """Record calls and delegate to the real stem resolver."""
             calls.append((title, names_map))
             return _stem_for_title(title, names_map)
 

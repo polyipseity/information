@@ -18,12 +18,13 @@ from scripts.convert_wiki.utils import _fix_name_maybe, _fix_stem
 """Public API of this conftest (empty: no symbols are exported)."""
 __all__ = ()
 
-snapshot_dir = PathlibPath(__file__).resolve(strict=True).with_name("snapshots")
 """Absolute path to the snapshot test fixtures directory."""
+snapshot_dir = PathlibPath(__file__).resolve(strict=True).with_name("snapshots")
 
-repo_root = PathlibPath(__file__).resolve(strict=True).parents[3]
 """Absolute path to the repository root (markdownlint invocation cwd)."""
+repo_root = PathlibPath(__file__).resolve(strict=True).parents[3]
 
+"""Process-local cache for the parsed snapshot name map."""
 _snapshot_names_map_cache: dict[str, str] | None = None
 
 

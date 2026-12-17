@@ -493,6 +493,7 @@ def _is_infobox_divider_row(tr: Tag) -> bool:
     )
 
 
+"""Ordered (label, function) tbody normalization passes applied by ``handle_tbody``."""
 _TBODY_NORMALIZE_STEPS: tuple[tuple[str, Callable[[Tag, Tag], None]], ...] = (
     ("flatten nested tables", _flatten_nested_tables),
     ("rewrite infobox caption rows", _transform_infobox_caption_rows),

@@ -195,22 +195,27 @@ def _children(fragment: str) -> str:
 
 
 def test_word_joiner_is_stripped_not_the_whole_node() -> None:
+    """A word joiner is dropped without discarding the node content."""
     assert _children("a\u2060b") == "ab"
 
 
 def test_comment_does_not_leak_into_latex() -> None:
+    """HTML comments are ignored by the batch walker."""
     assert _children("<!-- note -->2") == "2"
 
 
 def _convert(html: str) -> str:
+    """Convert one top-level texhtml span to LaTeX."""
     return LatexConverter.texhtml_to_latex(_soup(html))
 
 
 def test_radical_index_survives_a_whitespace_sibling() -> None:
+    """A whitespace-separated index before a radical is preserved."""
     html = '<span class="texhtml"><sup>4</sup> <span typeof="mw:Entity">\u221a</span><span style="border-top:1px solid">2</span></span>'
     assert "\\sqrt[4]{2}" in _convert(html)
 
 
 def test_border_top_color_is_not_a_radical_marker() -> None:
+    """A ``border-top-color`` style is not treated as a radical vinculum."""
     html = '<span class="texhtml"><span typeof="mw:Entity">\u221a</span><span style="border-top-color: red">2</span></span>'
     assert "\\sqrt" not in _convert(html)

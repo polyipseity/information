@@ -43,6 +43,7 @@ from numpy.typing import NDArray
 """Exported names from this module (none: standalone script, not importable as a library)."""
 __all__ = ()
 
+"""Regex matching transient ``.name.tmp`` files left by crashed writers."""
 _TEMP_FILE_RE = compile(r"^\..*\.tmp$")
 
 

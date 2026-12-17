@@ -332,6 +332,7 @@ def _find_table_blocks(text: str) -> list[tuple[int, int]]:
         fenced.append((starts[fence_start], len(text)))
 
     def in_fence(offset: int) -> bool:
+        """Return True when *offset* falls inside a fenced code block."""
         return any(start <= offset < end for start, end in fenced)
 
     result: list[tuple[int, int]] = []

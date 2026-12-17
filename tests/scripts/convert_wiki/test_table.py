@@ -1387,6 +1387,7 @@ class TestSectionHeaderExtraction:
 
     @staticmethod
     def _extract(html: str) -> list[str]:
+        """Extract section headers from *html* via the blockquote helper."""
         table = BeautifulSoup(html, "html.parser").find("table")
         assert table is not None
         return table_blockquote._extract_section_headers(table)
@@ -1420,6 +1421,7 @@ class TestInfoboxCaptionRoles:
 
     @staticmethod
     def _transform(html: str) -> Tag:
+        """Run infobox caption-row transformation and return the tbody."""
         soup = BeautifulSoup(html, "html.parser")
         ele = soup.find("tbody")
         assert ele is not None
@@ -1427,6 +1429,7 @@ class TestInfoboxCaptionRoles:
         return ele
 
     def test_above_row_is_bold_and_marked_as_the_title(self) -> None:
+        """An ``infobox-above`` row becomes a bold caption title row."""
         rows = self._transform(
             '<table class="infobox"><tbody><tr>'
             '<th colspan="2" class="infobox-above">Moment of inertia</th>'
@@ -1437,6 +1440,7 @@ class TestInfoboxCaptionRoles:
         assert rows[0].find("b") is not None
 
     def test_image_row_is_not_marked_as_the_title(self) -> None:
+        """An ``infobox-image`` row is captioned but not marked as title."""
         rows = self._transform(
             '<table class="infobox"><tbody><tr>'
             '<td colspan="2" class="infobox-image"><img src="x.png" /></td>'
@@ -1447,6 +1451,7 @@ class TestInfoboxCaptionRoles:
         assert rows[0].find("b") is None
 
     def test_header_row_is_left_alone(self) -> None:
+        """An ``infobox-header`` row is not rewritten as a caption row."""
         rows = self._transform(
             '<table class="infobox"><tbody><tr>'
             '<th colspan="2" class="infobox-header">General</th>'
@@ -1457,6 +1462,7 @@ class TestInfoboxCaptionRoles:
         assert rows[0].get("data-caption-title") is None
 
 
+"""Absolute path to the snapshot fixture directory."""
 _SNAPSHOT_DIR = PathlibPath(__file__).resolve(strict=True).with_name("snapshots")
 
 

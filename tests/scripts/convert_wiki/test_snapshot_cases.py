@@ -8,9 +8,13 @@ from pathlib import Path
 
 from tests.scripts.convert_wiki.conftest import markdownlint_payload
 
-SNAPSHOT_DIRECTORY = Path(__file__).resolve(strict=True).parent / "snapshots"
-"""Absolute path to the snapshot fixture directory."""
+"""Public API of this test module (empty: no symbols are exported)."""
+__all__ = ()
 
+"""Absolute path to the snapshot fixture directory."""
+SNAPSHOT_DIRECTORY = Path(__file__).resolve(strict=True).parent / "snapshots"
+
+"""Fixtures excluded from the fast module."""
 SLOW_SNAPSHOT_CASES: frozenset[str] = frozenset(
     {
         "Fourier transform",
@@ -32,7 +36,6 @@ SLOW_SNAPSHOT_CASES: frozenset[str] = frozenset(
         "wave–particle duality",
     }
 )
-"""Fixtures excluded from the fast module."""
 
 
 def all_snapshot_cases() -> list[str]:

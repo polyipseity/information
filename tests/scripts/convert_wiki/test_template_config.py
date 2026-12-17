@@ -113,6 +113,7 @@ def test_infobox_caption_roles_use_class_and_wrap_tag_only() -> None:
     ],
 )
 def test_malformed_config_is_rejected(mutation: dict[str, Any], message: str) -> None:
+    """Top-level config validation rejects malformed shape/value entries."""
     config = _read_template_config(_default_path())
     config.update(mutation)
     with pytest.raises(ValueError, match=message):
