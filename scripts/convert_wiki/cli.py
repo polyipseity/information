@@ -11,8 +11,6 @@ from sys import stderr, stdin
 
 import anyio
 import json5
-from aiohttp import ClientSession, TCPConnector
-from aiohttp_retry import RetryClient
 from anyio import Path
 from asyncer import runnify
 from bs4 import BeautifulSoup
@@ -23,14 +21,14 @@ from pyperclip import copy as clip_copy
 
 from . import config as _cfg
 from .name_map_io import _pairs_to_map
-from .pipeline import run_pipeline
+from .pipeline import _make_session, run_pipeline
 from .reconcile import reconcile_redirect_symlinks
 from .reprocess import reprocess_articles
 from .types import _ReprocessRequest
 
 
-async def main() -> None:
-    """Parse CLI arguments and orchestrate the HTML-to-Markdown conversion pipeline."""
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line argument parser for Wikipedia conversion."""
     parser = argparse.ArgumentParser(
         description="Convert Wikipedia HTML to Markdown. Reads from stdin by default."
     )
@@ -85,7 +83,10 @@ async def main() -> None:
     parser.add_argument(
         "--mapping-file",
         type=Path,
-        help="JSONC name map for --reprocess (mutually exclusive with --mapping).",
+        help=(
+            "JSONC name map for --reprocess (mutually exclusive with --mapping). "
+            "Removals are not representable; reprocess never deletes name-map entries."
+        ),
     )
     parser.add_argument(
         "--article",
@@ -110,13 +111,49 @@ async def main() -> None:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="With --update-redirects or --reprocess, report actions without changing anything.",
+        help=(
+            "Report actions without side effects: print the converted Markdown "
+            "to stdout instead of archiving media or writing output, and report "
+            "maintenance actions without changing anything."
+        ),
     )
+    return parser
+
+
+async def main() -> None:
+    """Parse CLI arguments and orchestrate the HTML-to-Markdown conversion pipeline."""
+    parser = build_parser()
     args = parser.parse_args()
     refs = not args.no_refs
 
     if args.reprocess and args.update_redirects:
         parser.error("--reprocess cannot be combined with --update-redirects.")
+
+    if args.update_redirects:
+        reprocess_only_flags = (
+            ("--mapping", args.mapping),
+            ("--mapping-file", args.mapping_file),
+            ("--article", args.article),
+            ("--update-links", args.update_links),
+            ("--repair-illegal-names", args.repair_illegal_names),
+        )
+        invalid_with_redirects = [flag for flag, value in reprocess_only_flags if value]
+        if invalid_with_redirects:
+            parser.error(
+                f"{', '.join(invalid_with_redirects)} cannot be combined with --update-redirects."
+            )
+
+    if not args.reprocess:
+        reprocess_only_flags = (
+            ("--mapping", args.mapping),
+            ("--mapping-file", args.mapping_file),
+            ("--article", args.article),
+            ("--update-links", args.update_links),
+            ("--repair-illegal-names", args.repair_illegal_names),
+        )
+        reprocess_only_given = [flag for flag, value in reprocess_only_flags if value]
+        if reprocess_only_given:
+            parser.error(f"{', '.join(reprocess_only_given)} require --reprocess.")
 
     if args.reprocess:
         if args.mapping and args.mapping_file is not None:
@@ -135,7 +172,7 @@ async def main() -> None:
         await _run_redirect_maintenance(dry_run=args.dry_run)
         return
 
-    if args.output_mode == "append" and args.output_file is None:
+    if args.output_mode == "append" and args.output_file is None and not args.dry_run:
         parser.error("--output-file is required when --output-mode is append.")
 
     basicConfig(level=INFO)
@@ -156,6 +193,10 @@ async def main() -> None:
     html = BeautifulSoup(html_text, "html.parser")
 
     output, out_to_archive = await run_pipeline(html, refs=refs)
+
+    if args.dry_run:
+        print(output)
+        return
 
     if out_to_archive:
         _cfg._logger.info("Archiving %d media files", len(out_to_archive))
@@ -179,6 +220,11 @@ async def main() -> None:
                 progress_callback=_on_progress,
             )
         )
+        _cfg._logger.info(
+            "Archiving done: %d downloaded, %d skipped",
+            result.downloaded,
+            result.skipped,
+        )
         if result.errors:
             for err in result.errors:
                 _cfg._logger.warning(
@@ -187,11 +233,7 @@ async def main() -> None:
                     err.title,
                     err.message,
                 )
-        _cfg._logger.info(
-            "Archiving done: %d downloaded, %d skipped",
-            result.downloaded,
-            result.skipped,
-        )
+            raise SystemExit(1)
 
     match args.output_mode:
         case "clipboard":
@@ -219,7 +261,16 @@ def _load_mapping_file(path: Path) -> dict[str, str]:
     if not isinstance(loaded, dict):
         msg = f"--mapping-file must contain a JSON object: {path}"
         raise TypeError(msg)
-    return {str(key): str(value) for key, value in loaded.items()}
+    mappings: dict[str, str] = {}
+    for key, value in loaded.items():
+        if not isinstance(key, str):
+            msg = f"mapping key must be a string: {key!r}"
+            raise TypeError(msg)
+        if not isinstance(value, str):
+            msg = f"{key!r} must map to a string, got {type(value).__name__}"
+            raise TypeError(msg)
+        mappings[key] = value
+    return mappings
 
 
 async def _run_reprocess_maintenance(
@@ -241,10 +292,10 @@ async def _run_reprocess_maintenance(
         mappings = _pairs_to_map(mapping_pairs)
     else:
         mappings = {}
-    if not mappings and not articles and not update_links:
+    if not mappings and not articles and not update_links and not repair_illegal_names:
         msg = (
-            "at least one of --mapping, --mapping-file, --article, or "
-            "--update-links is required"
+            "at least one of --mapping, --mapping-file, --article, --update-links, "
+            "or --repair-illegal-names is required"
         )
         raise ValueError(msg)
     report = await reprocess_articles(
@@ -259,6 +310,7 @@ async def _run_reprocess_maintenance(
     print(
         "Reprocess: "
         f"mappings_added={report.mappings_added}, "
+        f"mappings_changed={report.mappings_changed}, "
         f"symlinks_created={report.symlinks_created}, "
         f"symlinks_removed={report.symlinks_removed}, "
         f"symlinks_retargeted={report.symlinks_retargeted}, "
@@ -275,35 +327,18 @@ async def _run_reprocess_maintenance(
 
 async def _run_redirect_maintenance(*, dry_run: bool) -> None:
     """Reconcile redirect symlinks without reading HTML input or writing output."""
-    async with ClientSession(
-        connector=TCPConnector(limit_per_host=_cfg._MAX_CONCURRENT_REQUESTS_PER_HOST),
-        headers={
-            "Accept-Encoding": "gzip",
-            "User-Agent": _cfg.USER_AGENT,
-        },
-        trust_env=True,
-    ) as raw_session:
-        session = RetryClient(
-            client_session=raw_session,
-            retry_options=_cfg._WikimediaRetry(
-                attempts=3,
-                start_timeout=1.0,
-                max_timeout=30.0,
-                statuses={429},
-            ),
-            raise_for_status=False,
-        )
-        try:
-            report = await reconcile_redirect_symlinks(session, dry_run=dry_run)
-        finally:
-            await session.close()
+    async with _make_session() as session:
+        report = await reconcile_redirect_symlinks(session, dry_run=dry_run)
     print(
         f"Redirect reconciliation: scanned={report.scanned}, "
-        f"retargeted={report.retargeted}, removed={report.removed}, "
+        f"retargeted={report.retargeted}, failed={report.failed}, "
+        f"dangling={report.dangling}, removed={report.removed}, "
         f"kept={report.kept}"
     )
     if report.changed:
         print(f"Changed: {', '.join(report.changed)}")
+    if report.failed:
+        raise SystemExit(1)
 
 
 def __main__() -> None:

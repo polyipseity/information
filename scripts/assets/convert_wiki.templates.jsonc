@@ -1,4 +1,5 @@
 {
+  // Schema: validated on load by scripts/convert_wiki/template_config.py.
   // Box-like classes whose content renders specially.
   "boxed_classes": [
     "catlinks",
@@ -106,11 +107,13 @@
       "name": "navbox",
       "trigger_classes": ["navbox-inner"],
       "required_tr_count": 2,
-      "title": { "row": 0, "element": "styled_div", "style_contains": ["font-size", "114%"] },
+      "title": { "row": 0, "element": "styled_div", "style_contains": ["font-size"] },
       "navbar": { "row": 0 },
       "content": { "row": 1 },
       "min_inner_table_rows": 3,
-      "has_section_headers": true,
+      // Groups are post-normalization positions: the source row is 3 cells
+      // (colspan 4 / rowspan 12 / colspan 4), expanded to 9, and column 1 is
+      // skipped. Not derivable from colspan alone.
       "split": {
         "first_indices": [0, 2, 3, 4],
         "second_indices": [5, 6, 7, 8],
@@ -118,28 +121,24 @@
     },
     {
       "name": "sidebar",
-      "trigger_classes": ["sidebar", "cm-sidebar"],
+      "trigger_classes": ["sidebar"],
       "required_tr_count": 3,
       "title": { "row": 0, "row_classes": ["sidebar-title"], "element": "first_link" },
       "navbar": { "row": 2, "row_classes": ["sidebar-navbar"] },
       "content": { "row": 1, "row_classes": ["sidebar-content"] },
       "min_inner_table_rows": 3,
+      "wrap_rules": [
+        { "class": "sidebar-heading", "tag": "b", "scope": "li" },
+        { "class": "sidebar-below", "tag": "b", "scope": "li" },
+        { "class": "sidebar-list-title-c", "tag": "b", "scope": "children" },
+      ],
+      "caption_class": "sidebar-caption",
+      "caption_tag": "i",
     },
   ],
-  // Sidebar wrap rules and caption classes.
-  "sidebar": {
-    "trigger_classes": ["sidebar", "cm-sidebar"],
-    "wrap_rules": [
-      { "class": "sidebar-heading", "tag": "b", "scope": "li" },
-      { "class": "sidebar-below", "tag": "b", "scope": "li" },
-      { "class": "sidebar-list-title-c", "tag": "b", "scope": "children" },
-    ],
-    "caption_class": "sidebar-caption",
-    "caption_tag": "i",
+  // Infobox caption rows: class -> wrapper tag (null leaves the content bare).
+  "infobox_caption_roles": {
+    "infobox-above": "b",
+    "infobox-image": null,
   },
-  // Infobox caption row transformation rules.
-  "infobox_captions": [
-    { "cell_tag": "th", "cell_class": "infobox-above", "wrap_tag": "b" },
-    { "cell_tag": "td", "cell_class": "infobox-image", "wrap_tag": null },
-  ],
 }

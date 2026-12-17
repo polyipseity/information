@@ -2,10 +2,12 @@
 
 import os
 import re
+from collections.abc import Mapping
 from urllib.parse import unquote
 
 import pytest
 
+from scripts.convert_wiki import markdown_rewrite
 from scripts.convert_wiki.config import _NAMES_MAP
 from scripts.convert_wiki.markdown_rewrite import (
     _align_plain_to_raw,
@@ -17,7 +19,8 @@ from scripts.convert_wiki.markdown_rewrite import (
     _rewrite_markdown_links,
     _rewrite_plain_span,
 )
-from scripts.convert_wiki.utils import _fix_name_maybe, _fix_stem
+from scripts.convert_wiki.stems import _UNUSABLE_STEMS, _stem_for_title
+from scripts.convert_wiki.utils import _encode_stem, _fix_name_maybe, _fix_stem
 
 """Public API of this test module (empty: no symbols are exported)."""
 __all__ = ()
@@ -169,6 +172,46 @@ class TestBuildLinkIndex:
         """
         with pytest.raises(ValueError, match="stem lookup"):
             _build_link_index({}, _NAMES_MAP)
+
+    @pytest.mark.parametrize("unusable", sorted(_UNUSABLE_STEMS))
+    def test_a_value_stem_is_rejected_by_the_stem_authority(
+        self, unusable: str
+    ) -> None:
+        """The rejection reads as the stem authority's, not a local copy.
+
+        ``_UNUSABLE_STEMS`` names no linkable file, so the map value is
+        refused.  The wording is ``stems._stem_for_title``'s, which is the
+        one place that decides a stem is unusable.
+        """
+        with pytest.raises(ValueError) as excinfo:
+            _build_link_index({}, {"safe title": unusable})
+        with pytest.raises(ValueError) as expected:
+            _stem_for_title("safe title", {"safe title": unusable})
+        assert str(excinfo.value) == str(expected.value)
+
+    def test_the_link_encoder_is_the_one_definition(self) -> None:
+        """This module writes links with ``utils._encode_stem`` itself."""
+        assert markdown_rewrite._encode_stem is _encode_stem  # noqa: SLF001
+
+    def test_both_stems_come_from_the_stem_authority(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """The base and effective stems are one resolver's answers.
+
+        The effective map is the one passed, so a value is read back as the
+        map spells it; resolving the value against an empty map instead would
+        run the lowercase-first-character fallback over it.
+        """
+        calls: list[tuple[str, Mapping[str, str] | None]] = []
+
+        def spy(title: str, names_map: Mapping[str, str] | None = None) -> str:
+            """Record calls and delegate to the real stem resolver."""
+            calls.append((title, names_map))
+            return _stem_for_title(title, names_map)
+
+        monkeypatch.setattr(markdown_rewrite, "_stem_for_title", spy)
+        _build_link_index({}, {"safe title": "Target"})
+        assert calls == [("safe title", {}), ("safe title", {"safe title": "Target"})]
 
 
 class TestRewritePlainSpan:

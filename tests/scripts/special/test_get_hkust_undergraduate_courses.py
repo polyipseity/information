@@ -15,6 +15,7 @@ import pytest
 from aiohttp import ClientSession
 from anyio import Path
 
+from scripts.convert_wiki.config import _MAX_CONCURRENT_REQUESTS_PER_HOST as shared
 from scripts.special import get_hkust_undergraduate_courses as _mod
 
 """Public API of this test module (empty: no symbols are exported)."""
@@ -44,6 +45,16 @@ class TestSubject:
 # ---------------------------------------------------------------------------
 # TestConstants
 # ---------------------------------------------------------------------------
+
+
+class TestConstants:
+    """Tests for module-level constants."""
+
+    def test_max_concurrent_requests_per_host_reuses_shared_constant(
+        self,
+    ) -> None:
+        """The per-host limit should be the shared convert_wiki config constant."""
+        assert _mod._MAX_CONCURRENT_REQUESTS_PER_HOST is shared
 
 
 class _FakeResponse:

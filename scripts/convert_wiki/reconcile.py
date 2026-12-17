@@ -25,13 +25,31 @@ __all__ = ()
 
 @dataclass(frozen=True)
 class _ReconcileReport:
-    """Summary of a redirect reconciliation run."""
+    """Summary of a redirect reconciliation run.
+
+    Every scanned title is counted in exactly one of *retargeted*, *failed*,
+    *dangling*, *removed*, or *kept*.  ``failed`` means the symlink writer did
+    not complete the retarget; a partial write is possible because two links
+    are written.
+    """
 
     scanned: int
     retargeted: int
+    failed: int
+    dangling: int
     removed: int
     kept: int
     changed: tuple[str, ...]
+
+
+async def _resolves_to(symlink: Path, target: Path) -> bool:
+    """Return whether *symlink* resolves to the same path as *target*.
+
+    The link text may spell the target differently while naming the same
+    file, so the paths are resolved before they are compared; comparing the
+    text alone retargets such a link on every run.
+    """
+    return await symlink.resolve(strict=False) == await target.resolve(strict=False)
 
 
 async def reconcile_redirect_symlinks(
@@ -46,16 +64,23 @@ async def reconcile_redirect_symlinks(
     Scans every language subdirectory of *wiki_dir* for ``*.md`` symlinks,
     probes the current status of each title (bypassing the cache), then:
 
-    - missing pages are kept (conservative),
+    - explicit missing/invalid probe results are kept (conservative) and their
+      cache entries are left as they were, because the page may return
+      (partial omissions now raise earlier in the API probe),
     - titles that became full articles have their symlinks removed,
     - stale redirects are retargeted to their current target, preferring
       the final target of a redirect chain when the first hop is not
-      ingested locally.
+      ingested locally,
+    - a redirect whose target is not on disk is skipped and counted in
+      ``dangling``, since a link to nothing is worse than a stale link,
+    - a retarget the symlink writer did not complete is counted in ``failed``
+      instead of being reported as done; a partial write is possible because
+      two links are written.
 
-    The redirect cache is refreshed for every scanned title so that
-    subsequent ingestion stays consistent with the reconciled symlinks.
-    With *dry_run*, nothing is written (no symlink changes, no cache
-    write) and the report describes what would happen.
+    The redirect cache is refreshed for every title the API classified so
+    that subsequent ingestion stays consistent with the reconciled symlinks.
+    With *dry_run*, nothing is written (no symlink changes, no cache write)
+    and the report describes what would happen.
 
     Parameters
     ----------
@@ -80,16 +105,20 @@ async def reconcile_redirect_symlinks(
     now_iso = datetime.now(timezone.utc).isoformat()
     scanned = 0
     retargeted = 0
+    failed = 0
+    dangling = 0
     removed = 0
     kept = 0
     changed: list[str] = []
     for title, lang_dir, symlink in found:
         scanned += 1
-        status = statuses.get(title)
-        if status is None or status.missing:
-            # Missing or unclassifiable — keep (page may return).
+        status = statuses[title]
+        if status.missing:
+            # Explicit missing/invalid probe result — keep (page may return).
+            # The cache is left as it was: recording the title as a
+            # non-redirect would let the next reprocess plan delete the
+            # symlink kept here.
             kept += 1
-            cache[title] = _RedirectInfo(to=title, cached_at=now_iso)
             continue
         if status.to == title:
             # Now a full article — remove the redirect symlinks.
@@ -104,21 +133,25 @@ async def reconcile_redirect_symlinks(
             status=status,
             names_map=_cfg._NAMES_MAP,
         )
-        if str(await symlink.readlink()) == target:
+        target_path = lang_dir / target
+        if await _resolves_to(symlink, target_path):
             kept += 1
-            cache[title] = _RedirectInfo(
-                to=status.to, tofragment=status.tofragment, cached_at=now_iso
-            )
+        elif not await target_path.exists():
+            # The converted target is not on disk: a link is not written to
+            # nothing.  The converter cannot apply this rule, because a later
+            # page of the same batch may create the target.
+            dangling += 1
             continue
-        retargeted += 1
-        changed.append(title)
-        if not dry_run:
-            await _create_redirect_symlinks(
-                wiki_dir_path,
-                lang_dir,
-                title,
-                target.removesuffix(".md"),
-            )
+        elif not dry_run and not await _create_redirect_symlinks(
+            wiki_dir_path,
+            lang_dir,
+            title,
+            target.removesuffix(".md"),
+        ):
+            failed += 1
+        else:
+            retargeted += 1
+            changed.append(title)
         cache[title] = _RedirectInfo(
             to=status.to, tofragment=status.tofragment, cached_at=now_iso
         )
@@ -127,6 +160,8 @@ async def reconcile_redirect_symlinks(
     return _ReconcileReport(
         scanned=scanned,
         retargeted=retargeted,
+        failed=failed,
+        dangling=dangling,
         removed=removed,
         kept=kept,
         changed=tuple(changed),

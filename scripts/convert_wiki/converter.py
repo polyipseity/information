@@ -16,20 +16,30 @@ Dispatch is split into three tiers:
 
 1. **Class-gated** (checked first): selflink, bold-italic, audio, image —
    these depend on CSS classes, not tag names.
-2. **Parameterized** (need extra args): header (``seen_heading_texts``),
-   ol/ul/li (``list_stack``), anchor (async).
+2. **Explicit tag or parameter checks**: header (``seen_heading_texts``),
+   anchor (``<a>`` tag), ol/ul/li (``list_stack``).
 3. **Simple tag registry** (``_SIMPLE_TAG_HANDLERS``): 22 tags mapped to
-   handler method names via a class-level dict lookup.
+   their handler methods via a class-level dict lookup.
 
-The converter must not mutate the HTML tree — all mutations belong in
-``pipeline._preprocess_html``.  The converter only reads the tree and
-produces text.
+Document-level tree mutations belong in ``pipeline._preprocess_html``, which
+runs ``_PREPROCESS_STEPS`` once before the walk.  The walk itself is not
+read-only: a few handlers rewrite their own node in place while rendering it.
+``_handle_math`` replaces a ``<math>`` element's children with its LaTeX
+source, ``_handle_dl`` drops a definition list's whitespace-only text
+children before joining its rows, ``_wrap_bare_integer_number`` rewrites an
+equation-reference span, and the table handlers (``table_normalize``,
+``TableConverter``) normalize the table they are about to render.  ``convert``
+therefore mutates the tree it receives; ``pipeline.wiki_html_to_plaintext``
+copies the caller's input before preprocessing/conversion so the caller's
+original tree is not mutated (enforced by ``test_pipeline``).
 
 Related modules
 ---------------
 
 - ``inline_context``: pure functions for inline/display-math context
   queries (``_in_inline_context``, ``_is_display_math_only``, etc.).
+- ``spacing``: rendered-adjacency predicates — what actually abuts a node
+  in the output, past flattened spans and markup that renders nothing.
 - ``table``: ``TableConverter`` classmethods for table conversion, plus
   table formatting functions (column padding, blockquote alignment).
 - ``pipeline``: orchestration (preprocess → convert → postprocess).
@@ -37,46 +47,45 @@ Related modules
 
 import html
 import re
-import unicodedata
-from collections.abc import Iterable, Mapping, MutableSet
+from collections.abc import Callable, Mapping, MutableSet
+from dataclasses import replace
 from os import PathLike
-from string import punctuation
 from urllib.parse import quote, unquote
 
 import pathvalidate
 from anyio import Path
-from asyncer import SoonValue, create_task_group
 from bs4 import BeautifulSoup, NavigableString, PageElement, Tag
 from bs4.element import PreformattedString
 from country_converter import convert
 from yarl import URL
 
 from . import config as _cfg
+from . import spacing, table_dom, table_equation, table_normalize
 from .inline_context import (
+    _blockquote_box_kind,
+    _BlockquoteBoxKind,
     _dl_follows_p,
     _in_inline_context,
     _is_display_formula_dl,
     _is_display_math_only,
-    _is_indented_box_blockquote,
     _is_indented_dd_row,
 )
-from .latex import LatexConverter
-from .table import (
-    _TD_OR_TH,
-    TableConverter,
-    _find_box_title,
-    _rewrite_table_equation_cells,
+from .spacing import (
+    _BOLD_FONT_STYLE_REGEX,
+    _BOLD_OR_ITALIC,
+    _HEADER_REGEX,
+    _ITALIC_CLASSES,
+    _ITALIC_FONT_STYLE_REGEX,
+    _NEWLINE_TO_SPACE_MAP,
 )
+from .table import TableConverter
 from .template_config import (
-    _ATOMIC_TAGS,
     _BLOCK_TAGS,
     _BLOCKQUOTE_CLASSES,
     _BOXED_CLASSES,
     _DISPLAY_MATH_CONTAINERS,
     _DISPLAY_MATH_ENVIRONMENTS,
     _INLINE_LIST_CLASSES,
-    _MEDIA_TAGS,
-    _OPAQUE_SPAN_CLASSES,
 )
 from .types import _HandlerConfig, _RedirectInfo
 from .utils import (
@@ -96,28 +105,16 @@ from .utils import (
 """Exported names from this module."""
 __all__ = ()
 
-"""Regex for matching header tags (``h1``, ``h2``, etc.)."""
-_HEADER_REGEX = re.compile(r"^h(\d)$")
-"""Tags that render as bold or italic."""
-_BOLD_OR_ITALIC = frozenset({"b", "em", "i", "strong"})
 """Tags that render as lists."""
 _LIST_TAGS = frozenset({"ol", "ul"})
-"""Bold font-weight style detector."""
-_BOLD_FONT_STYLE_REGEX = re.compile(r"\bfont-weight\s*:\s*bold\b", re.IGNORECASE)
-"""Italic font-style detector."""
-_ITALIC_FONT_STYLE_REGEX = re.compile(r"\bfont-style\s*:\s*italic\b", re.IGNORECASE)
-"""Classes that render italic from a stylesheet instead of an inline style."""
-_ITALIC_CLASSES = frozenset({"mvar"})
 """Collapse runs of empty blockquote lines."""
 _COLLAPSE_EMPTY_BLOCKQUOTE_RE = re.compile(r">\n(?:>\n)+")
 """Collapse consecutive spaces."""
 _COLLAPSE_SPACES_REGEX = re.compile(r" {2,}")
 """Whitespace runs except hair space (U+200A)."""
 _WHITESPACE_EXCEPT_HAIR_RE = re.compile(r"[^\S\u200a]+")
-"""Structural whitespace translated to a plain space before stripping."""
-_NEWLINE_TO_SPACE_MAP = str.maketrans({c: " " for c in "\t\n\r\x0b\x0c"})
-"""Captures the separator-prefixed display text in bold/italic processing."""
-_PROCESS_STRINGS_BI_REGEX = re.compile(r"^( *)(.*?)([\n ]*)$", re.DOTALL)
+"""Trailing whitespace run except hair space (U+200A)."""
+_TRAILING_WHITESPACE_EXCEPT_HAIR_RE = re.compile(r"[^\S\u200a]+\Z")
 """Matches bare URLs for autolink wrapping."""
 _BARE_URL_REGEX = re.compile(r"(?:https?://|www\.)[^\s<>]+")
 """Whitespace and separator chars for sidebar tight wrapping."""
@@ -138,34 +135,6 @@ def _indent_block_lines(strings: str) -> str:
     )
 
 
-"""
-Classes whose entire subtree ``convert`` discards before dispatch.
-
-``convert`` returns an empty string for these, so nothing inside them reaches
-the output and no element in the subtree can be a rendered neighbour.
-"""
-_DISCARDED_CLASSES = frozenset({"mw-cite-backlink", "mw-editsection"})
-
-
-def _discards_subtree(classes: frozenset[str], *, refs: bool) -> bool:
-    """Whether ``convert`` drops an element carrying *classes* entirely.
-
-    ``<sup class="reference">`` renders a citation link only when references
-    are rendered at all, so the verdict depends on ``refs`` as well as on the
-    classes.
-    """
-    return bool(_DISCARDED_CLASSES & classes) or ("reference" in classes and not refs)
-
-
-"""
-Block-level tags whose edges separate blocks rather than joining words.
-
-``_nearest_edge_is_word`` stops its descent here: a whitespace run that touches
-one of these separates block elements, so it carries no inline separation.
-"""
-"""Inline tags that can form an equation-box title."""
-
-
 def _escape_markdown(text: str) -> str:
     """Escape Markdown special characters in text."""
     return _cfg._MARKDOWN_ESCAPE_REGEX.sub(lambda match: Rf"\{match[0]}", text)
@@ -176,6 +145,23 @@ def _wrap_bare_url(text: str) -> str:
     if _BARE_URL_REGEX.fullmatch(text):
         return f"<{text}>"
     return text
+
+
+def _split_boundary_whitespace(strings: str) -> tuple[str, str, str]:
+    """Split rendered text into leading whitespace, core, and trailing whitespace.
+
+    Emphasis markers cannot hold a space at their inner edge (``_ text_`` does
+    not render as emphasis), so the whitespace runs move outside the markers.
+    A hair space (U+200A) stays in the core because it is a deliberate visual
+    separator, not layout whitespace.
+    """
+    leading_match = _WHITESPACE_EXCEPT_HAIR_RE.match(strings)
+    leading = leading_match[0] if leading_match else ""
+    remainder = strings[len(leading) :]
+    trailing_match = _TRAILING_WHITESPACE_EXCEPT_HAIR_RE.search(remainder)
+    if trailing_match is None:
+        return leading, remainder, ""
+    return leading, remainder[: trailing_match.start()], trailing_match[0]
 
 
 def _paragraph_has_prose(ele: Tag) -> bool:
@@ -217,6 +203,32 @@ def _collect_anchor_fragments(ele: PageElement) -> frozenset[str]:
         fragments.add(identifier)
         fragments.add(identifier.replace("_", " "))
     return frozenset(fragments)
+
+
+def _collect_heading_underscore_spellings(ele: PageElement) -> frozenset[str]:
+    """Collect exact heading-text spellings that contain an underscore.
+
+    A fragment that exactly names a heading of this document keeps that
+    heading's spelling because the heading text is the authority. Only the
+    heading's own text (and the document title text) is collected; heading
+    ids are not, so an id whose underscores merely stand in for spaces keeps
+    normalising as before.
+    """
+    if not isinstance(ele, Tag):
+        return frozenset()
+    spellings: set[str] = set()
+    for heading in ele.find_all(re.compile(r"^h[1-6]$", re.I)):
+        text = heading.get_text(" ", strip=True)
+        if "_" in text:
+            spellings.add(text)
+    head = ele.find("head")
+    if isinstance(head, Tag):
+        title = head.find("title")
+        if isinstance(title, Tag):
+            text = title.get_text(" ", strip=True)
+            if "_" in text:
+                spellings.add(text)
+    return frozenset(spellings)
 
 
 def _syntaxhighlight_source(ele: Tag) -> tuple[str, str] | None:
@@ -272,45 +284,6 @@ def _table_cell_code(source: str) -> str:
     return f"<code>{'<br/>'.join(lines)}</code>"
 
 
-def _needs_marker(character: str) -> bool:
-    """Whether *character* needs a markdown separator marker beside it.
-
-    Whitespace separates, and so does punctuation -- but only punctuation.
-    ``/`` and ``_`` are the exception: both are punctuation, yet they join
-    words rather than split them, so a marker is still required.  Every
-    other character counts as word material, which is what keeps an
-    intraword marker from closing the emphasis early.
-
-    ASCII punctuation separates unconditionally.  CommonMark counts the
-    ASCII symbols (``$``, ``+``, ``<``, ``=``, ``>``, ``^``, ``|``, ``~``)
-    as punctuation too, and no renderer disagrees, so there is nothing to
-    decide.
-
-    Beyond ASCII the split is by Unicode general category, and here the
-    spec itself moved: CommonMark 0.27 called a punctuation character one
-    in the ``P`` categories alone, while 0.28 widened it to ``P`` plus
-    ``S``.  A renderer built on the older rule reads a symbol as word
-    material, so ``∂_L_`` renders as a literal underscore instead of an
-    emphasis.  Emitting the separator is right under either rule -- an
-    extra one is an invisible HTML comment, a missing one loses the
-    emphasis -- so ``P`` separates and ``S`` does not: ``∂`` (U+2202
-    PARTIAL DIFFERENTIAL) and ``⁄`` (U+2044 FRACTION SLASH) carry a
-    marker, while ``′`` (U+2032 PRIME) and ``’`` (U+2019 RIGHT SINGLE
-    QUOTE) need none.
-
-    ``_TIGHT_MATH_SIGN_CHARACTERS`` in :mod:`config` covers the one sign
-    this predicate cannot see: the ASCII ``+``, which is punctuation and so
-    looks like a separator until you notice how tightly it binds.
-    """
-    if character in "/_":
-        return True
-    if character.isspace():
-        return False
-    if ord(character) < 128:
-        return character not in punctuation
-    return unicodedata.category(character)[0] != "P"
-
-
 class WikiHtmlConverter:
     """Converts Wikipedia HTML elements to Markdown text.
 
@@ -322,37 +295,6 @@ class WikiHtmlConverter:
     converted_wiki_lang_dir:
         Language-specific subdirectory for converted notes.
     """
-
-    """Tag handler registry: maps simple tag names to handler method names.
-
-    Tags in this dict require no extra parameters (no ``list_stack``,
-    ``seen_heading_texts``, or async).  The ``_dispatch`` method uses
-    this dict as a fast lookup before falling back to ``None``.
-    """
-    _SIMPLE_TAG_HANDLERS: dict[str, str] = {
-        "big": "_handle_big",
-        "blockquote": "_handle_blockquote",
-        "br": "_handle_br",
-        "cite": "_handle_cite",
-        "code": "_handle_code",
-        "div": "_handle_div",
-        "dl": "_handle_dl",
-        "figcaption": "_handle_figcaption",
-        "math": "_handle_math",
-        "p": "_handle_p",
-        "s": "_handle_s",
-        "span": "_handle_span",
-        "sub": "_handle_sub",
-        "sup": "_handle_sup",
-        "table": "_handle_table",
-        "tbody": "_handle_tbody",
-        "td": "_handle_td",
-        "th": "_handle_th",
-        "thead": "_handle_thead",
-        "tr": "_handle_tr",
-        "u": "_handle_u",
-        "video": "_handle_video",
-    }
 
     def __init__(
         self,
@@ -370,17 +312,55 @@ class WikiHtmlConverter:
         self._converted_wiki_dir = Path(converted_wiki_dir)
         self._converted_wiki_lang_dir = Path(converted_wiki_lang_dir)
         self._image_metadata = image_metadata or {}
-        self._names_map = names_map or _cfg._NAMES_MAP
+        # An empty map is a caller's deliberate override, so only a missing one
+        # falls back to the production map; ``utils._fix_name_maybe`` asks the
+        # same question the same way.
+        self._names_map = names_map if names_map is not None else _cfg._NAMES_MAP
         self._soup: BeautifulSoup = (
             soup if soup is not None else BeautifulSoup("", "html.parser")
         )
         self._page_name = page_name
         self._known_fragments: frozenset[str] = frozenset()
+        self._heading_fragment_spellings: frozenset[str] = frozenset()
         self._pending_redirects: list[tuple[str, str]] = []
+        # Per-document context: ``convert`` replaces both on entry, so a
+        # handler reached outside a conversion reads the empty defaults
+        # instead of raising ``AttributeError``.
+        self._out_to_archive: MutableSet[str] = set()
+        self._redirect_map: Mapping[str, _RedirectInfo] = {}
+
+    def _drain_pending_redirects(self) -> list[tuple[str, str]]:
+        """Return the redirect actions collected so far and clear them.
+
+        Conversion appends one action per redirect link it renders, and the
+        caller creates the symlinks once the document is converted.  Taking
+        the list off the converter keeps a second document on the same
+        converter from replaying the first one's actions.
+        """
+        pending = self._pending_redirects
+        self._pending_redirects = []
+        return pending
 
     def _decode_fragment(self, fragment: str) -> str:
         """Decode an ``href`` fragment into plain text."""
         return _plain_fragment(fragment, known_fragments=self._known_fragments)
+
+    def _normalise_fragment(self, fragment: str, *, same_page: bool) -> str:
+        """Normalise a link fragment, preserving an exact heading spelling.
+
+        A same-page fragment that exactly names a heading of this document keeps
+        that heading's spelling (the heading is the authority). Every other
+        fragment keeps the usual normalisation (underscores to spaces, then
+        lowercase-first-character fallback), so cross-document links and
+        equation anchors like ``math_1`` stay unchanged.
+        """
+        if same_page and fragment in self._heading_fragment_spellings:
+            return fragment
+        return _fix_name_maybe(
+            fragment,
+            replace_underscores=True,
+            names_map=self._names_map,
+        )
 
     def _convert_text_node(
         self,
@@ -426,12 +406,12 @@ class WikiHtmlConverter:
             # nothing — an empty ``<span>``, or the ``<link>`` elements
             # Parsoid leaves between citations — is stepped over rather
             # than mistaken for the neighbour.
-            if self._whitespace_run_renders(
+            if spacing._whitespace_run_renders(
                 ele, following=False, refs=refs
-            ) and self._whitespace_run_renders(ele, following=True, refs=refs):
+            ) and spacing._whitespace_run_renders(ele, following=True, refs=refs):
                 return " "
             if (
-                self._in_texhtml(ele)
+                spacing._in_texhtml(ele)
                 and isinstance(raw_prev := ele.previous_sibling, Tag)
                 and isinstance(raw_nxt := ele.next_sibling, Tag)
                 and self._is_inline_emphasis(raw_prev)
@@ -448,19 +428,19 @@ class WikiHtmlConverter:
         prefix = (
             " "
             if text.startswith(" ")
-            and not self._meets_block_boundary(ele, following=False, refs=refs)
+            and not spacing._meets_block_boundary(ele, following=False, refs=refs)
             else ""
         )
         suffix = (
             " "
             if text.endswith(" ")
-            and not self._meets_block_boundary(ele, following=True, refs=refs)
+            and not spacing._meets_block_boundary(ele, following=True, refs=refs)
             else ""
         )
         rendered = f"{prefix}{core}{suffix}"
         return _escape_markdown(rendered) if escape else rendered
 
-    async def convert(
+    def convert(
         self,
         ele: PageElement,
         *,
@@ -479,6 +459,9 @@ class WikiHtmlConverter:
         if seen_heading_texts is None:
             seen_heading_texts = set()
             self._known_fragments = _collect_anchor_fragments(ele)
+            self._heading_fragment_spellings = _collect_heading_underscore_spellings(
+                ele
+            )
 
         # ---- Formatting-agnostic principle ----
         # HTML-to-Markdown conversion must be invariant under formatting
@@ -498,7 +481,7 @@ class WikiHtmlConverter:
             return ""
 
         classes = frozenset(ele.get_attribute_list("class"))
-        if _discards_subtree(classes, refs=refs):
+        if spacing._discards_subtree(classes, refs=refs):
             return ""
 
         if "reference" in classes:
@@ -517,13 +500,13 @@ class WikiHtmlConverter:
 
         self._out_to_archive = out_to_archive
         self._redirect_map = redirect_map
-        # Handlers are reached through the generic ``_handle_*`` protocol, which
-        # cannot take per-handler arguments, so the rendering mode joins the
-        # other per-call context on the instance.
-        self._refs = refs
 
-        config = await self._dispatch(
-            ele, classes, list_stack=list_stack, seen_heading_texts=seen_heading_texts
+        config = self._dispatch(
+            ele,
+            classes,
+            list_stack=list_stack,
+            seen_heading_texts=seen_heading_texts,
+            refs=refs,
         )
         if config is None:
             config = _HandlerConfig()
@@ -534,14 +517,14 @@ class WikiHtmlConverter:
         # following heading (markdownlint MD022/MD032). Blocks already ending
         # in "\n\n" are left untouched to avoid double blank lines.
         if config.suffix == "\n":
-            nxt = self._effective_sibling_skipping(
+            nxt = spacing._effective_sibling_skipping(
                 ele, following=True, skip_whitespace=True, refs=refs
             )
             if isinstance(nxt, Tag) and (
                 _HEADER_REGEX.match(nxt.name)
                 or "mw-heading" in frozenset(nxt.get_attribute_list("class"))
             ):
-                config.suffix = "\n\n"
+                config = replace(config, suffix="\n\n")
 
         joiner = config.joiner
         process_strings = config.process_strings
@@ -549,7 +532,17 @@ class WikiHtmlConverter:
             list_stack = config.list_stack
 
         if "hatnote" in classes:
-            config.prefix = f"- {config.prefix.removesuffix('_')}"
+            # Hatnotes render as list items. Strip the hatnote's own emphasis
+            # markers, but keep them when the hatnote element itself is an
+            # emphasis tag (<b>/<i>/<em>/<strong>) rendered as emphasis.
+            strip_own_emphasis = ele.name not in _BOLD_OR_ITALIC
+            prefix = (
+                config.prefix.removesuffix("_") if strip_own_emphasis else config.prefix
+            )
+            suffix = (
+                config.suffix.removeprefix("_") if strip_own_emphasis else config.suffix
+            )
+            config = replace(config, prefix=f"- {prefix}")
             # Find the next non-empty sibling, skipping whitespace, empty
             # spans, and <link>/<style> elements.
             nxt = ele.find_next_sibling()
@@ -563,11 +556,11 @@ class WikiHtmlConverter:
                 or nxt.name == "blockquote"
                 or _BOXED_CLASSES & frozenset(nxt.get_attribute_list("class"))
             ):
-                config.suffix = f"{config.suffix.removeprefix('_')}\n\n"
-            elif self._effective_sibling_is_heading(ele):
-                config.suffix = f"{config.suffix.removeprefix('_')}\n\n"
+                config = replace(config, suffix=f"{suffix}\n\n")
+            elif spacing._effective_sibling_is_heading(ele):
+                config = replace(config, suffix=f"{suffix}\n\n")
             else:
-                config.suffix = f"{config.suffix.removeprefix('_')}\n"
+                config = replace(config, suffix=f"{suffix}\n")
             original_process = process_strings
 
             def _hatnote_process(strings: str) -> str:
@@ -584,7 +577,10 @@ class WikiHtmlConverter:
             # line break.  Applied after dispatch so it composes with the
             # emphasis handler when the caption has an inline italic/bold
             # style (which otherwise suppresses the div handler).
-            config.prefix = f" <br/> {config.prefix}" if config.prefix else " <br/> "
+            config = replace(
+                config,
+                prefix=f" <br/> {config.prefix}" if config.prefix else " <br/> ",
+            )
 
         blockquote_join_blocks = False
         if {"sidebar-navbar", "navbar"} & classes:
@@ -603,67 +599,69 @@ class WikiHtmlConverter:
                     return f"<!-- {result} --> " if result else result
 
                 process_strings = process_strings_comment
-                config.prefix = ""
-                config.suffix = ""
+                config = replace(config, prefix="", suffix="")
 
-        has_thumb_with_caption = (
-            "thumb" in classes
-            and isinstance(ele, Tag)
-            and ele.find("div", class_="thumbcaption") is not None
-        )
-        has_box_title = _BLOCKQUOTE_CLASSES & classes and bool(
-            _find_box_title(ele, has_numblk=False)
-        )
-        if "sistersitebox" in classes:
-            blockquote_join_blocks = False
+        box_kind = _blockquote_box_kind(ele)
+        if box_kind is not None:
             original_process = process_strings
+            if box_kind is _BlockquoteBoxKind.SISTER:
 
-            def process_strings_sistersitebox(strings: str) -> str:
-                """Collapse sistersitebox image + text onto one blockquote line."""
-                strings = original_process(strings)
-                collapsed = " ".join(strings.split())
-                return f"> {collapsed}"
+                def process_strings_sistersitebox(strings: str) -> str:
+                    """Collapse sistersitebox image + text onto one blockquote line."""
+                    strings = original_process(strings)
+                    collapsed = " ".join(strings.split())
+                    return f"> {collapsed}"
 
-            config.suffix = "\n\n"
-            process_strings = process_strings_sistersitebox
-        elif (
-            ele.name == "figure"
-            or _BLOCKQUOTE_CLASSES & classes
-            or has_thumb_with_caption
-        ):
-            blockquote_join_blocks = True
-            original_process = process_strings
-
-            def process_strings_blockquote(strings: str) -> str:
-                """Collapse whitespace runs within blockquote content."""
-                strings = original_process(strings)
-                # Collapse per line, preserving newlines between the box
-                # title and its paragraphs (e.g. ``__Proof__`` gets its own
-                # ``> `` line inside the blockquote).
-                strings = "\n\n".join(
-                    "\n".join(_collapse_whitespace(line) for line in para.split("\n"))
-                    for para in strings.split("\n\n")
+                config = replace(config, suffix="\n\n")
+                process_strings = process_strings_sistersitebox
+            elif box_kind is _BlockquoteBoxKind.QUOTE:
+                has_box_title = _BLOCKQUOTE_CLASSES & classes and bool(
+                    table_equation._find_box_title(ele, has_numblk=False)
                 )
-                result = "\n".join(
-                    f">{content and ' '}{content}"
-                    for content in (
-                        _collapse_whitespace(line).strip()
-                        for line in strings.strip().splitlines()
-                    )
-                )
-                result = _COLLAPSE_EMPTY_BLOCKQUOTE_RE.sub(">\n", result)
-                # Separate the box title from its body with a blank ``> `` line.
-                if has_box_title:
-                    result = re.sub(
-                        r"^(> [^\n]+)\n(> \S)", r"\1\n>\n\2", result, count=1
-                    )
-                return result
+                blockquote_join_blocks = True
 
-            config.suffix = "\n\n"
-            process_strings = process_strings_blockquote
+                def process_strings_blockquote(strings: str) -> str:
+                    """Collapse whitespace runs within blockquote content."""
+                    strings = original_process(strings)
+                    # Collapse per line, preserving newlines between the box
+                    # title and its paragraphs (e.g. ``__Proof__`` gets its own
+                    # ``> `` line inside the blockquote).
+                    strings = "\n\n".join(
+                        "\n".join(
+                            _collapse_whitespace(line) for line in para.split("\n")
+                        )
+                        for para in strings.split("\n\n")
+                    )
+                    result = "\n".join(
+                        f">{content and ' '}{content}"
+                        for content in (
+                            _collapse_whitespace(line).strip()
+                            for line in strings.strip().splitlines()
+                        )
+                    )
+                    result = _COLLAPSE_EMPTY_BLOCKQUOTE_RE.sub(">\n", result)
+                    # Separate the box title from its body with a blank ``> `` line.
+                    if has_box_title:
+                        result = re.sub(
+                            r"^(> [^\n]+)\n(> \S)", r"\1\n>\n\2", result, count=1
+                        )
+                    return result
+
+                config = replace(config, suffix="\n\n")
+                process_strings = process_strings_blockquote
+            else:
+                # _BlockquoteBoxKind.INDENT: indent borderless box content as
+                # an inner detail of the blockquote-box emitter.
+
+                def process_strings_indented_box(strings: str) -> str:
+                    """Indent borderless box blockquote content."""
+                    return _indent_block_lines(original_process(strings))
+
+                config = replace(config, suffix="\n\n")
+                process_strings = process_strings_indented_box
 
         children = tuple(ele.children)
-        soon_values, list_stack = await self._convert_children(
+        child_strings, list_stack = self._convert_children(
             ele,
             list_stack=list_stack,
             out_to_archive=out_to_archive,
@@ -678,13 +676,13 @@ class WikiHtmlConverter:
             and not self._in_list_item(ele)
         ):
             parts: list[str] = []
-            for child, sv in zip(children, soon_values, strict=True):
+            for child, rendered in zip(children, child_strings, strict=True):
                 if parts and isinstance(child, Tag) and child.name in _BLOCK_TAGS:
                     parts.append("\n\n")
-                parts.append(sv.value)
+                parts.append(rendered)
             strings = "".join(parts)
         else:
-            strings = joiner.join(sv.value for sv in soon_values)
+            strings = joiner.join(child_strings)
         # When a list (<ul>/<ol>) is followed by a display-math-only <p>,
         # strip the trailing \n from the list output AND reduce the suffix
         # from "\n\n" to "\n" so the <p> prefix (space) can join the
@@ -697,41 +695,54 @@ class WikiHtmlConverter:
         # the last list item.  Strip the list's trailing newline and suffix
         # so the ``<dl>`` continuation prefix can join that item inline.
         if ele.name in _LIST_TAGS and config.suffix == "\n\n":
-            nxt = self._effective_sibling_skipping(
+            nxt = spacing._effective_sibling_skipping(
                 ele, following=True, skip_whitespace=True, refs=refs
             )
             if isinstance(nxt, Tag) and nxt.name == "p" and _is_display_math_only(nxt):
                 strings = strings.rstrip("\n")
-                config.suffix = ""
+                config = replace(config, suffix="")
             elif isinstance(nxt, Tag) and nxt.name == "dl":
                 prev_of_dl = self._content_sibling(nxt, following=False)
                 if prev_of_dl is ele:
                     strings = strings.rstrip("\n")
-                    config.suffix = ""
+                    config = replace(config, suffix="")
         # When a <p> is followed by a display-math-only <dl>, strip the
         # trailing \n\n from the <p> output so the <dl> content (with its
         # " <p> " prefix) joins inline on the same line.
         if ele.name == "p" and config.suffix == "\n\n":
-            nxt = self._effective_sibling_skipping(
+            nxt = spacing._effective_sibling_skipping(
                 ele, following=True, skip_whitespace=True, refs=refs
             )
             if isinstance(nxt, Tag) and _is_display_formula_dl(nxt):
                 strings = strings.rstrip("\n")
-                config.suffix = ""
+                config = replace(config, suffix="")
         if config.full_result:
             return process_strings(strings) or ""
+        leading = ""
+        trailing = ""
+        if config.push_boundary_whitespace:
+            leading, strings, trailing = _split_boundary_whitespace(strings)
         strings = process_strings(strings)
         if indent_dd and strings:
             strings = _indent_block_lines(strings)
-        return strings and f"{config.prefix}{strings}{config.suffix}"
+        if not strings:
+            # An empty body renders nothing, and the affixes belong to the
+            # content they wrap: a kept prefix would leave a stray marker
+            # (``[](url)`` for a link whose content rendered empty, ``- `` for
+            # an empty list item, a bare separator row for an empty table
+            # row) and a kept suffix a dangling newline.  Every fixture in the
+            # snapshot corpus that reaches this point renders nothing.
+            return ""
+        return f"{leading}{config.prefix}{strings}{config.suffix}{trailing}"
 
-    async def _dispatch(
+    def _dispatch(
         self,
         ele: Tag,
         classes: frozenset[str],
         *,
         list_stack: tuple[int, ...],
         seen_heading_texts: set[str],
+        refs: bool,
     ) -> _HandlerConfig | None:
         """Dispatch to a handler for the given element."""
         if header_match := _HEADER_REGEX.match(ele.name):
@@ -757,8 +768,11 @@ class WikiHtmlConverter:
         if any(c.startswith("mw-selflink") for c in classes):
             return self._handle_selflink(ele, classes)
 
-        if "hatnote" not in classes and self._renders_emphasis(ele):
-            return self._handle_bold_italic(ele, classes)
+        is_hatnote = "hatnote" in classes
+        if (
+            not is_hatnote or ele.name in _BOLD_OR_ITALIC
+        ) and spacing._renders_emphasis(ele):
+            return self._handle_bold_italic(ele, classes, refs=refs)
 
         if {"mw-tmh-play", "oo-ui-buttonElement-button"} & classes:
             return self._handle_audio(ele, classes)
@@ -774,7 +788,7 @@ class WikiHtmlConverter:
             return self._handle_image(ele, classes)
 
         if ele.name == "a" and "mw-file-description" not in classes:
-            return await self._handle_anchor(ele, classes)
+            return self._handle_anchor(ele, classes)
 
         if ele.name == "ol":
             return self._handle_ol(ele, classes, list_stack)
@@ -786,13 +800,13 @@ class WikiHtmlConverter:
             return self._handle_li(ele, classes, list_stack)
 
         # Simple tag dispatch via registry (no extra params, no class gates).
-        handler_name = self._SIMPLE_TAG_HANDLERS.get(ele.name)
-        if handler_name is not None:
-            return getattr(self, handler_name)(ele, classes)
+        handler = self._SIMPLE_TAG_HANDLERS.get(ele.name)
+        if handler is not None:
+            return handler(self, ele, classes)
 
         return None
 
-    async def _convert_children(
+    def _convert_children(
         self,
         ele: Tag,
         *,
@@ -802,47 +816,31 @@ class WikiHtmlConverter:
         refs: bool,
         redirect_map: Mapping[str, _RedirectInfo],
         seen_heading_texts: set[str],
-    ) -> tuple[list[SoonValue[str]], tuple[int, ...]]:
-        """Process child elements concurrently using task groups."""
-        soon_values: list[SoonValue[str]] = []
-        async with create_task_group() as tg:
-            for child in ele.children:
-                if (
-                    list_stack
-                    and list_stack[-1] >= 0
-                    and isinstance(child, Tag)
-                    and child.name == "li"
-                ):
-                    list_stack = (*list_stack[:-1], list_stack[-1] + 1)
-                soon_values.append(
-                    tg.soonify(self.convert)(
-                        child,
-                        out_to_archive=out_to_archive,
-                        list_stack=list_stack,
-                        escape=escape and ele.name not in {"code", "math"},
-                        refs=refs,
-                        redirect_map=redirect_map,
-                        seen_heading_texts=seen_heading_texts,
-                    )
+    ) -> tuple[list[str], tuple[int, ...]]:
+        """Render the element's children in document order."""
+        rendered: list[str] = []
+        for child in ele.children:
+            if (
+                list_stack
+                and list_stack[-1] >= 0
+                and isinstance(child, Tag)
+                and child.name == "li"
+            ):
+                list_stack = (*list_stack[:-1], list_stack[-1] + 1)
+            rendered.append(
+                self.convert(
+                    child,
+                    out_to_archive=out_to_archive,
+                    list_stack=list_stack,
+                    escape=escape and ele.name not in {"code", "math"},
+                    refs=refs,
+                    redirect_map=redirect_map,
+                    seen_heading_texts=seen_heading_texts,
                 )
-        return soon_values, list_stack
+            )
+        return rendered, list_stack
 
     # --- Tag handlers ---
-
-    def _handle_blockquote(
-        self, ele: Tag, classes: frozenset[str]
-    ) -> _HandlerConfig | None:
-        """Indent a borderless box blockquote; leave other quotes alone.
-
-        A classless ``<blockquote>`` whose inline style suppresses the left
-        border is how Wikipedia draws a theorem or linear-programme box, so
-        its content sits one indentation level in from the surrounding
-        prose.  A classed box keeps the ``>`` prefix, which already indents,
-        and a plain blockquote falls through to generic block handling.
-        """
-        if not _is_indented_box_blockquote(ele):
-            return None
-        return _HandlerConfig(suffix="\n\n", process_strings=_indent_block_lines)
 
     def _handle_br(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig | None:
         """Render a <br> tag as a newline, except Safari's interchange marker.
@@ -895,7 +893,11 @@ class WikiHtmlConverter:
                     s = s[: m.start()]
                 else:
                     break
-            text = _fix_name_maybe(s.strip(), names_map=self._names_map)
+            text = _fix_name_maybe(
+                s.strip(),
+                names_map=self._names_map,
+                lowercase_fallback=True,
+            )
             key = text.casefold()
             heading = f"{prefix}{text}"
             if key in seen_heading_texts:
@@ -938,13 +940,6 @@ class WikiHtmlConverter:
         to_filename = _fix_name_maybe(
             to, replace_underscores=True, names_map=self._names_map
         )
-        norm_frag = (
-            _fix_name_maybe(
-                to_fragment, replace_underscores=True, names_map=self._names_map
-            )
-            if to_fragment
-            else ""
-        )
 
         # Same-page detection: use fragment-only.
         normalized_page = (
@@ -961,6 +956,11 @@ class WikiHtmlConverter:
         # did not supply ``page_name`` (e.g. clipboard conversion).
         same_page = "mw-selflink-fragment" in classes or bool(
             normalized_page and _fix_stem(to_filename) == _fix_stem(normalized_page)
+        )
+        norm_frag = (
+            self._normalise_fragment(to_fragment, same_page=same_page)
+            if to_fragment
+            else ""
         )
         if same_page:
             target = (
@@ -980,400 +980,6 @@ class WikiHtmlConverter:
             suffix=f"]({target})",
             process_strings=process,
         )
-
-    @staticmethod
-    def _needs_separator_before(sibling: PageElement | None) -> bool:
-        """Whether a separator is needed before the block."""
-        if isinstance(sibling, Tag):
-            # Descend through spans to the last child that renders: a span's
-            # emphasis markers wrap its content without changing what abuts the
-            # element after it, so the child's own trailing text decides.
-            last: PageElement = sibling
-            while isinstance(last, Tag) and last.name == "span" and last.contents:
-                last = last.contents[-1]
-            if isinstance(last, Tag):
-                return WikiHtmlConverter._renders_emphasis(last)
-            sibling = last
-        if not isinstance(sibling, NavigableString):
-            return False
-        text = str(sibling)
-        if not text or _needs_marker(text[-1]):
-            return True
-        # A math sign binds tightly to what follows it (``−t``, ``±c``),
-        # so an emphasis marker abutting it needs a separator of its own.
-        return text.endswith(tuple(_cfg._TIGHT_MATH_SIGN_CHARACTERS))
-
-    @staticmethod
-    def _needs_separator_after(sibling: PageElement | None) -> bool:
-        """Whether a separator is needed after the block.
-
-        Mirrors ``_needs_separator_before``: walk to the first node that
-        renders at the block's trailing edge and ask the same question of its
-        leading character.  Transparent spans are walked past because their
-        own markers wrap their content rather than abut the block, and a span
-        holding only whitespace stops the walk, since that space is what
-        separates.  A non-text edge renders an edge of its own — an emphasis
-        run opens with its marker — so it needs no marker of ours.
-        """
-        if sibling is None:
-            return False
-        first: PageElement | None = sibling
-        while isinstance(first, Tag) and WikiHtmlConverter._is_transparent_span(first):
-            # Whitespace counts as content here: skipping it would walk past
-            # the gap span's own space to the text behind it.
-            child = next(
-                (
-                    candidate
-                    for candidate in first.contents
-                    if not isinstance(candidate, PreformattedString)
-                    and str(candidate) != ""
-                    and (
-                        isinstance(candidate, NavigableString)
-                        or not WikiHtmlConverter._renders_nothing(candidate, refs=False)
-                    )
-                ),
-                None,
-            )
-            if child is None:
-                return False
-            first = child
-        if not isinstance(first, NavigableString):
-            return False
-        text = str(first)
-        return bool(text) and _needs_marker(text[0])
-
-    @classmethod
-    def _rendered_edge_node(
-        cls, ele: PageElement | None, *, following: bool, refs: bool
-    ) -> PageElement | None:
-        """Return the node holding the character at *ele*'s rendered edge.
-
-        The answer comes from the *rendered* edge, so the walk steps through
-        inline wrappers (``<bdi>``, ``<math>``, nested spans) and past markup
-        that renders nothing rather than stopping at the first element boundary.
-
-        ``None`` means the edge is a boundary rather than a character: a block
-        element, ``<br>``, markup that never renders, or the document edge.
-        Those separate blocks instead of joining words.
-        """
-        node: PageElement | None = ele
-        while node is not None:
-            if isinstance(node, PreformattedString):
-                return None
-            if isinstance(node, NavigableString):
-                return node
-            if not isinstance(node, Tag):
-                return None
-            if node.name == "img":
-                # An image has no children yet still renders an inline token.
-                return node
-            if node.name in _BLOCK_TAGS:
-                return None
-            children = tuple(node.contents)
-            if not following:
-                children = children[::-1]
-            node = next(
-                (
-                    child
-                    for child in children
-                    if not cls._renders_nothing(child, refs=refs)
-                ),
-                None,
-            )
-        return None
-
-    @classmethod
-    def _nearest_edge_is_word(
-        cls, ele: PageElement | None, *, following: bool, refs: bool
-    ) -> bool:
-        """Whether the nearest rendered character at *ele*'s edge is a word character.
-
-        The whitespace branch asks this of both neighbours.  A run of whitespace
-        is the only separation between two words, so it must survive whitespace
-        collapsing whenever both rendered edges are word characters; the previous
-        neighbour is judged by its last character and the next by its first.
-
-        When the walk reaches a transparent span, it descends through the span
-        to find the first rendered content beyond it.  A transparent span with
-        only whitespace is treated as a non-word gap (returns ``False``),
-        preserving the space that separates a word from the span.
-        """
-        node: PageElement | None = ele
-        while node is not None:
-            if isinstance(node, PreformattedString):
-                return False
-            if isinstance(node, NavigableString):
-                text = str(node)
-                if not text.strip():
-                    return False
-                return not (text[0] if following else text[-1]).isspace()
-            if not isinstance(node, Tag):
-                return False
-            if node.name == "img":
-                # An image renders an inline token even though it has no children.
-                return True
-            if node.name in _BLOCK_TAGS:
-                return False
-            # A transparent span with only whitespace is a gap, not a word.
-            # Walk past it to find the next rendered element beyond the gap.
-            if (
-                node.name == "span"
-                and cls._is_transparent_span(node)
-                and all(cls._inert_gap_content(c, refs=refs) for c in node.contents)
-            ):
-                # Continue walking to the span's next sibling (or parent's sibling)
-                # to find what lies beyond this gap.
-                node = node.next_sibling if following else node.previous_sibling
-                continue
-            children = tuple(node.contents)
-            if not following:
-                children = children[::-1]
-            node = next(
-                (
-                    child
-                    for child in children
-                    if not cls._renders_nothing(child, refs=refs)
-                ),
-                None,
-            )
-        return False
-
-    @classmethod
-    def _inert_gap_content(cls, child: PageElement, *, refs: bool) -> bool:
-        """Whether *child* contributes no word character to a span's edge.
-
-        Whitespace-only text (any Unicode space, including hair spaces) and
-        markup that renders nothing are both gaps: the walk steps past them
-        to the nearest word character beyond.
-        """
-        if isinstance(child, PreformattedString):
-            return cls._renders_nothing(child, refs=refs)
-        if isinstance(child, NavigableString):
-            return not str(child).strip()
-        return cls._renders_nothing(child, refs=refs)
-
-    def _meets_block_boundary(
-        self, ele: PageElement, *, following: bool, refs: bool
-    ) -> bool:
-        """Whether *ele*'s text edge meets a block boundary rather than a character.
-
-        True at the document edge and where a block element or ``<br>`` renders;
-        false whenever some character is rendered there, even a space.  Callers
-        use it to tell "nothing is rendered beside this run" from "the run's
-        neighbour is itself whitespace".
-        """
-        neighbour = self._rendered_neighbour(ele, following=following, refs=refs)
-        return (
-            self._rendered_edge_node(neighbour, following=following, refs=refs) is None
-        )
-
-    def _whitespace_run_renders(
-        self, ele: PageElement, *, following: bool, refs: bool
-    ) -> bool:
-        """Whether a whitespace-only text node separates two merged tokens.
-
-        Asked of both directions before a whitespace-only node is kept, because
-        its neighbour may already supply the same separation.
-        """
-        if self._in_texhtml(ele):
-            return False
-        neighbour = self._rendered_neighbour(ele, following=following, refs=refs)
-        return self._nearest_edge_is_word(neighbour, following=following, refs=refs)
-
-    @staticmethod
-    def _renders_emphasis(ele: Tag) -> bool:
-        """Whether *ele* is routed to ``_handle_bold_italic``.
-
-        Covers the explicit emphasis tags and any element whose inline style
-        forces bold or italic.  ``_dispatch`` and ``_is_transparent_span`` both
-        use this, so the routing decision and the transparency model cannot
-        drift apart.
-        """
-        return bool(
-            ele.name in _BOLD_OR_ITALIC
-            or _BOLD_FONT_STYLE_REGEX.search(str(ele.get("style", "")))
-            or _ITALIC_FONT_STYLE_REGEX.search(str(ele.get("style", "")))
-            or _ITALIC_CLASSES.intersection(ele.get_attribute_list("class"))
-        )
-
-    @classmethod
-    def _is_transparent_span(cls, ele: PageElement | None) -> bool:
-        """Whether *ele* is a ``<span>`` that renders nothing of its own.
-
-        Such a span is flattened by ``_handle_span``: its children take its
-        place in the rendered output, so the wrapper's own siblings become
-        their rendered neighbours.  A span is opaque when ``_dispatch`` routes
-        it to an emphasis handler (which emits ``__``/``_`` markers), or when
-        ``convert`` gives it a class-driven prefix, suffix, or block spacing.
-        """
-        if not isinstance(ele, Tag) or ele.name != "span":
-            return False
-        classes = frozenset(ele.get_attribute_list("class"))
-        if "hatnote" not in classes and cls._renders_emphasis(ele):
-            return False
-        return not classes & _OPAQUE_SPAN_CLASSES
-
-    @classmethod
-    def _renders_nothing(cls, ele: PageElement, *, refs: bool) -> bool:
-        """Whether *ele* contributes no text, image, or separating space.
-
-        An empty ``<span>`` renders nothing, and neither does an emphasis span
-        whose whole body is whitespace: ``convert`` drops the collapsed result,
-        so the markers around it never appear.  A subtree ``convert`` discards
-        outright renders nothing either, whatever text it holds.
-        """
-        if isinstance(ele, Tag) and _discards_subtree(
-            frozenset(ele.get_attribute_list("class")), refs=refs
-        ):
-            return True
-        if isinstance(ele, PreformattedString):
-            # Comments, CDATA, and doctypes are markup, never content.
-            return True
-        if isinstance(ele, NavigableString):
-            # Normalized like ``_convert_text_node`` so a hair-space-only
-            # (or NBSP-only) node counts as rendering: that node keeps its
-            # non-ASCII whitespace as content (``strip(" ")``), so the
-            # rendered-edge walk must not treat it as a boundary.
-            return not str(ele).translate(_NEWLINE_TO_SPACE_MAP).strip(" ")
-        if not isinstance(ele, Tag):
-            return False
-        if ele.name in _ATOMIC_TAGS or ele.name in _MEDIA_TAGS:
-            return False
-        if ele.find("img") is not None:
-            return False
-        if cls._is_transparent_span(ele):
-            # ``_handle_span`` flattens this wrapper, so it renders exactly what
-            # its children render.  A whitespace-only text child counts as
-            # rendering, because the whitespace branch turns it into the
-            # separating space; a child that renders nothing counts for nothing,
-            # so a wrapper around only empty wrappers renders nothing itself.
-            return not any(
-                not cls._renders_nothing(child, refs=refs)
-                or (
-                    isinstance(child, NavigableString)
-                    and not isinstance(child, PreformattedString)
-                )
-                for child in ele.contents
-            )
-        return not any(
-            not isinstance(s, PreformattedString) and str(s).strip()
-            for s in ele.strings
-        )
-
-    @classmethod
-    def _effective_sibling_skipping(
-        cls,
-        ele: PageElement,
-        *,
-        following: bool,
-        skip_whitespace: bool,
-        skip_nothing_rendering: bool = False,
-        refs: bool,
-    ) -> PageElement | None:
-        """Walk to the sibling adjacent to *ele* in rendered output order.
-
-        ``_handle_span`` emits nothing and flattens its children, so an element
-        that is the only child of a transparent ``<span>`` has no direct sibling
-        yet is adjacent to the wrapper's sibling in the output.  Climb through
-        such wrappers until a real sibling is found or an opaque boundary (block
-        element or root) is reached.
-
-        Whitespace-only ``NavigableString`` siblings carry no rendered content,
-        so structural decisions (e.g. a blank line before a following heading)
-        must look past them.  ``_needs_separator_before`` and
-        ``_needs_separator_after`` intentionally rely on the raw whitespace
-        result, so callers there must pass ``skip_whitespace=False``.
-
-        ``skip_nothing_rendering`` additionally steps over elements that render
-        nothing, such as an empty ``<span>``.  Whitespace-only text is never
-        skipped by that flag: it is what supplies the separation in the first
-        place, so replacing it with the element beyond would be wrong.
-        """
-        node: PageElement = ele
-        while True:
-            sibling = node.next_sibling if following else node.previous_sibling
-            if sibling is None:
-                parent = node.parent
-                if not isinstance(parent, Tag) or not cls._is_transparent_span(parent):
-                    return None
-                node = parent
-                continue
-            if (
-                skip_whitespace
-                and isinstance(sibling, NavigableString)
-                and not sibling.strip()
-            ):
-                node = sibling
-                continue
-            if (
-                skip_nothing_rendering
-                and isinstance(sibling, Tag)
-                and cls._renders_nothing(sibling, refs=refs)
-            ):
-                node = sibling
-                continue
-            return sibling
-
-    @classmethod
-    def _rendered_neighbour(
-        cls, ele: PageElement, *, following: bool, refs: bool
-    ) -> PageElement | None:
-        """Nearest neighbour in rendered order that renders content.
-
-        ``_needs_separator_before`` and ``_needs_separator_after`` ask what
-        abuts an emphasis run in the rendered output.  A neighbour that renders
-        nothing is not that abutment, so the search continues past it — that is
-        what lets ``<b>a</b><span></span><b>b</b>`` keep its two runs apart.
-        """
-        return cls._effective_sibling_skipping(
-            ele,
-            following=following,
-            skip_whitespace=False,
-            skip_nothing_rendering=True,
-            refs=refs,
-        )
-
-    @staticmethod
-    def _effective_sibling_is_heading(ele: PageElement) -> bool:
-        """Check if the effective next sibling is a heading.
-
-        Handles the case where the next sibling is a ``<section>`` wrapper
-        containing a heading as a direct child (not nested deeper), and the
-        symmetric case where *ele* is the last rendered child of a section and
-        the next section begins with a heading.
-        """
-        node: PageElement = ele
-        while True:
-            sibling = node.next_sibling
-            if sibling is None:
-                parent = node.parent
-                if isinstance(parent, Tag) and parent.name == "section":
-                    node = parent
-                    continue
-                return False
-            if isinstance(sibling, NavigableString):
-                if not sibling.strip():
-                    node = sibling
-                    continue
-                return False
-            if isinstance(sibling, Tag):
-                if _HEADER_REGEX.match(sibling.name):
-                    return True
-                if "mw-heading" in frozenset(sibling.get_attribute_list("class")):
-                    return True
-                # <section> wrapper: check only direct children for headings
-                # (not recursive, to avoid false positives from nested sections)
-                if sibling.name == "section":
-                    for child in sibling.children:
-                        if isinstance(child, Tag) and (
-                            _HEADER_REGEX.match(child.name)
-                            or "mw-heading"
-                            in frozenset(child.get_attribute_list("class"))
-                        ):
-                            return True
-                    return False
-                return False
-            return False
 
     @classmethod
     def _has_emphasis_ancestor(cls, ele: Tag, *, bold: bool) -> bool:
@@ -1466,7 +1072,7 @@ class WikiHtmlConverter:
         """Wrap every list item's content in ``<b>`` so bold survives."""
         for list_ele in ele.find_all(list(_LIST_TAGS)):
             for item in list_ele.find_all("li", recursive=False):
-                TableConverter._wrap_children(item, self._soup, "b")
+                table_normalize._wrap_children(item, self._soup, "b")
 
     def _apply_equation_reference_fixes(
         self,
@@ -1531,7 +1137,9 @@ class WikiHtmlConverter:
                 return False
         return True
 
-    def _handle_bold_italic(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig:
+    def _handle_bold_italic(
+        self, ele: Tag, classes: frozenset[str], *, refs: bool
+    ) -> _HandlerConfig:
         """Render bold/italic text with Markdown emphasis markers.
 
         Emphasis already opened by an ancestor is not re-opened: Markdown has
@@ -1539,19 +1147,15 @@ class WikiHtmlConverter:
         containers (e.g. a CSS-bold ``sidebar-list-title`` around a
         presenter-synthesised ``<b>``), which would otherwise render as the
         meaningless ``____text____``.
+
+        *refs* is the rendering mode ``convert`` carries: it decides whether a
+        citation's markup counts as content when the neighbour search looks
+        for what actually abuts the emphasis run.
         """
         if self._is_math_only_emphasis(ele):
             return _HandlerConfig()
-        bold = (
-            ele.name in {"b", "strong"}
-            or _BOLD_FONT_STYLE_REGEX.search(str(ele.get("style", "")))
-            and "mw-heading" not in classes
-        )
-        italic = (
-            ele.name in {"em", "i"}
-            or _ITALIC_FONT_STYLE_REGEX.search(str(ele.get("style", "")))
-            or _ITALIC_CLASSES.intersection(classes)
-        )
+        bold = spacing._renders_bold(ele) and "mw-heading" not in classes
+        italic = spacing._renders_italic(ele)
         if bold and self._is_list_only(ele):
             # A bolded list is rendered by bolding each item, not by wrapping
             # the whole list (which would leave ``- `` markers inside ``__``).
@@ -1567,14 +1171,13 @@ class WikiHtmlConverter:
             self._bold_list_items(ele)
             for child in list(ele.children):
                 if isinstance(child, Tag) and child.name not in _LIST_TAGS:
-                    TableConverter._wrap_children(child, self._soup, "b")
+                    table_normalize._wrap_children(child, self._soup, "b")
             bold = False
+
             # Apply blockquote wrapping: emphasis is already at content level,
             # blockquote wraps outside.  ``process_strings`` runs on inner
             # content BEFORE prefix/suffix, so ``> `` wraps the inner content
             # and the (empty) prefix stays outside.
-            config = _HandlerConfig(prefix="", suffix="\n\n")
-
             def _portal_blockquote_process(strings: str) -> str:
                 """Wrap portal-bar content lines in blockquote prefix."""
                 lines = strings.strip().split("\n")
@@ -1584,8 +1187,9 @@ class WikiHtmlConverter:
                     result.append(f"> {stripped}" if stripped else ">")
                 return "\n".join(result)
 
-            config.process_strings = _portal_blockquote_process
-            return config
+            return _HandlerConfig(
+                prefix="", suffix="\n\n", process_strings=_portal_blockquote_process
+            )
         if bold and self._has_emphasis_ancestor(ele, bold=True):
             bold = False
         if italic and self._has_emphasis_ancestor(ele, bold=False):
@@ -1594,12 +1198,12 @@ class WikiHtmlConverter:
         italic_str = "_" if italic else ""
         prefix = f"{bold_str}{italic_str}"
         suffix = f"{italic_str}{bold_str}"
-        if self._needs_separator_before(
-            self._rendered_neighbour(ele, following=False, refs=self._refs)
+        if spacing._needs_separator_before(
+            spacing._rendered_neighbour(ele, following=False, refs=refs)
         ):
             prefix = f"{_cfg._MARKDOWN_SEPARATOR}{prefix}"
-        if self._needs_separator_after(
-            self._rendered_neighbour(ele, following=True, refs=self._refs)
+        if spacing._needs_separator_after(
+            spacing._rendered_neighbour(ele, following=True, refs=refs)
         ):
             suffix += _cfg._MARKDOWN_SEPARATOR
 
@@ -1612,38 +1216,19 @@ class WikiHtmlConverter:
         # span through here, so this is the single unified fix point.
         prefix = self._apply_equation_reference_fixes(ele, prefix)
 
-        config = _HandlerConfig(prefix=prefix, suffix=suffix, full_result=False)
+        in_cell = ele.name in table_dom._TD_OR_TH
 
         def process(strings: str) -> str:
-            """Handle separator characters around bold/italic regions."""
-            match = _PROCESS_STRINGS_BI_REGEX.match(strings)
-            if not match:
-                return _wrap_bare_url(strings)
-            leading = match[1]
-            inner = match[2]
-            trailing = match[3]
-            # Move collapsible whitespace (except hair space U+200A) outside the
-            # emphasis markers so boundary spacing doesn't become `_ text_`.
-            while inner and inner[0].isspace() and inner[0] != "\u200a":
-                leading += inner[0]
-                inner = inner[1:]
-            while inner and inner[-1].isspace() and inner[-1] != "\u200a":
-                trailing = inner[-1] + trailing
-                inner = inner[:-1]
-            config.prefix = f"{leading}{config.prefix}"
-            config.suffix += trailing
-            return _wrap_bare_url(inner)
+            """Wrap a bare URL, applying table cell processing inside a cell."""
+            body = _wrap_bare_url(strings)
+            return TableConverter.process_table_cell(body) if in_cell else body
 
-        config.process_strings = process
-        if ele.name in _TD_OR_TH:
-            original_process = config.process_strings
-
-            def cell_process(strings: str) -> str:
-                """Apply table cell processing for bold headers/cells."""
-                return TableConverter.process_table_cell(original_process(strings))
-
-            config.process_strings = cell_process
-        return config
+        return _HandlerConfig(
+            prefix=prefix,
+            suffix=suffix,
+            process_strings=process,
+            push_boundary_whitespace=True,
+        )
 
     def _handle_s(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig:
         """Render <s> as strikethrough Markdown."""
@@ -1727,6 +1312,7 @@ class WikiHtmlConverter:
             )
 
             def process(strings: str) -> str:
+                """Emit the anchor, keeping any rendered content after it."""
                 text = strings.strip()
                 if text:
                     return f'<a id="{anchor_id}"></a> {text}'
@@ -1743,17 +1329,9 @@ class WikiHtmlConverter:
     @staticmethod
     def _in_table_cell(ele: Tag) -> bool:
         """Check if element is nested inside a <td> or <th>."""
-        return any(isinstance(p, Tag) and p.name in _TD_OR_TH for p in ele.parents)
-
-    @staticmethod
-    def _in_texhtml(ele: PageElement) -> bool:
-        """Check if *ele* is nested inside a ``texhtml`` math span."""
-        parent = ele.parent
-        while isinstance(parent, Tag):
-            if "texhtml" in frozenset(parent.get_attribute_list("class")):
-                return True
-            parent = parent.parent
-        return False
+        return any(
+            isinstance(p, Tag) and p.name in table_dom._TD_OR_TH for p in ele.parents
+        )
 
     @staticmethod
     def _is_inline_emphasis(ele: Tag) -> bool:
@@ -1773,14 +1351,6 @@ class WikiHtmlConverter:
                 or _ITALIC_CLASSES.intersection(ele.get_attribute_list("class"))
             )
         return False
-
-    @staticmethod
-    def _in_navbox(ele: Tag) -> bool:
-        """Check if element is inside a navbox table."""
-        return any(
-            isinstance(p, Tag) and "navbox" in (p.get("class") or [])
-            for p in ele.parents
-        )
 
     @staticmethod
     def _content_sibling(ele: Tag, *, following: bool) -> Tag | None:
@@ -1967,8 +1537,8 @@ class WikiHtmlConverter:
         if "equation-box" not in classes:
             return self._handle_block_level(ele, classes)
 
-        # Delegate equation-box rendering to TableConverter.
-        return TableConverter.handle_equation_box(ele, self._soup, self._names_map)
+        # Delegate equation-box rendering to the equation-box module.
+        return table_equation.handle_equation_box(ele, self._soup, self._names_map)
 
     def _handle_figcaption(self, ele: Tag, classes: frozenset[str]) -> _HandlerConfig:
         """Render ``<figcaption>`` as block-level caption content."""
@@ -2363,7 +1933,7 @@ class WikiHtmlConverter:
 
     @staticmethod
     def _normalize_external_math_punctuation(container: Tag) -> None:
-        """Absorb external punct into ``alttext`` before concurrent child conversion."""
+        """Absorb external punct into ``alttext`` before the children render."""
         for child in list(container.children):
             if not isinstance(child, Tag):
                 continue
@@ -2485,18 +2055,6 @@ class WikiHtmlConverter:
             )
 
         return _HandlerConfig(prefix=prefix, suffix=suffix)
-
-    def _texhtml_to_latex(self, ele: PageElement) -> str:
-        """Convert a texhtml HTML subtree to a LaTeX string."""
-        return LatexConverter.texhtml_to_latex(ele)
-
-    def _texhtml_to_latex_children(self, children: Iterable[PageElement]) -> str:
-        """Process children in batch, detecting radical patterns across siblings."""
-        return LatexConverter.texhtml_to_latex_children(children)
-
-    def _texhtml_to_latex_sfrac(self, ele: Tag) -> str:
-        """Convert a ``sfrac`` span to LaTeX ``\\frac``."""
-        return LatexConverter.texhtml_to_latex_sfrac(ele)
 
     def _list_prefix_suffix(
         self,
@@ -2725,13 +2283,9 @@ class WikiHtmlConverter:
             )
 
         if "numblk" not in classes and ele.find("tbody", recursive=False) is None:
-            TableConverter._flatten_nested_tables(ele, self._soup)
-            TableConverter._normalize_table_cells(ele, self._soup)
-            TableConverter._ensure_th_less_header_row(ele, self._soup)
-
-        # Rewrite equation-number cells (e.g. velocity table) before
-        # conversion so they produce __\([N](#math%20N)\)__.
-        _rewrite_table_equation_cells(ele)
+            table_normalize._flatten_nested_tables(ele, self._soup)
+            table_normalize._normalize_table_cells(ele, self._soup)
+            table_normalize._ensure_th_less_header_row(ele, self._soup)
 
         return TableConverter.handle_table(ele, classes, self._soup)
 
@@ -2907,16 +2461,6 @@ class WikiHtmlConverter:
                 return _HandlerConfig()
         return self._build_media_config(ele=ele, src=src, embed=True)
 
-    def _fallback_alt(self, ele: Tag) -> str:
-        """Compute alt text fallback for an <img> element."""
-        filename = _get_image_filename(ele)
-        if not filename:
-            return ""
-        file_title = f"File:{filename}"
-        if desc := self._image_metadata.get(file_title, ""):
-            return desc
-        return file_title
-
     def _resolve_link_from_title(
         self,
         title: str,
@@ -2937,8 +2481,6 @@ class WikiHtmlConverter:
             """Strip and flatten link display text."""
             return s.strip().replace("\n", " <br/> ")
 
-        if any(to.startswith(prefix) for prefix in _cfg._IGNORED_NAME_PREFIXES):
-            return None
         if url_format := next(
             (
                 (format, to[len(prefix) :])
@@ -2967,7 +2509,7 @@ class WikiHtmlConverter:
                 prefix="[",
                 suffix=(
                     f"]"
-                    f"(../{lang_code}/{_markdown_link_target(from_filename, _fix_name_maybe(to_fragment, replace_underscores=True, names_map=self._names_map))})"
+                    f"(../{lang_code}/{_markdown_link_target(from_filename, self._normalise_fragment(to_fragment, same_page=False))})"
                 ),
                 process_strings=_process_link_text,
             )
@@ -2987,7 +2529,7 @@ class WikiHtmlConverter:
             prefix="[",
             suffix=(
                 f"]"
-                f"({_markdown_link_target(from_filename, _fix_name_maybe(to_fragment, replace_underscores=True, names_map=self._names_map))})"
+                f"({_markdown_link_target(from_filename, self._normalise_fragment(to_fragment, same_page=False))})"
             ),
             process_strings=_process_link_text,
         )
@@ -2996,7 +2538,15 @@ class WikiHtmlConverter:
             _fix_stem(to_filename),
         )
         if from_filename != to_filename:
-            self._pending_redirects.append((from_filename, to_filename))
+            for existing_from, existing_to in self._pending_redirects:
+                if existing_from == from_filename and existing_to != to_filename:
+                    msg = (
+                        f"conflicting redirect target for stem {from_filename!r}: "
+                        f"{existing_to!r} vs {to_filename!r}"
+                    )
+                    raise FileExistsError(msg)
+            if (from_filename, to_filename) not in self._pending_redirects:
+                self._pending_redirects.append((from_filename, to_filename))
         return config
 
     def _resolve_relative_link(self, href: str) -> str:
@@ -3013,11 +2563,6 @@ class WikiHtmlConverter:
             replace_underscores=True,
             names_map=self._names_map,
         )
-        new_frag = (
-            _fix_name_maybe(frag, replace_underscores=True, names_map=self._names_map)
-            if frag
-            else ""
-        )
         # Same-page link: use fragment-only.
         normalized_page = (
             _fix_name_maybe(
@@ -3028,7 +2573,11 @@ class WikiHtmlConverter:
             if self._page_name
             else None
         )
-        if normalized_page and _fix_stem(stem_name) == _fix_stem(normalized_page):
+        same_page = bool(
+            normalized_page and _fix_stem(stem_name) == _fix_stem(normalized_page)
+        )
+        new_frag = self._normalise_fragment(frag, same_page=same_page) if frag else ""
+        if same_page:
             return f"#{_encode_fragment(new_frag)}" if new_frag else ""
         return (
             _markdown_link_target(stem_name, new_frag)
@@ -3036,12 +2585,13 @@ class WikiHtmlConverter:
             else _markdown_link_target(stem_name)
         )
 
-    async def _handle_anchor(
+    def _handle_anchor(
         self, ele: Tag, classes: frozenset[str]
     ) -> _HandlerConfig | None:
         """Handle ``<a>`` link elements."""
         # Bare anchors (<a id="math 7"></a>) with no href/title are
-        # equation-reference anchors emitted by _rewrite_equation_number_cell.
+        # equation-reference anchors emitted by
+        # table_equation._rewrite_equation_number_cell.
         # Preserve them as raw HTML so they survive conversion.
         if not ele.get("href") and not ele.get("title") and ele.get("id"):
             return _HandlerConfig(
@@ -3064,18 +2614,16 @@ class WikiHtmlConverter:
             href = str(ele_href)
             if href.startswith(f"{_cfg._WIKI_HOST_URL}/wiki/") and "#" in href:
                 href = _markdown_fragment(
-                    _fix_name_maybe(
+                    self._normalise_fragment(
                         self._decode_fragment(href[href.index("#") + 1 :]),
-                        replace_underscores=True,
-                        names_map=self._names_map,
+                        same_page=True,
                     )
                 )
             elif href.startswith("#") and len(href) > 1:
                 href = _markdown_fragment(
-                    _fix_name_maybe(
+                    self._normalise_fragment(
                         self._decode_fragment(href[1:]),
-                        replace_underscores=True,
-                        names_map=self._names_map,
+                        same_page=True,
                     )
                 )
             elif href.startswith("./") and "#" in href:
@@ -3115,3 +2663,44 @@ class WikiHtmlConverter:
             return config
 
         return None
+
+    """Tag handler registry: maps simple tag names to their handler methods.
+
+    Tags in this dict require no extra parameters (no ``list_stack`` or
+    ``seen_heading_texts``), so ``_dispatch`` calls the entry with
+    ``self`` as the receiver.  The entries are the unbound methods, not their
+    names: a mistyped entry then fails at import time, and the type checker
+    sees every dispatch edge.  The table comes last in the class body because
+    a ``def`` name is bound in that namespace only once it has executed.
+
+    Dispatching through the class-body function object trades monkeypatch/
+    subclass override for ``ty`` coverage: an entry can no longer be replaced
+    at runtime on a per-instance basis, but every dispatch target is statically
+    known and type-checked.  That tradeoff is intentional and stated here so
+    a future change does not silently flip it.
+    """
+    _SIMPLE_TAG_HANDLERS: dict[
+        str, Callable[["WikiHtmlConverter", Tag, frozenset[str]], _HandlerConfig | None]
+    ] = {
+        "big": _handle_big,
+        "br": _handle_br,
+        "cite": _handle_cite,
+        "code": _handle_code,
+        "div": _handle_div,
+        "dl": _handle_dl,
+        "figcaption": _handle_figcaption,
+        "math": _handle_math,
+        "p": _handle_p,
+        "s": _handle_s,
+        "span": _handle_span,
+        "sub": _handle_sub,
+        "sup": _handle_sup,
+        "table": _handle_table,
+        "tbody": _handle_tbody,
+        "td": _handle_td,
+        "th": _handle_th,
+        "thead": _handle_thead,
+        "tr": _handle_tr,
+        "u": _handle_u,
+        "video": _handle_video,
+    }

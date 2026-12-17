@@ -1,39 +1,32 @@
 """Tests for ``scripts.convert_wiki.ast_utils``.
 
-Covers all exported functions:
+Covers the live exported API:
 * ``_MISTUNE_PARSER`` — basic parse sanity
-* ``_reconstruct_token_raw`` — all supported token types
-* ``_find_token_range`` — byte-range finding
 * ``_walk_tokens`` — recursive traversal with optional filter
 * ``_find_top_level_adjacent`` — adjacency detection
-* ``_inject_after_token`` — text insertion
 * ``_all_math_ranges`` — math span range finding
 * ``_all_code_span_ranges`` — code span range finding
 * ``_is_in_span`` — position-in-range check
-* ``_is_in_math_span`` — position-in-math-span check
-* ``_is_in_code_span`` — position-in-code-span check
+* ``_find_table_blocks`` — pipe-table block range finding
 * ``_replace_pipes_outside_math`` — pipe handling inside/outside math
+* module surface — only the live API is exported
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-import pytest
-
+from scripts.convert_wiki import ast_utils
 from scripts.convert_wiki.ast_utils import (
     _MISTUNE_PARSER,
     _all_code_span_ranges,
     _all_math_ranges,
     _find_table_blocks,
-    _find_token_range,
     _find_top_level_adjacent,
-    _inject_after_token,
-    _is_in_code_span,
-    _is_in_math_span,
     _is_in_span,
-    _reconstruct_token_raw,
     _replace_pipes_outside_math,
+    _span_ranges,
+    _split_block_math_range,
     _walk_tokens,
 )
 
@@ -90,123 +83,6 @@ class TestMistuneParser:
         tokens = _parse(text)
         types = [t["type"] for t in tokens]
         assert "blank_line" in types
-
-
-# =========================================================================
-# _reconstruct_token_raw
-# =========================================================================
-
-
-class TestReconstructTokenRaw:
-    """Coverage for ``_reconstruct_token_raw`` on various token types."""
-
-    def test_thematic_break(self) -> None:
-        """A ``thematic_break`` token reconstructs to ``***``."""
-        token = {"type": "thematic_break"}
-        assert _reconstruct_token_raw(token) == "***"
-
-    def test_blank_line_none(self) -> None:
-        """A ``blank_line`` token reconstructs to ``None``."""
-        token = {"type": "blank_line"}
-        assert _reconstruct_token_raw(token) is None
-
-    def test_strong(self) -> None:
-        """A ``strong`` token wraps its children in ``**``."""
-        token = {
-            "type": "strong",
-            "children": [{"type": "text", "raw": "bold"}],
-        }
-        assert _reconstruct_token_raw(token) == "**bold**"
-
-    def test_emphasis(self) -> None:
-        """An ``emphasis`` token wraps its children in ``*``."""
-        token = {
-            "type": "emphasis",
-            "children": [{"type": "text", "raw": "italic"}],
-        }
-        assert _reconstruct_token_raw(token) == "*italic*"
-
-    def test_paragraph_with_text_children(self) -> None:
-        """A paragraph with text children reconstructs to plain text."""
-        token = {
-            "type": "paragraph",
-            "children": [{"type": "text", "raw": "Hello world"}],
-        }
-        assert _reconstruct_token_raw(token) == "Hello world"
-
-    def test_paragraph_with_mixed_children(self) -> None:
-        """A paragraph with mixed children reconstructs them in order."""
-        token = {
-            "type": "paragraph",
-            "children": [
-                {"type": "text", "raw": "Hello "},
-                {"type": "strong", "children": [{"type": "text", "raw": "world"}]},
-            ],
-        }
-        assert _reconstruct_token_raw(token) == "Hello **world**"
-
-    def test_block_quote_single_paragraph(self) -> None:
-        """A single-paragraph blockquote reconstructs with a ``> `` prefix."""
-        # Single paragraph inside blockquote: "> text"
-        token = {
-            "type": "block_quote",
-            "children": [
-                {
-                    "type": "paragraph",
-                    "children": [{"type": "text", "raw": "quoted text"}],
-                }
-            ],
-        }
-        result = _reconstruct_token_raw(token)
-        assert result is not None
-        assert "> quoted text" in result
-
-    def test_block_quote_multiple_paragraphs(self) -> None:
-        """A multi-paragraph blockquote keeps the ``> `` prefixes."""
-        # Two paragraphs: "> p1\n>\n> p2"
-        token = {
-            "type": "block_quote",
-            "children": [
-                {
-                    "type": "paragraph",
-                    "children": [{"type": "text", "raw": "para one"}],
-                },
-                {"type": "blank_line"},
-                {
-                    "type": "paragraph",
-                    "children": [{"type": "text", "raw": "para two"}],
-                },
-            ],
-        }
-        result = _reconstruct_token_raw(token)
-        assert result is not None
-        assert "> para one" in result
-        assert "> para two" in result
-        # blank_line inside blockquote produces ">"
-        assert ">" in result
-
-    def test_block_quote_no_children(self) -> None:
-        """A childless ``block_quote`` token reconstructs to ``None``."""
-        token = {"type": "block_quote"}
-        assert _reconstruct_token_raw(token) is None
-
-    def test_unknown_type_no_children(self) -> None:
-        """An unknown token type without children reconstructs to ``None``."""
-        token = {"type": "unknown_type"}
-        assert _reconstruct_token_raw(token) is None
-
-    def test_paragraph_no_children(self) -> None:
-        """A childless ``paragraph`` token reconstructs to ``None``."""
-        token = {"type": "paragraph"}
-        assert _reconstruct_token_raw(token) is None
-
-    def test_paragraph_all_none_children(self) -> None:
-        """A paragraph whose children yield no raw text reconstructs to ``None``."""
-        token = {
-            "type": "paragraph",
-            "children": [{"type": "blank_line"}],
-        }
-        assert _reconstruct_token_raw(token) is None
 
 
 # =========================================================================
@@ -382,188 +258,12 @@ class TestFindTopLevelAdjacent:
 
 
 # =========================================================================
-# _find_token_range — real parsed tokens
-# =========================================================================
-
-
-class TestFindTokenRange:
-    """Byte-range finding via ``_find_token_range``."""
-
-    def test_simple_paragraph(self) -> None:
-        """Finds the byte range of a simple paragraph."""
-        text = "hello world"
-        tokens = _parse(text)
-        rng = _find_token_range(text, tokens, 0)
-        # Paragraph token's range covers "hello world"
-        assert rng is not None
-        start, end = rng
-        assert text[start:end] == "hello world"
-
-    def test_blockquote(self) -> None:
-        """Finds the byte range of a blockquote."""
-        text = "> quoted content"
-        tokens = _parse(text)
-        rng = _find_token_range(text, tokens, 0)
-        assert rng is not None
-        start, end = rng
-        assert "quoted content" in text[start:end]
-
-    def test_multiple_tokens(self) -> None:
-        """Finds disjoint, in-order ranges for multiple tokens."""
-        text = "para one\n\npara two\n\npara three"
-        tokens = _parse(text)
-        # Find paragraphs at indices 0, 2, 4 (with blank_lines at 1 and 3)
-        para_indices = [i for i, t in enumerate(tokens) if t["type"] != "blank_line"]
-        assert len(para_indices) == 3
-        # Each paragraph should be findable
-        rng0 = _find_token_range(text, tokens, para_indices[0])
-        rng1 = _find_token_range(text, tokens, para_indices[1])
-        rng2 = _find_token_range(text, tokens, para_indices[2])
-        assert rng0 is not None
-        assert rng1 is not None
-        assert rng2 is not None
-        _, end0 = rng0
-        start1, _ = rng1
-        _, end1 = rng1
-        start2, _ = rng2
-        # Each paragraph range should be disjoint and in order
-        assert end0 <= start1
-        assert end1 <= start2
-
-    def test_adjacent_blockquotes_find_second(self) -> None:
-        """Finds the range of the second of two adjacent blockquotes."""
-        text = "> First\n\n> Second"
-        tokens = _parse(text)
-        # Find both block_quote tokens
-        bq_indices = [i for i, t in enumerate(tokens) if t["type"] == "block_quote"]
-        assert len(bq_indices) >= 2
-        rng = _find_token_range(text, tokens, bq_indices[1])
-        assert rng is not None
-        start, _end = rng
-        # Second blockquote should start after "> First\n\n"
-        assert text[start:].startswith("> Second") or "Second" in text[start:]
-
-    def test_image_only_paragraph_has_no_range(self) -> None:
-        """An image-only paragraph reconstructs to nothing, so it has no range."""
-        text = "hello\n\n![](https://example.com/x.png)"
-        tokens = _parse(text)
-        target = next(
-            i
-            for i, tok in enumerate(tokens)
-            if tok["type"] == "paragraph" and _reconstruct_token_raw(tok) == ""
-        )
-        assert _find_token_range(text, tokens, target) is None
-
-    def test_paragraph_after_image_only_paragraph(self) -> None:
-        """Locating a paragraph still works when an image-only one precedes it."""
-        text = "![](https://example.com/x.png)\n\nhello"
-        tokens = _parse(text)
-        target = next(
-            i
-            for i, tok in enumerate(tokens)
-            if tok["type"] == "paragraph" and _reconstruct_token_raw(tok) == "hello"
-        )
-        rng = _find_token_range(text, tokens, target)
-        assert rng is not None
-        start, end = rng
-        assert text[start:end] == "hello"
-
-
-# =========================================================================
-# _inject_after_token
-# =========================================================================
-
-
-class TestInjectAfterToken:
-    """Text insertion via ``_inject_after_token``."""
-
-    def test_inject_after_paragraph(self) -> None:
-        """Inserts text after a paragraph token."""
-        text = "hello"
-        tokens = _parse(text)
-        result = _inject_after_token(text, tokens, 0, " world")
-        assert result == "hello world"
-
-    def test_inject_md028_between_blockquotes(self) -> None:
-        """The real usage: insert MD028 comment between adjacent blockquotes."""
-        text = "> First\n\n> Second"
-        tokens = _parse(text)
-        # Find adjacent blockquotes
-        pairs = _find_top_level_adjacent(tokens, "block_quote")
-        assert len(pairs) == 1
-        first_bq_idx, _second_bq_idx = pairs[0]
-        comment = "\n<!-- markdownlint MD028 -->\n"
-        result = _inject_after_token(text, tokens, first_bq_idx, comment)
-        assert "<!-- markdownlint MD028 -->" in result
-        assert "> First" in result
-        assert "> Second" in result
-
-    def test_inject_multiple_times(self) -> None:
-        """Two separate injections don't interfere (early indices shift)."""
-        text = "A\n\nB\n\nC"
-        tokens = _parse(text)
-        # Inject markers after first and second paragraphs.
-        # After first injection, text becomes "A [1]\n\nB\n\nC".
-        # After re-parsing, the paragraph for "B" is at a different index.
-        r1 = _inject_after_token(text, tokens, 0, " [1]")
-        # Re-parse after first injection for the second injection
-        tokens2 = _parse(r1)
-        # Find the paragraph containing "B" (skip blank_lines)
-        para_indices = [i for i, t in enumerate(tokens2) if t["type"] != "blank_line"]
-        assert len(para_indices) == 3
-        r2 = _inject_after_token(r1, tokens2, para_indices[1], " [2]")
-        assert "[1]" in r2
-        assert "[2]" in r2
-
-    def test_inject_after_blockquote(self) -> None:
-        """Inserts a new paragraph after a blockquote token."""
-        text = "> quote"
-        tokens = _parse(text)
-        result = _inject_after_token(text, tokens, 0, "\nnew paragraph")
-        assert result.startswith("> quote\nnew paragraph")
-
-    def test_unknown_token_no_change(self) -> None:
-        """Tokens that can't be found return text unchanged."""
-        text = "hello"
-        # Create a fake token list that doesn't match the text
-        tokens = [{"type": "thematic_break"}]
-        result = _inject_after_token(text, tokens, 0, "extra")
-        assert result == text
-
-    def test_inject_at_end_with_newline(self) -> None:
-        """A multi-line insertion after an early token leaves later content intact."""
-        text = "para one\n\npara two"
-        tokens = _parse(text)
-        result = _inject_after_token(text, tokens, 0, "\n\n> inserted")
-        assert "\n\n> inserted" in result
-        assert "para two" in result
-
-
-# =========================================================================
 # Edge cases and integration
 # =========================================================================
 
 
 class TestEdgeCases:
-    """Corner cases across multiple functions."""
-
-    def test_three_blockquotes_two_insertions(self) -> None:
-        """Verify MD028 insertions at both gaps with 3 blockquotes."""
-        text = "> A\n\n> B\n\n> C"
-        tokens = _parse(text)
-        pairs = _find_top_level_adjacent(tokens, "block_quote")
-        assert len(pairs) == 2
-
-        comment = "\n<!-- markdownlint MD028 -->\n"
-        # Inject after first blockquote (at index 0)
-        result = _inject_after_token(text, tokens, pairs[0][0], comment)
-        # Re-parse for second injection
-        tokens2 = _parse(result)
-        pairs2 = _find_top_level_adjacent(tokens2, "block_quote")
-        if pairs2:
-            result = _inject_after_token(result, tokens2, pairs2[0][0], comment)
-
-        assert result.count("<!-- markdownlint MD028 -->") == 2
+    """Corner cases across the live API."""
 
     def test_walk_tokens_with_real_markdown(self) -> None:
         """Walks real Markdown and finds the expected token types."""
@@ -574,25 +274,6 @@ class TestEdgeCases:
         assert "block_quote" in types
         assert "strong" in types
         assert "text" in types
-
-    def test_find_token_range_out_of_bounds(self) -> None:
-        """An out-of-bounds token index yields ``None``."""
-        text = "hello"
-        tokens = _parse(text)
-        result = _find_token_range(text, tokens, 999)
-        assert result is None
-
-    def test_find_token_range_blank_line(self) -> None:
-        """A ``blank_line`` token yields ``None`` for its range."""
-        text = "> A\n\n> B"
-        tokens = _parse(text)
-        # blank_line has no raw — finding range should return None
-        for i, tok in enumerate(tokens):
-            if tok["type"] == "blank_line":
-                result = _find_token_range(text, tokens, i)
-                assert result is None
-                return
-        pytest.fail("no blank_line token found")
 
 
 # =========================================================================
@@ -707,64 +388,6 @@ class TestIsInSpan:
     def test_boundary_end_exclusive(self) -> None:
         """A position at the exclusive range end is not in the span."""
         assert not _is_in_span(10, [(0, 10)])
-
-
-# =========================================================================
-# _is_in_math_span
-# =========================================================================
-
-
-class TestIsInMathSpan:
-    """Tests for position-in-math-span check."""
-
-    def test_inside_inline_math(self) -> None:
-        """A position inside inline math is in the math span."""
-        # "$x$" starts at position 7, "x" is at position 8
-        assert _is_in_math_span("before $x$ after", 8)
-
-    def test_outside_math(self) -> None:
-        """A position outside math is not in the math span."""
-        assert not _is_in_math_span("before $x$ after", 3)
-
-    def test_no_math_at_all(self) -> None:
-        """Text without math never marks a position as in a math span."""
-        assert not _is_in_math_span("plain text", 2)
-
-    def test_empty_text(self) -> None:
-        """Empty text never marks a position as in a math span."""
-        assert not _is_in_math_span("", 0)
-
-
-# =========================================================================
-# _is_in_code_span
-# =========================================================================
-
-
-class TestIsInCodeSpan:
-    """Tests for position-in-code-span check."""
-
-    def test_inside_code(self) -> None:
-        """A position inside a code span is in the code span."""
-        assert _is_in_code_span("text `code` more", 7)
-
-    def test_outside_code(self) -> None:
-        """A position outside a code span is not in the code span."""
-        assert not _is_in_code_span("text `code` more", 3)
-
-    def test_no_code_at_all(self) -> None:
-        """Text without code spans never marks a position as in a code span."""
-        assert not _is_in_code_span("plain text", 2)
-
-    def test_empty_text(self) -> None:
-        """Empty text never marks a position as in a code span."""
-        assert not _is_in_code_span("", 0)
-
-    def test_code_span_boundary(self) -> None:
-        """The span start is inclusive and just past the end is outside."""
-        # mistune codespan raw is inner content "code" (positions 6-9)
-        assert _is_in_code_span("text `code` more", 6)
-        # Position just after the closing backtick is outside
-        assert not _is_in_code_span("text `code` more", 11)
 
 
 # =========================================================================
@@ -919,6 +542,21 @@ class TestFindTableBlocks:
         assert "after" not in text[start:end]
 
 
+class TestSpanScanners:
+    """Parameterised span scanner equivalence."""
+
+    def test_span_scanners_agree_with_the_parameterised_call(self) -> None:
+        """Both public scanners are the one parameterised implementation."""
+        text = "a $x$ b `code` c $$y$$"
+
+        assert _all_math_ranges(text) == _span_ranges(
+            text, frozenset({"inline_math", "block_math"}), _split_block_math_range
+        )
+        assert _all_code_span_ranges(text) == _span_ranges(
+            text, frozenset({"codespan"}), None
+        )
+
+
 # =========================================================================
 # _replace_pipes_outside_math
 # =========================================================================
@@ -1022,6 +660,46 @@ class TestReplacePipesOutsideMath:
         """Multiple math blocks should each get pipe replacement."""
         result = _replace_pipes_outside_math("$a|b$ plain $c|d$")
         assert result == r"$a\vert b$ plain $c\vert d$"
+
+
+# =========================================================================
+# Module surface — the live public API
+# =========================================================================
+
+
+class TestModuleSurface:
+    """The module surface exposes only the live API."""
+
+    def test_module_surface_is_the_live_api(self) -> None:
+        """``__all__`` contains live names only — no dead token-range chain names."""
+
+        live = {
+            "_MISTUNE_PARSER",
+            "_walk_tokens",
+            "_find_top_level_adjacent",
+            "_replace_pipes_outside_math",
+            "_all_math_ranges",
+            "_all_code_span_ranges",
+            "_span_ranges",
+            "_is_in_span",
+            "_find_table_blocks",
+            "_find_link_destination_ranges",
+            "_collect_md_link_urls",
+            "_split_block_math_range",
+            "_parse_inline_link_destination",
+        }
+        dead = {
+            "_TEXT_BLOCK_TYPES",
+            "_reconstruct_token_raw",
+            "_find_token_range",
+            "_advance_to_next",
+            "_inject_after_token",
+            "_is_in_math_span",
+            "_is_in_code_span",
+        }
+        assert set(ast_utils.__all__) == live
+        assert not dead.intersection(ast_utils.__all__)
+        assert not dead.intersection(dir(ast_utils))
 
 
 """Public API of this test module (empty)."""

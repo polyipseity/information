@@ -193,8 +193,8 @@ class TestMain:
             errors: str | None = None,
             newline: str | None = None,
         ) -> int:
-            """Simulate write failure for .md.tmp files."""
-            if str(self).endswith(".md.tmp"):
+            """Simulate write failure for temp files (match new _unique_temp_name pattern)."""
+            if str(self).endswith("~"):
                 raise OSError("Simulated write failure")
             return original_write_text(
                 self, data, encoding=encoding, errors=errors, newline=newline
@@ -205,10 +205,12 @@ class TestMain:
         with pytest.raises(OSError, match="Simulated write failure"):
             await _mod.main()
 
-        # Verify no temp files or partial output remains
+        # Verify no temp files or partial output remains.
+        eng_temps = [p async for p in eng_dir.iterdir() if p.name.endswith("~")]
+        general_temps = [p async for p in general_dir.iterdir() if p.name.endswith("~")]
+        assert not eng_temps, f"found temp files: {[p.name for p in eng_temps]}"
+        assert not general_temps, f"found temp files: {[p.name for p in general_temps]}"
         assert not await (eng_dir / "Fourier transform.md").exists()
-        assert not await (eng_dir / "Fourier transform.md.tmp").exists()
-        assert not await (general_dir / "Fourier transform.md.link.tmp").exists()
 
     @pytest.mark.anyio
     async def test_uppercases_title_correctly(

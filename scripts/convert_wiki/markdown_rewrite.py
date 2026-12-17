@@ -17,10 +17,10 @@ from .ast_utils import (
     _find_link_destination_ranges,
     _walk_tokens,
 )
-from .stems import _UNUSABLE_STEMS, _stem_for_title
+from .stems import _stem_for_title
 from .utils import (
     _encode_fragment,
-    _fix_stem,
+    _encode_stem,
     _markdown_fragment,
     _plain_fragment,
 )
@@ -43,11 +43,6 @@ def _fold(text: str) -> str:
 
 """Regex matching ATX heading lines (``#`` through ``######``)."""
 _ATX_HEADING_RE = re.compile(r"^(#{1,6})\s+(?P<inner>\S.*?)(?:\s*#+\s*)?$")
-
-
-def _encode_stem(stem: str) -> str:
-    """Encode a filename stem for a markdown link target."""
-    return _fix_stem(stem).replace(" ", "%20").replace("_", "%5F")
 
 
 def _decode_link_stem(target: str) -> tuple[str, str]:
@@ -128,7 +123,13 @@ def _build_link_index(
     base_map: Mapping[str, str],
     effective_map: Mapping[str, str],
 ) -> _LinkIndex:
-    """Build the lookup layers for _effective_map_, migrating from _base_map_."""
+    """Build the lookup layers for _effective_map_, migrating from _base_map_.
+
+    Both stems come from ``stems._stem_for_title``, the one place that turns a
+    title into a filename stem and the one place that refuses a stem which
+    names no linkable file.  The base map answers what the disk holds, the
+    effective map what a freshly ingested page would be named.
+    """
     plain_exact: dict[str, str] = {}
     plain_fold: dict[str, str] = {}
     anchor_exact: dict[str, str] = {}
@@ -138,12 +139,7 @@ def _build_link_index(
     for title, text in effective_map.items():
         anchor = _encode_fragment(title)
         old_stem = _stem_for_title(title, base_map)
-        new_stem = _fix_stem(text)
-        if new_stem in _UNUSABLE_STEMS:
-            msg = (
-                f"name map value {text!r} (from {title!r}) has no usable filename stem"
-            )
-            raise ValueError(msg)
+        new_stem = _stem_for_title(title, effective_map)
         for layer, lookup, key, value in (
             ("plain", plain_exact, title, text),
             ("plain fold", plain_fold, _fold(title), text),
@@ -274,7 +270,7 @@ def _repair_impossible_destination(stem: str, plain_fragment: str) -> str:
     """
     directory, separator, name = stem.rpartition("/")
     if separator:
-        target = f"{_encode_stem(_fix_stem(name))}.md"
+        target = f"{_encode_stem(name)}.md"
         return (
             f"{quote(directory, safe='/')}/{target}{_markdown_fragment(plain_fragment)}"
         )
@@ -287,9 +283,9 @@ def _repair_impossible_destination(stem: str, plain_fragment: str) -> str:
     if separator and page:
         iso3 = str(convert(head, to="ISO3"))
         if len(iso3) == 3 and iso3.isalpha():
-            target = f"{_encode_stem(_fix_stem(page))}.md"
+            target = f"{_encode_stem(page)}.md"
             return f"../{iso3.casefold()}/{target}{_markdown_fragment(plain_fragment)}"
-    return f"{_encode_stem(_fix_stem(stem))}.md{_markdown_fragment(plain_fragment)}"
+    return f"{_encode_stem(stem)}.md{_markdown_fragment(plain_fragment)}"
 
 
 def _rewrite_link_target(

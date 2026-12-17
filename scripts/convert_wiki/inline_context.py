@@ -1,39 +1,60 @@
-"""Structural queries on the HTML tree for inline/display-math and box context.
+"""Context queries a converter handler asks before it chooses spacing.
 
-These pure functions inspect the tree to determine whether an element is
-in an inline context, contains display-math-only content, or is adjacent
-to display-math nodes.  They are used by converter handlers to adjust
-prefix/suffix spacing without duplicating the same tree walks.
+The questions live in one place so two handlers cannot answer them
+differently: does an ancestor already supply block spacing
+(``_in_inline_context``); is a node or a ``<dl>`` display math
+(``_is_display_math_only``, ``_is_display_formula_dl``); does a prose
+``<dd>`` row carry an indent (``_is_indented_dd_row``); and which
+blockquote-box rendering a node needs (``_blockquote_box_kind``).
+
+The answers are spacing policy, not only structure: they decide a prefix or
+suffix, the inline join used for ``<dl>`` rows, and indentation.
 """
 
 from __future__ import annotations
 
 import re
+from enum import Enum
 
 from bs4 import NavigableString, PageElement, Tag
 
-from .template_config import _BOXED_CLASSES
+from .template_config import _BLOCKQUOTE_CLASSES, _BOXED_CLASSES
 
 """Matches a suppressed left border in an inline ``style`` attribute."""
 _BORDERLESS_STYLE_RE = re.compile(r"\bborder-left-style\s*:\s*none\b", re.IGNORECASE)
 """Ancestors whose layout a box indent would break."""
 _BOX_HOST_TAGS = ("li", "td", "th", "dd", "dt")
 
+
+class _BlockquoteBoxKind(Enum):
+    """Rendering kind for a blockquote box.
+
+    ``QUOTE`` emits ``> ``-prefixed lines.  ``SISTER`` emits one collapsed
+    ``> `` line.  ``INDENT`` emits definition-list indentation; it is an inner
+    detail of the blockquote-box emitter, not a separate handler.
+    """
+
+    QUOTE = "quote"
+    SISTER = "sister"
+    INDENT = "indent"
+
+
 """Exported names from this module."""
 __all__ = ()
 
 
 def _in_inline_context(ele: Tag) -> bool:
-    """Check if element is inside a handler that provides block spacing.
+    """Return whether *ele* already sits inside a block that spaces it.
 
-    Returns True when the image/audio appears inside an element whose
-    handler already injects its own block-level spacing (``\\n`` or
-    ``\\n\\n``), so the image/audio should NOT add its own ``\\n\\n``.
-
-    Excludes ``<p>`` because the ``<p>`` handler's ``\\n\\n`` suffix
-    goes *after* the entire element, not between its children.
-    Excludes ``<div>`` and ``<figure>`` for similar block-level
-    separation reasons.
+    Walks ancestors from the nearest outward and stops at the first one named
+    ``li``, ``td``, ``th``, ``div``, or ``figure``: the first three answer True
+    (their handler already injects the block spacing, so an image or audio
+    embed adds no ``\\n\\n`` of its own), the last two answer False.  Because
+    the nearest match decides, a ``<div>`` inside a ``<li>`` is False while a
+    ``<li>`` inside a ``<div>`` is True.  ``<p>`` is not consulted: its
+    ``\\n\\n`` suffix follows the whole element instead of separating its
+    children, so a ``<p>`` between the embed and its list item leaves the
+    ``<li>`` to decide.  No matching ancestor means False.
     """
     for p in ele.parents:
         if not isinstance(p, Tag):
@@ -119,6 +140,27 @@ def _dd_display_formula_element(dd: Tag) -> Tag | None:
     return None
 
 
+def _is_display_formula_dl_row(dd: Tag) -> bool:
+    """Return True when *dd* qualifies as a row of a multi-row display-formula ``<dl>``.
+
+    A row qualifies when it is a sole/primary formula row (including sole
+    inline ``mwe-math`` rows) or a merged/marked display-math row.  Mixed rows
+    that contain formula and prose text do not qualify.
+    """
+    first_formula = _dd_first_formula_element(dd)
+    if first_formula is None:
+        return False
+    if _is_texhtml_formula_element(first_formula):
+        return _dd_display_formula_element(dd) is not None
+    if _is_mwe_math_element(first_formula):
+        class_str = " ".join(first_formula.get_attribute_list("class"))
+        if "mwe-math-element-block" in class_str:
+            return True
+        if first_formula.get("data-merged-inline") is not None:
+            return True
+    return _dd_display_formula_element(dd) is not None
+
+
 def _is_display_formula_dl(ele: Tag) -> bool:
     """Return True if *ele* is a display-formula ``<dl>``.
 
@@ -128,22 +170,23 @@ def _is_display_formula_dl(ele: Tag) -> bool:
     """
     if ele.name != "dl":
         return False
-    children = _significant_children(ele)
-    if not children:
+    raw_children = _significant_children(ele)
+    if not raw_children:
         return False
-    if not all(isinstance(c, Tag) and c.name == "dd" for c in children):
-        return False
+    children: list[Tag] = []
+    for child in raw_children:
+        if not isinstance(child, Tag) or child.name != "dd":
+            return False
+        children.append(child)
     first_row = children[0]
-    if not isinstance(first_row, Tag):
-        return False
     first_formula = _dd_first_formula_element(first_row)
     if first_formula is None:
         return False
-    # Multi-row display-formula blocks: preserve existing display-math-only
-    # behavior (a math-leading first row makes the whole all-<dd> block one
-    # equation block).
+    # Multi-row display-formula blocks: every row must qualify as a
+    # display-formula row.  This keeps sole/primary formula rows (including
+    # sole inline mwe-math rows) while rejecting mixed formula+prose rows.
     if len(children) > 1:
-        return True
+        return all(_is_display_formula_dl_row(row) for row in children)
     # Single-row: accept sole/primary display formulas, merged inline math,
     # and rows that carry trailing content (formula + punctuation/prose).
     dd_children = _significant_children(first_row)
@@ -272,6 +315,32 @@ def _is_indented_box_blockquote(ele: Tag) -> bool:
     if not ele.get_text(strip=True):
         return False
     return ele.find(["ul", "ol", "table", "blockquote", "pre"]) is None
+
+
+def _blockquote_box_kind(ele: Tag) -> _BlockquoteBoxKind | None:
+    """Return the blockquote-box rendering kind for *ele*, or ``None``.
+
+    One predicate for blockquote-box handling: ``SISTER`` for
+    ``sistersitebox``; ``QUOTE`` for ``<figure>``, any ``_BLOCKQUOTE_CLASSES``
+    class, or a thumbnail carrying a caption; ``INDENT`` for a borderless
+    classless ``<blockquote>`` box (an inner emitter detail).  Everything else
+    returns ``None``.
+    """
+    classes = frozenset(ele.get_attribute_list("class"))
+    if "sistersitebox" in classes:
+        return _BlockquoteBoxKind.SISTER
+    has_thumb_with_caption = "thumb" in classes and bool(
+        ele.find("div", class_="thumbcaption")
+    )
+    if (
+        ele.name == "figure"
+        or bool(_BLOCKQUOTE_CLASSES & classes)
+        or has_thumb_with_caption
+    ):
+        return _BlockquoteBoxKind.QUOTE
+    if _is_indented_box_blockquote(ele):
+        return _BlockquoteBoxKind.INDENT
+    return None
 
 
 def _dl_follows_p(ele: Tag) -> bool:

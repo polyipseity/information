@@ -1,21 +1,36 @@
 """LaTeX conversion for the convert_wiki pipeline.
 
-Converts HTML fragments from Wikipedia texhtml spans (``<math>`` alttext,
-``<span class="sfrac">``, radical notations, and nested formatting) into
-LaTeX strings.
+Converts HTML fragments into LaTeX strings: the contents of a Wikipedia
+texhtml span, an ``sfrac`` span, a radical notation, and the nested formatting
+inside them.
+
+``<math>`` ``alttext`` is not an input here.  It already holds LaTeX, and
+``WikiHtmlConverter._handle_math`` reads it in ``converter``, preparing it
+with ``_prepare_math_alttext``.  This module only writes ``alttext``, when it
+replaces a texhtml or ``sfrac`` span with a ``<math>`` element
+(``replace_texhtml_math_with_math``, ``replace_sfrac_with_math``).
 """
 
 import re
 from collections.abc import Iterable
 
-from bs4 import BeautifulSoup, NavigableString, PageElement, Tag
+from bs4 import (
+    BeautifulSoup,
+    CData,
+    Comment,
+    Doctype,
+    NavigableString,
+    PageElement,
+    Tag,
+)
+from bs4.element import Script, Stylesheet
 
 """Accent glyphs Wikipedia stacks above a base in its legacy math markup."""
 _ACCENT_COMMANDS: dict[str, str] = {
     "\u22c5": "\\dot",  # dot operator
     "\u02d9": "\\dot",  # dot above
     "\u00af": "\\bar",  # macron
-    "\u203e": "\\bar",  # overline
+    "\u203e": "\\overline",  # overline
     "\u02c6": "\\hat",  # modifier letter circumflex
     "\u02dc": "\\tilde",  # small tilde
     "\u02c7": "\\check",  # caron
@@ -79,6 +94,72 @@ _OPERATOR_REGEX = re.compile(
     + "|".join(sorted(_LATEX_OPERATORS, key=len, reverse=True))
     + ")(?![A-Za-z])"
 )
+"""Unicode Greek letters mapped to their LaTeX spellings."""
+_LATEX_GREEK: dict[str, str] = {
+    "\u0391": "A",
+    "\u0392": "B",
+    "\u0393": "{\\Gamma}",
+    "\u0394": "{\\Delta}",
+    "\u0395": "E",
+    "\u0396": "Z",
+    "\u0397": "H",
+    "\u0398": "{\\Theta}",
+    "\u0399": "I",
+    "\u039a": "K",
+    "\u039b": "{\\Lambda}",
+    "\u039c": "M",
+    "\u039d": "N",
+    "\u039e": "{\\Xi}",
+    "\u039f": "O",
+    "\u03a0": "{\\Pi}",
+    "\u03a1": "P",
+    "\u03a3": "{\\Sigma}",
+    "\u03a4": "T",
+    "\u03a5": "{\\Upsilon}",
+    "\u03a6": "{\\Phi}",
+    "\u03a7": "X",
+    "\u03a8": "{\\Psi}",
+    "\u03a9": "{\\Omega}",
+    "\u03b1": "{\\alpha}",
+    "\u03b2": "{\\beta}",
+    "\u03b3": "{\\gamma}",
+    "\u03b4": "{\\delta}",
+    "\u03b5": "{\\varepsilon}",
+    "\u03b6": "{\\zeta}",
+    "\u03b7": "{\\eta}",
+    "\u03b8": "{\\theta}",
+    "\u03b9": "{\\iota}",
+    "\u03ba": "{\\kappa}",
+    "\u03bb": "{\\lambda}",
+    "\u03bc": "{\\mu}",
+    "\u03bd": "{\\nu}",
+    "\u03be": "{\\xi}",
+    "\u03bf": "o",
+    "\u03c0": "{\\pi}",
+    "\u03c1": "{\\rho}",
+    "\u03c2": "{\\varsigma}",
+    "\u03c3": "{\\sigma}",
+    "\u03c4": "{\\tau}",
+    "\u03c5": "{\\upsilon}",
+    "\u03c6": "{\\varphi}",
+    "\u03c7": "{\\chi}",
+    "\u03c8": "{\\psi}",
+    "\u03c9": "{\\omega}",
+}
+"""LaTeX special-character escapes for plain text segments."""
+_LATEX_SPECIAL = str.maketrans(
+    {
+        "\\": "\\backslash{}",
+        "&": "\\&",
+        "%": "\\%",
+        "$": "\\$",
+        "#": "\\#",
+        "_": "\\_",
+        "{": "\\{",
+        "}": "\\}",
+        "~": "\\sim{}",
+    }
+)
 
 
 class LatexConverter:
@@ -124,47 +205,67 @@ class LatexConverter:
         if tag in ("i", "em"):
             return cls.texhtml_to_latex_children(ele.children)
         # Radical radicand (border-top span inside a nowrap).
-        if "border-top" in style:
+        if cls._is_border_top_radicand_style(style):
             return cls.texhtml_to_latex_children(ele.children)
         # Fallback: recurse into children (nowrap, num, den, tion, etc.).
         return cls.texhtml_to_latex_children(ele.children)
+
+    @staticmethod
+    def _is_border_top_radicand_style(style: str) -> bool:
+        """Whether *style* marks a radical vinculum (a real ``border-top``)."""
+        return re.search(r"border-top\s*:\s*(?!none)", style) is not None
 
     @classmethod
     def texhtml_to_latex_children(cls, children: Iterable[PageElement]) -> str:
         """Process children in batch, detecting radical patterns across siblings."""
         result_parts: list[str] = []
         child_list = list(children)
-        i = 0
-        while i < len(child_list):
-            child = child_list[i]
-            # Skip word joiners (U+2060) and whitespace-only text nodes.
-            if isinstance(child, NavigableString) and (
-                "\u2060" in str(child) or not str(child).strip()
-            ):
-                i += 1
+        # Significant children: skip metadata/embedded-program nodes and
+        # whitespace-only text nodes. A word joiner (U+2060) is stripped but the
+        # rest of the node is kept (handled as a transformed node below).
+        significant: list[tuple[int, PageElement]] = []
+        for index, child in enumerate(child_list):
+            if isinstance(child, (Comment, Doctype, CData, Script, Stylesheet)):
                 continue
+            if isinstance(child, NavigableString):
+                stripped = str(child).replace("\u2060", "")
+                if not stripped.strip():
+                    continue
+            significant.append((index, child))
+
+        i = 0
+        while i < len(significant):
+            _, child = significant[i]
+            # A word-joiner-bearing text node is significant but must be
+            # converted with the joiner removed.
+            if isinstance(child, NavigableString):
+                stripped = str(child).replace("\u2060", "")
+                if stripped != str(child):
+                    result_parts.append(cls.texhtml_to_latex(NavigableString(stripped)))
+                    i += 1
+                    continue
             # Detect radical patterns: [sup?] √ [border-top span]
             if (
                 isinstance(child, Tag)
                 and child.name == "sup"
-                and i + 2 < len(child_list)
+                and i + 2 < len(significant)
             ):
-                next1 = child_list[i + 1]
-                next2 = child_list[i + 2]
+                _, next1 = significant[i + 1]
+                _, next2 = significant[i + 2]
                 if (
                     cls._is_sqrt_entity(next1)
                     and isinstance(next2, Tag)
-                    and "border-top" in str(next2.get("style", ""))
+                    and cls._is_border_top_radicand_style(str(next2.get("style", "")))
                 ):
                     index = cls.texhtml_to_latex_children(child.children)
                     radicand = cls.texhtml_to_latex(next2)
                     result_parts.append(f"\\sqrt[{index}]{{{radicand}}}")
                     i += 3
                     continue
-            if cls._is_sqrt_entity(child) and i + 1 < len(child_list):
-                next1 = child_list[i + 1]
-                if isinstance(next1, Tag) and "border-top" in str(
-                    next1.get("style", "")
+            if cls._is_sqrt_entity(child) and i + 1 < len(significant):
+                _, next1 = significant[i + 1]
+                if isinstance(next1, Tag) and cls._is_border_top_radicand_style(
+                    str(next1.get("style", ""))
                 ):
                     radicand = cls.texhtml_to_latex(next1)
                     result_parts.append(f"\\sqrt{{{radicand}}}")
@@ -285,11 +386,17 @@ class LatexConverter:
 
     @staticmethod
     def _escape_latex_text(text: str) -> str:
-        """Escape LaTeX specials and Unicode Greek, mapping operator names.
+        r"""Escape LaTeX specials and Unicode Greek, mapping operator names.
 
         The text is split at operator names so each plain segment is escaped
-        exactly once; substituting the names after escaping would map the
-        ``sin`` in an escaped ``\\textbackslash{}`` a second time.
+        exactly once. This ordering matters because the operator replacement
+        inserts backslashes: ``sin`` becomes ``\sin`` here, and that inserted
+        backslash must not be re-escaped by the segment escaper.
+
+        U+22C5 (``\u22c5``) has two roles decided by position: as a lone glyph in
+        a stacked-block accent (see ``_ACCENT_COMMANDS`` / ``_accent_command``) it
+        is rendered as ``\dot{...}``; in plain text here it is a multiplication
+        dot rendered as ``\cdot{}``.
         """
         parts: list[str] = []
         start = 0
@@ -305,70 +412,6 @@ class LatexConverter:
     @staticmethod
     def _escape_latex_text_segment(text: str) -> str:
         """Escape LaTeX special characters and convert Unicode Greek in plain text."""
-        _LATEX_GREEK: dict[str, str] = {
-            "\u0391": "A",
-            "\u0392": "B",
-            "\u0393": "{\\Gamma}",
-            "\u0394": "{\\Delta}",
-            "\u0395": "E",
-            "\u0396": "Z",
-            "\u0397": "H",
-            "\u0398": "{\\Theta}",
-            "\u0399": "I",
-            "\u039a": "K",
-            "\u039b": "{\\Lambda}",
-            "\u039c": "M",
-            "\u039d": "N",
-            "\u039e": "{\\Xi}",
-            "\u039f": "O",
-            "\u03a0": "{\\Pi}",
-            "\u03a1": "P",
-            "\u03a3": "{\\Sigma}",
-            "\u03a4": "T",
-            "\u03a5": "{\\Upsilon}",
-            "\u03a6": "{\\Phi}",
-            "\u03a7": "X",
-            "\u03a8": "{\\Psi}",
-            "\u03a9": "{\\Omega}",
-            "\u03b1": "{\\alpha}",
-            "\u03b2": "{\\beta}",
-            "\u03b3": "{\\gamma}",
-            "\u03b4": "{\\delta}",
-            "\u03b5": "{\\varepsilon}",
-            "\u03b6": "{\\zeta}",
-            "\u03b7": "{\\eta}",
-            "\u03b8": "{\\theta}",
-            "\u03b9": "{\\iota}",
-            "\u03ba": "{\\kappa}",
-            "\u03bb": "{\\lambda}",
-            "\u03bc": "{\\mu}",
-            "\u03bd": "{\\nu}",
-            "\u03be": "{\\xi}",
-            "\u03bf": "o",
-            "\u03c0": "{\\pi}",
-            "\u03c1": "{\\rho}",
-            "\u03c2": "{\\varsigma}",
-            "\u03c3": "{\\sigma}",
-            "\u03c4": "{\\tau}",
-            "\u03c5": "{\\upsilon}",
-            "\u03c6": "{\\varphi}",
-            "\u03c7": "{\\chi}",
-            "\u03c8": "{\\psi}",
-            "\u03c9": "{\\omega}",
-        }
-        _LATEX_SPECIAL = str.maketrans(
-            {
-                "\\": "\\textbackslash{}",
-                "&": "\\&",
-                "%": "\\%",
-                "$": "\\$",
-                "#": "\\#",
-                "_": "\\_",
-                "{": "\\{",
-                "}": "\\}",
-                "~": "\\textasciitilde{}",
-            }
-        )
         text = text.translate(_LATEX_SPECIAL)
         for char, latex in _LATEX_GREEK.items():
             text = text.replace(char, latex)

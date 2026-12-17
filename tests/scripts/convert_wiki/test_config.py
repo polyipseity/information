@@ -8,7 +8,7 @@ import os
 from os import PathLike
 from pathlib import Path as PathlibPath
 
-from anyio import Path
+import pytest
 
 from scripts.convert_wiki import config as _mod
 
@@ -18,6 +18,10 @@ __all__ = ()
 
 class TestConstants:
     """Tests for module-level constants."""
+
+    def test_no_empty_name_prefix_policy(self) -> None:
+        """A permanently empty set is not a configuration surface."""
+        assert not hasattr(_mod, "_IGNORED_NAME_PREFIXES")
 
     def test_name_map_loaded(self, tmp_path: PathLike[str]) -> None:
         """_load_names_map should return a non-empty dict from JSONC only."""
@@ -43,52 +47,11 @@ class TestConstants:
         """_NAMES_MAP should be a dict loaded from the JSONC name map."""
         assert isinstance(_mod._NAMES_MAP, dict)  # noqa: SLF001
 
-
-class TestWithCwd:
-    """Tests for the _with_cwd context manager."""
-
-    def test_changes_and_restores_cwd(self, tmp_path: PathLike[str]) -> None:
-        """Should temporarily change the working directory and restore it."""
-        # We pass mock chdir/getcwd since we can't actually chdir without
-        # affecting other tests.
-
-        last_paths: list[str] = []
-
-        def tracking_chdir(path: str) -> None:
-            """Track chdir paths in order."""
-            last_paths.append(path)
-
-        with _mod._with_cwd(  # noqa: SLF001
-            Path("/tmp"), chdir=tracking_chdir
-        ):
-            pass
-        # Two calls: set to /tmp, then restore to original cwd.
-        assert len(last_paths) == 2
-        assert os.fspath(last_paths[0]) == os.fspath(Path("/tmp"))
-
-    def test_restores_cwd_on_exception(self) -> None:
-        """Should restore the original cwd even when the body raises."""
-        original_cwd = os.getcwd()
-        # _with_cwd catches the exception and restores cwd
-        cwds: list[str] = []
-
-        def tracking_getcwd() -> str:
-            """Return tracked cwd or original."""
-            if cwds:
-                return cwds[-1]
-            return original_cwd
-
-        def tracking_chdir(path: str) -> None:
-            """Track chdir by appending to cwds list."""
-            cwds.append(path)
-
-        try:
-            with _mod._with_cwd(  # noqa: SLF001
-                Path("/tmp"), chdir=tracking_chdir, getcwd=tracking_getcwd
-            ):
-                raise ValueError("test exception")
-        except ValueError:
-            pass
-
-        # cwd should be restored
-        assert cwds[-1] == original_cwd
+    def test_missing_names_map_names_the_repair(self, tmp_path: PathLike[str]) -> None:
+        """A missing name map must name the path and the command that creates it."""
+        missing = PathlibPath(os.fspath(tmp_path)) / "absent.jsonc"
+        with pytest.raises(RuntimeError, match=r"convert_wiki\.name_map\.jsonc") as exc:
+            _mod._load_names_map(missing)  # noqa: SLF001
+        message = str(exc.value)
+        assert str(missing) in message
+        assert "uv run -m scripts.convert_wiki --reprocess" in message

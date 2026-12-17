@@ -4,6 +4,7 @@ Covers individual tag handlers dispatched by ``_dispatch``, static/class
 utilities, and edge cases for each handler in ``converter.py``.
 """
 
+import inspect
 from os import PathLike
 from pathlib import Path
 
@@ -12,7 +13,9 @@ from anyio import Path as AnyioPath
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 from scripts.convert_wiki import config as _cfg
-from scripts.convert_wiki.converter import WikiHtmlConverter, _discards_subtree
+from scripts.convert_wiki import converter as _converter_module
+from scripts.convert_wiki import spacing
+from scripts.convert_wiki.converter import WikiHtmlConverter
 from scripts.convert_wiki.inline_context import (
     _in_inline_context,
     _is_display_formula_dl,
@@ -20,8 +23,8 @@ from scripts.convert_wiki.inline_context import (
 )
 from scripts.convert_wiki.latex import LatexConverter
 from scripts.convert_wiki.markdown_rewrite import _rewrite_link_target
-from scripts.convert_wiki.pipeline import _preprocess_html
-from scripts.convert_wiki.types import _RedirectInfo
+from scripts.convert_wiki.pipeline import _preprocess_html, wiki_html_to_plaintext
+from scripts.convert_wiki.types import _HandlerConfig, _RedirectInfo
 from tests.scripts.test_convert_wiki import _assert_markdownlint_clean
 
 """Public API of this test module (empty: no symbols are exported)."""
@@ -68,7 +71,7 @@ def _inline_math_span(alttext: str) -> str:
     )
 
 
-async def _convert(
+def _convert(
     converter: WikiHtmlConverter,
     html: str,
     redirect_map: dict[str, _RedirectInfo] | None = None,
@@ -79,7 +82,7 @@ async def _convert(
     """Shorthand to convert HTML fragment through the converter."""
     soup = BeautifulSoup(html, "html.parser")
     _preprocess_html(soup)
-    return await converter.convert(
+    return converter.convert(
         soup,
         out_to_archive=set(),
         redirect_map=redirect_map or {},
@@ -102,20 +105,20 @@ class TestMathHandling:
     @pytest.mark.anyio
     async def test_block_math(self, converter: WikiHtmlConverter) -> None:
         """Block math should be wrapped in ``$$...$$`` with outer spacing."""
-        result = await _convert(converter, _block_math_span(r"{\displaystyle f(x)}"))
+        result = _convert(converter, _block_math_span(r"{\displaystyle f(x)}"))
         assert "$$f(x)$$" in result
 
     @pytest.mark.anyio
     async def test_inline_math(self, converter: WikiHtmlConverter) -> None:
         """Inline math should be wrapped in ``$...$``."""
         html = f"<p>before {_inline_math_span(r'{\displaystyle a}')} after</p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "$a$" in result
 
     @pytest.mark.anyio
     async def test_math_empty_alttext(self, converter: WikiHtmlConverter) -> None:
         """Math with empty alttext should produce no delimiters."""
-        result = await _convert(
+        result = _convert(
             converter, '<math alttext=""><semantics><mrow></mrow></semantics></math>'
         )
         assert result == ""
@@ -123,7 +126,7 @@ class TestMathHandling:
     @pytest.mark.anyio
     async def test_math_missing_alttext(self, converter: WikiHtmlConverter) -> None:
         """Math without alttext attribute should produce empty output."""
-        result = await _convert(
+        result = _convert(
             converter, "<math><semantics><mrow></mrow></semantics></math>"
         )
         assert result == ""
@@ -141,7 +144,7 @@ class TestMathHandling:
     ) -> None:
         """Inline math trailing ``.`` or ``,`` should appear after closing ``$``."""
         html = f"<p>{_inline_math_span(r'{\displaystyle f(x)}')}{punct}</p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert expected in result
         assert f"f(x)\\,${punct}" not in result
 
@@ -157,7 +160,7 @@ class TestMathHandling:
             'xmlns="http://www.w3.org/1998/Math/MathML"></math></span>'
             "<mjx-container></mjx-container>even though</p>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "$, even though" in result
         assert result == "\n$\\ \\frac{1}{2\\pi\\sqrt{L C} }\\ $, even though\n\n"
 
@@ -180,7 +183,7 @@ class TestMathHandling:
     ) -> None:
         """Sole formula rows in ``<dd>``/``<dt>`` absorb external punct as block math."""
         html = f"<{container}>{_inline_math_span(latex)}{punct}</{container}>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert expected in result
         if punct == ".":
             assert result.count(punct) == 1
@@ -191,7 +194,7 @@ class TestMathHandling:
     ) -> None:
         """``<dd>`` rows with prose keep external punct outside inline math."""
         html = f"<dd>therefore {_inline_math_span(r'{\displaystyle f(x)}')}.</dd>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "$f(x)$." in result
         assert "$$f(x)\\,.$$" not in result
 
@@ -201,7 +204,7 @@ class TestMathHandling:
     ) -> None:
         """Internal punct in ``alttext`` must not be doubled by external absorption."""
         html = f"<dd>{_inline_math_span(r'{\displaystyle f(x).}')}</dd>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "$$f(x).$$" in result
         assert "$$f(x)..$$" not in result
 
@@ -212,7 +215,7 @@ class TestMathHandling:
         """External ``.`` after aligned env should land before ``\\end{aligned}``."""
         alttext = r"{\displaystyle \begin{aligned}a&=b\\c&=d\end{aligned}}"
         html = f"<dd>{_inline_math_span(alttext)}.</dd>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert r"d\,.\end{aligned}$$" in result
         assert r"\end{aligned}.$$" not in result
         assert result.count(".") == 1
@@ -224,7 +227,7 @@ class TestMathHandling:
         """Aligned env with external ``.`` in ``<p>`` should still be block math."""
         alttext = r"{\displaystyle \begin{aligned}x&=1\end{aligned}}"
         html = f"<p>{_inline_math_span(alttext)}.</p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert r"$$\begin{aligned}x&=1\,.\end{aligned}$$" in result
         assert result.count(".") == 1
 
@@ -279,20 +282,20 @@ class TestMathHandling:
             "</span>, after</p>"
             "</body>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "$\\frac{a}{2\\pi}$," in result
         assert "$$\\frac{a}{2\\pi}$$" not in result
 
     @pytest.mark.anyio
     async def test_math_displaystyle_prefix(self, converter: WikiHtmlConverter) -> None:
         """``\\displaystyle`` prefix should be stripped from alttext."""
-        result = await _convert(converter, _block_math_span(r"{\displaystyle E=mc^2}"))
+        result = _convert(converter, _block_math_span(r"{\displaystyle E=mc^2}"))
         assert "$$E=mc^2$$" in result
 
     @pytest.mark.anyio
     async def test_math_textstyle_prefix(self, converter: WikiHtmlConverter) -> None:
         """``\\textstyle`` prefix should be stripped from alttext."""
-        result = await _convert(converter, _block_math_span(r"{\textstyle \sum x}"))
+        result = _convert(converter, _block_math_span(r"{\textstyle \sum x}"))
         assert "$$\\sum x$$" in result
 
     @pytest.mark.anyio
@@ -300,7 +303,7 @@ class TestMathHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Trailing ``\\ `` should get an empty ``{}`` workaround."""
-        result = await _convert(converter, _block_math_span(r"{\displaystyle a\ }"))
+        result = _convert(converter, _block_math_span(r"{\displaystyle a\ }"))
         assert "$$a\\ {}$$" in result or "$$a\\{}$$" in result
 
     @pytest.mark.anyio
@@ -308,7 +311,7 @@ class TestMathHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """``\\!`` and ``\\negthinspace`` before ``_``/``^`` should become ``\\mkern-3mu``."""
-        result = await _convert(converter, _block_math_span(r"{\displaystyle a\!_{b}}"))
+        result = _convert(converter, _block_math_span(r"{\displaystyle a\!_{b}}"))
         assert "\\mkern-3mu" in result
 
     @pytest.mark.anyio
@@ -316,9 +319,7 @@ class TestMathHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Flashcard delimiters within math should be space-separated."""
-        result = await _convert(
-            converter, _block_math_span(r"{\displaystyle {@{text}@}}")
-        )
+        result = _convert(converter, _block_math_span(r"{\displaystyle {@{text}@}}"))
         assert "{ @ {text} @ }" in result
 
     @pytest.mark.anyio
@@ -374,7 +375,7 @@ class TestMathHandling:
             f"<dl><dd>{_block_math_span(r'{\displaystyle f(x)}')}</dd></dl>"
             "<p>for</p>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "\nby <p> &nbsp;&nbsp;&nbsp;&nbsp; $$f(x)$$ <p> for\n\n" in result
 
     @pytest.mark.anyio
@@ -387,7 +388,7 @@ class TestMathHandling:
             f"<dl><dt>{_block_math_span(r'{\displaystyle g(x)}')}</dt></dl>"
             "<p>for</p>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "\n\n$$g(x)$$\n" in result
         assert "$$g(x)$$\n\n\nfor" in result
 
@@ -402,7 +403,7 @@ class TestMathHandling:
             f"<dd>{_block_math_span(r'{\displaystyle g(x)}')}</dd>"
             "</dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "$$f(x)$$\n$$g(x)$$" in result
         assert "$$f(x)$$$$g(x)$$" not in result
 
@@ -423,8 +424,8 @@ class TestMathHandling:
             f"  <dd>{_block_math_span(r'{\displaystyle g(x)}')}</dd>\n"
             "</dl>"
         )
-        result_compact = await _convert(converter, compact)
-        result_spaced = await _convert(converter, spaced)
+        result_compact = _convert(converter, compact)
+        result_spaced = _convert(converter, spaced)
         assert result_compact == result_spaced
         assert "$$f(x)$$\n$$g(x)$$" in result_compact
 
@@ -441,7 +442,7 @@ class TestMathHandling:
             "</dl>"
             "<p>for</p>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert (
             "\nby <p> &nbsp;&nbsp;&nbsp;&nbsp; $$f(x)$$"
             " <br/> &nbsp;&nbsp;&nbsp;&nbsp; $$g(x)$$ <p> for\n\n" in result
@@ -458,7 +459,7 @@ class TestMathHandling:
             f"<dd>{_block_math_span(r'{\displaystyle g(x)}')}</dd>"
             "</dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "$$f(x)$$\n$$g(x)$$\n\n" in result
         assert "<br/>" not in result
 
@@ -475,7 +476,7 @@ class TestMathHandling:
             "</dl>"
             "</li></ul>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "- text <p> &nbsp;&nbsp;&nbsp;&nbsp;$$f(x)$$ <p> $$g(x)$$" in result
         assert "<br/>" not in result
 
@@ -491,7 +492,7 @@ class TestMathHandling:
             f"<dd>{_block_math_span(r'{\displaystyle b}')}</dd>"
             "</dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "term\n$$a$$\n$$b$$" in result
 
     @pytest.mark.anyio
@@ -503,7 +504,7 @@ class TestMathHandling:
             f"<dd>{_block_math_span(r'{\displaystyle F(x)}')}</dd>"
             "</dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "therefore $f(x)$." in result
         assert "$$F(x)$$" in result
         assert "$f(x)$.\n$$F(x)$$" in result
@@ -514,7 +515,7 @@ class TestMathHandling:
     ) -> None:
         """Block-classed math inside prose stays in line flow (Option A)."""
         html = f"<p>before {_block_math_span(r'{\displaystyle F(x)}')} after</p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "before $$F(x)$$ after" in result
 
     @pytest.mark.anyio
@@ -533,7 +534,7 @@ class TestMathHandling:
             "</div>"
             "</section>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert (
             "and the complexity is thus <p> &nbsp;&nbsp;&nbsp;&nbsp; $$O(n^2)\\,.$$"
@@ -556,7 +557,7 @@ class TestMathHandling:
             "<h3>Lehmer's GCD algorithm</h3>"
             "</section>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert (
             "and the complexity is thus <p> &nbsp;&nbsp;&nbsp;&nbsp; $$O(n^2)\\,.$$"
@@ -591,7 +592,7 @@ class TestMathHandling:
             "</div>"
             "</section>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert (
             "and the complexity is thus <p> &nbsp;&nbsp;&nbsp;&nbsp; $$O(n^2)\\,.$$"
@@ -615,7 +616,7 @@ class TestMathHandling:
             "</span>.</dd></dl>"
             "</li></ul>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "havegcd" not in result
         assert "have\\gcd" not in result
@@ -637,7 +638,7 @@ class TestMathHandling:
             '<span class="nowrap"><i>a</i>⋅<i>b</i></span>'
             '<span typeof="mw:Entity">|</span></span>.</dd></dl>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "havegcd" not in result
         assert "we have <p> &nbsp;&nbsp;&nbsp;&nbsp; $$" in result
@@ -657,7 +658,7 @@ class TestMathHandling:
             "gcd(<i>a</i>, <i>b</i>)</span> explained below</dd></dl>"
             "</li></ul>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "explained below" in result
         assert "gcd" in result
@@ -676,17 +677,75 @@ class TestLinkHandling:
     """Tests for ``_handle_anchor`` and ``_handle_selflink``."""
 
     @pytest.mark.anyio
+    async def test_link_to_a_heading_keeps_the_heading_spelling(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A self-link to a heading whose text has an underscore keeps the underscore."""
+        html = (
+            "<html><head><title>Page</title></head><body>"
+            '<h2 id="BEFORE_ONLY">BEFORE_ONLY</h2>'
+            '<p><a class="mw-selflink-fragment" href="#BEFORE_ONLY">link</a></p>'
+            "</body></html>"
+        )
+        result = _convert(converter, html)
+        assert "(#BEFORE_ONLY)" in result
+        assert "#BEFORE%20ONLY" not in result
+
+    @pytest.mark.anyio
+    async def test_link_to_a_spaced_heading_still_normalises(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """An id with an underscore and text with a space keeps emitting the space form."""
+        html = (
+            "<html><head><title>Page</title></head><body>"
+            '<h2 id="Principle_of_relativity">'
+            '<span class="mw-headline" id="Principle_of_relativity">Principle of relativity</span>'
+            "</h2>"
+            '<p><a class="mw-selflink-fragment" href="#Principle_of_relativity">link</a></p>'
+            "</body></html>"
+        )
+        result = _convert(converter, html)
+        assert "(#principle%20of%20relativity)" in result
+        assert "(#Principle_of_relativity)" not in result
+
+    @pytest.mark.anyio
+    async def test_heading_text_is_not_rewritten(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        r"""`## BEFORE\_ONLY` survives unchanged: the heading is the authority."""
+        result = _convert(
+            converter,
+            "<html><head><title>Page</title></head><body><h2>BEFORE_ONLY</h2></body></html>",
+        )
+        assert "## BEFORE\\_ONLY" in result
+
+    @pytest.mark.anyio
+    async def test_cross_document_fragment_is_normalised_even_when_current_heading_matches(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A cross-document fragment is normalised even if current page has that heading spelling."""
+        html = (
+            "<html><head><title>Page</title></head><body>"
+            "<h2>BEFORE_ONLY</h2>"
+            '<p><a title="Other page" href="/wiki/Other_page#BEFORE_ONLY">x</a></p>'
+            "</body></html>"
+        )
+        result = _convert(converter, html)
+        assert "(other%20page.md#BEFORE%20ONLY)" in result
+        assert "#BEFORE_ONLY" not in result.split("## BEFORE\\_ONLY", 1)[-1]
+
+    @pytest.mark.anyio
     async def test_simple_link(self, converter: WikiHtmlConverter) -> None:
         """A plain internal link should render as Markdown link."""
         html = '<a title="Target Page" href="/wiki/Target_Page">link text</a>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "[link text]" in result
 
     @pytest.mark.anyio
     async def test_link_with_fragment(self, converter: WikiHtmlConverter) -> None:
         """Internal link with fragment should include ``#fragment``."""
         html = '<a title="Target Page" href="/wiki/Target_Page#Section">text</a>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "#section" in result.lower() or "Section" in result
 
     @pytest.mark.anyio
@@ -707,7 +766,7 @@ class TestLinkHandling:
             '<a title="Hydrogen-like atom"'
             ' href="/wiki/Hydrogen-like_atom#Schr%C3%B6dinger_equation_in_a_spherically_symmetric_potential">text</a>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert (
             "(hydrogen-like%20atom.md"
             "#Schr\u00f6dinger%20equation%20in%20a%20spherically%20symmetric%20potential)"
@@ -723,7 +782,7 @@ class TestLinkHandling:
             '<a href="#Schr%C3%B6dinger_equation_in_a_spherically_symmetric_potential">'
             "text</a>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert (
             "(#Schr\u00f6dinger%20equation%20in%20a%20spherically%20symmetric%20potential)"
         ) in result
@@ -738,7 +797,7 @@ class TestLinkHandling:
             '<a href="./Special_relativity'
             '#Schr%C3%B6dinger_equation_in_a_spherically_symmetric_potential">t</a>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert (
             "(special%20relativity.md"
             "#Schr\u00f6dinger%20equation%20in%20a%20spherically%20symmetric%20potential)"
@@ -754,7 +813,7 @@ class TestLinkHandling:
             '<a title="Special:Search"'
             ' href="https://en.wikipedia.org/wiki/Special:Search#Foo%20Bar">t</a>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "#Foo%20Bar" in result
         assert "%25" not in result
 
@@ -776,7 +835,7 @@ class TestLinkHandling:
             '<a title="Hydrogen-like atom"'
             ' href="/wiki/Hydrogen-like_atom#Schr%C3%B6dinger_equation_in_a_spherically_symmetric_potential">text</a>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         target = result[result.index("](") + 2 : result.index(")")]
         assert _rewrite_link_target(target, {}, names_map=_cfg._NAMES_MAP) == target
 
@@ -784,14 +843,14 @@ class TestLinkHandling:
     async def test_external_link(self, converter: WikiHtmlConverter) -> None:
         """External link (``extiw`` class) should produce cross-language link."""
         html = '<a class="extiw" title="en:Target" href="https://en.wikipedia.org/wiki/Target">text</a>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "[text]" in result
 
     @pytest.mark.anyio
     async def test_selflink(self, converter: WikiHtmlConverter) -> None:
         """``mw-selflink`` class should produce a relative self-link."""
         html = '<a class="mw-selflink" href="/wiki/Current_Page">current</a>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "[current](" in result
 
     @pytest.mark.anyio
@@ -808,7 +867,7 @@ class TestLinkHandling:
             ' href="/wiki/Current_Page'
             '#Schr%C3%B6dinger_equation_in_a_spherically_symmetric_potential">t</a>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert (
             "(#Schr\u00f6dinger%20equation%20in%20a%20spherically%20symmetric%20potential)"
         ) in result
@@ -822,7 +881,7 @@ class TestLinkHandling:
         html = (
             '<p>before<link rel="mw:PageProp/Category" href="./Category:Foo"/>after</p>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "beforeafter" in result
         assert "Category:Foo" not in result
 
@@ -835,7 +894,7 @@ class TestLinkHandling:
             '<div class="shortdescription">Approach to general relativity</div>'
             '<div class="hatnote">This article is about general tetrads.</div>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == (
             "Approach to general relativity\n\n- This article is about general tetrads.\n"
         )
@@ -844,7 +903,7 @@ class TestLinkHandling:
     async def test_link_new_page(self, converter: WikiHtmlConverter) -> None:
         """``new`` class indicates page does not exist; suffix should be stripped."""
         html = '<a class="new" title="Missing Page (page does not exist)" href="/wiki/Missing_Page">missing</a>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "[missing]" in result
 
     @pytest.mark.anyio
@@ -858,7 +917,7 @@ class TestLinkHandling:
             converted_wiki_lang_dir=AnyioPath(tmp_path) / "general" / "eng",
         )
         html = '<a title="Source Page" href="/wiki/Source_Page">src</a>'
-        result = await _convert(
+        result = _convert(
             converter,
             html,
             redirect_map={"Source Page": _RedirectInfo(to="Dest Page")},
@@ -869,7 +928,7 @@ class TestLinkHandling:
     async def test_link_strips_newlines(self, converter: WikiHtmlConverter) -> None:
         """Display text newlines should become `` <br/> ``."""
         html = '<a title="P" href="/wiki/P">line1\nline2</a>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "line1 line2" in result
         assert "\n" not in result
 
@@ -877,7 +936,7 @@ class TestLinkHandling:
     async def test_link_bad_title_ignored(self, converter: WikiHtmlConverter) -> None:
         """Titles in the bad-titles list should be rendered as plain text."""
         html = '<a title="[1]" href="/wiki/%5B1%5D">[1]</a>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "[1]" in result
 
     @pytest.mark.anyio
@@ -894,7 +953,7 @@ class TestLinkHandling:
             ' href="/wiki/Segal%E2%80%93Bargmann_space'
             '#The%20Segal.E2.80.93Bargmann%20transform">text</a>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "#the%20Segal\u2013Bargmann%20transform)" in result
         assert ".E2" not in result
 
@@ -913,7 +972,7 @@ class TestLinkHandling:
             '<a class="mw-selflink-fragment"'
             ' href="/wiki/Current_Page#Section.28">link</a>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "#section.28)" in result.lower()
 
     @pytest.mark.anyio
@@ -925,7 +984,7 @@ class TestLinkHandling:
             '<a href="https://en.wikipedia.org/wiki/Wikipedia:Content%20forks'
             '#Article%20spinoffs%3A%20.22Summary%20style.22">link</a>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert ".22" not in result
         assert "Summary" in result
 
@@ -944,21 +1003,21 @@ class TestImageHandling:
     async def test_image_with_alt(self, converter: WikiHtmlConverter) -> None:
         """Image with alt text should render with that alt text."""
         html = '<img src="//upload.wikimedia.org/wikipedia/en/example.png" alt="Example Image"/>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "![Example Image]" in result
 
     @pytest.mark.anyio
     async def test_image_no_alt(self, converter: WikiHtmlConverter) -> None:
         """Image without alt should fall back to filename or empty."""
         html = '<img src="//upload.wikimedia.org/wikipedia/en/test.png"/>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "![" in result
 
     @pytest.mark.anyio
     async def test_image_in_inline_context(self, converter: WikiHtmlConverter) -> None:
         """Image inside a list item should not append ``\\n\\n``."""
         html = '<li><img src="//upload.wikimedia.org/wikipedia/en/example.png" alt="A"/></li>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         # Inside <li>, image should not get trailing \n\n.
         assert "\\n\\n" not in result
 
@@ -968,7 +1027,7 @@ class TestImageHandling:
     ) -> None:
         """Standalone image should append ``\\n\\n``."""
         html = '<img src="//upload.wikimedia.org/wikipedia/en/example.png" alt="A"/>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         # The image itself gets \n\n from the handler.
         assert "\n\n" in result
 
@@ -984,7 +1043,7 @@ class TestImageHandling:
         )
         soup = BeautifulSoup(html, "html.parser")
         out_to_archive: set[str] = set()
-        result = await converter.convert(
+        result = converter.convert(
             soup,
             out_to_archive=out_to_archive,
             redirect_map={},
@@ -1006,7 +1065,7 @@ class TestImageHandling:
         )
         soup = BeautifulSoup(html, "html.parser")
         out_to_archive: set[str] = set()
-        result = await converter.convert(
+        result = converter.convert(
             soup,
             out_to_archive=out_to_archive,
             redirect_map={},
@@ -1027,7 +1086,7 @@ class TestImageHandling:
         )
         soup = BeautifulSoup(html, "html.parser")
         out_to_archive: set[str] = set()
-        result = await converter.convert(
+        result = converter.convert(
             soup,
             out_to_archive=out_to_archive,
             redirect_map={},
@@ -1050,7 +1109,7 @@ class TestImageHandling:
         )
         soup = BeautifulSoup(html, "html.parser")
         out_to_archive: set[str] = set()
-        result = await converter.convert(
+        result = converter.convert(
             soup,
             out_to_archive=out_to_archive,
             redirect_map={},
@@ -1074,7 +1133,7 @@ class TestImageHandling:
         )
         soup = BeautifulSoup(html, "html.parser")
         out_to_archive: set[str] = set()
-        result = await converter.convert(
+        result = converter.convert(
             soup,
             out_to_archive=out_to_archive,
             redirect_map={},
@@ -1095,7 +1154,7 @@ class TestImageHandling:
         )
         soup = BeautifulSoup(html, "html.parser")
         out_to_archive: set[str] = set()
-        result = await converter.convert(
+        result = converter.convert(
             soup,
             out_to_archive=out_to_archive,
             redirect_map={},
@@ -1123,7 +1182,7 @@ class TestVideoHandling:
             '<video resource="/wiki/File:Rotation_table.ogv" '
             'data-mwtitle="Rotation_table.ogv"></video>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "![File:Rotation table.ogv]" in result
 
     @pytest.mark.anyio
@@ -1132,7 +1191,7 @@ class TestVideoHandling:
     ) -> None:
         """Video lacking ``resource`` should fall back to ``data-mwtitle``."""
         html = '<video data-mwtitle="Rotation_table.ogv"></video>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "![File:Rotation table.ogv]" in result
 
     @pytest.mark.anyio
@@ -1143,7 +1202,7 @@ class TestVideoHandling:
             '<source src="//upload.wikimedia.org/wikipedia/commons/'
             '9/93/Rotation_table.ogv"></source></video>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "![File:Rotation table.ogv]" in result
 
     @pytest.mark.anyio
@@ -1157,7 +1216,7 @@ class TestVideoHandling:
         )
         soup = BeautifulSoup(html, "html.parser")
         converter._image_metadata = {"File:Rotation table.ogv": "A spinning table."}
-        result = await converter.convert(
+        result = converter.convert(
             soup,
             out_to_archive=set(),
             redirect_map={},
@@ -1179,13 +1238,13 @@ class TestParagraphHandling:
     @pytest.mark.anyio
     async def test_simple_paragraph(self, converter: WikiHtmlConverter) -> None:
         """A basic paragraph should be wrapped with newlines."""
-        result = await _convert(converter, "<p>Hello world</p>")
+        result = _convert(converter, "<p>Hello world</p>")
         assert "\nHello world\n\n" in result
 
     @pytest.mark.anyio
     async def test_paragraph_in_table_cell(self, converter: WikiHtmlConverter) -> None:
         """Paragraph inside a table cell should not add outer spacing."""
-        result = await _convert(
+        result = _convert(
             converter, "<table><tr><td><p>cell text</p></td></tr></table>"
         )
         assert "cell text" in result
@@ -1195,7 +1254,7 @@ class TestParagraphHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Multiple spaces and newlines inside a paragraph should collapse."""
-        result = await _convert(converter, "<p>  spaced    \n  text  </p>")
+        result = _convert(converter, "<p>  spaced    \n  text  </p>")
         assert "\nspaced text\n\n" in result
 
     @pytest.mark.anyio
@@ -1203,7 +1262,7 @@ class TestParagraphHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Two prose paragraphs in one cell join with the `` <p> `` separator."""
-        result = await _convert(
+        result = _convert(
             converter,
             "<table><tr><td><p>alpha</p><p>beta</p></td></tr></table>",
         )
@@ -1214,7 +1273,7 @@ class TestParagraphHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A display-math paragraph joins the prose above it, no line break."""
-        result = await _convert(
+        result = _convert(
             converter,
             "<table><tr><td><p>alpha</p>"
             '<p><span class="mwe-math-element mwe-math-element-block">'
@@ -1236,25 +1295,25 @@ class TestHeaderHandling:
     @pytest.mark.anyio
     async def test_h2(self, converter: WikiHtmlConverter) -> None:
         """``h2`` should render as ``## heading``."""
-        result = await _convert(converter, "<h2>Section Title</h2>")
+        result = _convert(converter, "<h2>Section Title</h2>")
         assert "## Section Title" in result
 
     @pytest.mark.anyio
     async def test_h3(self, converter: WikiHtmlConverter) -> None:
         """``h3`` should render as ``### heading``."""
-        result = await _convert(converter, "<h3>Sub Section</h3>")
+        result = _convert(converter, "<h3>Sub Section</h3>")
         assert "### Sub Section" in result
 
     @pytest.mark.anyio
     async def test_h1(self, converter: WikiHtmlConverter) -> None:
         """``h1`` should render as ``# heading``."""
-        result = await _convert(converter, "<h1>Main Title</h1>")
+        result = _convert(converter, "<h1>Main Title</h1>")
         assert "# Main Title" in result
 
     @pytest.mark.anyio
     async def test_header_trailing_newlines(self, converter: WikiHtmlConverter) -> None:
         """Header should be followed by ``\\n\\n``."""
-        result = await _convert(converter, "<h2>Title</h2><p>text</p>")
+        result = _convert(converter, "<h2>Title</h2><p>text</p>")
         assert "## title\n\n" in result or "## title\n" in result
 
     @pytest.mark.anyio
@@ -1262,7 +1321,7 @@ class TestHeaderHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A ``<head><title>`` renders as a level-1 heading via the shared path."""
-        result = await _convert(
+        result = _convert(
             converter,
             "<html><head><title>Special relativity</title></head>"
             "<body><p>Body text</p></body></html>",
@@ -1275,7 +1334,7 @@ class TestHeaderHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Title casing goes through ``_fix_name_maybe`` like any other heading."""
-        result = await _convert(
+        result = _convert(
             converter,
             "<html><head><title>Routhian mechanics</title></head>"
             "<body><h2>Overview</h2></body></html>",
@@ -1288,7 +1347,7 @@ class TestHeaderHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """``<title>`` outside ``<head>`` must not be promoted to a heading."""
-        result = await _convert(converter, "<svg><title>Icon</title></svg><p>After</p>")
+        result = _convert(converter, "<svg><title>Icon</title></svg><p>After</p>")
         assert "# Icon" not in result
         assert "Icon" in result
 
@@ -1297,12 +1356,29 @@ class TestHeaderHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """The title participates in the shared heading dedup state."""
-        result = await _convert(
+        result = _convert(
             converter,
             "<html><head><title>Physics</title></head>"
             "<body><h1>Physics</h1></body></html>",
         )
         assert "<!-- markdownlint-disable-next-line MD024 -->" in result
+
+    def test_md024_suppression_marks_the_later_shallow_heading(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A repeated heading registers in document order, not level by level.
+
+        The first ``<h2>Same</h2>`` sits two wrappers deeper than the second,
+        so a walk that completes shallower nodes first registers the second
+        heading first and puts the MD024 comment on the earlier, deeper one.
+        Document order puts it on the later heading, which is the repeat
+        markdownlint has to be told to ignore.
+        """
+        result = _convert(converter, "<div><div><h2>Same</h2></div></div><h2>Same</h2>")
+        assert (
+            result
+            == "## same\n\n<!-- markdownlint-disable-next-line MD024 -->\n## same\n\n"
+        )
 
     @pytest.mark.anyio
     async def test_heading_anchor_span_preserves_text(
@@ -1315,7 +1391,7 @@ class TestHeaderHandling:
             '<span class="anchor" id="parallel_circuit_anchor">Parallel circuit</span>'
             "</h2></div>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert (
             result.strip()
             == '<a id="parallel circuit anchor"></a>\n\n## parallel circuit'
@@ -1335,25 +1411,25 @@ class TestBoldItalicHandling:
     @pytest.mark.anyio
     async def test_bold(self, converter: WikiHtmlConverter) -> None:
         """``<b>`` should render as Markdown bold."""
-        result = await _convert(converter, "<b>bold text</b>")
+        result = _convert(converter, "<b>bold text</b>")
         assert "__bold text__" in result
 
     @pytest.mark.anyio
     async def test_italic(self, converter: WikiHtmlConverter) -> None:
         """``<i>`` should render as Markdown italic."""
-        result = await _convert(converter, "<i>italic text</i>")
+        result = _convert(converter, "<i>italic text</i>")
         assert "_italic text_" in result
 
     @pytest.mark.anyio
     async def test_bold_and_italic(self, converter: WikiHtmlConverter) -> None:
         """Nested ``<b><i>`` should produce ``__ _text_ __``."""
-        result = await _convert(converter, "<b><i>both</i></b>")
+        result = _convert(converter, "<b><i>both</i></b>")
         assert "__" in result and "_" in result
 
     @pytest.mark.anyio
     async def test_bold_adjacent_to_text(self, converter: WikiHtmlConverter) -> None:
         """Bold adjacent to text should insert separator."""
-        result = await _convert(converter, "<p>a<b>b</b>c</p>")
+        result = _convert(converter, "<p>a<b>b</b>c</p>")
         # The separator keeps bold from merging with adjacent text.
         assert "a" in result and "b" in result and "c" in result
 
@@ -1363,7 +1439,7 @@ class TestBoldItalicHandling:
     ) -> None:
         """Separator inserted when emphasis is the sole child of a span."""
         html = '<p><span class="texhtml"><i>n</i></span>th-order</p>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "_n_<!-- markdown separator -->th-order" in result
 
     @pytest.mark.anyio
@@ -1376,7 +1452,7 @@ class TestBoldItalicHandling:
         server-rendered capture carries no ``font-style`` on the span.
         """
         html = '<p>The variable <span class="texhtml mvar">a</span> is fixed.</p>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "_a_" in result
 
     @pytest.mark.anyio
@@ -1385,7 +1461,7 @@ class TestBoldItalicHandling:
     ) -> None:
         """A ``texhtml`` span without ``mvar`` keeps its upright letters."""
         html = '<p>The letter <span class="texhtml">a</span> is plain.</p>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "_a_" not in result
 
     @pytest.mark.anyio
@@ -1397,7 +1473,7 @@ class TestBoldItalicHandling:
             '<p>The variable <span class="texhtml mvar" '
             'style="font-style: italic">a</span> is fixed.</p>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "__a__" not in result
         assert "_a_" in result
 
@@ -1406,7 +1482,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Two bold runs with nothing between them are kept apart."""
-        result = await _convert(converter, "<p><b>a</b><b>b</b></p>")
+        result = _convert(converter, "<p><b>a</b><b>b</b></p>")
         assert "__a__<!-- markdown separator -->__b__" in result
 
     @pytest.mark.anyio
@@ -1420,7 +1496,7 @@ class TestBoldItalicHandling:
         therefore cannot be the neighbour that separates the two bold runs.
         """
         html = '<p><b>a</b><span style="font-style:italic"> </span><b>b</b></p>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "__a__<!-- markdown separator -->__b__" in result
 
     @pytest.mark.anyio
@@ -1428,7 +1504,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """An empty span renders nothing, so it is not the adjacent token."""
-        result = await _convert(converter, "<p><b>a</b><span></span><b>b</b></p>")
+        result = _convert(converter, "<p><b>a</b><span></span><b>b</b></p>")
         assert "__a__<!-- markdown separator -->__b__" in result
 
     @pytest.mark.anyio
@@ -1441,7 +1517,7 @@ class TestBoldItalicHandling:
         its children's: non-empty contents are not enough to count as content.
         """
         html = "<p><b>a</b><span><span></span></span><b>b</b></p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "__a__<!-- markdown separator -->__b__" in result
 
     @pytest.mark.anyio
@@ -1459,7 +1535,7 @@ class TestBoldItalicHandling:
             '<p>x<span class="mw-editsection">↑</span> y</p>',
             '<p>x <span class="mw-editsection">↑</span>y</p>',
         ):
-            assert "x y" in await _convert(converter, html)
+            assert "x y" in _convert(converter, html)
 
     @pytest.mark.anyio
     async def test_separator_past_empty_entity_span(
@@ -1467,7 +1543,7 @@ class TestBoldItalicHandling:
     ) -> None:
         """An empty ``mw:Entity`` span renders nothing either."""
         html = '<p><b>a</b><span typeof="mw:Entity"></span><b>b</b></p>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "__a__<!-- markdown separator -->__b__" in result
 
     @pytest.mark.anyio
@@ -1479,7 +1555,7 @@ class TestBoldItalicHandling:
         The whitespace branch renders the space, so the span is not empty and
         must not be skipped in favour of the emphasis run beyond it.
         """
-        result = await _convert(converter, "<p><b>a</b><span> </span><b>b</b></p>")
+        result = _convert(converter, "<p><b>a</b><span> </span><b>b</b></p>")
         assert "__a__ __b__" in result
         assert "markdown separator" not in result
 
@@ -1492,7 +1568,7 @@ class TestBoldItalicHandling:
         ``_nearest_edge_is_word`` must look past transparent spans to find
         the next rendered element, so the space before the span survives.
         """
-        result = await _convert(converter, "<p><b>x</b> <span> </span>y</p>")
+        result = _convert(converter, "<p><b>x</b> <span> </span>y</p>")
         assert "__x__ y" in result
 
     @pytest.mark.anyio
@@ -1504,7 +1580,7 @@ class TestBoldItalicHandling:
         ``_needs_separator_after`` descends into transparent spans; a
         whitespace-only span is a gap that needs a markdown separator.
         """
-        result = await _convert(converter, "<p><b>a</b><span> </span><b>b</b></p>")
+        result = _convert(converter, "<p><b>a</b><span> </span><b>b</b></p>")
         assert "__a__ __b__" in result
 
     @pytest.mark.anyio
@@ -1516,7 +1592,7 @@ class TestBoldItalicHandling:
         ``\xa0`` is rendered content, not a gap, so no markdown separator
         is needed — the \xa0 itself provides the separation.
         """
-        result = await _convert(converter, "<p><b>a</b><span>\xa0</span><b>b</b></p>")
+        result = _convert(converter, "<p><b>a</b><span>\xa0</span><b>b</b></p>")
         assert "markdown separator" not in result
         # The \xa0 renders as a space between the two bold runs
         assert "__a__ __b__" in result
@@ -1526,7 +1602,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A literal space between emphasis runs stays a space."""
-        result = await _convert(converter, "<p><b>a</b> <b>b</b></p>")
+        result = _convert(converter, "<p><b>a</b> <b>b</b></p>")
         assert "__a__ __b__" in result
         assert "markdown separator" not in result
 
@@ -1536,7 +1612,7 @@ class TestBoldItalicHandling:
     ) -> None:
         """Separator inserted before emphasis inside a span (symmetric)."""
         html = '<p>d<span class="texhtml"><i>n</i></span>th</p>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "d<!-- markdown separator -->_n_" in result
 
     @pytest.mark.anyio
@@ -1544,7 +1620,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """U+2212 MINUS SIGN before emphasis needs a separator marker."""
-        result = await _convert(converter, "<p>\u2212<i>i</i></p>")
+        result = _convert(converter, "<p>\u2212<i>i</i></p>")
         assert "\u2212<!-- markdown separator -->_i_" in result
 
     @pytest.mark.anyio
@@ -1552,7 +1628,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """U+00B7 MIDDLE DOT needs no separator marker around emphasis."""
-        result = await _convert(converter, "<p>x\u00b7<i>f</i>(x)</p>")
+        result = _convert(converter, "<p>x\u00b7<i>f</i>(x)</p>")
         assert "x\u00b7_f_\\(x\\)" in result
         assert "<!-- markdown separator -->" not in result
 
@@ -1570,7 +1646,7 @@ class TestBoldItalicHandling:
             "<b>x</b>,<span>\xa0</span><b>\u03be</b>"
             '<span typeof="mw:Entity">\u27e9</span></p>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "\u27e8__x__, __\u03be__\u27e9" in result
         assert "<!-- markdown separator -->" not in result
 
@@ -1585,7 +1661,7 @@ class TestBoldItalicHandling:
         reached the output.
         """
         html = r'<p><i>i</i><span class="mathcal">S</span>\[\varphi\]</p>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "_i_<!-- markdown separator -->S" in result
 
     @pytest.mark.anyio
@@ -1594,7 +1670,7 @@ class TestBoldItalicHandling:
     ) -> None:
         """The separator test sees through nested transparent spans."""
         html = "<p><i>a</i><span><span>x</span></span></p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "_a_<!-- markdown separator -->x" in result
 
     @pytest.mark.anyio
@@ -1607,7 +1683,7 @@ class TestBoldItalicHandling:
         U+2032 PRIME, U+2019 RIGHT SINGLE QUOTE and U+2018 LEFT SINGLE QUOTE
         are general-category ``P``, so no marker may be emitted around them.
         """
-        result = await _convert(converter, f"<p><i>t</i>{character}</p>")
+        result = _convert(converter, f"<p><i>t</i>{character}</p>")
         assert "<!-- markdown separator -->" not in result
         assert f"_t_{character}" in result
 
@@ -1625,7 +1701,7 @@ class TestBoldItalicHandling:
         swallowed and the emphasis never renders -- ``∂_L_`` comes out as
         the literal characters.  The separator is what keeps it an emphasis.
         """
-        result = await _convert(converter, f"<p><i>t</i>{character}</p>")
+        result = _convert(converter, f"<p><i>t</i>{character}</p>")
         assert f"_t_<!-- markdown separator -->{character}" in result
 
     @pytest.mark.anyio
@@ -1641,7 +1717,7 @@ class TestBoldItalicHandling:
         ``_`` is itself a Markdown special character and reaches the output
         escaped, so the assertion matches the escaped spelling.
         """
-        result = await _convert(converter, f"<p><i>L</i>{character}\u2202<i>v</i></p>")
+        result = _convert(converter, f"<p><i>L</i>{character}\u2202<i>v</i></p>")
         assert f"_L_<!-- markdown separator -->{escaped}" in result
 
     @pytest.mark.anyio
@@ -1654,7 +1730,7 @@ class TestBoldItalicHandling:
         emphasis must not add a second one.
         """
         html = '<p><i>a</i><span style="font-weight:bold">b</span></p>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "_a_<!-- markdown separator -->__b__" in result
         assert "<!-- markdown separator --><!-- markdown separator -->" not in result
 
@@ -1667,37 +1743,37 @@ class TestBoldItalicHandling:
         U+2212 is general-category S and so a separator, but ``−t`` binds as
         one term and therefore still needs its marker.
         """
-        result = await _convert(converter, "<p>\u2212<i>t</i></p>")
+        result = _convert(converter, "<p>\u2212<i>t</i></p>")
         assert "\u2212<!-- markdown separator -->_t_" in result
 
     @pytest.mark.anyio
     async def test_strong(self, converter: WikiHtmlConverter) -> None:
         """``<strong>`` should render as bold."""
-        result = await _convert(converter, "<strong>strong</strong>")
+        result = _convert(converter, "<strong>strong</strong>")
         assert "__strong__" in result
 
     @pytest.mark.anyio
     async def test_em(self, converter: WikiHtmlConverter) -> None:
         """``<em>`` should render as italic."""
-        result = await _convert(converter, "<em>emphasized</em>")
+        result = _convert(converter, "<em>emphasized</em>")
         assert "_emphasized_" in result
 
     @pytest.mark.anyio
     async def test_italic_bare_url(self, converter: WikiHtmlConverter) -> None:
         """Bare ``www.`` URL in ``<i>`` should be wrapped in autolink brackets."""
-        result = await _convert(converter, "<i>www.astro.uvic.ca</i>")
+        result = _convert(converter, "<i>www.astro.uvic.ca</i>")
         assert "_<www.astro.uvic.ca>_" in result
 
     @pytest.mark.anyio
     async def test_italic_bare_https_url(self, converter: WikiHtmlConverter) -> None:
         """Bare ``https://`` URL in ``<i>`` should be wrapped in autolink brackets."""
-        result = await _convert(converter, "<i>https://example.com/path</i>")
+        result = _convert(converter, "<i>https://example.com/path</i>")
         assert "_<https://example.com/path>_" in result
 
     @pytest.mark.anyio
     async def test_bold_bare_url(self, converter: WikiHtmlConverter) -> None:
         """Bare URL in ``<b>`` should be wrapped in autolink brackets."""
-        result = await _convert(converter, "<b>www.example.com</b>")
+        result = _convert(converter, "<b>www.example.com</b>")
         assert "__<www.example.com>__" in result
 
     @pytest.mark.anyio
@@ -1705,7 +1781,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Plain text in ``<i>`` should not be wrapped."""
-        result = await _convert(converter, "<i>plain text</i>")
+        result = _convert(converter, "<i>plain text</i>")
         assert "_plain text_" in result
 
     @pytest.mark.anyio
@@ -1713,9 +1789,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Link destination inside ``<i>`` should not be wrapped."""
-        result = await _convert(
-            converter, '<i><a href="https://x.example/y">label</a></i>'
-        )
+        result = _convert(converter, '<i><a href="https://x.example/y">label</a></i>')
         assert "_[label](https://x.example/y)_" in result
 
     @pytest.mark.anyio
@@ -1723,7 +1797,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Code span inside ``<i>`` should not be wrapped."""
-        result = await _convert(converter, "<i><code>x</code></i>")
+        result = _convert(converter, "<i><code>x</code></i>")
         assert "_`x`_" in result
 
     @pytest.mark.anyio
@@ -1731,7 +1805,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Trailing period stays inside autolink brackets."""
-        result = await _convert(converter, "<i>www.example.com.</i>")
+        result = _convert(converter, "<i>www.example.com.</i>")
         assert "_<www.example.com.>_" in result
 
     @pytest.mark.anyio
@@ -1739,7 +1813,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Adjacent ``<i>``/``<b>`` tags should be separated by a marker."""
-        result = await _convert(converter, "<p><i>δ</i><b>r</b></p>")
+        result = _convert(converter, "<p><i>δ</i><b>r</b></p>")
         assert "_δ_<!-- markdown separator -->__r__" in result
 
     @pytest.mark.anyio
@@ -1747,7 +1821,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Adjacent ``<b>``/``<i>`` tags should be separated by a marker."""
-        result = await _convert(converter, "<p><b>r</b><i>δ</i></p>")
+        result = _convert(converter, "<p><b>r</b><i>δ</i></p>")
         assert "__r__<!-- markdown separator -->_δ_" in result
 
     @pytest.mark.anyio
@@ -1755,7 +1829,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Adjacent emphasis tags inside a ``<span>`` should be separated."""
-        result = await _convert(
+        result = _convert(
             converter, '<p><span class="nowrap"><i>δ</i><b>r</b></span></p>'
         )
         assert "_δ_<!-- markdown separator -->__r__" in result
@@ -1765,7 +1839,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Emphasis tags in sibling spans should still be separated."""
-        result = await _convert(
+        result = _convert(
             converter, "<p><span><i>δ</i></span><span><b>r</b></span></p>"
         )
         assert "_δ_<!-- markdown separator -->__r__" in result
@@ -1775,7 +1849,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Emphasis tags with text between them need no separator."""
-        result = await _convert(converter, "<p><i>x</i> text <b>y</b></p>")
+        result = _convert(converter, "<p><i>x</i> text <b>y</b></p>")
         assert "<!-- markdown separator -->" not in result
 
     @pytest.mark.anyio
@@ -1783,7 +1857,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """``<sub>`` renders raw HTML and needs no separator."""
-        result = await _convert(converter, "<p><b>x</b><sup>2</sup></p>")
+        result = _convert(converter, "<p><b>x</b><sup>2</sup></p>")
         assert "<!-- markdown separator -->" not in result
 
     @pytest.mark.anyio
@@ -1791,7 +1865,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Emphasis nested in ``<sub>`` should not trigger a separator."""
-        result = await _convert(converter, "<p><i>x</i><sub><i>y</i></sub></p>")
+        result = _convert(converter, "<p><i>x</i><sub><i>y</i></sub></p>")
         assert "<!-- markdown separator -->" not in result
 
     @pytest.mark.anyio
@@ -1803,16 +1877,42 @@ class TestBoldItalicHandling:
         bold = soup.find("b")
         assert bold is not None
         assert bold.previous_sibling is not None
-        assert WikiHtmlConverter._needs_separator_before(bold.previous_sibling)
+        assert spacing._needs_separator_before(bold.previous_sibling)
         sup = soup.find("sup")
         assert sup is None
         soup = BeautifulSoup("<p><sup>2</sup></p>", "html.parser")
-        assert WikiHtmlConverter._needs_separator_before(soup.sup) is False
+        assert spacing._needs_separator_before(soup.sup) is False
+
+    def test_separator_directions_symmetrical_for_tight_math_sign(
+        self,
+    ) -> None:
+        """Before/after answer the same question for the same character.
+
+        ``+_i_`` and ``_i_+`` both need a separator (tight-math sign).
+        ``1`` next to ``_d_`` needs a marker in both directions (word char).
+        """
+        plus_before = BeautifulSoup("<p>+<i>i</i></p>", "html.parser").find("i")
+        assert plus_before is not None
+        assert plus_before.previous_sibling is not None
+        plus_after = BeautifulSoup("<p><i>i</i>+</p>", "html.parser").find("i")
+        assert plus_after is not None
+        assert plus_after.next_sibling is not None
+        assert spacing._needs_separator_before(plus_before.previous_sibling) is True
+        assert spacing._needs_separator_after(plus_after.next_sibling) is True
+
+        one_before = BeautifulSoup("<p>1<i>d</i></p>", "html.parser").find("i")
+        assert one_before is not None
+        assert one_before.previous_sibling is not None
+        one_after = BeautifulSoup("<p><i>d</i>1</p>", "html.parser").find("i")
+        assert one_after is not None
+        assert one_after.next_sibling is not None
+        assert spacing._needs_separator_before(one_before.previous_sibling) is True
+        assert spacing._needs_separator_after(one_after.next_sibling) is True
 
     @pytest.mark.anyio
     async def test_nested_bold_deduped(self, converter: WikiHtmlConverter) -> None:
         """Nested bold must not render as the meaningless ``____text____``."""
-        result = await _convert(converter, "<b><b>Foundations</b></b>")
+        result = _convert(converter, "<b><b>Foundations</b></b>")
         assert result.strip() == "__Foundations__"
 
     @pytest.mark.anyio
@@ -1820,7 +1920,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A bold-styled ancestor satisfies the inner ``<b>``."""
-        result = await _convert(
+        result = _convert(
             converter,
             '<span style="font-weight: bold"><b>Foundations</b></span>',
         )
@@ -1829,7 +1929,7 @@ class TestBoldItalicHandling:
     @pytest.mark.anyio
     async def test_nested_italic_deduped(self, converter: WikiHtmlConverter) -> None:
         """Nested italic collapses to a single ``_`` pair."""
-        result = await _convert(converter, "<i><i>Italic</i></i>")
+        result = _convert(converter, "<i><i>Italic</i></i>")
         assert result.strip() == "_Italic_"
 
     @pytest.mark.anyio
@@ -1837,7 +1937,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Bold inside italic is distinct emphasis and must be kept."""
-        result = await _convert(converter, "<i><b>Both</b></i>")
+        result = _convert(converter, "<i><b>Both</b></i>")
         assert result.strip() == "___Both___"
 
     @pytest.mark.anyio
@@ -1845,7 +1945,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Sidebar title bold wrapping must not double a CSS-bold ancestor."""
-        result = await _convert(
+        result = _convert(
             converter,
             '<table class="sidebar"><tbody><tr><td class="sidebar-content">'
             '<div class="sidebar-list"><div class="sidebar-list-title" '
@@ -1860,7 +1960,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A CSS-bold ``mw-heading`` wrapper does not suppress inner emphasis."""
-        result = await _convert(
+        result = _convert(
             converter,
             '<div class="mw-heading mw-heading2" style="font-weight: bold">'
             "<h2>Heading</h2><b>bold</b></div>",
@@ -1873,9 +1973,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Bold around a whole list must bold each item, not the list."""
-        result = await _convert(
-            converter, "<b><ul><li>alpha</li><li>beta</li></ul></b>"
-        )
+        result = _convert(converter, "<b><ul><li>alpha</li><li>beta</li></ul></b>")
         assert "\n- __alpha__" in result
         assert "\n- __beta__" in result
         assert "__- " not in result
@@ -1885,7 +1983,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A CSS-bold cell wrapping a list bolds each ``hlist`` item."""
-        result = await _convert(
+        result = _convert(
             converter,
             '<table><tbody><tr><td style="font-weight: bold">'
             "<ul><li>alpha</li><li>beta</li></ul></td></tr></tbody></table>",
@@ -1898,7 +1996,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A ``hlist`` div between the bold wrapper and the list is transparent."""
-        result = await _convert(
+        result = _convert(
             converter,
             '<div style="font-weight: bold"><div class="hlist">'
             "<ul><li>alpha</li></ul></div></div>",
@@ -1911,7 +2009,7 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A list that is not bolded keeps its item markers unbolded."""
-        result = await _convert(converter, "<ul><li>alpha</li><li>beta</li></ul>")
+        result = _convert(converter, "<ul><li>alpha</li><li>beta</li></ul>")
         assert "- alpha" in result
         assert "__" not in result
 
@@ -1922,7 +2020,7 @@ class TestBoldItalicHandling:
         Hatnotes render as list items and deliberately never emit their own
         emphasis, so an emphasized word inside one keeps its markers.
         """
-        result = await _convert(
+        result = _convert(
             converter,
             '<div class="hatnote" style="font-style: italic">See <i>also</i></div>',
         )
@@ -1933,11 +2031,27 @@ class TestBoldItalicHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A bold-styled hatnote must not suppress nested bold."""
-        result = await _convert(
+        result = _convert(
             converter,
             '<div class="hatnote" style="font-weight: bold">See <b>also</b></div>',
         )
         assert "- See __also__" in result
+
+    @pytest.mark.anyio
+    async def test_bold_hatnote_tag_renders_emphasis(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A bold tag that is itself a hatnote still renders as emphasis."""
+        result = _convert(converter, '<b class="hatnote">bold</b>')
+        assert "__bold__" in result
+
+    @pytest.mark.anyio
+    async def test_span_hatnote_tag_stays_plain(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A non-emphasis hatnote span must not gain emphasis markers."""
+        result = _convert(converter, '<span class="hatnote">note</span>')
+        assert result == "- note\n"
 
 
 class TestMathOnlyEmphasis:
@@ -1954,7 +2068,7 @@ class TestMathOnlyEmphasis:
     ) -> None:
         """Math-only italic in prose should render as inline math."""
         html = f"<p>affine <i>{_inline_math_span(r'{\displaystyle K^n}')}</i> space</p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "affine $K^n$ space" in result
         assert "_$K^n$" not in result
         assert "$$K^n$$" not in result
@@ -1965,7 +2079,7 @@ class TestMathOnlyEmphasis:
     ) -> None:
         """Italic single-letter math plus hyphen should drop the wrapper."""
         html = f"<p>affine <i>{_inline_math_span(r'{\displaystyle n}')}-</i>space</p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "affine $n$-space" in result
         assert "_$n$_" not in result
         assert "<!-- markdown separator -->" not in result
@@ -1976,7 +2090,7 @@ class TestMathOnlyEmphasis:
     ) -> None:
         """Italic single-letter math plus en dash should drop the wrapper."""
         html = f"<p>affine <i>{_inline_math_span(r'{\displaystyle n}')}–</i>space</p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "affine $n$–space" in result
         assert "_$n$_" not in result
         assert "<!-- markdown separator -->" not in result
@@ -1987,7 +2101,7 @@ class TestMathOnlyEmphasis:
     ) -> None:
         """Two-letter math plus hyphen should drop the wrapper."""
         html = f"<p><i>{_inline_math_span(r'{\displaystyle ab}')}-</i>space</p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "$ab$-space" in result
         assert "_$ab$" not in result
         assert "<!-- markdown separator -->" not in result
@@ -2000,13 +2114,13 @@ class TestMathOnlyEmphasis:
         html = (
             f"<p><i>{_inline_math_span(r'{\displaystyle n}')}-tuple of things</i></p>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "_$n$-tuple of things_" in result
 
     @pytest.mark.anyio
     async def test_plain_i_n_unchanged(self, converter: WikiHtmlConverter) -> None:
         """Plain italic text should keep the italic wrapper."""
-        result = await _convert(converter, "<p><i>n</i>-space</p>")
+        result = _convert(converter, "<p><i>n</i>-space</p>")
         assert "_n_-space" in result
 
     @pytest.mark.anyio
@@ -2015,7 +2129,7 @@ class TestMathOnlyEmphasis:
     ) -> None:
         """Block math inside italic should drop emphasis and keep block math."""
         html = f"<p><i>{_block_math_span(r'{\displaystyle n}')}-</i>space</p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "$$n$$-space" in result
         assert "_$$n$$" not in result
         assert "$$n$$-_" not in result
@@ -2026,8 +2140,134 @@ class TestMathOnlyEmphasis:
     ) -> None:
         """Italic containing math plus a word should keep the wrapper."""
         html = f"<p><i>{_inline_math_span(r'{\displaystyle n}')} space</i></p>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "_$n$ space_" in result
+
+
+# ---------------------------------------------------------------------------
+
+# Handler configs are values
+
+# ---------------------------------------------------------------------------
+
+
+class TestEmphasisBoundaryWhitespace:
+    """Boundary whitespace moves outside the emphasis markers, not inside."""
+
+    @pytest.mark.anyio
+    async def test_trailing_newlines_leave_the_markers(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A bold-styled heading div keeps its block break outside ``__``."""
+        result = _convert(converter, '<div style="font-weight: bold;"><h3>x</h3></div>')
+        assert result == "__### x__\n\n"
+
+    @pytest.mark.anyio
+    async def test_leading_space_leaves_the_markers(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A leading thin space sits before ``__``, not after it."""
+        result = _convert(converter, "<p><b>\u2009x</b></p>")
+        assert " __x__" in result
+        assert "__ x__" not in result
+
+    @pytest.mark.anyio
+    async def test_cell_class_prefix_stays_outside_the_markers(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """The table-cell ``<br/>`` prefix composes outside the emphasis markers."""
+        html = (
+            '<table class="infobox"><tbody><tr><td class="infobox-image">'
+            '<div class="infobox-caption" style="font-weight: bold;">cap</div>'
+            "</td></tr></tbody></table>"
+        )
+        result = _convert(converter, html)
+        assert "<br/> __cap__" in result
+
+    @pytest.mark.parametrize(
+        ("strings", "leading", "core", "trailing"),
+        [
+            ("", "", "", ""),
+            ("a", "", "a", ""),
+            (" a ", " ", "a", " "),
+            ("\t\na\n", "\t\n", "a", "\n"),
+            ("\u2009a", "\u2009", "a", ""),
+            ("a\u200a", "", "a\u200a", ""),
+            ("  ", "  ", "", ""),
+        ],
+    )
+    def test_split_moves_whitespace_runs_but_keeps_hair_space(
+        self, strings: str, leading: str, core: str, trailing: str
+    ) -> None:
+        """Every whitespace run moves out; the hair space stays in the core."""
+        assert _converter_module._split_boundary_whitespace(strings) == (
+            leading,
+            core,
+            trailing,
+        )
+
+
+class TestHandlerConfigIsAValue:
+    """A dispatched config is a value: fresh per element, never rewritten."""
+
+    @pytest.mark.anyio
+    async def test_dispatch_builds_a_fresh_config_per_element(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Two elements that reach one handler share no config object."""
+        soup = BeautifulSoup("<div><p>a</p><p>b</p></div>", "html.parser")
+        _preprocess_html(soup)
+        configs = [
+            converter._dispatch(
+                ele,
+                frozenset(),
+                list_stack=(),
+                seen_heading_texts=set(),
+                refs=True,
+            )
+            for ele in soup.find_all("p")
+        ]
+        first, second = configs
+        assert first is not None
+        assert second is not None
+        assert (first.prefix, first.suffix) == (second.prefix, second.suffix)
+        assert first is not second
+
+    @pytest.mark.anyio
+    async def test_convert_adjusts_a_copy_not_the_dispatched_config(
+        self, converter: WikiHtmlConverter, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """A hatnote's prefix/suffix rewrite leaves the handler's config alone."""
+        dispatched: list[tuple[str, _HandlerConfig]] = []
+        original_dispatch = WikiHtmlConverter._dispatch
+
+        def recording(
+            self: WikiHtmlConverter,
+            ele: Tag,
+            classes: frozenset[str],
+            *,
+            list_stack: tuple[int, ...],
+            seen_heading_texts: set[str],
+            refs: bool,
+        ) -> _HandlerConfig | None:
+            """Record every dispatched config and pass it through."""
+            config = original_dispatch(
+                self,
+                ele,
+                classes,
+                list_stack=list_stack,
+                seen_heading_texts=seen_heading_texts,
+                refs=refs,
+            )
+            if config is not None:
+                dispatched.append((ele.name, config))
+            return config
+
+        monkeypatch.setattr(WikiHtmlConverter, "_dispatch", recording)
+        result = _convert(converter, '<div class="hatnote">See also</div><p>body</p>')
+        assert result == "- See also\n\nbody\n\n"
+        hatnote = next(config for name, config in dispatched if name == "div")
+        assert (hatnote.prefix, hatnote.suffix) == ("", "")
 
 
 # ---------------------------------------------------------------------------
@@ -2044,19 +2284,19 @@ class TestInlineFormatting:
     @pytest.mark.anyio
     async def test_inline_code(self, converter: WikiHtmlConverter) -> None:
         """``<code>`` should render as backtick-wrapped."""
-        result = await _convert(converter, "<code>var x = 1</code>")
+        result = _convert(converter, "<code>var x = 1</code>")
         assert "`var x = 1`" in result
 
     @pytest.mark.anyio
     async def test_code_with_backtick(self, converter: WikiHtmlConverter) -> None:
         """Code containing backticks should use double backticks."""
-        result = await _convert(converter, "<code>`code`</code>")
+        result = _convert(converter, "<code>`code`</code>")
         assert "``" in result
 
     @pytest.mark.anyio
     async def test_br(self, converter: WikiHtmlConverter) -> None:
         """``<br/>`` should render as a newline."""
-        result = await _convert(converter, "<p>line1<br/>line2</p>")
+        result = _convert(converter, "<p>line1<br/>line2</p>")
         assert "line1" in result and "line2" in result
 
     @pytest.mark.anyio
@@ -2068,7 +2308,7 @@ class TestInlineFormatting:
             '<p><b><br class="Apple-interchange-newline" />Cyclomatic '
             "complexity</b> is a metric.</p>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "__Cyclomatic complexity__" in result
         assert "__ Cyclomatic complexity__" not in result
 
@@ -2092,25 +2332,25 @@ class TestInlineFormatting:
     @pytest.mark.anyio
     async def test_strikethrough(self, converter: WikiHtmlConverter) -> None:
         """``<s>`` should render as strikethrough."""
-        result = await _convert(converter, "<s>deleted</s>")
+        result = _convert(converter, "<s>deleted</s>")
         assert "<s>deleted</s>" in result
 
     @pytest.mark.anyio
     async def test_subscript(self, converter: WikiHtmlConverter) -> None:
         """``<sub>`` should render as subscript."""
-        result = await _convert(converter, "<sub>sub</sub>")
+        result = _convert(converter, "<sub>sub</sub>")
         assert "<sub>sub</sub>" in result
 
     @pytest.mark.anyio
     async def test_superscript(self, converter: WikiHtmlConverter) -> None:
         """``<sup>`` should render as superscript."""
-        result = await _convert(converter, "<sup>sup</sup>")
+        result = _convert(converter, "<sup>sup</sup>")
         assert "<sup>sup</sup>" in result
 
     @pytest.mark.anyio
     async def test_underline(self, converter: WikiHtmlConverter) -> None:
         """``<u>`` should render as underline."""
-        result = await _convert(converter, "<u>underlined</u>")
+        result = _convert(converter, "<u>underlined</u>")
         assert "<ins>underlined</ins>" in result or "<u>underlined</u>" in result
 
 
@@ -2127,14 +2367,14 @@ class TestListHandling:
     @pytest.mark.anyio
     async def test_unordered_list(self, converter: WikiHtmlConverter) -> None:
         """A simple unordered list should render with ``- `` items."""
-        result = await _convert(converter, "<ul><li>one</li><li>two</li></ul>")
+        result = _convert(converter, "<ul><li>one</li><li>two</li></ul>")
         assert "- one" in result
         assert "- two" in result
 
     @pytest.mark.anyio
     async def test_ordered_list(self, converter: WikiHtmlConverter) -> None:
         """A simple ordered list should render with ``1. `` items."""
-        result = await _convert(converter, "<ol><li>one</li><li>two</li></ol>")
+        result = _convert(converter, "<ol><li>one</li><li>two</li></ol>")
         assert "1. one" in result
         assert "2. two" in result
 
@@ -2142,7 +2382,7 @@ class TestListHandling:
     async def test_nested_list(self, converter: WikiHtmlConverter) -> None:
         """Nested lists should indent inner items."""
         html = "<ul><li>outer<ul><li>inner</li></ul></li></ul>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "- outer" in result
         assert "- inner" in result or "inner" in result
 
@@ -2151,7 +2391,7 @@ class TestListHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """List items should have leading/trailing whitespace stripped."""
-        result = await _convert(converter, "<ul><li>  spaced  </li></ul>")
+        result = _convert(converter, "<ul><li>  spaced  </li></ul>")
         assert "- spaced" in result
 
 
@@ -2172,7 +2412,7 @@ class TestTableHandling:
             "<table><tr><th>H1</th><th>H2</th></tr>"
             "<tr><td>D1</td><td>D2</td></tr></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "H1" in result
         assert "D1" in result
 
@@ -2180,7 +2420,7 @@ class TestTableHandling:
     async def test_table_cell_pipe_escaping(self, converter: WikiHtmlConverter) -> None:
         """``|`` in table cell content should be escaped."""
         html = "<table><tr><td>a | b</td></tr></table>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "a" in result and "b" in result
 
     @pytest.mark.anyio
@@ -2197,7 +2437,7 @@ class TestTableHandling:
             "<tr><th>H1</th><th>H2</th></tr>"
             "<tr><td>D1</td><td>D2</td></tr></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "__Title__" in result
         assert result.index("__Title__") < result.index("| H1")
         assert "| D1" in result
@@ -2212,7 +2452,7 @@ class TestTableHandling:
             "<tr><th>Label</th><td>Value</td></tr>"
             "<tr><td>a</td><td>b</td></tr></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "Title" in result
         assert "Value" in result
 
@@ -2230,7 +2470,7 @@ class TestTableHandling:
             '<tr><th class="infobox-label">Half-life</th>'
             '<td class="infobox-data">stable</td></tr></table>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "Hydrogen atom" in result
         assert "General" in result
         assert "Symbol" in result
@@ -2247,7 +2487,7 @@ class TestTableHandling:
             "<tr><th>H1</th><th>H2</th></tr>"
             "<tr><td>D1</td><td>D2</td></tr></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "__Title__" in result
         assert result.index("__Title__") < result.index("| H1")
         assert "| D1" in result
@@ -2277,7 +2517,7 @@ class TestTableHandling:
             '<tr><td class="infobox-below" colspan="2">FOOTER LINKS</td></tr>'
             "</tbody></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         lines = [ln.strip() for ln in result.splitlines() if ln.strip().startswith("|")]
         body = [ln for ln in lines if set(ln) <= set("|-: ")]
 
@@ -2329,7 +2569,7 @@ class TestTableHandling:
             "<tr><td>John</td><td>Doe</td><td>95</td></tr>"
             "</tbody></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "<br/> Last" in result
 
     @pytest.mark.anyio
@@ -2338,7 +2578,7 @@ class TestTableHandling:
     ) -> None:
         """A single-row mixed th/td table gets a synthesized empty header row."""
         html = '<table><tbody><tr><th scope="row">A</th><td>B</td></tr></tbody></table>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "\n|  |  |\n| --: | --- |\n| __A__ | B |\n\n\n"
 
     @pytest.mark.anyio
@@ -2347,7 +2587,7 @@ class TestTableHandling:
     ) -> None:
         """Without a scope=row label, the marker stays default-aligned."""
         html = "<table><tbody><tr><th>A</th><td>B</td></tr></tbody></table>"
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "\n|  |  |\n| --- | --- |\n| __A__ | B |\n\n\n"
 
     @pytest.mark.anyio
@@ -2359,7 +2599,7 @@ class TestTableHandling:
             '<table><tbody><tr><th scope="row">A</th><td>B</td></tr>'
             "<tr><td>C</td><td>D</td></tr></tbody></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "\n| __A__ | B |\n| --: | --- |\n| C | D |\n\n\n"
 
     @pytest.mark.anyio
@@ -2371,7 +2611,7 @@ class TestTableHandling:
             "<table><tbody><tr><th>A</th><td>B</td></tr>"
             "<tr><td>C</td><td>D</td></tr></tbody></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "\n| __A__ | B |\n| --- | --- |\n| C | D |\n\n\n"
 
     @pytest.mark.anyio
@@ -2391,7 +2631,7 @@ class TestTableHandling:
             '<tr style="text-align: center;"><td>C</td><td>D</td></tr>'
             "</tbody></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "\n|  |  |\n| :-: | :-: |\n| A | B |\n| C | D |\n\n\n"
 
     @pytest.mark.anyio
@@ -2405,7 +2645,7 @@ class TestTableHandling:
             '<td style="text-align: right;">A</td><td>B</td></tr>'
             "</tbody></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "\n|  |  |\n| --: | :-: |\n| A | B |\n\n\n"
 
     @pytest.mark.anyio
@@ -2419,7 +2659,7 @@ class TestTableHandling:
             '<tr style="text-align: right;"><td>C</td><td>D</td></tr>'
             "</tbody></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "\n|  |  |\n| --: | --: |\n| A | B |\n| C | D |\n\n\n"
 
     @pytest.mark.anyio
@@ -2433,7 +2673,7 @@ class TestTableHandling:
             "<tr><td>C</td><td>D</td></tr>"
             "</tbody></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "\n|  |  |\n| :-: | :-: |\n| A | B |\n| C | D |\n\n\n"
 
 
@@ -2454,14 +2694,14 @@ class TestAudioHandling:
             '<span class="mw-tmh-play" '
             'href="//upload.wikimedia.org/wikipedia/en/audio.ogg">play</span>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "[" in result
 
     @pytest.mark.anyio
     async def test_audio_without_href(self, converter: WikiHtmlConverter) -> None:
         """Audio without href should produce empty output."""
         html = '<span class="mw-tmh-play">play</span>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "" or "play" in result
 
     @pytest.mark.anyio
@@ -2472,7 +2712,7 @@ class TestAudioHandling:
             'href="//upload.wikimedia.org/wikipedia/commons/a/ab/Sound.ogg">'
             "play</span>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "[File:Sound.ogg]" in result
 
     @pytest.mark.anyio
@@ -2483,7 +2723,7 @@ class TestAudioHandling:
             'href="//upload.wikimedia.org/wikipedia/commons/a/ab/Sound.ogg">'
             "play</span>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "![File:Sound.ogg]" in result
 
     @pytest.mark.anyio
@@ -2498,7 +2738,7 @@ class TestAudioHandling:
         )
         soup = BeautifulSoup(html, "html.parser")
         converter._image_metadata = {"File:Sound.ogg": "A short tone."}
-        result = await converter.convert(
+        result = converter.convert(
             soup,
             out_to_archive=set(),
             redirect_map={},
@@ -2539,7 +2779,7 @@ class TestPlayAnchorOverlay:
             )
         )
         converter._image_metadata = {"File:Clip.webm": "A diagram of paths."}
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result.count(".webm") == 1
         assert "![A diagram of paths.]" in result
         assert "A caption." in result
@@ -2554,7 +2794,7 @@ class TestPlayAnchorOverlay:
             'href="//upload.wikimedia.org/wikipedia/commons/a/ab/Sound.ogg">'
             "play</span>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "![File:Sound.ogg]" in result
 
     @pytest.mark.anyio
@@ -2569,7 +2809,7 @@ class TestPlayAnchorOverlay:
             'class="mw-tmh-play" title="Play audio">play</a>'
             "</span>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result.count("](") == 1
         assert "[File:Sound.ogg]" in result
         assert "![" not in result
@@ -2580,7 +2820,7 @@ class TestPlayAnchorOverlay:
     ) -> None:
         """A ``<video>`` with no src cannot render, so the anchor keeps its link."""
         html = self._video_figure(video_attrs="")
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert ".webm" in result
         assert "[" in result
 
@@ -2597,7 +2837,7 @@ class TestPlayAnchorOverlay:
         """
         # Use a container that qualifies for inline math (e.g. <li>)
         # Real Wikipedia alttexts use single backslashes: {\displaystyle ...}
-        result = await _convert(
+        result = _convert(
             converter,
             f"<li>text {_inline_math_span('{\\displaystyle a \\ .}')}</li>",
         )
@@ -2620,13 +2860,13 @@ class TestDivHandling:
     @pytest.mark.anyio
     async def test_plain_div(self, converter: WikiHtmlConverter) -> None:
         """A plain ``<div>`` should pass through its content."""
-        result = await _convert(converter, "<div>hello</div>")
+        result = _convert(converter, "<div>hello</div>")
         assert "hello" in result
 
     @pytest.mark.anyio
     async def test_div_in_table_cell(self, converter: WikiHtmlConverter) -> None:
         """Div inside table cell should not add block spacing."""
-        result = await _convert(
+        result = _convert(
             converter, "<table><tr><td><div>cell div</div></td></tr></table>"
         )
         assert "cell div" in result
@@ -2634,7 +2874,7 @@ class TestDivHandling:
     @pytest.mark.anyio
     async def test_equation_box_table(self, converter: WikiHtmlConverter) -> None:
         """A title-less ``equation-box`` div without numbering is a plain block."""
-        result = await _convert(
+        result = _convert(
             converter, '<div class="equation-box">E = mc<sup>2</sup></div>'
         )
         assert result == "E = mc<sup>2</sup>"
@@ -2643,13 +2883,13 @@ class TestDivHandling:
     @pytest.mark.anyio
     async def test_math_proof_blockquote(self, converter: WikiHtmlConverter) -> None:
         """``math_proof`` divs should render as blockquotes."""
-        result = await _convert(converter, '<div class="math_proof">Proof.</div>')
+        result = _convert(converter, '<div class="math_proof">Proof.</div>')
         assert "> Proof." in result
 
     @pytest.mark.anyio
     async def test_math_theorem_blockquote(self, converter: WikiHtmlConverter) -> None:
         """``math_theorem`` divs should still render as blockquotes."""
-        result = await _convert(converter, '<div class="math_theorem">Thm.</div>')
+        result = _convert(converter, '<div class="math_theorem">Thm.</div>')
         assert "> Thm." in result
 
     @pytest.mark.anyio
@@ -2657,7 +2897,7 @@ class TestDivHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """``equation-box`` divs without a numblk table render single-column tables."""
-        result = await _convert(
+        result = _convert(
             converter,
             '<div class="equation-box"><b>Eq</b><p>E = mc<sup>2</sup></p></div>',
         )
@@ -2672,7 +2912,7 @@ class TestDivHandling:
 
         The box's declared alignment propagates to both columns.
         """
-        result = await _convert(
+        result = _convert(
             converter,
             '<div class="equation-box" style="text-align:center">'
             "<b>Eq</b>"
@@ -2698,7 +2938,7 @@ class TestDivHandling:
         This mirrors the layout ``_handle_div`` builds for the nested case,
         so the equation/number body row aligns identically.
         """
-        result = await _convert(
+        result = _convert(
             converter,
             '<div class="math_proof">'
             '<div class="equation-box" style="text-align: center; display: table;">'
@@ -2729,7 +2969,7 @@ class TestDivHandling:
         ``font-weight: bold`` would wrap the emitted ``__...__`` around the
         anchor instead of leaving it outside.
         """
-        result = await _convert(
+        result = _convert(
             converter,
             '<table class="numblk" id="math_1"><tbody><tr>'
             '<td class="nowrap">E = mc<sup>2</sup></td>'
@@ -2753,7 +2993,7 @@ class TestDivHandling:
         that is not a table at all.  This mirrors the equation-box/numblk
         path, which prepends an empty ``<th>`` header row.
         """
-        result = await _convert(
+        result = _convert(
             converter,
             "<table><tbody><tr>"
             '<td style="text-align: center">icon</td>'
@@ -2770,7 +3010,7 @@ class TestDivHandling:
         Such tables never reach ``handle_tbody``, so ``_handle_table``
         normalizes and converts them itself.
         """
-        result = await _convert(
+        result = _convert(
             converter,
             "<table><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table>",
         )
@@ -2785,7 +3025,7 @@ class TestDivHandling:
         The rows are normalized before padding so the filler cell lands
         under the first column, not at the end of the row.
         """
-        result = await _convert(
+        result = _convert(
             converter,
             '<table><tr><td rowspan="2">a</td><td>b</td></tr>'
             "<tr><td>c</td></tr></table>",
@@ -2797,7 +3037,7 @@ class TestDivHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Short rows in a ``<th>``-less table are padded to the widest row."""
-        result = await _convert(
+        result = _convert(
             converter,
             "<table><tbody><tr><td>a</td></tr>"
             "<tr><td>b</td><td>c</td></tr></tbody></table>",
@@ -2815,7 +3055,7 @@ class TestDivHandling:
         redundant cell-level bold must be dropped so only the span's bold
         remains.
         """
-        result = await _convert(
+        result = _convert(
             converter,
             '<div class="equation-box" style="text-align:center">'
             "<b>Eq</b>"
@@ -2836,7 +3076,7 @@ class TestDivHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A normal bold span outside a numblk cell stays single-bold."""
-        result = await _convert(converter, "<b>bold</b>")
+        result = _convert(converter, "<b>bold</b>")
         assert result == "__bold__"
 
     @pytest.mark.anyio
@@ -2849,13 +3089,13 @@ class TestDivHandling:
         Both bare ``math_1`` and dotted ``math_Eq.1`` are normalized
         (underscores -> spaces) to match the normalized Wikipedia fragment.
         """
-        raw = await _convert(
+        raw = _convert(
             converter,
             '<span id="math_1" class="reference nourlexpansion" '
             'style="font-weight: bold">1</span>',
         )
         assert '<a id="math 1"></a>' in raw
-        dotted = await _convert(
+        dotted = _convert(
             converter,
             '<span id="math_Eq.1" class="reference nourlexpansion" '
             'style="font-weight: bold">Eq.1</span>',
@@ -2872,20 +3112,20 @@ class TestDivHandling:
         converter must materialize them. Labels (``Eq.1``) and the
         ``numblk-raw-n`` opt-out class are left untouched.
         """
-        result = await _convert(
+        result = _convert(
             converter,
             '<span id="math_1" class="reference nourlexpansion" '
             'style="font-weight: bold">1</span>',
         )
         assert "\\(1\\)" in result
-        labelled = await _convert(
+        labelled = _convert(
             converter,
             '<span id="math_Eq.1" class="reference nourlexpansion" '
             'style="font-weight: bold">Eq.1</span>',
         )
         assert "Eq.1" in labelled
         assert "\\(Eq.1\\)" not in labelled
-        raw_n = await _convert(
+        raw_n = _convert(
             converter,
             '<span id="math_2" class="reference nourlexpansion numblk-raw-n" '
             'style="font-weight: bold">2</span>',
@@ -2901,7 +3141,7 @@ class TestDivHandling:
         The title is followed by a blank ``> `` line separating it from
         the body.
         """
-        result = await _convert(
+        result = _convert(
             converter,
             '<div class="math_proof"><strong>Proof</strong><p>text</p></div>',
         )
@@ -2910,7 +3150,7 @@ class TestDivHandling:
     @pytest.mark.anyio
     async def test_blockquote_italic_title(self, converter: WikiHtmlConverter) -> None:
         """An italic box title keeps its emphasis and blank-line separation."""
-        result = await _convert(
+        result = _convert(
             converter,
             '<div class="math_theorem"><em>Lemma</em><p>body</p></div>',
         )
@@ -2921,7 +3161,7 @@ class TestDivHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A plain div should not be blockquoted."""
-        result = await _convert(converter, "<div>hello</div>")
+        result = _convert(converter, "<div>hello</div>")
         assert "> hello" not in result
 
     @pytest.mark.anyio
@@ -2933,7 +3173,7 @@ class TestDivHandling:
             '<div class="hatnote">About</div>'
             '<div class="equation-box">E = mc<sup>2</sup></div>'
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "- About\n\nE = mc<sup>2</sup>"
 
     @pytest.mark.anyio
@@ -2959,7 +3199,7 @@ class TestDivHandling:
             '<div class="trow"><div class="thumbcaption">Overall caption.</div>'
             "</div></div></div>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert (
             "> ![Image 1](../../archives/Wikimedia%20Commons/Image1.svg)\n"
             ">\n> First caption." in result
@@ -2979,7 +3219,7 @@ class TestDivHandling:
             'Fig1.svg/250px-Fig1.svg.png" alt="Fig 1"/>'
             "<figcaption>Figure caption.</figcaption></figure>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert (
             "> ![Fig 1](../../archives/Wikimedia%20Commons/Fig1.svg)\n"
             ">\n> Figure caption." in result
@@ -2999,13 +3239,13 @@ class TestCiteHandling:
     @pytest.mark.anyio
     async def test_cite_with_id(self, converter: WikiHtmlConverter) -> None:
         """``<cite>`` with id should produce anchor prefix."""
-        result = await _convert(converter, '<cite id="CITEREF_2024">source</cite>')
+        result = _convert(converter, '<cite id="CITEREF_2024">source</cite>')
         assert 'a id="CITEREF 2024"' in result or "source" in result
 
     @pytest.mark.anyio
     async def test_cite_without_id(self, converter: WikiHtmlConverter) -> None:
         """``<cite>`` without id should pass through content."""
-        result = await _convert(converter, "<cite>source</cite>")
+        result = _convert(converter, "<cite>source</cite>")
         assert "source" in result
 
 
@@ -3022,7 +3262,7 @@ class TestSpanHandling:
     @pytest.mark.anyio
     async def test_plain_span(self, converter: WikiHtmlConverter) -> None:
         """A plain ``<span>`` should return None (delegate to children)."""
-        result = await _convert(converter, "<span>hello</span>")
+        result = _convert(converter, "<span>hello</span>")
         assert "hello" in result
 
 
@@ -3041,13 +3281,13 @@ class TestUnrecognizedTagHandling:
         self, converter: WikiHtmlConverter
     ) -> None:
         """An unrecognized tag should still render its children."""
-        result = await _convert(converter, "<unknown>content</unknown>")
+        result = _convert(converter, "<unknown>content</unknown>")
         assert "content" in result
 
     @pytest.mark.anyio
     async def test_empty_tag(self, converter: WikiHtmlConverter) -> None:
         """An empty tag should produce empty output."""
-        result = await _convert(converter, "<div></div>")
+        result = _convert(converter, "<div></div>")
         assert result.strip() == ""
 
 
@@ -3070,7 +3310,7 @@ class TestTextNormalization:
         ``_handle_span`` emits nothing, so at a span edge the whitespace has no
         direct sibling in the markup yet still separates two rendered tokens.
         """
-        result = await _convert(converter, "<p><span>a</span> <span>b</span></p>")
+        result = _convert(converter, "<p><span>a</span> <span>b</span></p>")
         assert "a b" in result
 
     @pytest.mark.anyio
@@ -3078,7 +3318,7 @@ class TestTextNormalization:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A bold run and an inline wrapper are still two tokens."""
-        result = await _convert(converter, "<p><b>a</b> <span>b</span></p>")
+        result = _convert(converter, "<p><b>a</b> <span>b</span></p>")
         assert "__a__ b" in result
 
     @pytest.mark.anyio
@@ -3086,7 +3326,7 @@ class TestTextNormalization:
         self, converter: WikiHtmlConverter
     ) -> None:
         """The walk up through nested transparent spans keeps the space."""
-        result = await _convert(
+        result = _convert(
             converter, "<p><span><span>a</span></span> <span>b</span></p>"
         )
         assert "a b" in result
@@ -3096,7 +3336,7 @@ class TestTextNormalization:
         self, converter: WikiHtmlConverter
     ) -> None:
         """The preserved space still separates the surrounding text runs."""
-        result = await _convert(converter, "<p>x<span>a</span> <span>b</span>y</p>")
+        result = _convert(converter, "<p>x<span>a</span> <span>b</span>y</p>")
         assert "xa by" in result
 
     @pytest.mark.anyio
@@ -3104,7 +3344,7 @@ class TestTextNormalization:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Whitespace runs collapse to one space, never two."""
-        result = await _convert(converter, "<p>dash  events</p>")
+        result = _convert(converter, "<p>dash  events</p>")
         assert "dash events" in result
         assert "dash  events" not in result
 
@@ -3113,7 +3353,7 @@ class TestTextNormalization:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Whitespace touching a block element separates blocks, not words."""
-        result = await _convert(converter, "<p>a</p> <p>b</p>")
+        result = _convert(converter, "<p>a</p> <p>b</p>")
         assert "a b" not in result
 
     @pytest.mark.anyio
@@ -3152,7 +3392,7 @@ class TestTextNormalization:
         self, converter: WikiHtmlConverter, html: str, expected: str
     ) -> None:
         """A run glued to text is dropped at a block boundary, not between tokens."""
-        assert await _convert(converter, html) == expected
+        assert _convert(converter, html) == expected
 
     @pytest.mark.anyio
     @pytest.mark.parametrize(
@@ -3172,7 +3412,7 @@ class TestTextNormalization:
         to adjacent text must render identically, or the two spellings of one
         separation disagree.
         """
-        assert await _convert(converter, html) == "__x__ y"
+        assert _convert(converter, html) == "__x__ y"
 
     @pytest.mark.anyio
     async def test_adjacent_whitespace_runs_lose_the_separation(
@@ -3184,7 +3424,7 @@ class TestTextNormalization:
         whitespace now looks past the span to find the next rendered element.
         If that element is a word, the space is preserved as a separator.
         """
-        result = await _convert(converter, "<div><b>x</b> <span> </span>y</div>")
+        result = _convert(converter, "<div><b>x</b> <span> </span>y</div>")
         assert result == "__x__ y"
 
     @pytest.mark.anyio
@@ -3219,7 +3459,7 @@ class TestTextNormalization:
         still sees a word beside it and keeps the separating space — for
         both spellings of the same citation.
         """
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == (
             "\ntreatment.<sup>:\u200a77\u200a</sup> Zeeman and Lorentz were awarded.\n\n"
         )
@@ -3243,7 +3483,7 @@ class TestTextNormalization:
             '<a href="https://example.org/wiki/Robert_Millikan">'
             "Robert Millikan</a> measured it.</p></div>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == (
             "\nmomentum.<sup>:\u200aI:361\u200a</sup> "
             "[Robert Millikan](https://example.org/wiki/Robert_Millikan) "
@@ -3255,7 +3495,7 @@ class TestTextNormalization:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Newlines inside a text node should become spaces."""
-        result = await _convert(converter, "<p>line1\nline2\nline3</p>")
+        result = _convert(converter, "<p>line1\nline2\nline3</p>")
         assert "line1 line2 line3" in result
 
     @pytest.mark.anyio
@@ -3263,13 +3503,13 @@ class TestTextNormalization:
         self, converter: WikiHtmlConverter
     ) -> None:
         """Tabs inside a text node should become spaces."""
-        result = await _convert(converter, "<p>col1\tcol2</p>")
+        result = _convert(converter, "<p>col1\tcol2</p>")
         assert "col1 col2" in result
 
     @pytest.mark.anyio
     async def test_escaped_text(self, converter: WikiHtmlConverter) -> None:
         """Markdown special characters should be escaped."""
-        result = await _convert(converter, "<p>a * b</p>")
+        result = _convert(converter, "<p>a * b</p>")
         assert "a \\* b" in result
 
 
@@ -3287,7 +3527,7 @@ class TestReferenceHandling:
     async def test_sup_ref(self, converter: WikiHtmlConverter) -> None:
         """``<sup class="reference">`` should produce a linked anchor."""
         html = '<sup class="reference"><a href="#cite_note-1">[1]</a></sup>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "ref-1" in result or "[1]" in result
 
     @pytest.mark.anyio
@@ -3298,14 +3538,14 @@ class TestReferenceHandling:
             '<a href="#cite_note-1" data-mw-group="note">[note 1]</a>'
             "</sup>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "(#^note-1)" in result
 
     @pytest.mark.anyio
     async def test_sup_ref_note_old_html(self, converter: WikiHtmlConverter) -> None:
         """Old-style grouped reference links to ``^note-1`` via display text."""
         html = '<sup class="reference"><a href="#cite_note-1">[note 1]</a></sup>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "(#^note-1)" in result
 
     @pytest.mark.anyio
@@ -3316,7 +3556,7 @@ class TestReferenceHandling:
             '<li id="cite_note-1">first note</li>'
             "</ol>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert '<a id="^note-1"></a>^note-1' in result
 
     @pytest.mark.anyio
@@ -3330,7 +3570,7 @@ class TestReferenceHandling:
             '<li id="cite_note-2">citation two</li>'
             "</ol>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert '<a id="^note-1"></a>^note-1' in result
         assert '<a id="^ref-1"></a>^ref-1' in result
         assert result.count('<a id="^ref-1">') == 1
@@ -3344,7 +3584,7 @@ class TestReferenceHandling:
             '<sup class="reference"><a href="#cite_note-1">[1]</a></sup>',
             "html.parser",
         )
-        result = await converter.convert(
+        result = converter.convert(
             soup,
             out_to_archive=set(),
             redirect_map={},
@@ -3356,7 +3596,7 @@ class TestReferenceHandling:
     async def test_editsection_ignored(self, converter: WikiHtmlConverter) -> None:
         """``mw-editsection`` spans should be removed."""
         html = '<span class="mw-editsection">[edit]</span>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "" or "[edit]" not in result
 
 
@@ -3376,7 +3616,7 @@ class TestMathSignSeparators:
         self, converter: WikiHtmlConverter, sign: str
     ) -> None:
         """A sign directly before an italic marker gets a separator."""
-        result = await _convert(converter, f"<p>replaced by {sign}<i>t</i></p>")
+        result = _convert(converter, f"<p>replaced by {sign}<i>t</i></p>")
         assert f"{sign}<!-- markdown separator -->_t_" in result
 
     @pytest.mark.anyio
@@ -3385,9 +3625,7 @@ class TestMathSignSeparators:
         self, converter: WikiHtmlConverter, sign: str
     ) -> None:
         """A dash separates words, so no separator is added there."""
-        result = await _convert(
-            converter, f"<p>the wave{sign}<i>particle</i> duality</p>"
-        )
+        result = _convert(converter, f"<p>the wave{sign}<i>particle</i> duality</p>")
         assert f"wave{sign}_particle_" in result
         assert "<!-- markdown separator -->" not in result
 
@@ -3397,7 +3635,7 @@ class TestMathSignSeparators:
     ) -> None:
         """The same rule applies inside a legacy texhtml span."""
         html = '<p><span class="texhtml">\u2212<i>t</i></span></p>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert "\u2212<!-- markdown separator -->_t_" in result
 
 
@@ -3483,26 +3721,6 @@ class TestStaticUtilities:
         assert dl is not None
         assert not _is_display_formula_dl(dl)
 
-    def test_in_navbox(self, converter: WikiHtmlConverter) -> None:
-        """Element inside a navbox table should be detected."""
-        soup = BeautifulSoup(
-            '<table class="navbox"><tr><td><span>nav</span></td></tr></table>',
-            "html.parser",
-        )
-        span = soup.find("span")
-        assert span is not None
-        assert WikiHtmlConverter._in_navbox(span)
-
-    def test_not_in_navbox(self, converter: WikiHtmlConverter) -> None:
-        """Regular table should not be detected as navbox."""
-        soup = BeautifulSoup(
-            "<table><tr><td><span>regular</span></td></tr></table>",
-            "html.parser",
-        )
-        span = soup.find("span")
-        assert span is not None
-        assert not WikiHtmlConverter._in_navbox(span)
-
     def test_renders_emphasis_predicate(self) -> None:
         """The bold/italic routing test shared with ``_dispatch``.
 
@@ -3521,7 +3739,7 @@ class TestStaticUtilities:
         expected = [True, True, True, True, True, True, False, False]
         for child, want in zip(p.find_all(True), expected, strict=True):
             assert isinstance(child, Tag)
-            assert WikiHtmlConverter._renders_emphasis(child) is want
+            assert spacing._renders_emphasis(child) is want
 
     def test_is_transparent_span_accepts_plain_spans(self) -> None:
         """A span with no rendering class is flattened by ``_handle_span``.
@@ -3537,7 +3755,7 @@ class TestStaticUtilities:
         spans = soup.find_all("span")
         assert len(spans) == 2
         for span in spans:
-            assert WikiHtmlConverter._is_transparent_span(span)
+            assert spacing._is_transparent_span(span)
 
     @pytest.mark.parametrize("style", ["font-weight: bold", "font-style: italic"])
     def test_is_transparent_span_rejects_emphasis_styles(self, style: str) -> None:
@@ -3545,7 +3763,7 @@ class TestStaticUtilities:
         soup = BeautifulSoup(f'<p><span style="{style}">a</span></p>', "html.parser")
         span = soup.find("span")
         assert isinstance(span, Tag)
-        assert not WikiHtmlConverter._is_transparent_span(span)
+        assert not spacing._is_transparent_span(span)
 
     @pytest.mark.parametrize(
         "classes",
@@ -3567,7 +3785,7 @@ class TestStaticUtilities:
         soup = BeautifulSoup(f'<p><span class="{classes}">a</span></p>', "html.parser")
         span = soup.find("span")
         assert isinstance(span, Tag)
-        assert not WikiHtmlConverter._is_transparent_span(span)
+        assert not spacing._is_transparent_span(span)
 
     def test_is_transparent_span_hatnote_beats_bold_style(self) -> None:
         """A hatnote keeps its list-marker prefix even when styled bold.
@@ -3581,7 +3799,7 @@ class TestStaticUtilities:
         )
         span = soup.find("span")
         assert isinstance(span, Tag)
-        assert not WikiHtmlConverter._is_transparent_span(span)
+        assert not spacing._is_transparent_span(span)
 
     def test_is_transparent_span_rejects_non_spans(self) -> None:
         """Only spans are flattened; every other inline tag renders itself."""
@@ -3593,9 +3811,9 @@ class TestStaticUtilities:
         p = soup.find("p")
         assert isinstance(p, Tag)
         for child in p.find_all(True):
-            assert not WikiHtmlConverter._is_transparent_span(child)
-        assert not WikiHtmlConverter._is_transparent_span(None)
-        assert not WikiHtmlConverter._is_transparent_span(soup)
+            assert not spacing._is_transparent_span(child)
+        assert not spacing._is_transparent_span(None)
+        assert not spacing._is_transparent_span(soup)
 
     @pytest.mark.parametrize(
         ("html", "expected"),
@@ -3622,7 +3840,7 @@ class TestStaticUtilities:
         """Only markup with no text, image, or separating space is nothing."""
         soup = BeautifulSoup(html, "html.parser")
         node = next(iter(soup.children))
-        assert WikiHtmlConverter._renders_nothing(node, refs=True) is expected
+        assert spacing._renders_nothing(node, refs=True) is expected
 
     @pytest.mark.parametrize(
         ("classes", "refs", "expected"),
@@ -3643,7 +3861,9 @@ class TestStaticUtilities:
         References still render a link when they are rendered at all, so only
         their mode-off case is a discarded subtree.
         """
-        assert _discards_subtree(frozenset(classes.split()), refs=refs) is expected
+        assert (
+            spacing._discards_subtree(frozenset(classes.split()), refs=refs) is expected
+        )
 
     @pytest.mark.anyio
     @pytest.mark.parametrize(
@@ -3670,10 +3890,10 @@ class TestStaticUtilities:
         soup = BeautifulSoup(f'<p><span class="{classes}">x</span></p>', "html.parser")
         span = soup.find("span")
         assert isinstance(span, Tag)
-        output = await converter.convert(
+        output = converter.convert(
             span, out_to_archive=set(), redirect_map={}, refs=refs
         )
-        discarded = WikiHtmlConverter._renders_nothing(span, refs=refs)
+        discarded = spacing._renders_nothing(span, refs=refs)
         assert (output == "") is discarded
 
     def test_edge_is_word_plain_text(self) -> None:
@@ -3682,24 +3902,22 @@ class TestStaticUtilities:
         The previous neighbour is read from its last character and the next
         from its first, so either side may carry the separation on its own.
         """
-        assert WikiHtmlConverter._nearest_edge_is_word(
+        assert spacing._nearest_edge_is_word(
             NavigableString("Physics"), following=False, refs=True
         )
-        assert WikiHtmlConverter._nearest_edge_is_word(
+        assert spacing._nearest_edge_is_word(
             NavigableString("portal"), following=True, refs=True
         )
-        assert not WikiHtmlConverter._nearest_edge_is_word(
+        assert not spacing._nearest_edge_is_word(
             NavigableString("dash "), following=False, refs=True
         )
-        assert not WikiHtmlConverter._nearest_edge_is_word(
+        assert not spacing._nearest_edge_is_word(
             NavigableString(" events"), following=True, refs=True
         )
-        assert not WikiHtmlConverter._nearest_edge_is_word(
+        assert not spacing._nearest_edge_is_word(
             NavigableString(""), following=False, refs=True
         )
-        assert not WikiHtmlConverter._nearest_edge_is_word(
-            None, following=True, refs=True
-        )
+        assert not spacing._nearest_edge_is_word(None, following=True, refs=True)
 
     def test_edge_is_word_descends_into_inline_wrappers(self) -> None:
         """The edge comes from rendered content, not the first element boundary.
@@ -3714,7 +3932,7 @@ class TestStaticUtilities:
         )
         link = soup.find("a")
         assert isinstance(link, Tag)
-        assert WikiHtmlConverter._nearest_edge_is_word(link, following=False, refs=True)
+        assert spacing._nearest_edge_is_word(link, following=False, refs=True)
 
     def test_edge_is_word_skips_unrendered_markup(self) -> None:
         """Whitespace and empty wrappers are not the edge.
@@ -3729,45 +3947,91 @@ class TestStaticUtilities:
         )
         outer = soup.find("span")
         assert isinstance(outer, Tag)
-        assert WikiHtmlConverter._nearest_edge_is_word(
-            outer, following=False, refs=True
-        )
+        assert spacing._nearest_edge_is_word(outer, following=False, refs=True)
         math = BeautifulSoup(
             "<p><span><math> <mi>M</mi></math></span> <span>b</span></p>", "html.parser"
         ).find("span")
         assert isinstance(math, Tag)
-        assert WikiHtmlConverter._nearest_edge_is_word(math, following=True, refs=True)
+        assert spacing._nearest_edge_is_word(math, following=True, refs=True)
 
     def test_edge_is_word_block_boundaries(self) -> None:
         """Block tags and ``<br>`` separate blocks, not words."""
         for html in ("<div>a</div>", "<p>a</p>", "<br/>", "<hr/>"):
             soup = BeautifulSoup(html, "html.parser")
             node = next(iter(soup.children))
-            assert not WikiHtmlConverter._nearest_edge_is_word(
-                node, following=True, refs=True
-            )
-            assert not WikiHtmlConverter._nearest_edge_is_word(
-                node, following=False, refs=True
-            )
+            assert not spacing._nearest_edge_is_word(node, following=True, refs=True)
+            assert not spacing._nearest_edge_is_word(node, following=False, refs=True)
 
     def test_edge_is_word_treats_image_as_a_token(self) -> None:
         """An image has no children yet still renders an inline token."""
         soup = BeautifulSoup("<img src='a'/>", "html.parser")
         img = next(iter(soup.children))
-        assert WikiHtmlConverter._nearest_edge_is_word(img, following=True, refs=True)
-        assert WikiHtmlConverter._nearest_edge_is_word(img, following=False, refs=True)
+        assert spacing._nearest_edge_is_word(img, following=True, refs=True)
+        assert spacing._nearest_edge_is_word(img, following=False, refs=True)
 
     def test_edge_is_word_ignores_empty_wrappers(self) -> None:
         """A wrapper that renders nothing has no word edge either way."""
         for html in ("<span></span>", "<b> </b>"):
             soup = BeautifulSoup(html, "html.parser")
             node = next(iter(soup.children))
-            assert not WikiHtmlConverter._nearest_edge_is_word(
-                node, following=True, refs=True
+            assert not spacing._nearest_edge_is_word(node, following=True, refs=True)
+            assert not spacing._nearest_edge_is_word(node, following=False, refs=True)
+
+
+class TestSpacingModule:
+    """The rendered-adjacency predicates live in ``spacing`` (Task 30)."""
+
+    def test_module_owns_the_spacing_predicates(self) -> None:
+        """Every moved predicate resolves in ``spacing`` and nowhere else.
+
+        The no-facade rule made executable: a delegate left on the class, or
+        a re-export in ``converter``, fails here.
+        """
+        moved = (
+            "_needs_marker",
+            "_discards_subtree",
+            "_needs_separator_before",
+            "_needs_separator_after",
+            "_rendered_edge_node",
+            "_nearest_edge_is_word",
+            "_inert_gap_content",
+            "_meets_block_boundary",
+            "_whitespace_run_renders",
+            "_renders_emphasis",
+            "_is_transparent_span",
+            "_renders_nothing",
+            "_effective_sibling_skipping",
+            "_rendered_neighbour",
+            "_effective_sibling_is_heading",
+            "_in_texhtml",
+        )
+        for name in moved:
+            assert callable(getattr(spacing, name)), f"spacing must own {name}"
+            assert not hasattr(_converter_module, name), (
+                f"no facade: converter must not expose {name}"
             )
-            assert not WikiHtmlConverter._nearest_edge_is_word(
-                node, following=False, refs=True
+            assert not hasattr(WikiHtmlConverter, name), (
+                f"no facade: WikiHtmlConverter must not expose {name}"
             )
+
+    def test_shared_vocabulary_is_one_object(self) -> None:
+        """Each vocabulary constant ``converter`` reads is ``spacing``'s object."""
+        for name in (
+            "_BOLD_OR_ITALIC",
+            "_BOLD_FONT_STYLE_REGEX",
+            "_ITALIC_FONT_STYLE_REGEX",
+            "_ITALIC_CLASSES",
+            "_HEADER_REGEX",
+            "_NEWLINE_TO_SPACE_MAP",
+        ):
+            assert getattr(spacing, name) is getattr(_converter_module, name), name
+
+    def test_discarded_classes_are_spacing_only(self) -> None:
+        """``_DISCARDED_CLASSES`` has one reader, so it is not re-exported."""
+        assert spacing._DISCARDED_CLASSES == frozenset(
+            {"mw-cite-backlink", "mw-editsection"}
+        )
+        assert not hasattr(_converter_module, "_DISCARDED_CLASSES")
 
 
 # ---------------------------------------------------------------------------
@@ -3783,9 +4047,7 @@ class TestDispatchEdgeCases:
     @pytest.mark.anyio
     async def test_style_tag_stripped(self, converter: WikiHtmlConverter) -> None:
         """``<style>`` elements should be removed from output."""
-        result = await _convert(
-            converter, "<style>.foo { color: red; }</style><p>text</p>"
-        )
+        result = _convert(converter, "<style>.foo { color: red; }</style><p>text</p>")
         assert "color" not in result
         assert "text" in result
 
@@ -3793,7 +4055,7 @@ class TestDispatchEdgeCases:
     async def test_mw_cite_backlink_ignored(self, converter: WikiHtmlConverter) -> None:
         """``mw-cite-backlink`` should be removed."""
         html = '<span class="mw-cite-backlink"><a href="#ref-1">^</a></span>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == ""
 
     @pytest.mark.anyio
@@ -3802,9 +4064,106 @@ class TestDispatchEdgeCases:
     ) -> None:
         """Transclusion without annotated image passes through."""
         html = '<div typeof="mw:Transclusion" data-mw=\'{"parts":[]}\'>content</div>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         # Should contain the inner content.
         assert "content" in result
+
+
+"""The tags routed through ``_SIMPLE_TAG_HANDLERS``.
+
+``blockquote`` is handled by the blockquote-box emitter in ``convert()``
+(one predicate, one emitter), not by a simple tag handler.
+"""
+_SIMPLE_TAG_NAMES = frozenset(
+    {
+        "big",
+        "br",
+        "cite",
+        "code",
+        "div",
+        "dl",
+        "figcaption",
+        "math",
+        "p",
+        "s",
+        "span",
+        "sub",
+        "sup",
+        "table",
+        "tbody",
+        "td",
+        "th",
+        "thead",
+        "tr",
+        "u",
+        "video",
+    }
+)
+
+
+class TestSimpleTagHandlerRegistry:
+    """The simple-tag table holds unbound methods and misses fall through."""
+
+    def test_each_tag_maps_to_its_own_unbound_method(self) -> None:
+        """Every entry is the ``_handle_<tag>`` function itself, not a name."""
+        handlers = WikiHtmlConverter._SIMPLE_TAG_HANDLERS
+        assert set(handlers) == _SIMPLE_TAG_NAMES
+        for tag, handler in handlers.items():
+            assert callable(handler)
+            assert handler is getattr(WikiHtmlConverter, f"_handle_{tag}")
+
+    @pytest.mark.anyio
+    async def test_dispatch_calls_the_entry_with_the_instance(
+        self, converter: WikiHtmlConverter, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """``_dispatch`` passes the converter instance to the table entry."""
+        calls: list[WikiHtmlConverter] = []
+
+        def recording_handler(
+            self: WikiHtmlConverter, ele: Tag, classes: frozenset[str]
+        ) -> _HandlerConfig | None:
+            """Record the dispatch receiver and decline to handle."""
+            calls.append(self)
+            return None
+
+        monkeypatch.setitem(
+            WikiHtmlConverter._SIMPLE_TAG_HANDLERS, "p", recording_handler
+        )
+        soup = BeautifulSoup("<p>text</p>", "html.parser")
+        ele = soup.find("p")
+        assert isinstance(ele, Tag)
+        assert (
+            converter._dispatch(
+                ele,
+                frozenset(),
+                list_stack=(),
+                seen_heading_texts=set(),
+                refs=True,
+            )
+            is None
+        )
+        assert calls == [converter]
+
+    @pytest.mark.anyio
+    async def test_unknown_tag_falls_through_to_generic_rendering(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A tag absent from the table keeps today's generic treatment."""
+        soup = BeautifulSoup("<marquee>ticker</marquee>", "html.parser")
+        _preprocess_html(soup)
+        ele = soup.find("marquee")
+        assert isinstance(ele, Tag)
+        assert (
+            converter._dispatch(
+                ele,
+                frozenset(),
+                list_stack=(),
+                seen_heading_texts=set(),
+                refs=True,
+            )
+            is None
+        )
+        assert _convert(converter, "<marquee>ticker</marquee>") == "ticker"
 
 
 # ---------------------------------------------------------------------------
@@ -3834,7 +4193,7 @@ async def test_sidebar_caption_emits_br_separator(
         "</td>"
         "</tr></tbody></table>"
     )
-    result = await _convert(converter, html)
+    result = _convert(converter, html)
     assert " <br/> [Second law of motion](/wiki/Second_law_of_motion)" in result
     # Mirror the snapshot harness: pipeline output is stripped and ends
     # with a single trailing newline before linting.
@@ -3863,11 +4222,21 @@ async def test_infobox_caption_emits_br_separator(
         "</td>"
         "</tr></tbody></table>"
     )
-    result = await _convert(converter, html)
+    result = _convert(converter, html)
     assert " <br/> [Flywheels](/wiki/Flywheel)" in result
     # Mirror the snapshot harness: pipeline output is stripped and ends
     # with a single trailing newline before linting.
-    await _assert_markdownlint_clean(result.strip() + "\n", AnyioPath(tmp_path))
+    piped = await wiki_html_to_plaintext(
+        BeautifulSoup(html, "html.parser"),
+        out_to_archive=set(),
+        redirect_map={},
+        refs=False,
+        converter=WikiHtmlConverter(
+            converted_wiki_dir=AnyioPath(tmp_path) / "general",
+            converted_wiki_lang_dir=AnyioPath(tmp_path) / "general" / "eng",
+        ),
+    )
+    await _assert_markdownlint_clean(piped.strip() + "\n", AnyioPath(tmp_path))
 
 
 @pytest.mark.anyio
@@ -3897,7 +4266,7 @@ async def test_sistersitebox_renders_single_blockquote_line(
         "Hamiltonian mechanics</span></a>."
         "</div></div></div>"
     )
-    result = await _convert(converter, html)
+    result = _convert(converter, html)
     expected = (
         "> ![Wikimedia Commons logo]"
         "(../../archives/Wikimedia%20Commons/Commons-logo.svg) "
@@ -3930,7 +4299,7 @@ async def test_italic_sidebar_caption_keeps_br_and_emphasis(
         "</td>"
         "</tr></tbody></table>"
     )
-    result = await _convert(converter, html)
+    result = _convert(converter, html)
     assert " <br/> _[Second law of motion](/wiki/Second_law_of_motion)_" in result
     await _assert_markdownlint_clean(result.strip() + "\n", AnyioPath(tmp_path))
 
@@ -3945,7 +4314,7 @@ async def test_templatequote_joins_attribution_into_blockquote(
         '<blockquote class="templatequote"><p>Quoted text.</p></blockquote>'
         '<div class="templatequotecite">— Author</div>'
     )
-    result = await _convert(converter, html)
+    result = _convert(converter, html)
     assert result.strip() == "> Quoted text.\n>\n> — Author"
     await _assert_markdownlint_clean(result.strip() + "\n", AnyioPath(tmp_path))
 
@@ -3963,8 +4332,62 @@ async def test_selflink_fragment_without_page_name(
         '<p><a rel="mw:WikiLink" href="/wiki/Current_Page#Properties" '
         'class="mw-selflink-fragment">linearity</a></p>'
     )
-    result = await _convert(converter, html)
+    result = _convert(converter, html)
     assert "[linearity](#properties)" in result
+
+
+class TestConversionWalkOrder:
+    """The walk is synchronous and renders children in document order."""
+
+    def test_conversion_is_synchronous(self) -> None:
+        """Nothing in the walk suspends, so the walk is not a coroutine."""
+        assert not inspect.iscoroutinefunction(WikiHtmlConverter.convert)
+
+    def test_children_render_in_document_order(
+        self, converter: WikiHtmlConverter, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Each child finishes rendering before the next one is dispatched.
+
+        The deleted task group relied on this: children were started in
+        document order and their strings collected in that same order, so
+        nothing could reorder.  A handler that suspends would let a later
+        sibling dispatch before an earlier one finishes, and this trace and
+        the assembled text would both change.
+        """
+        trace: list[tuple[str, str]] = []
+
+        def recording(
+            self: WikiHtmlConverter, ele: Tag, classes: frozenset[str]
+        ) -> _HandlerConfig | None:
+            """Record dispatch and completion of each converted child."""
+            text = ele.get_text()
+            trace.append(("dispatch", text))
+
+            def process(strings: str) -> str:
+                """Record completion and uppercase the rendered text."""
+                trace.append(("render", text))
+                return strings.upper()
+
+            return _HandlerConfig(prefix="", suffix="\n\n", process_strings=process)
+
+        monkeypatch.setitem(WikiHtmlConverter._SIMPLE_TAG_HANDLERS, "p", recording)
+        soup = BeautifulSoup("<p>a</p><p>b</p><p>c</p>", "html.parser")
+        _preprocess_html(soup)
+        result = converter.convert(
+            soup,
+            out_to_archive=set(),
+            redirect_map={},
+            refs=True,
+        )
+        assert trace == [
+            ("dispatch", "a"),
+            ("render", "a"),
+            ("dispatch", "b"),
+            ("render", "b"),
+            ("dispatch", "c"),
+            ("render", "c"),
+        ]
+        assert result == "A\n\nB\n\nC\n\n"
 
 
 class TestIndentedDefinitionRows:
@@ -3973,9 +4396,7 @@ class TestIndentedDefinitionRows:
     @pytest.mark.anyio
     async def test_two_prose_rows(self, converter: WikiHtmlConverter) -> None:
         """Two prose rows produce two indented lines."""
-        result = await _convert(
-            converter, "<dl><dd>first row</dd><dd>second row</dd></dl>"
-        )
+        result = _convert(converter, "<dl><dd>first row</dd><dd>second row</dd></dl>")
         assert (
             result
             == "&nbsp;&nbsp;&nbsp;&nbsp; first row\n&nbsp;&nbsp;&nbsp;&nbsp; second row\n\n"
@@ -3984,15 +4405,13 @@ class TestIndentedDefinitionRows:
     @pytest.mark.anyio
     async def test_dt_dd_mix(self, converter: WikiHtmlConverter) -> None:
         """A ``<dt>`` stays unindented while its ``<dd>`` is indented."""
-        result = await _convert(converter, "<dl><dt>Term</dt><dd>definition</dd></dl>")
+        result = _convert(converter, "<dl><dt>Term</dt><dd>definition</dd></dl>")
         assert result == "Term\n&nbsp;&nbsp;&nbsp;&nbsp; definition\n\n"
 
     @pytest.mark.anyio
     async def test_p_wrapped_row(self, converter: WikiHtmlConverter) -> None:
         """Both paragraph lines in a ``<p>``-wrapped row are indented."""
-        result = await _convert(
-            converter, "<dl><dd><p>first</p><p>second</p></dd></dl>"
-        )
+        result = _convert(converter, "<dl><dd><p>first</p><p>second</p></dd></dl>")
         assert "&nbsp;&nbsp;&nbsp;&nbsp; first" in result
         assert "&nbsp;&nbsp;&nbsp;&nbsp; second" in result
         assert result.lstrip("\n").startswith("&nbsp;&nbsp;&nbsp;&nbsp; first")
@@ -4000,9 +4419,7 @@ class TestIndentedDefinitionRows:
     @pytest.mark.anyio
     async def test_nested_ul_not_indented(self, converter: WikiHtmlConverter) -> None:
         """A row carrying a nested ``<ul>`` is not indented."""
-        result = await _convert(
-            converter, "<dl><dd>text<ul><li>item</li></ul></dd></dl>"
-        )
+        result = _convert(converter, "<dl><dd>text<ul><li>item</li></ul></dd></dl>")
         assert "&nbsp;&nbsp;&nbsp;&nbsp; text" not in result
         assert "text" in result
         assert "- item" in result
@@ -4012,7 +4429,7 @@ class TestIndentedDefinitionRows:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A row inside ``<li>`` is not indented."""
-        result = await _convert(converter, "<ul><li><dl><dd>text</dd></dl></li></ul>")
+        result = _convert(converter, "<ul><li><dl><dd>text</dd></dl></li></ul>")
         assert "&nbsp;&nbsp;&nbsp;&nbsp; text" not in result
         assert "- text" in result
 
@@ -4021,7 +4438,7 @@ class TestIndentedDefinitionRows:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A row inside ``<td>`` is not indented."""
-        result = await _convert(
+        result = _convert(
             converter, "<table><tr><td><dl><dd>text</dd></dl></td></tr></table>"
         )
         assert "&nbsp;&nbsp;&nbsp;&nbsp; text" not in result
@@ -4032,7 +4449,7 @@ class TestIndentedDefinitionRows:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A ``<dl>`` directly after ``<ul>`` stays a post-list continuation."""
-        result = await _convert(
+        result = _convert(
             converter, "<ul><li>item</li></ul><dl><dd>continuation</dd></dl>"
         )
         assert "- item <p> continuation" in result
@@ -4043,7 +4460,7 @@ class TestIndentedDefinitionRows:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A sole block-math row yields ``$$x$$`` with no indent."""
-        result = await _convert(converter, f"<dl><dd>{_block_math_span('x')}</dd></dl>")
+        result = _convert(converter, f"<dl><dd>{_block_math_span('x')}</dd></dl>")
         assert "$$x$$" in result
         assert "&nbsp;&nbsp;&nbsp;&nbsp; $$x$$" not in result
 
@@ -4052,13 +4469,13 @@ class TestIndentedDefinitionRows:
         self, converter: WikiHtmlConverter
     ) -> None:
         """An italic row keeps the indent outside emphasis markers."""
-        result = await _convert(converter, "<dl><dd><i>italic row</i></dd></dl>")
+        result = _convert(converter, "<dl><dd><i>italic row</i></dd></dl>")
         assert "&nbsp;&nbsp;&nbsp;&nbsp; _italic row_" in result
 
     @pytest.mark.anyio
     async def test_empty_dd(self, converter: WikiHtmlConverter) -> None:
         """An empty ``<dd>`` produces empty output."""
-        result = await _convert(converter, "<dl><dd></dd></dl>")
+        result = _convert(converter, "<dl><dd></dd></dl>")
         assert result == ""
 
 
@@ -4074,7 +4491,7 @@ class TestPostListDlContinuation:
             "<ul><li>first item</li><li>second item</li></ul>"
             "<dl><dd>This formula is often used to compute least common multiples.</dd></dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert (
             "- second item <p> This formula is often used to compute "
@@ -4092,7 +4509,7 @@ class TestPostListDlContinuation:
             "<ol><li>first</li><li>second</li></ol>"
             "<dl><dd>Continued explanation.</dd></dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "2. second <p> Continued explanation." in result
         assert "\n\n <p> Continued explanation" not in result
@@ -4110,7 +4527,7 @@ class TestPostListDlContinuation:
             "</ul>"
             "<dl><dd>Continuation of gamma.</dd></dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "- gamma <p> Continuation of gamma." in result
         assert "- beta <p> Continuation of gamma." not in result
@@ -4125,7 +4542,7 @@ class TestPostListDlContinuation:
             "<ul><li>item</li></ul>"
             "<dl><dd>First continuation.</dd><dd>Second continuation.</dd></dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "- item <p> First continuation." in result
         assert "Second continuation." in result
@@ -4146,7 +4563,7 @@ class TestPostListDlContinuation:
             '<span typeof="mw:Entity">|</span>'
             "</span>.</dd></dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "havegcd" not in result
         assert "have\\gcd" not in result
@@ -4167,7 +4584,7 @@ class TestPostListDlContinuation:
             "<ul><li>and the complexity is thus</li></ul>"
             f"<dl><dd>{_block_math_span(r'{\displaystyle O(n^2)}')}.</dd></dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert (
             "- and the complexity is thus <p> &nbsp;&nbsp;&nbsp;&nbsp;"
@@ -4185,7 +4602,7 @@ class TestPostListDlContinuation:
             "<ol><li>first</li><li>we have</li></ol>"
             f"<dl><dd>{_block_math_span(r'{\displaystyle x}')}</dd></dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "2. we have <p> &nbsp;&nbsp;&nbsp;&nbsp;$$x$$" in result
         assert "\n\n <p> &nbsp;&nbsp;&nbsp;&nbsp;$$x$$" not in result
@@ -4202,7 +4619,7 @@ class TestPostListDlContinuation:
             f"<dd>{_block_math_span(r'{\displaystyle g(x)}')}</dd>"
             "</dl>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "- text <p> &nbsp;&nbsp;&nbsp;&nbsp;$$f(x)$$ <p> $$g(x)$$" in result
         assert "\n\n <p> &nbsp;&nbsp;&nbsp;&nbsp;$$f(x)$$" not in result
@@ -4229,7 +4646,7 @@ class TestInListDlContinuation:
             "<li>fourth</li>"
             "</ol>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert (
             "3. If _b_ is even, then divide it by two until it becomes odd. <p> "
@@ -4253,7 +4670,7 @@ class TestInListDlContinuation:
             "<li>gamma</li>"
             "</ul>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "- Text before continuation. <p> Continuation after text." in result
         assert "continuation.Continuation" not in result
@@ -4275,7 +4692,7 @@ class TestInListDlContinuation:
             "</li>"
             "</ol>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "value.Now" not in result
         assert "1. Compute the value. <p> Now, $a$ and $b$ are both odd." in result
@@ -4293,7 +4710,7 @@ class TestInListDlContinuation:
             "</li>"
             "</ul>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
 
         assert "intro textcontinued" not in result
         assert "continued text" in result
@@ -4464,7 +4881,7 @@ class TestIndentedBoxBlockquote:
     @pytest.mark.anyio
     async def test_two_paragraphs(self, converter: WikiHtmlConverter) -> None:
         """Both paragraph lines carry one indent."""
-        result = await _convert(
+        result = _convert(
             converter,
             f"<blockquote {_BOX_STYLE}><p>Alpha.</p><p>Beta.</p></blockquote>",
         )
@@ -4474,15 +4891,13 @@ class TestIndentedBoxBlockquote:
     @pytest.mark.anyio
     async def test_bare_text_child(self, converter: WikiHtmlConverter) -> None:
         """A text-only box is indented too."""
-        result = await _convert(
-            converter, f"<blockquote {_BOX_STYLE}>Alpha.</blockquote>"
-        )
+        result = _convert(converter, f"<blockquote {_BOX_STYLE}>Alpha.</blockquote>")
         assert "&nbsp;&nbsp;&nbsp;&nbsp; Alpha." in result
 
     @pytest.mark.anyio
     async def test_inline_markup_preserved(self, converter: WikiHtmlConverter) -> None:
         """The indent lands outside the inline Markdown markers."""
-        result = await _convert(
+        result = _convert(
             converter,
             f"<blockquote {_BOX_STYLE}><p><i>Statement.</i></p></blockquote>",
         )
@@ -4493,7 +4908,7 @@ class TestIndentedBoxBlockquote:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A display-math row inside a box is indented with the rest."""
-        result = await _convert(
+        result = _convert(
             converter,
             f"<blockquote {_BOX_STYLE}><p>Alpha.</p>"
             f"<p>{_block_math_span('x')}</p></blockquote>",
@@ -4506,7 +4921,7 @@ class TestIndentedBoxBlockquote:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A boxed class still renders with the ``>`` prefix."""
-        result = await _convert(
+        result = _convert(
             converter,
             '<blockquote class="templatequote" '
             'style="border-left-style: none"><p>Quote.</p></blockquote>',
@@ -4517,7 +4932,7 @@ class TestIndentedBoxBlockquote:
     @pytest.mark.anyio
     async def test_drawn_border_stays_plain(self, converter: WikiHtmlConverter) -> None:
         """A blockquote with a drawn border is not indented."""
-        result = await _convert(
+        result = _convert(
             converter,
             '<blockquote style="border-left-style: solid"><p>Quote.</p></blockquote>',
         )
@@ -4527,7 +4942,7 @@ class TestIndentedBoxBlockquote:
     @pytest.mark.anyio
     async def test_box_inside_list_item(self, converter: WikiHtmlConverter) -> None:
         """A box inside a list item keeps the list layout."""
-        result = await _convert(
+        result = _convert(
             converter,
             f"<ul><li><blockquote {_BOX_STYLE}><p>Boxed.</p></blockquote></li></ul>",
         )
@@ -4537,7 +4952,7 @@ class TestIndentedBoxBlockquote:
     @pytest.mark.anyio
     async def test_box_inside_table_cell(self, converter: WikiHtmlConverter) -> None:
         """A box inside a table cell keeps the cell layout."""
-        result = await _convert(
+        result = _convert(
             converter,
             f"<table><tr><td><blockquote {_BOX_STYLE}><p>Boxed.</p>"
             "</blockquote></td></tr></table>",
@@ -4550,7 +4965,7 @@ class TestIndentedBoxBlockquote:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A box carrying a nested list is left alone."""
-        result = await _convert(
+        result = _convert(
             converter,
             f"<blockquote {_BOX_STYLE}><p>Intro.</p><ul><li>a</li></ul></blockquote>",
         )
@@ -4562,7 +4977,7 @@ class TestIndentedBoxBlockquote:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A box carrying a blockquote keeps the quote line-start intact."""
-        result = await _convert(
+        result = _convert(
             converter,
             f"<blockquote {_BOX_STYLE}><p>Alpha.</p>"
             '<blockquote class="templatequote"><p>Quoted.</p></blockquote>'
@@ -4576,7 +4991,7 @@ class TestIndentedBoxBlockquote:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A box carrying preformatted text keeps its line starts intact."""
-        result = await _convert(
+        result = _convert(
             converter,
             f"<blockquote {_BOX_STYLE}><p>Alpha.</p><pre>code line\nline2</pre>"
             "</blockquote>",
@@ -4588,7 +5003,7 @@ class TestIndentedBoxBlockquote:
     @pytest.mark.anyio
     async def test_empty_box_yields_nothing(self, converter: WikiHtmlConverter) -> None:
         """An empty box produces empty output."""
-        result = await _convert(converter, f"<blockquote {_BOX_STYLE}></blockquote>")
+        result = _convert(converter, f"<blockquote {_BOX_STYLE}></blockquote>")
         assert result == ""
 
     @pytest.mark.anyio
@@ -4596,7 +5011,7 @@ class TestIndentedBoxBlockquote:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A box inside a dd row is indented by the row, not the handler."""
-        result = await _convert(
+        result = _convert(
             converter,
             f"<dl><dd><blockquote {_BOX_STYLE}><p>Boxed.</p></blockquote></dd></dl>",
         )
@@ -4608,7 +5023,7 @@ class TestIndentedBoxBlockquote:
         self, converter: WikiHtmlConverter
     ) -> None:
         """A box inside a dt stays out of the box handler's indent path."""
-        result = await _convert(
+        result = _convert(
             converter,
             f"<dl><dt><blockquote {_BOX_STYLE}><p>Boxed.</p></blockquote></dt></dl>",
         )
@@ -4620,8 +5035,90 @@ class TestIndentedBoxBlockquote:
         self, converter: WikiHtmlConverter
     ) -> None:
         """The renamed helper keeps ``<dd>`` row output identical."""
-        result = await _convert(converter, "<dl><dd>first row</dd></dl>")
+        result = _convert(converter, "<dl><dd>first row</dd></dl>")
         assert result == "&nbsp;&nbsp;&nbsp;&nbsp; first row\n\n"
+
+
+class TestBlockquoteCharacterisation:
+    """Characterisation: current blockquote-handler output per shape (Task 44)."""
+
+    @pytest.mark.anyio
+    async def test_classless_indented_box(self, converter: WikiHtmlConverter) -> None:
+        """Borderless classless blockquote: indented, not `>`-quoted."""
+        html = (
+            '<blockquote style="border-left-style: none; padding: 8px 32px;">'
+            "<p>Alpha.</p><p>Beta.</p></blockquote>"
+        )
+        result = _convert(converter, html)
+        assert result == (
+            "\n"
+            "&nbsp;&nbsp;&nbsp;&nbsp; Alpha.\n"
+            "\n"
+            "\n"
+            "&nbsp;&nbsp;&nbsp;&nbsp; Beta.\n"
+            "\n"
+            "\n"
+            "\n"
+        )
+
+    @pytest.mark.anyio
+    async def test_figure_blockquote(self, converter: WikiHtmlConverter) -> None:
+        """Figure renders as a `>` blockquote."""
+        html = "<figure><p>Caption text.</p></figure>"
+        result = _convert(converter, html)
+        assert result == "> Caption text.\n\n"
+
+    @pytest.mark.anyio
+    async def test_classed_blockquote_templatequote(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Classed blockquote (`templatequote`) renders as `>` blockquote."""
+        html = '<blockquote class="templatequote"><p>Quoted text.</p></blockquote>'
+        result = _convert(converter, html)
+        assert result == "> Quoted text.\n\n"
+
+    @pytest.mark.anyio
+    async def test_classed_blockquote_math_theorem_div(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Classed div blockquote (`math_theorem`) renders as `>` blockquote."""
+        html = '<div class="math_theorem">Thm.</div>'
+        result = _convert(converter, html)
+        assert result == "> Thm.\n\n"
+
+    @pytest.mark.anyio
+    async def test_nested_borderless_inside_classed(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Borderless box nested inside classed blockquote keeps inner indent."""
+        html = (
+            '<div class="math_theorem"><p>Outer.</p>'
+            '<blockquote style="border-left-style: none; padding: 8px 32px;">'
+            "<p>Inner.</p></blockquote></div>"
+        )
+        result = _convert(converter, html)
+        assert result == "> Outer.\n>\n> &nbsp;&nbsp;&nbsp;&nbsp; Inner.\n\n"
+
+    @pytest.mark.anyio
+    async def test_nested_classed_inside_classed(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Classed blockquote nested inside classed blockquote nests `>` markers."""
+        html = (
+            '<div class="math_theorem"><p>Outer.</p>'
+            '<div class="math_proof"><p>Inner.</p></div></div>'
+        )
+        result = _convert(converter, html)
+        assert result == "> Outer.\n>\n> > Inner.\n\n"
+
+    @pytest.mark.anyio
+    async def test_plain_blockquote_falls_through(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """Plain blockquote (no class, no borderless style) is not quoted/indented."""
+        html = "<blockquote><p>Quote.</p></blockquote>"
+        result = _convert(converter, html)
+        assert result == "\nQuote.\n\n"
 
 
 class TestBlockquoteBlockChildBoundaries:
@@ -4645,7 +5142,7 @@ class TestBlockquoteBlockChildBoundaries:
             "computer science</a></div>\n"
             "</div>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == (
             "> __Unsolved problem in computer science__\n"
             ">\n"
@@ -4663,7 +5160,7 @@ class TestBlockquoteBlockChildBoundaries:
     ) -> None:
         """A single block child renders with no extra blank blockquote line."""
         html = '<div class="unsolved"><div>Only</div></div>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "> Only\n\n"
 
     @pytest.mark.anyio
@@ -4680,7 +5177,7 @@ class TestBlockquoteBlockChildBoundaries:
             '<div class="unsolved-more"><a href="https://example.com/x">More</a></div>'
             "</div></td></tr></table>"
         )
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert (
             result
             == "| > __Unsolved problem in computer science__ <br/> > <br/> > _Is there a question?_[More](https://example.com/x) |\n"
@@ -4692,5 +5189,73 @@ class TestBlockquoteBlockChildBoundaries:
     ) -> None:
         """A leading `<p>` child before a `<div>` collapses to one blank line."""
         html = '<div class="unsolved"><p>first</p><div>second</div></div>'
-        result = await _convert(converter, html)
+        result = _convert(converter, html)
         assert result == "> first\n>\n> second\n\n"
+
+
+# ---------------------------------------------------------------------------
+
+# State reachable from ordinary callers
+
+# ---------------------------------------------------------------------------
+
+
+class TestConverterStateDefaults:
+    """State a caller can reach without having run a whole conversion."""
+
+    def test_empty_names_map_override_is_honoured(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """An explicitly empty names map stays empty instead of falling back."""
+        assert _cfg._NAMES_MAP, "the production map must be populated here"
+        tmp = AnyioPath(tmp_path)
+        converter = WikiHtmlConverter(
+            converted_wiki_dir=tmp / "general",
+            converted_wiki_lang_dir=tmp / "general" / "eng",
+            names_map={},
+        )
+        assert converter._names_map is not _cfg._NAMES_MAP, (
+            "an empty override was replaced by the production map"
+        )
+        assert converter._names_map == {}
+
+    def test_handlers_do_not_depend_on_convert_having_run(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A handler called before any conversion reads its own defaults."""
+        tmp = AnyioPath(tmp_path)
+        converter = WikiHtmlConverter(
+            converted_wiki_dir=tmp / "general",
+            converted_wiki_lang_dir=tmp / "general" / "eng",
+        )
+        bold = BeautifulSoup("<b>x</b>", "html.parser").b
+        assert isinstance(bold, Tag)
+        config = converter._handle_bold_italic(bold, frozenset(), refs=True)
+        assert (config.prefix, config.suffix) == ("__", "__")
+
+        selflink = BeautifulSoup(
+            '<a href="./Target_page" class="mw-selflink">Target page</a>',
+            "html.parser",
+        ).a
+        assert isinstance(selflink, Tag)
+        selflink_config = converter._handle_selflink(
+            selflink, frozenset({"mw-selflink"})
+        )
+        assert selflink_config.suffix == "](target%20page.md)"
+
+        archive = converter._process_archive_url(
+            "https://upload.wikimedia.org/wikipedia/commons/a/ab/Foo.svg"
+        )
+        assert archive == "../../archives/Wikimedia%20Commons/Foo.svg"
+        assert converter._out_to_archive == {"File:Foo.svg"}
+
+    @pytest.mark.anyio
+    async def test_empty_body_drops_its_configured_affixes(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """An empty body renders nothing, so its link markers go with it."""
+        assert (
+            _convert(converter, '<p><a href="https://example.com/x">text</a></p>')
+            == "\n[text](https://example.com/x)\n\n"
+        )
+        assert _convert(converter, '<p><a href="https://example.com/x"></a></p>') == ""

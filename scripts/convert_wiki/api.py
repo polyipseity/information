@@ -5,20 +5,21 @@ image description metadata from Wikimedia Commons.
 """
 
 import json
+import warnings
 from collections.abc import Iterable, Mapping, MutableMapping
 from contextlib import suppress
 from datetime import datetime, timezone
 from os import PathLike
 
 from aiohttp_retry.types import ClientType
-from anyio import Path
+from anyio import Path, to_thread
 from bs4 import BeautifulSoup, Tag
 from yarl import URL
 
 from . import config as _cfg
 from .converter import WikiHtmlConverter
 from .types import _ApiResponse, _RedirectInfo, _RedirectStatus
-from .utils import _get_image_filename
+from .utils import _get_image_filename, _unique_temp_name
 
 """Exported names from this module."""
 __all__ = ()
@@ -107,15 +108,16 @@ def _load_redirect_cache(
             tofragment = v.get("tofragment", "")
             if not (isinstance(to, str) and isinstance(tofragment, str)):
                 continue
-            cached_at_str = v.get("cached_at", "")
-            if not cached_at_str:
-                # Old-format entry — stamp with current time.
-                cached_at_str = now.isoformat()
+            cached_at_str = str(v.get("cached_at", ""))
             try:
                 cached_at = datetime.fromisoformat(cached_at_str)
             except ValueError:
-                continue  # malformed → skip
-            if now - cached_at > _cfg._CACHE_TTL:
+                continue  # malformed/missing → skip
+            # A hand-edited timestamp may lack an offset; read it as UTC so the
+            # TTL comparison below cannot raise and drop the whole cache.
+            if cached_at.tzinfo is None:
+                cached_at = cached_at.replace(tzinfo=timezone.utc)
+            if now - cached_at.astimezone(timezone.utc) > _cfg._CACHE_TTL:
                 continue  # expired
             unpacked[k] = _RedirectInfo(
                 to=to, tofragment=tofragment, cached_at=cached_at_str
@@ -125,11 +127,22 @@ def _load_redirect_cache(
         return {}
 
 
+def _write_redirect_cache(
+    path: PathLike[str], data: Mapping[str, Mapping[str, str]]
+) -> None:
+    """Encode *data* and write it to *path*; runs in a worker thread."""
+    with open(path, "w", encoding="UTF-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
 async def _save_redirect_cache(
     cache: MutableMapping[str, _RedirectInfo],
     cache_path: PathLike[str],
 ) -> None:
     """Atomically save the redirect cache.
+
+    The encode and the write run in a worker thread, so a batch query in
+    flight keeps progressing while the cache is written.
 
     Parameters
     ----------
@@ -147,10 +160,9 @@ async def _save_redirect_cache(
         for k, v in cache.items()
     }
     resolved_path = Path(cache_path)
-    tmp = resolved_path.with_suffix(".tmp")
+    tmp = resolved_path.with_name(_unique_temp_name(resolved_path.name))
     try:
-        with open(tmp, "w", encoding="UTF-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
+        await to_thread.run_sync(_write_redirect_cache, tmp, data)
         await tmp.replace(resolved_path)
     except BaseException:
         with suppress(FileNotFoundError):
@@ -163,7 +175,14 @@ async def _api_request(
     params: dict[str, str | int],
     host: URL = _cfg._WIKI_HOST_URL,
 ) -> _ApiResponse:
-    """Make a MediaWiki API request. Retry handled by RetryClient session."""
+    """Make a MediaWiki API request. Retry handled by RetryClient session.
+
+    Raises
+    ------
+    ValueError:
+        The transport reported HTTP 4xx/5xx, or the body carries an API
+        ``error`` object (a 200 status does not mean the query succeeded).
+    """
     url = URL.build(
         scheme=host.scheme,
         host=str(host.host),
@@ -173,7 +192,15 @@ async def _api_request(
     async with session.get(url) as req:
         if req.status >= 400:
             raise ValueError(f"API error: HTTP {req.status} for {url}")
-        return await req.json()
+        body = await req.json()
+    if (error := body.get("error")) is not None:
+        code = error.get("code")
+        info = error.get("info")
+        parts = [str(part) for part in (code, info) if part is not None]
+        detail = ": ".join(parts)
+        msg = f"API error: {detail}" if detail else "API error"
+        raise ValueError(msg)
+    return body
 
 
 async def _resolve_redirects(
@@ -184,7 +211,11 @@ async def _resolve_redirects(
 ) -> MutableMapping[str, _RedirectInfo]:
     """Resolve redirects for uncached titles via batched API queries.
 
-    Results are merged into *cache* and persisted to disk atomically.
+    Results are merged into *cache*, keyed by the canonical title the API
+    answers with, and persisted to disk atomically.  The returned mapping is
+    keyed by the requested titles, so callers resolve the spelling they asked
+    for.  A title the API does not answer stays uncached — the next run
+    queries it again — and is counted in a single warning.
 
     Parameters
     ----------
@@ -192,11 +223,13 @@ async def _resolve_redirects(
         Path to persist the updated cache.
     """
     uncached = titles - cache.keys()
+    lookups = {title: cache[title] for title in titles if title in cache}
     if not uncached:
-        return cache
+        return lookups
 
     titles_list = list(uncached)
     now_iso = datetime.now(timezone.utc).isoformat()
+    unanswered: list[str] = []
     for i in range(0, len(titles_list), _cfg._API_MAX_TITLES_PER_REQUEST):
         batch = titles_list[i : i + _cfg._API_MAX_TITLES_PER_REQUEST]
         params: dict[str, str | int] = {
@@ -207,20 +240,45 @@ async def _resolve_redirects(
             "redirects": "",
         }
         result = await _api_request(session, params)
-        redirected_from = set[str]()
-        if (query_body := result.get("query")) is not None:
-            for r in query_body.get("redirects") or []:
-                cache[r["from"]] = _RedirectInfo(
-                    to=r.get("to", r["from"]),
-                    tofragment=r.get("tofragment", ""),
-                    cached_at=now_iso,
-                )
-                redirected_from.add(r["from"])
+        query_body = result.get("query") or {}
+        normalized_map = {
+            n["from"]: n["to"] for n in query_body.get("normalized") or []
+        }
+        redirects_by_from = {r["from"]: r for r in query_body.get("redirects") or []}
+        pages_by_title = {p.get("title", ""): p for p in query_body.get("pages") or []}
+        # Every ``redirects`` entry is an answer, including chain intermediates
+        # that were not requested themselves.
+        for from_title, entry in redirects_by_from.items():
+            cache[from_title] = _RedirectInfo(
+                to=entry.get("to", from_title),
+                tofragment=entry.get("tofragment", ""),
+                cached_at=now_iso,
+            )
         for title in batch:
-            if title not in redirected_from:
-                cache.setdefault(title, _RedirectInfo(to=title, cached_at=now_iso))
+            canonical = normalized_map.get(title, title)
+            if canonical in redirects_by_from:
+                lookups[title] = cache[canonical]
+            elif canonical in pages_by_title:
+                info = _RedirectInfo(to=canonical, cached_at=now_iso)
+                cache[canonical] = info
+                lookups[title] = info
+            else:
+                # A truncated or partial response leaves the title unproven;
+                # caching it as a non-redirect would hide that permanently.
+                unanswered.append(title)
+                continue
+            if canonical != title:
+                cache.pop(title, None)
+    if unanswered:
+        warnings.warn(
+            "unanswered redirect titles "
+            f"({len(unanswered)}): {sorted(unanswered)!r}; "
+            "left uncached so the next run queries them again",
+            UserWarning,
+            stacklevel=2,
+        )
     await _save_redirect_cache(cache, cache_path=cache_path)
-    return cache
+    return lookups
 
 
 def _resolve_chain_terminal(first_hop: str, redirect_from_to: Mapping[str, str]) -> str:
@@ -257,7 +315,18 @@ async def _fetch_redirect_status(
       first hop and ``final_to`` is the chain terminal,
     - a full article (entry present in ``query.pages`` without
       ``missing``/``invalid``),
-    - missing or invalid — conservatively reported as missing.
+    - missing or invalid — a page entry explicitly marked ``missing`` or
+      ``invalid``, conservatively reported as missing.
+
+    Raises
+    ------
+    ValueError:
+        The response carries no ``query`` object, or a requested title is
+        absent from both ``redirects`` and ``pages`` despite a present
+        ``query`` object.  A missing query or an omitted title is no answer
+        (for example a truncated/partial response), not a confirmed missing
+        page.  Raising avoids recording a false wiki fact and avoids
+        reconcile/cache mutation on an unclassified title.
     """
     statuses: dict[str, _RedirectStatus] = {}
     titles_list = list(dict.fromkeys(titles))
@@ -273,9 +342,11 @@ async def _fetch_redirect_status(
         result = await _api_request(session, params)
         query_body = result.get("query")
         if query_body is None:
-            for title in batch:
-                statuses[title] = _RedirectStatus(to=title, missing=True)
-            continue
+            msg = (
+                "API error: no query object in the response for "
+                f"{len(batch)} requested titles"
+            )
+            raise ValueError(msg)
         normalized_map = {
             n["from"]: n["to"] for n in query_body.get("normalized") or []
         }
@@ -297,7 +368,13 @@ async def _fetch_redirect_status(
                 )
                 continue
             page = pages_by_title.get(canonical)
-            if page is None or page.get("missing") or page.get("invalid"):
+            if page is None:
+                msg = (
+                    "API error: no page or redirect entry for requested title "
+                    f"{title!r} (canonical {canonical!r}) in a present query object"
+                )
+                raise ValueError(msg)
+            if page.get("missing") or page.get("invalid"):
                 statuses[title] = _RedirectStatus(to=title, missing=True)
             else:
                 statuses[title] = _RedirectStatus(to=title)
@@ -307,6 +384,8 @@ async def _fetch_redirect_status(
 async def _resolve_image_metadata(
     session: ClientType,
     filenames: set[str],
+    *,
+    names_map: Mapping[str, str] | None = None,
 ) -> dict[str, str]:
     """Fetch image description metadata from Wikimedia Commons API.
 
@@ -355,10 +434,10 @@ async def _resolve_image_metadata(
                     if a_tag.has_attr("title"):
                         del a_tag["title"]
 
-                desc_converter = WikiHtmlConverter()
+                desc_converter = WikiHtmlConverter(names_map=names_map)
                 desc = fragment.div
                 if desc is not None:
-                    converted = await desc_converter.convert(
+                    converted = desc_converter.convert(
                         desc,
                         out_to_archive=set(),
                         redirect_map={},

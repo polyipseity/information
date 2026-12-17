@@ -1,12 +1,14 @@
 """Tests for scripts.convert_wiki.reprocess."""
 
 import json
-from os import PathLike
+from os import PathLike, fspath, listdir
 
 import json5
 import pytest
 from anyio import Path as AnyioPath
 
+from scripts.convert_wiki import config
+from scripts.convert_wiki.reprocess import apply as reprocess_apply
 from scripts.convert_wiki.reprocess.apply import apply_reprocess_plan
 from scripts.convert_wiki.reprocess.plan import (
     _compute_stem_migrations,
@@ -135,7 +137,9 @@ class TestApplyReprocess:
         )
 
     @pytest.mark.anyio
-    async def test_name_map_persisted(self, tmp_path: PathLike[str]) -> None:
+    async def test_name_map_persisted(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         """Apply should persist the effective name map."""
         wiki_dir = AnyioPath(tmp_path)
         lang_dir = wiki_dir / "eng"
@@ -144,6 +148,9 @@ class TestApplyReprocess:
         await article.write_text("# modern physics\n", encoding="UTF-8")
         map_path = wiki_dir / "map.jsonc"
         await map_path.write_text("{}\n", encoding="UTF-8")
+
+        calls: list[int] = []
+        monkeypatch.setattr(config, "_load_names_map", lambda: calls.append(1) or {})
 
         request = _ReprocessRequest(
             mappings={"Modern physics": "Modern physics"},
@@ -159,6 +166,7 @@ class TestApplyReprocess:
 
         saved = json5.loads(await map_path.read_text(encoding="UTF-8"))
         assert saved["Modern physics"] == "Modern physics"
+        assert calls == [], "the reload must not reach disk"
 
     @pytest.mark.anyio
     async def test_apply_symlink_created(self, tmp_path: PathLike[str]) -> None:
@@ -333,6 +341,382 @@ class TestColonTitleReprocess:
         assert list(plan.heading_updates.values()) == ["a: b"]
         await apply_reprocess_plan(plan, dry_run=False)
         assert await (lang_dir / "A_ b.md").read_text(encoding="UTF-8") == ("# a: b\n")
+
+
+class TestApplyFailureLeavesAReplannableState:
+    """A failed apply must leave a state a second plan can finish."""
+
+    @pytest.mark.anyio
+    async def test_failed_rename_leaves_the_map_unchanged(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """The map is written last, so a rename that fails writes nothing."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "modern physics.md").write_text(
+            "# modern physics\n", encoding="UTF-8"
+        )
+        map_path = wiki_dir / "map.jsonc"
+        original = '{"Modern physics": "modern physics"}\n'
+        await map_path.write_text(original, encoding="UTF-8")
+        request = _ReprocessRequest(
+            mappings={"Modern physics": "Modern physics"},
+            articles=("modern physics",),
+            update_links=False,
+            dry_run=False,
+            wiki_dir=wiki_dir,
+            cache_path=wiki_dir / "cache.json",
+            name_map_path=map_path,
+        )
+
+        plan = await plan_reprocess(
+            request,
+            base_map={"Modern physics": "modern physics"},
+        )
+        assert len(plan.rename_actions) == 1
+
+        async def _fail(*_args: object, **_kwargs: object) -> bool:
+            """Stand in for a rename the filesystem refuses."""
+            msg = "simulated rename failure"
+            raise OSError(msg)
+
+        monkeypatch.setattr("scripts.convert_wiki.reprocess.apply._apply_rename", _fail)
+
+        with pytest.raises(OSError, match="simulated rename failure"):
+            await apply_reprocess_plan(plan, dry_run=False)
+
+        assert await map_path.read_text(encoding="UTF-8") == original
+        # The map on disk still knows the rename, so re-planning finishes it.
+        replanned = await plan_reprocess(
+            request,
+            base_map=json5.loads(await map_path.read_text(encoding="UTF-8")),
+        )
+        assert len(replanned.rename_actions) == 1
+
+    @pytest.mark.anyio
+    async def test_partial_apply_replans_only_the_work_left(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """A run that renames one article and fails on the next is re-plannable."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "modern physics.md").write_text(
+            "# modern physics\n", encoding="UTF-8"
+        )
+        await (lang_dir / "old topic.md").write_text("# old topic\n", encoding="UTF-8")
+        map_path = wiki_dir / "map.jsonc"
+        original = '{"Modern physics": "modern physics", "Old topic": "old topic"}\n'
+        await map_path.write_text(original, encoding="UTF-8")
+        request = _ReprocessRequest(
+            mappings={
+                "Modern physics": "modern-physics-note",
+                "Old topic": "old-topic-note",
+            },
+            articles=("modern physics", "old topic"),
+            update_links=False,
+            dry_run=False,
+            wiki_dir=wiki_dir,
+            cache_path=wiki_dir / "cache.json",
+            name_map_path=map_path,
+        )
+
+        plan = await plan_reprocess(
+            request,
+            base_map={"Modern physics": "modern physics", "Old topic": "old topic"},
+        )
+        assert [action.old_stem for action in plan.rename_actions] == [
+            "modern physics",
+            "old topic",
+        ]
+
+        real_apply_rename = reprocess_apply._apply_rename
+        attempts: list[str] = []
+
+        async def _fail_on_the_second(
+            wiki_dir: AnyioPath,
+            *,
+            lang_dir_name: str,
+            old_stem: str,
+            new_stem: str,
+        ) -> bool:
+            """Rename the first article for real, then refuse the next one."""
+            attempts.append(old_stem)
+            if len(attempts) == 2:
+                msg = "simulated rename failure"
+                raise OSError(msg)
+            return await real_apply_rename(
+                wiki_dir,
+                lang_dir_name=lang_dir_name,
+                old_stem=old_stem,
+                new_stem=new_stem,
+            )
+
+        monkeypatch.setattr(reprocess_apply, "_apply_rename", _fail_on_the_second)
+
+        with pytest.raises(OSError, match="simulated rename failure"):
+            await apply_reprocess_plan(plan, dry_run=False)
+
+        assert await (lang_dir / "modern-physics-note.md").is_file()
+        assert not await (lang_dir / "modern physics.md").exists()
+        # The rename went through its temporary and left none behind.
+        assert not [name for name in listdir(fspath(lang_dir)) if name.endswith("~")]
+        assert await (lang_dir / "old topic.md").is_file()
+        assert not await (lang_dir / "old-topic-note.md").exists()
+        # Nothing recorded the moves, so a second pass names only the leftover.
+        assert await map_path.read_text(encoding="UTF-8") == original
+        replanned = await plan_reprocess(
+            request,
+            base_map=json5.loads(await map_path.read_text(encoding="UTF-8")),
+        )
+        assert [
+            (action.lang_dir_name, action.old_stem, action.new_stem)
+            for action in replanned.rename_actions
+        ] == [("eng", "old topic", "old-topic-note")]
+
+    @pytest.mark.anyio
+    async def test_rename_refuses_to_overwrite_a_new_file(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A file created after planning is never silently replaced."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        article = lang_dir / "modern physics.md"
+        await article.write_text("# modern physics\n", encoding="UTF-8")
+        await (wiki_dir / "map.jsonc").write_text("{}\n", encoding="UTF-8")
+        request = _ReprocessRequest(
+            mappings={"Modern physics": "modern physics 2"},
+            articles=("modern physics",),
+            update_links=False,
+            dry_run=False,
+            wiki_dir=wiki_dir,
+            cache_path=wiki_dir / "cache.json",
+            name_map_path=wiki_dir / "map.jsonc",
+        )
+
+        plan = await plan_reprocess(
+            request,
+            base_map={"Modern physics": "modern physics"},
+        )
+        assert plan.rename_actions[0].new_stem == "modern physics 2"
+        target = lang_dir / "modern physics 2.md"
+        await target.write_text("# a note written after planning\n", encoding="UTF-8")
+
+        with pytest.raises(FileExistsError, match="rename target already exists"):
+            await apply_reprocess_plan(plan, dry_run=False)
+
+        assert await target.read_text(encoding="UTF-8") == (
+            "# a note written after planning\n"
+        )
+        assert await article.read_text(encoding="UTF-8") == "# modern physics\n"
+
+
+class TestReprocessReportCounts:
+    """Every action is counted once, and only under what actually happened."""
+
+    @pytest.mark.anyio
+    async def test_failed_symlink_write_is_skipped_not_created(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """A CREATE whose write fails counts as skipped, never as created."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "new title.md").write_text("# new title\n", encoding="UTF-8")
+        await (wiki_dir / "cache.json").write_text(
+            json.dumps(
+                {
+                    "old title": {
+                        "to": "New title",
+                        "tofragment": "",
+                        "cached_at": "2099-01-01T00:00:00+00:00",
+                    }
+                }
+            ),
+            encoding="UTF-8",
+        )
+        map_path = wiki_dir / "map.jsonc"
+        names_map = {"Old title": "old title", "New title": "new title"}
+        await map_path.write_text(json.dumps(names_map), encoding="UTF-8")
+        request = _ReprocessRequest(
+            mappings={},
+            articles=(),
+            update_links=False,
+            dry_run=False,
+            wiki_dir=wiki_dir,
+            cache_path=wiki_dir / "cache.json",
+            name_map_path=map_path,
+        )
+
+        plan = await plan_reprocess(request, base_map=names_map)
+        assert [action.kind for action in plan.symlink_actions] == [
+            _SymlinkActionKind.CREATE
+        ]
+
+        async def _refuse(*_args: object, **_kwargs: object) -> bool:
+            """Stand in for a write the occupied name refuses."""
+            return False
+
+        monkeypatch.setattr(
+            "scripts.convert_wiki.reprocess.apply._create_redirect_symlinks", _refuse
+        )
+        report = await apply_reprocess_plan(plan, dry_run=False)
+
+        assert report.symlinks_created == 0
+        assert report.symlinks_retargeted == 0
+        assert report.symlinks_skipped == 1
+
+    @pytest.mark.anyio
+    async def test_listed_article_without_a_heading_change_is_not_a_corpus_update(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A listed --article is not a corpus update just because its links move."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "modern physics.md").write_text(
+            "# Modern physics\n\nSee [o](old%20title.md).\n", encoding="UTF-8"
+        )
+        await (lang_dir / "old title.md").write_text("# Old title\n", encoding="UTF-8")
+        await (wiki_dir / "map.jsonc").write_text("{}\n", encoding="UTF-8")
+        request = _ReprocessRequest(
+            mappings={"Old title": "Old title"},
+            articles=("modern physics",),
+            update_links=False,
+            dry_run=True,
+            wiki_dir=wiki_dir,
+            cache_path=wiki_dir / "cache.json",
+            name_map_path=wiki_dir / "map.jsonc",
+        )
+
+        plan = await plan_reprocess(
+            request,
+            base_map={"Modern physics": "modern physics", "Old title": "old title"},
+        )
+        assert plan.heading_updates == {}
+        report = await apply_reprocess_plan(plan, dry_run=True)
+
+        assert report.articles_rewritten == 1
+        assert report.links_updated_corpus == 0
+
+
+class TestPlannedStemCollision:
+    """Two redirects must never land on one stem unless they agree."""
+
+    @pytest.mark.anyio
+    async def test_duplicate_planned_stems_raise(self, tmp_path: PathLike[str]) -> None:
+        """Planning refuses a collision instead of dropping one of the two."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "alpha.md").symlink_to("Target.md", target_is_directory=False)
+        await (lang_dir / "beta.md").symlink_to("Target.md", target_is_directory=False)
+        await (wiki_dir / "map.jsonc").write_text("{}\n", encoding="UTF-8")
+
+        with pytest.raises(ValueError, match="both plan the stem") as raised:
+            await plan_reprocess(
+                _ReprocessRequest(
+                    mappings={"Alpha": "Same", "Beta": "Same"},
+                    articles=(),
+                    update_links=False,
+                    dry_run=False,
+                    wiki_dir=wiki_dir,
+                    cache_path=wiki_dir / "cache.json",
+                    name_map_path=wiki_dir / "map.jsonc",
+                ),
+                base_map={"Alpha": "alpha", "Beta": "beta"},
+            )
+
+        assert "'alpha'" in str(raised.value)
+        assert "'beta'" in str(raised.value)
+
+    @staticmethod
+    async def _cache_two_redirects(
+        wiki_dir: AnyioPath, *, foo_target: str, bar_target: str
+    ) -> None:
+        """Write a cache whose two titles both resolve to the stem ``Same``."""
+        await (wiki_dir / "eng").mkdir()
+        await (wiki_dir / "cache.json").write_text(
+            json.dumps(
+                {
+                    "Foo": {
+                        "to": foo_target,
+                        "tofragment": "",
+                        "cached_at": "2099-01-01T00:00:00+00:00",
+                    },
+                    "Bar": {
+                        "to": bar_target,
+                        "tofragment": "",
+                        "cached_at": "2099-01-01T00:00:00+00:00",
+                    },
+                }
+            ),
+            encoding="UTF-8",
+        )
+        await (wiki_dir / "map.jsonc").write_text("{}\n", encoding="UTF-8")
+
+    @staticmethod
+    def _request(wiki_dir: AnyioPath) -> _ReprocessRequest:
+        """Build the redirect-cache-only reprocess request."""
+        return _ReprocessRequest(
+            mappings={},
+            articles=(),
+            update_links=False,
+            dry_run=False,
+            wiki_dir=wiki_dir,
+            cache_path=wiki_dir / "cache.json",
+            name_map_path=wiki_dir / "map.jsonc",
+        )
+
+    @pytest.mark.anyio
+    async def test_two_titles_planning_one_stem_with_different_targets_raise(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Two cache titles whose stems coincide need one target to be legal."""
+        wiki_dir = AnyioPath(tmp_path)
+        await self._cache_two_redirects(wiki_dir, foo_target="Alpha", bar_target="Beta")
+
+        with pytest.raises(ValueError, match="plan one stem") as raised:
+            await plan_reprocess(
+                self._request(wiki_dir),
+                base_map={
+                    "Foo": "Same",
+                    "Bar": "Same",
+                    "Alpha": "alpha",
+                    "Beta": "beta",
+                },
+            )
+
+        assert "'Foo'" in str(raised.value)
+        assert "'Bar'" in str(raised.value)
+        assert "'alpha'" in str(raised.value)
+        assert "'beta'" in str(raised.value)
+
+    @pytest.mark.anyio
+    async def test_two_titles_planning_one_stem_with_one_target_plan_one_write(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Identical duplicate redirects stay legal and are written once."""
+        wiki_dir = AnyioPath(tmp_path)
+        await self._cache_two_redirects(
+            wiki_dir, foo_target="Alpha", bar_target="Alpha"
+        )
+
+        plan = await plan_reprocess(
+            self._request(wiki_dir),
+            base_map={"Foo": "Same", "Bar": "Same", "Alpha": "alpha"},
+        )
+        created = [
+            (action.from_stem, action.to_stem)
+            for action in plan.symlink_actions
+            if action.kind == _SymlinkActionKind.CREATE
+        ]
+
+        assert created == [("Same", "alpha")]
+        report = await apply_reprocess_plan(plan, dry_run=True)
+        assert report.symlinks_created == 1
 
 
 class TestCollidingNameMap:

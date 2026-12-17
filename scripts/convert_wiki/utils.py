@@ -9,7 +9,8 @@ import json
 import re
 from collections.abc import Collection, Mapping
 from dataclasses import dataclass
-from os import PathLike, fspath, replace
+from itertools import count
+from os import PathLike, fspath, getpid, replace
 from os.path import dirname, isabs, join, realpath, split
 from unicodedata import normalize as _normalize_unicode
 from urllib.parse import unquote
@@ -88,6 +89,12 @@ def _fix_name_maybe(
        If still not found, apply the lowercase-first-char fallback:
        ``name[1:].islower() or len(name) <= 1`` → lowercase first character.
 
+    A heading keeps the spelling its own text carries; a fragment naming that
+    heading keeps it too. A cross-document fragment is normalised because the
+    target's spelling is not available. The heading handler states the fallback
+    choice explicitly (``lowercase_fallback=True``), so callers never rely on
+    the default by accident.
+
     Set *lowercase_fallback* to False where the text is prose rather than a
     page title, as for a heading: a name in the map is worth adopting, but
     guessing a heading's case from the map lowercases every proper noun it
@@ -104,10 +111,26 @@ def _fix_name_maybe(
             return names_map[name]
     if lowercase_fallback and len(name) > 1 and name[1:].islower():
         lowered = name[0].lower() + name[1:]
-        if lowered in names_map:
-            return names_map[lowered]
-        return lowered
+        return names_map.get(lowered, lowered)
     return name
+
+
+"""Counter that keeps every temporary name distinct within one process."""
+_TEMP_NAME_COUNTER = count()
+
+
+def _unique_temp_name(name: str) -> str:
+    """Return an unused temporary name for a sibling of the file named *name*.
+
+    Two writers of one destination would otherwise share a temporary file:
+    the second truncates the first's, and one of the two ``replace`` calls
+    then fails with ``FileNotFoundError`` or publishes a half-written merge.
+    The process id and a per-process counter make each temporary name
+    distinct, so the last complete write wins instead.  Callers place it with
+    ``with_name``, which keeps the temporary file beside its destination
+    whether the path object is ``pathlib``'s or ``anyio``'s.
+    """
+    return f".{name}.{getpid()}.{next(_TEMP_NAME_COUNTER)}~"
 
 
 async def _replace_symlink(path: Path, target: str) -> None:
@@ -117,7 +140,10 @@ async def _replace_symlink(path: Path, target: str) -> None:
     interruption leaves the old redirect intact instead of deleting it and
     dying before the replacement exists.
     """
-    temporary = path.with_name(f".{path.name}.link")
+    temporary = path.with_name(_unique_temp_name(path.name))
+    # Only a killed predecessor whose process id the OS later recycled, and
+    # which reached this same counter value for this same destination, can
+    # occupy the name; clearing it keeps the retarget idempotent then.
     if await temporary.is_symlink():
         await temporary.unlink()
     await temporary.symlink_to(target, target_is_directory=False)
@@ -193,16 +219,22 @@ async def _create_redirect_symlinks(
 ) -> bool:
     """Create or retarget redirect symlinks for a renamed page.
 
-    The language-directory symlink ``{from_filename}.md`` is retargeted when
-    it already exists as a symlink pointing at a different file, left
-    untouched when it already points at ``{to_filename}.md``, and never
-    replaced when it is a real file.  The top-level mirror is created only
-    if missing; an existing mirror (symlink or real file) is never touched.
-    When a real file differing only in letter case occupies the
-    language-directory path, no symlink is created there and the mirror is
-    left alone, since there is nothing left to mirror.  Neither link is
-    written when it would resolve to itself; the return value says whether
-    both were pointed at their target.
+    Both links are written the same way: an existing symlink naming another
+    target is retargeted, one already naming the target is left alone, and a
+    real file that owns the name — exactly or differing only by letter case
+    — is never replaced.  The language-directory link ``{from_filename}.md``
+    points at ``{to_filename}.md``; the top-level mirror points at that link,
+    named by the language directory's own name, which is exact only while the
+    language directory is a direct child of the wiki root.  A language
+    directory nested deeper keeps just its last component, so such a mirror
+    may dangle or resolve to another page where a relative path would have
+    raised.  A real file at the language path stays in place and is still
+    mirrored, since the mirror then names that file.  When a real file
+    differing only in letter case occupies the language-directory path, no
+    symlink is created there and the mirror is left alone, since there is
+    nothing left to mirror.  Neither link is written when it would resolve
+    to itself; the return value says whether both were pointed at their
+    target.
     """
     wiki_dir_path = Path(wiki_dir)
     wiki_lang_dir_path = Path(wiki_lang_dir)
@@ -217,9 +249,7 @@ async def _create_redirect_symlinks(
         # by case still owns the path, or the link was refused as circular.
         return False
     mirror_name = redirect_name
-    expected_mirror_target = str(
-        wiki_lang_dir_path.relative_to(wiki_dir_path) / mirror_name
-    )
+    expected_mirror_target = join(wiki_lang_dir_path.name, mirror_name)
     return (
         await _point_symlink(wiki_dir_path, mirror_name, expected_mirror_target)
         and lang_ok
@@ -230,20 +260,25 @@ async def _remove_redirect_symlinks(
     wiki_dir: PathLike[str],
     wiki_lang_dir: PathLike[str],
     from_filename: str,
-) -> None:
+) -> int:
     """Remove the redirect symlinks for a page that is no longer a redirect.
 
     Unlinks the language-directory symlink ``{from_filename}.md`` and its
     top-level mirror, but only when they are symlinks — a real file at
     either path is never touched (invariant).
+
+    Returns the number of symlinks actually unlinked.
     """
     wiki_dir_path = Path(wiki_dir)
     wiki_lang_dir_path = Path(wiki_lang_dir)
     redirect_name = f"{from_filename}.md"
+    removed = 0
     for parent in (wiki_lang_dir_path, wiki_dir_path):
         redirect_file = await _find_child_exact(parent, redirect_name)
         if redirect_file is not None and await redirect_file.is_symlink():
             await redirect_file.unlink()
+            removed += 1
+    return removed
 
 
 """Longest filename a Windows path component may carry."""
@@ -256,9 +291,8 @@ def _fix_stem(stem: str) -> str:
     """Replace filesystem-unsafe characters in a filename stem.
 
     The sanitiser polices a whole filename, so the suffix is appended before
-    the call and removed afterwards: a trailing dot or space is legal once
-    ``.md`` follows it (``i.i.d..md`` ends in ``d``), while a character
-    Windows forbids anywhere (``: * ? " < > |``) is still replaced.
+    the call and removed afterwards.  A character Windows forbids anywhere
+    (``: * ? " < > |``) is still replaced.
 
     ``pathvalidate`` truncates at 255 characters, so the stem is capped
     first and the extension is guaranteed to survive.  A device name such as
@@ -463,6 +497,15 @@ def _fragment_variants(fragment: str) -> tuple[str, ...]:
     return (fragment, fragment.replace("_", " ")) if "_" in fragment else (fragment,)
 
 
+def _encode_stem(stem: str) -> str:
+    """Encode a filename stem for a markdown link target.
+
+    Runs ``_fix_stem`` first (replacing ``:``, ``?``, etc. with ``_``),
+    then percent-encodes space as ``%20`` and underscore as ``%5F``.
+    """
+    return _fix_stem(stem).replace(" ", "%20").replace("_", "%5F")
+
+
 def _encode_fragment(fragment: str) -> str:
     """Encode a plain-text fragment for a link target (no ``#`` prefix)."""
     return fragment.replace(":", "").replace(" ", "%20").replace("/", "%2F")
@@ -475,7 +518,7 @@ def _markdown_fragment(fragment: str) -> str:
 
 def _markdown_link_target(page: str, fragment: str = "") -> str:
     """Build a relative Markdown link target for a given page name and fragment."""
-    return f"{_fix_stem(page).replace(' ', '%20').replace('_', '%5F')}.md{_markdown_fragment(fragment)}"
+    return f"{_encode_stem(page)}.md{_markdown_fragment(fragment)}"
 
 
 def _tag_affixes(name: str) -> tuple[str, str]:

@@ -1,7 +1,7 @@
 """Data types used by the Wikipedia HTML-to-Markdown converter.
 
 Contains ``_RedirectInfo``, ``_RedirectStatus``, ``_HandlerConfig``,
-``_RedirectItem``, ``_NormalizedItem``, ``_ApiQueryBody``, and
+``_RedirectItem``, ``_NormalizedItem``, ``_ApiError``, ``_ApiQueryBody``, and
 ``_ApiResponse``.
 """
 
@@ -72,6 +72,13 @@ _NormalizedItem = TypedDict(
 )
 
 
+class _ApiError(TypedDict, total=False):
+    """The ``error`` section of a MediaWiki API response."""
+
+    code: str
+    info: str
+
+
 class _ExtMetadataValue(TypedDict, total=False):
     """A single value in the ``extmetadata`` dict of an ``imageinfo`` entry."""
 
@@ -107,11 +114,21 @@ class _ApiResponse(TypedDict, total=False):
     """A MediaWiki ``action=query`` API response with redirects and pages."""
 
     query: _ApiQueryBody
+    error: _ApiError
 
 
-@dataclass
+def _identity(strings: str) -> str:
+    """Return *strings* unchanged: the default body post-processing."""
+    return strings
+
+
+@dataclass(frozen=True)
 class _HandlerConfig:
     """Configuration for a tag handler in the WikiHtmlConverter.
+
+    A handler builds one per element and hands it to ``convert``, which
+    adjusts it only through ``dataclasses.replace``: nothing may rewrite the
+    object a handler returned.
 
     Attributes
     ----------
@@ -122,20 +139,36 @@ class _HandlerConfig:
     joiner:
         String used to join inner child results.
     process_strings:
-        Callback for post-processing the concatenated inner text.
+        Callback for post-processing the concatenated inner text.  A handler
+        that rewrites the body supplies one; the default returns it as-is.
     full_result:
         Whether to return the processed result as-is, bypassing the
         ``prefix``/``suffix`` wrapping in ``WikiHtmlConverter.convert()``.
+        ``full_result`` wins over ``push_boundary_whitespace``: the early
+        return happens before the boundary-whitespace split, so a config
+        setting both flags gets no push-out and its body back unwrapped.
     list_stack:
         Override for the list nesting stack.
+    push_boundary_whitespace:
+        Whether ``WikiHtmlConverter.convert()`` moves the body's leading and
+        trailing whitespace outside ``prefix``/``suffix``.  Emphasis markers
+        need this: ``_ text_`` does not render as emphasis.
+
+    Table row shape note
+    --------------------
+    The table row shape (``prefix``="| ``, ``joiner``=" | ``,
+    ``suffix``=" |\\n") is owned by ``table_markdown._row``/``_separator_row``.
+    Handlers should delegate to those emitters rather than encoding the
+    shape inline.
     """
 
     prefix: str = ""
     suffix: str = ""
     joiner: str = ""
-    process_strings: Callable[[str], str] = staticmethod(lambda s: s)
+    process_strings: Callable[[str], str] = _identity
     full_result: bool = False
     list_stack: tuple[int, ...] | None = None
+    push_boundary_whitespace: bool = False
 
 
 class _SymlinkActionKind(Enum):
@@ -194,14 +227,15 @@ class _ReprocessPlan:
 
     base_map: Mapping[str, str]
     effective_map: Mapping[str, str]
-    new_mapping_keys: tuple[str, ...]
+    mapping_keys_added: tuple[str, ...]
+    mapping_keys_changed: tuple[str, ...]
     stem_migrations: tuple[_StemMigration, ...]
     symlink_actions: tuple[_SymlinkAction, ...]
     rename_actions: tuple[_RenameAction, ...]
     rewrite_targets: tuple[PathLike[str], ...]
     heading_updates: Mapping[str, str]
+    listed_paths: tuple[PathLike[str], ...]
     wiki_dir: PathLike[str]
-    cache_path: PathLike[str]
     name_map_path: PathLike[str]
     repair_illegal_names: bool = False
 
@@ -211,6 +245,7 @@ class _ReprocessReport:
     """Summary of a completed reprocess run."""
 
     mappings_added: int
+    mappings_changed: int
     symlinks_created: int
     symlinks_removed: int
     symlinks_retargeted: int

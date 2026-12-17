@@ -3,33 +3,36 @@
 This module orchestrates the full Wikipedia HTML-to-Markdown pipeline.
 The pipeline has three logical phases:
 
-1. **Preprocess** (``_preprocess_html``): mutate the HTML tree before
-   conversion — style/CS1 cleanup, numblk table merging, math source
-   lifting, adjacent math merging, external math punctuation normalization,
-   sfrac replacement, annotated-image cleanup, title-box table rewriting.
+1. **Preprocess** (``_preprocess_html``): the document-level HTML tree
+   rewrites, run once before conversion.  ``_PREPROCESS_STEPS`` names each
+   pass and fixes the order they run in.
 
-2. **Convert** (``WikiHtmlConverter.convert``): walk the (now-clean) HTML
-   tree and emit Markdown text.  The converter must not perform tree
-   mutations; it only reads the tree and produces text.
+2. **Convert** (``WikiHtmlConverter.convert``): walk the tree and emit
+   Markdown text.  The walk performs a few in-place rewrites of its own;
+   ``converter``'s module docstring says which, and new document-level
+   cleanup belongs in preprocess instead.
 
-3. **Postprocess** (``wiki_html_to_plaintext``): fix Markdown text —
-   math spacing, table column padding, blockquote MD028 separation,
-   blank-line collapsing.
+3. **Postprocess** (``wiki_html_to_plaintext``): fix the Markdown text the
+   walk produced — whitespace normalization, then the ``md_postprocess``
+   and ``table_markdown`` passes.  That function's body is the order the
+   passes run in, so read it there rather than a copy here.
 
 Key functions:
 
-- ``run_pipeline``: top-level entry point; handles redirect resolution,
-  image metadata fetching, and delegates to ``wiki_html_to_plaintext``.
+- ``run_pipeline``: top-level entry point; resolves redirects, fetches
+  image metadata, and delegates to ``wiki_html_to_plaintext``.
 - ``wiki_html_to_plaintext``: converts a parsed HTML tree to Markdown,
-  applying preprocessing, conversion, and postprocessing.
-- ``_preprocess_html``: all HTML tree mutations before conversion.
+  applying preprocessing, conversion, and postprocessing on a working
+  copy so the caller's input is not mutated.
+- ``_preprocess_html``: runs ``_PREPROCESS_STEPS`` over the tree.
 """
 
+import copy
 import re
-from collections.abc import Mapping, MutableMapping, MutableSet, Sequence
+from collections.abc import AsyncIterator, Callable, Mapping, MutableMapping, MutableSet
+from contextlib import asynccontextmanager
 from os import PathLike
 from pathlib import PurePath
-from typing import Any
 
 from aiohttp import ClientSession, TCPConnector
 from aiohttp_retry import RetryClient
@@ -37,17 +40,13 @@ from aiohttp_retry.types import ClientType
 from bs4 import BeautifulSoup, NavigableString, PageElement, Tag
 
 from . import config as _cfg
+from . import md_postprocess, table_equation, table_markdown
 from .api import (
     _collect_image_filenames,
     _collect_link_titles,
     _load_redirect_cache,
     _resolve_image_metadata,
     _resolve_redirects,
-)
-from .ast_utils import (
-    _MISTUNE_PARSER,
-    _find_top_level_adjacent,
-    _walk_tokens,
 )
 from .converter import WikiHtmlConverter
 from .inline_context import (
@@ -57,10 +56,9 @@ from .inline_context import (
     _significant_children,
 )
 from .latex import LatexConverter
-from .table import _EQUATION_BOX_BODY_BLOCK_TAGS, _reformat_table
-from .template_config import _DISPLAY_MATH_CONTAINERS
+from .template_config import _BLOCK_TAGS, _DISPLAY_MATH_CONTAINERS
 from .types import _RedirectInfo
-from .utils import _ZERO_WIDTH_CHARS_RE, _create_redirect_symlinks, _data_mw_payload
+from .utils import _create_redirect_symlinks, _data_mw_payload
 
 """Exported names from this module."""
 __all__ = ()
@@ -386,508 +384,6 @@ def _merge_adjacent_math_dd(dd: Tag) -> None:
             break
 
 
-def _make_converter(
-    wiki_dir: PathLike[str] | None = None,
-    wiki_lang_dir: PathLike[str] | None = None,
-    image_metadata: Mapping[str, str] | None = None,
-    names_map: Mapping[str, str] | None = None,
-    soup: BeautifulSoup | None = None,
-    page_name: str | None = None,
-) -> WikiHtmlConverter:
-    """Create a WikiHtmlConverter with default path fallbacks."""
-    return WikiHtmlConverter(
-        converted_wiki_dir=wiki_dir or _cfg._CONVERTED_WIKI_DIRECTORY,
-        converted_wiki_lang_dir=wiki_lang_dir
-        or _cfg._CONVERTED_WIKI_LANGUAGE_DIRECTORY,
-        image_metadata=image_metadata or {},
-        names_map=names_map,
-        soup=soup,
-        page_name=page_name,
-    )
-
-
-async def _create_session_and_run(
-    html: BeautifulSoup,
-    *,
-    redirect_map: MutableMapping[str, _RedirectInfo] | None = None,
-    image_metadata: Mapping[str, str] | None = None,
-    cache_path: PurePath | None = None,
-    names_map: Mapping[str, str] | None = None,
-    wiki_dir: PathLike[str] | None = None,
-    wiki_lang_dir: PathLike[str] | None = None,
-    refs: bool = True,
-) -> tuple[str, set[str]]:
-    """Create a ClientSession and run the full pipeline."""
-    async with ClientSession(
-        connector=TCPConnector(limit_per_host=_cfg._MAX_CONCURRENT_REQUESTS_PER_HOST),
-        headers={
-            "Accept-Encoding": "gzip",
-            "User-Agent": _cfg.USER_AGENT,
-        },
-        trust_env=True,
-    ) as raw_session:
-        session = RetryClient(
-            client_session=raw_session,
-            retry_options=_cfg._WikimediaRetry(
-                attempts=3,
-                start_timeout=1.0,
-                max_timeout=30.0,
-                statuses={429},
-            ),
-            raise_for_status=False,
-        )
-        try:
-            return await run_pipeline(
-                html,
-                session=session,
-                redirect_map=redirect_map,
-                image_metadata=image_metadata,
-                cache_path=cache_path,
-                names_map=names_map,
-                wiki_dir=wiki_dir,
-                wiki_lang_dir=wiki_lang_dir,
-                refs=refs,
-            )
-        finally:
-            await session.close()
-
-
-def _determine_needs_before(
-    prev: dict[str, Any] | None,
-    *,
-    inline: bool = False,
-    separator_chars: str = _cfg._MARKDOWN_SEPARATOR_CHARACTERS,
-) -> bool:
-    """Return ``True`` if a space should be inserted before a math delimiter.
-
-    Examines the AST sibling node immediately before a ``block_math`` (or
-    ``inline_math`` when ``inline`` is set) node.  If the sibling is a text
-    node ending with a non-whitespace character, the delimiter is directly
-    adjacent to text in the source — a space is needed.  If the sibling is a
-    non-text node (emphasis, code span, etc.), there is no text-node buffer,
-    so the delimiter is adjacent by default.
-
-    For inline math (``inline=True``), zero-width characters are stripped
-    from the neighbor text first, then the text is tested against
-    ``separator_chars`` (the same list and test as the emphasis separator in
-    ``converter._needs_separator_before``, except inline math passes
-    ``_MATH_SEPARATOR_CHARACTERS`` so a straight apostrophe is not mistaken
-    for a separator), so inline math gets spacing guaranteed in exactly the
-    same situations as emphasis.
-
-    Inline HTML siblings (e.g. ``<sub>``/``<sup>`` tags or the marker comment
-    inserted by ``_separate_block_math``) do not create word adjacency, so
-    they are skipped the same way as line breaks.
-    """
-    if prev is None:
-        return False
-    if prev["type"] == "text":
-        if inline:
-            stripped = _ZERO_WIDTH_CHARS_RE.sub("", prev["raw"])
-            return bool(stripped) and (stripped.rstrip(separator_chars) == stripped)
-        return bool(prev["raw"]) and not prev["raw"][-1].isspace()
-    if inline and prev["type"] in ("softbreak", "linebreak"):
-        # A line break is already whitespace separation.
-        return False
-    if inline and prev["type"] == "inline_html":
-        # Inline HTML (e.g. <sub>/<sup> tags or our own separator marker)
-        # does not create word adjacency, so no space is needed.
-        return False
-    return True
-
-
-def _determine_needs_after(
-    next_: dict[str, Any] | None,
-    *,
-    inline: bool = False,
-    separator_chars: str = _cfg._MARKDOWN_SEPARATOR_CHARACTERS,
-) -> bool:
-    """Return ``True`` if a space should be inserted after a math delimiter.
-
-    Mirror of ``_determine_needs_before`` for the sibling that follows a
-    ``block_math`` (or ``inline_math`` when ``inline`` is set) node.  Inline
-    HTML siblings (e.g. ``<sub>``/``<sup>`` tags or the marker comment
-    inserted by ``_separate_block_math``) do not create word adjacency, so
-    they are skipped the same way as line breaks.
-    """
-    if next_ is None:
-        return False
-    if next_["type"] == "text":
-        if inline:
-            stripped = _ZERO_WIDTH_CHARS_RE.sub("", next_["raw"])
-            return bool(stripped) and (stripped.lstrip(separator_chars) == stripped)
-        return bool(next_["raw"]) and not next_["raw"][0].isspace()
-    if inline and next_["type"] in ("softbreak", "linebreak"):
-        # A line break is already whitespace separation.
-        return False
-    if inline and next_["type"] == "inline_html":
-        # Inline HTML (e.g. <sub>/<sup> tags or our own separator marker)
-        # does not create word adjacency, so no space is needed.
-        return False
-    return True
-
-
-def _collect_block_math_info(
-    tokens: list[dict[str, Any]],
-) -> list[tuple[str, bool, bool, bool]]:
-    """Deep-walk the AST and collect info about every math node.
-
-    Both ``block_math`` (``$$…$$``) and ``inline_math`` (``$…$``) nodes are
-    collected in document order.  *Standalone* block math (top-level AST,
-    not nested inside a paragraph) never gets spacing added — it is already
-    separated by newlines.  Only math inside a paragraph or similar
-    container is a candidate for whitespace insertion.
-
-    Returns a list of ``(raw, needs_before, needs_after, is_inline)`` tuples
-    ordered by document position.
-    """
-    info: list[tuple[str, bool, bool, bool]] = []
-
-    for token, depth, parents in _walk_tokens(tokens, None):
-        if token["type"] not in ("block_math", "inline_math"):
-            continue
-        is_inline = token["type"] == "inline_math"
-        if depth == 0:
-            if is_inline:
-                continue  # Unreachable: inline math is never top-level.
-            if "$$" in token["raw"]:
-                # Collapsed node: Mistune merged multiple ``$$…$$`` spans on the
-                # same line into one block_math node.  Wrap in paragraph context
-                # and re-parse with Mistune to get individually-split spans.
-                raw = token["raw"]
-                wrapped = "w " + "$$" + raw + "$$" + " w"
-                result, _state = _MISTUNE_PARSER.parse(wrapped)
-                del _state
-                if isinstance(result, str):
-                    # Parse error — treat as normal standalone.
-                    info.append((raw, False, False, False))
-                else:
-                    para = result[0] if isinstance(result, list) else None
-                    if para is None or para.get("type") != "paragraph":
-                        info.append((raw, False, False, False))
-                    else:
-                        children: list[dict[str, Any]] = para.get("children", [])
-                        prev_is_block_math = False
-                        for child in children:
-                            if child.get("type") != "block_math":
-                                prev_is_block_math = False
-                                continue
-                            idx = children.index(child)
-                            prev_sib = children[idx - 1] if idx > 0 else None
-                            next_sib = (
-                                children[idx + 1] if idx + 1 < len(children) else None
-                            )
-                            needs_before = _determine_needs_before(prev_sib)
-                            if prev_is_block_math:
-                                # Previous block_math already adds the
-                                # separator space — avoid double spacing.
-                                needs_before = False
-                            needs_after = _determine_needs_after(next_sib)
-                            info.append(
-                                (child["raw"], needs_before, needs_after, False)
-                            )
-                            prev_is_block_math = True
-            else:
-                info.append((token["raw"], False, False, False))
-        else:
-            parent = parents[-1]
-            parent_children = parent.get("children", [])
-            idx = next(i for i, t in enumerate(parent_children) if t is token)
-            if idx > 0:
-                prev_sib = parent_children[idx - 1]
-            elif len(parents) >= 2:
-                # Math is the first/only child of its container (e.g. the sole
-                # child of a link).  Fall back to the container's previous
-                # sibling in the grandparent so spacing reflects the real
-                # preceding text rather than the (empty) container interior.
-                grandparent = parents[-2]
-                gp_children = grandparent.get("children", [])
-                gp_idx = next(
-                    (i for i, t in enumerate(gp_children) if t is parent), None
-                )
-                prev_sib = gp_children[gp_idx - 1] if gp_idx and gp_idx > 0 else None
-            else:
-                prev_sib = None
-            next_sib = (
-                parent_children[idx + 1] if idx + 1 < len(parent_children) else None
-            )
-            info.append(
-                (
-                    token["raw"],
-                    _determine_needs_before(
-                        prev_sib,
-                        inline=is_inline,
-                        separator_chars=_cfg._MATH_SEPARATOR_CHARACTERS,
-                    ),
-                    _determine_needs_after(
-                        next_sib,
-                        inline=is_inline,
-                        separator_chars=_cfg._MATH_SEPARATOR_CHARACTERS,
-                    ),
-                    is_inline,
-                )
-            )
-
-    return info
-
-
-"""Matches inline-math raw text that is a single atomic symbol."""
-_IS_ATOMIC_INLINE_MATH_RE = re.compile(r"[^\s\\/()[\]{}^_|]+")
-
-
-def _inline_math_separator(
-    raw: str, *, before_apostrophe: bool = False, after_apostrophe: bool = False
-) -> str:
-    """Return the separator for an inline-math span.
-
-    Atomic math (a single run of plain characters such as ``n``, ``x``, or a
-    Greek letter) abutting a word gets the zero-width markdown separator
-    marker; anything else (``\\frac``, ``1/|w|``, ``f(x)``, ``e^{...}``)
-    keeps a normal space so the two sides do not visually collide.
-
-    A straight apostrophe is a word-forming character (possessive ``'s``), so
-    it must never be separated from the math by a space — when the neighbor on
-    either side is an apostrophe the zero-width marker is used regardless of
-    atomicity.
-    """
-    if (
-        _IS_ATOMIC_INLINE_MATH_RE.fullmatch(raw)
-        or before_apostrophe
-        or after_apostrophe
-    ):
-        return _cfg._MARKDOWN_SEPARATOR
-    return " "
-
-
-def _scan_and_apply(text: str, info: Sequence[tuple[str, bool, bool, bool]]) -> str:
-    """Scan *text* for math spans matching each entry in *info*.
-
-    For each entry in *info* (ordered by document position), the source is
-    scanned left-to-right for a matching span.  Each entry is a
-    ``(raw, needs_before, needs_after, is_inline)`` tuple; ``is_inline``
-    selects the separator: inline math that is a single atomic symbol gets
-    the zero-width markdown separator marker, everything else gets a space.
-    The delimiter is probed directly: ``$${raw}$$`` at a ``$$`` position,
-    ``${raw}$`` at a single-``$`` position.  When found, the
-    ``needs_before`` / ``needs_after`` flags control whether a separator is
-    inserted.  Consecutive block-math spans in the same paragraph (separated
-    only by whitespace) are joined with a hard line break so they stay on
-    separate lines.  Non-matching ``$$…$$`` regions are skipped whole; stray
-    single ``$`` are consumed one at a time.
-    """
-    parts: list[str] = []
-    pos = 0
-    prev_is_inline: bool | None = None
-    parts_ended_with_sep = False
-
-    for entry in info:
-        raw, needs_before, needs_after, is_inline = entry
-        target = "$$" + raw + "$$"
-        target_len = len(target)
-        separator = " "
-
-        while pos < len(text):
-            dollar_pos = text.find("$", pos)
-            if dollar_pos == -1:
-                parts.append(text[pos:])
-                return "".join(parts)
-            if text[dollar_pos : dollar_pos + 2] == "$$":
-                if (
-                    dollar_pos + target_len <= len(text)
-                    and text[dollar_pos : dollar_pos + target_len] == target
-                ):
-                    gap = text[pos:dollar_pos]
-                    if (
-                        prev_is_inline is False
-                        and not is_inline
-                        and (not gap or gap.isspace())
-                        and "\n" not in gap
-                    ):
-                        # Consecutive block-math spans on one line: split
-                        # them onto separate lines with a hard line break.
-                        # Undo the separator after the previous span first so
-                        # the break replaces the whole whitespace region.
-                        if parts_ended_with_sep:
-                            parts.pop()
-                        parts.append(" <br/> ")
-                    else:
-                        if needs_before and gap and gap[-1] == "[" and dollar_pos >= 2:
-                            if text[dollar_pos - 2].isspace():
-                                # Link-wrapped block math already separated
-                                # from the preceding text by a space outside
-                                # the link — keep it as-is.
-                                parts.append(gap)
-                            else:
-                                # Link-wrapped block math: the separator
-                                # belongs outside the link, between the
-                                # preceding text and the opening bracket, so
-                                # the math still renders inside the link
-                                # target.
-                                parts.append(gap[:-1])
-                                parts.append(separator)
-                                parts.append("[")
-                        else:
-                            parts.append(gap)
-                            if needs_before and not (gap and gap[-1].isspace()):
-                                parts.append(separator)
-                    parts.append(target)
-                    if needs_after and not (
-                        dollar_pos + target_len < len(text)
-                        and text[dollar_pos + target_len].isspace()
-                    ):
-                        parts.append(separator)
-                    parts_ended_with_sep = needs_after
-                    pos = dollar_pos + target_len
-                    break
-                close_pos = text.find("$$", dollar_pos + 2)
-                if close_pos == -1:
-                    parts.append(text[dollar_pos:])
-                    return "".join(parts)
-                parts.append(text[pos : close_pos + 2])
-                parts_ended_with_sep = False
-                pos = close_pos + 2
-            else:
-                target_inline = "$" + raw + "$"
-                if text.startswith(target_inline, dollar_pos):
-                    if is_inline:
-                        before_apostrophe = (
-                            needs_before and pos > 0 and text[pos - 1] == "'"
-                        )
-                        after_apostrophe = (
-                            needs_after
-                            and dollar_pos + len(target_inline) < len(text)
-                            and text[dollar_pos + len(target_inline)] == "'"
-                        )
-                        separator = _inline_math_separator(
-                            raw,
-                            before_apostrophe=before_apostrophe,
-                            after_apostrophe=after_apostrophe,
-                        )
-                    parts.append(text[pos:dollar_pos])
-                    if needs_before and not (pos > 0 and text[pos - 1].isspace()):
-                        parts.append(separator)
-                    parts.append(target_inline)
-                    if needs_after and not (
-                        dollar_pos + len(target_inline) < len(text)
-                        and text[dollar_pos + len(target_inline)].isspace()
-                    ):
-                        parts.append(separator)
-                    parts_ended_with_sep = needs_after
-                    pos = dollar_pos + len(target_inline)
-                    break
-                parts.append(text[pos : dollar_pos + 1])
-                parts_ended_with_sep = False
-                pos = dollar_pos + 1
-        else:
-            parts.append(text[pos:])
-            return "".join(parts)
-        prev_is_inline = is_inline
-
-    parts.append(text[pos:])
-    return "".join(parts)
-
-
-def _separate_block_quotes(text: str) -> str:
-    """Insert MD028 suppression comments between adjacent blockquote blocks.
-
-    Uses the mistune AST to identify adjacent ``block_quote`` tokens
-    separated only by blank lines.  For each adjacent pair, an MD028
-    suppression comment is inserted between them (replacing the blank
-    line separator).
-
-    This replaces the fragile regex ``_MD028_RE`` that was limited in
-    handling nested content and multi-block groups.
-    """
-    parse_result, _state = _MISTUNE_PARSER.parse(text)
-    del _state
-    if isinstance(parse_result, str):
-        return text  # Parse error, return unchanged.
-
-    pairs = _find_top_level_adjacent(parse_result, "block_quote")
-    if not pairs:
-        return text
-
-    # Find all block_quote sections in the source text by scanning for
-    # consecutive lines starting with ``>``.  This is more reliable than
-    # ``_find_token_range`` because ``_reconstruct_token_raw`` does not
-    # preserve all formatting details (code span backticks, list item
-    # markers, etc.).
-    lines = text.split("\n")
-    # Build byte offset table: offsets[n] = byte position of line n,
-    # offsets[-1] = position after the last newline.
-    offsets = [0]
-    for line in lines:
-        offsets.append(offsets[-1] + len(line) + 1)
-
-    ranges: list[tuple[int, int]] = []
-    i = 0
-    while i < len(lines):
-        if not lines[i].startswith(">"):
-            i += 1
-            continue
-        start = offsets[i]
-        while i < len(lines) and lines[i].startswith(">"):
-            i += 1
-        end = offsets[i]  # byte after the last ``>`` line
-        ranges.append((start, end))
-
-    if not ranges:
-        return text
-
-    # Map AST block_quote indices (in parse_result) to source ranges
-    # (both are in source order, so position in the block_quote token
-    # list corresponds to position in the ranges list).
-    bq_indices = [
-        idx for idx, tok in enumerate(parse_result) if tok["type"] == "block_quote"
-    ]
-    index_to_range: dict[int, int] = {}
-    for n, idx in enumerate(bq_indices):
-        if n < len(ranges):
-            index_to_range[idx] = n
-
-    for first, second in reversed(pairs):
-        first_n = index_to_range.get(first)
-        second_n = index_to_range.get(second)
-        if first_n is None or second_n is None:
-            continue
-        _first_start, first_end = ranges[first_n]
-        second_start, _second_end = ranges[second_n]
-        # Replace the gap (blank line(s)) between the two block_quote
-        # sections with the MD028 suppression comment surrounded by
-        # blank lines.
-        text = (
-            text[:first_end] + "\n<!-- markdownlint MD028 -->\n\n" + text[second_start:]
-        )
-
-    return text
-
-
-def _separate_block_math(text: str) -> str:
-    """Ensure minimum whitespace separation around math delimiters.
-
-    If non-whitespace text immediately precedes the opening ``$$`` (or the
-    opening ``$`` of inline math), a space is inserted before it.  If
-    non-whitespace text immediately follows the closing delimiter, a space
-    is inserted after it.  Inline math uses the same character list and
-    test as the emphasis separator (``converter._needs_separator_before`` /
-    ``_needs_separator_after``), with zero-width characters stripped first.
-
-    Uses mistune AST to correctly distinguish ``block_math`` / ``inline_math``
-    nodes from ``$`` that appears inside code spans, fenced code blocks, or
-    other Markdown constructs where the delimiters are literal text.
-    """
-    parse_result, _state = _MISTUNE_PARSER.parse(text)
-    del (
-        _state
-    )  # Unused but kept in signature for future needs (e.g. position recovery).
-    if isinstance(parse_result, str):
-        return text  # Parse error, return unchanged.
-    info = _collect_block_math_info(parse_result)
-    if not info:
-        return text
-    return _scan_and_apply(text, info)
-
-
 def _merge_dl_after_thumb_into_list(soup: BeautifulSoup | Tag) -> None:
     """Merge <dl> paragraphs into preceding list when separated by a thumbnail.
 
@@ -964,14 +460,6 @@ def _merge_dl_after_thumb_into_list(soup: BeautifulSoup | Tag) -> None:
 
         # Remove the empty <dl> from the tree.
         dl.decompose()
-
-
-# Block-level tags that prevent a <div> from being "inline-only".
-"""Block-level HTML tags that prevent a <div> from being inline-only."""
-_BLOCK_TAGS = frozenset(
-    {"p", "ul", "ol", "dl", "table", "blockquote", "pre", "hr"}
-    | {f"h{i}" for i in range(1, 7)}
-)
 
 
 def _unwrap_navbox_inline_divs(soup: BeautifulSoup | Tag) -> None:
@@ -1108,7 +596,10 @@ def _append_box_cell_content(quote: Tag, cell: Tag, soup: BeautifulSoup | Tag) -
         pending.clear()
 
     for child in list(cell.children):
-        if isinstance(child, Tag) and child.name in _EQUATION_BOX_BODY_BLOCK_TAGS:
+        if (
+            isinstance(child, Tag)
+            and child.name in table_equation._EQUATION_BOX_BODY_BLOCK_TAGS
+        ):
             flush()
             quote.append(child.extract())
         else:
@@ -1139,113 +630,6 @@ def _rewrite_title_box_tables(soup: BeautifulSoup | Tag) -> None:
         for row_cells in cells[1:]:
             _append_box_cell_content(quote, row_cells[0], soup)
         table.replace_with(quote)
-
-
-def _preprocess_html(soup: BeautifulSoup | Tag) -> None:
-    """Mutate the HTML tree before conversion.
-
-    All tree mutations belong here: style/CS1 cleanup, numblk table
-    merging, math source lifting, adjacent math merging, external math
-    punctuation normalization, sfrac replacement, annotated-image cleanup,
-    and title-box table rewriting.
-
-    The converter receives a clean tree and must not perform any
-    mutations during its walk.
-    """
-    if not isinstance(soup, (BeautifulSoup, Tag)):
-        return
-
-    # 1. Strip <style> tags — CSS is never content.
-    for style_tag in soup.find_all("style"):
-        style_tag.decompose()
-
-    # 2. Drop CS1-maintenance citation-comment spans.
-    for cs1_maint in soup.find_all("span", class_="cs1-maint"):
-        cs1_maint.decompose()
-
-    # 3. Merge adjacent numblk tables into one multi-row table.
-    _merge_adjacent_numblk_tables(soup)
-
-    # 4. Drop MathJax's own rendering and unwrap the invisible a11y span
-    #    around the MathML, so a browser copy has the same shape as
-    #    Parsoid HTML.  Also strip the duplicate LaTeX text Wikipedia emits
-    #    after the ``<math>`` element (e.g. the tail ``;\quad ...}`` of a
-    #    long equation); the ``alttext`` already carries it.
-    _normalize_math_wrappers(soup)
-
-    # 5. Lift Parsoid math source into ``alttext``: legacy HTML carries the
-    #    source there, modern Parsoid in ``data-mw``, so without this the
-    #    math degrades to the bare MathML text.
-    _set_math_alttext_from_data_mw(soup)
-
-    # 6. Merge consecutive inline math spans in <dd>/<dt>/<p>/<li> elements.
-    for dd in soup.find_all(["dd", "dt", "p", "li"]):
-        _merge_adjacent_math_dd(dd)
-
-    # 7. Promote sole texhtml formulas in display-formula <dl> rows to
-    #    block math so punctuation absorption and display rendering apply.
-    _promote_display_formula_texhtml_dls(soup)
-
-    # 8. Normalize external math punctuation: absorb trailing
-    #    punctuation from sibling text into math alttext.
-    for container in soup.find_all(list(_DISPLAY_MATH_CONTAINERS | {"p", "dd"})):
-        WikiHtmlConverter._normalize_external_math_punctuation(container)
-
-    # 9. Replace legacy texhtml spans that plain text cannot carry (radicals,
-    #    fractions, accents) with one <math> element, script included. This
-    #    runs before the sfrac pass so the whole span converts as a unit.
-    LatexConverter.replace_texhtml_math_with_math(soup, soup)  # ty: ignore[invalid-argument-type] — Tag.new_tag works identically
-
-    # 10. Replace sfrac spans outside any texhtml span with <math> elements.
-    for span in soup.find_all("span"):
-        LatexConverter.replace_sfrac_with_math(span, soup)  # ty: ignore[invalid-argument-type] — Tag.new_tag works identically
-
-    # 11. Drop media-player chrome: the duration label MediaWiki renders
-    #    inside its own player (``Duration: 14 seconds.`` plus the
-    #    ``0:14`` stamp) is interface text, not content, and would
-    #    otherwise open a figure with a bold timestamp.  The player
-    #    container itself stays, since the media embed and the image
-    #    filename collection read it.
-    for duration in soup.find_all("span", class_="mw-tmh-duration"):
-        duration.decompose()
-
-    # 12. Clean up annotated-image divs: remove annotation divs
-    #    and noviewer spans so the converter sees clean content.
-    for div in soup.find_all("div", typeof=lambda v: v and "mw:Transclusion" in str(v)):
-        if "annotated image" in str(div.get("data-mw", "")):
-            for ann_div in div.find_all(
-                "div", id=lambda v: v and v.startswith("annotation_")
-            ):
-                ann_div.decompose()
-            for noviewer in div.find_all("span", class_="noviewer"):
-                noviewer.decompose()
-
-    # 13. Merge <dl> paragraphs into preceding list when separated by a
-    #    thumbnail.  When a <dl> follows a <div class="thumb"> that
-    #    follows a <ul>/<ol>, the <dd> children belong to the last <li>
-    #    of that list (they are continuations of the list item content).
-    _merge_dl_after_thumb_into_list(soup)
-
-    # 14. Unwrap inline-only <div> wrappers inside navbox-abovebelow cells
-    #    without hlist.  These <div> elements add a block-level suffix
-    #    that becomes a spurious <br/> <br/> separator in the output.
-    _unwrap_navbox_inline_divs(soup)
-
-    # 15. Move a ``templatequotecite`` attribution into the preceding
-    #     ``templatequote`` blockquote so the quote and its source render
-    #     as one Markdown blockquote block.
-    for quote in soup.find_all("blockquote", class_="templatequote"):
-        cite = quote.find_next_sibling()
-        if isinstance(cite, Tag) and "templatequotecite" in cite.get_attribute_list(
-            "class"
-        ):
-            quote.append(cite.extract())
-
-    # 16. Render header-less title-box tables (e.g. ``{{math proof}}``) as
-    #     blockquotes.  Their first row is the box title, not a header, so
-    #     they cannot become Markdown tables; as pipe paragraphs they also
-    #     hid their display math from the spacing pass.
-    _rewrite_title_box_tables(soup)
 
 
 def _merge_adjacent_numblk_tables(ele: PageElement) -> None:
@@ -1287,6 +671,131 @@ def _merge_adjacent_numblk_tables(ele: PageElement) -> None:
             nxt.decompose()
 
 
+def _drop_style_elements(soup: BeautifulSoup | Tag) -> None:
+    """Strip every ``<style>`` element: CSS is never content."""
+    for style_tag in soup.find_all("style"):
+        style_tag.decompose()
+
+
+def _drop_cs1_maintenance_spans(soup: BeautifulSoup | Tag) -> None:
+    """Drop the CS1-maintenance citation-comment spans."""
+    for cs1_maint in soup.find_all("span", class_="cs1-maint"):
+        cs1_maint.decompose()
+
+
+def _merge_adjacent_math_rows(soup: BeautifulSoup | Tag) -> None:
+    """Merge consecutive inline math spans in text rows.
+
+    The rows are ``<dd>``, ``<dt>``, ``<p>``, and ``<li>``.
+    """
+    for row in soup.find_all(["dd", "dt", "p", "li"]):
+        _merge_adjacent_math_dd(row)
+
+
+def _absorb_external_math_punctuation(soup: BeautifulSoup | Tag) -> None:
+    """Absorb trailing punctuation from sibling text into math alttext."""
+    for container in soup.find_all(list(_DISPLAY_MATH_CONTAINERS | {"p", "dd"})):
+        WikiHtmlConverter._normalize_external_math_punctuation(container)
+
+
+def _replace_texhtml_spans_with_math(soup: BeautifulSoup | Tag) -> None:
+    """Replace ``texhtml`` spans that plain text cannot carry.
+
+    The whole span becomes one ``<math>`` element, script included, so this
+    has to run before the ``sfrac`` pass: a fraction replaced first would
+    split the span instead of converting it as a unit.
+    """
+    LatexConverter.replace_texhtml_math_with_math(soup, soup)  # ty: ignore[invalid-argument-type] — Tag.new_tag works identically
+
+
+def _replace_sfrac_spans_with_math(soup: BeautifulSoup | Tag) -> None:
+    """Replace ``sfrac`` spans outside any ``texhtml`` span with ``<math>``."""
+    for span in soup.find_all("span"):
+        LatexConverter.replace_sfrac_with_math(span, soup)  # ty: ignore[invalid-argument-type] — Tag.new_tag works identically
+
+
+def _drop_media_player_durations(soup: BeautifulSoup | Tag) -> None:
+    """Drop the media player's own duration label and timestamp.
+
+    MediaWiki renders ``Duration: 14 seconds.`` plus the ``0:14`` stamp inside
+    its player as interface text, not content, and it would otherwise open a
+    figure with a bold timestamp.  The player container itself stays, since
+    the media embed and the filename collection read it.
+    """
+    for duration in soup.find_all("span", class_="mw-tmh-duration"):
+        duration.decompose()
+
+
+def _clean_annotated_image_divs(soup: BeautifulSoup | Tag) -> None:
+    """Remove annotation divs and ``noviewer`` spans from annotated images."""
+    for div in soup.find_all("div", typeof=lambda v: v and "mw:Transclusion" in str(v)):
+        if "annotated image" in str(div.get("data-mw", "")):
+            for ann_div in div.find_all(
+                "div", id=lambda v: v and v.startswith("annotation_")
+            ):
+                ann_div.decompose()
+            for noviewer in div.find_all("span", class_="noviewer"):
+                noviewer.decompose()
+
+
+def _merge_templatequote_citations(soup: BeautifulSoup | Tag) -> None:
+    """Move a ``templatequotecite`` attribution into the preceding quote.
+
+    The quote and its source then render as one Markdown blockquote block.
+    """
+    for quote in soup.find_all("blockquote", class_="templatequote"):
+        cite = quote.find_next_sibling()
+        if isinstance(cite, Tag) and "templatequotecite" in cite.get_attribute_list(
+            "class"
+        ):
+            quote.append(cite.extract())
+
+
+"""The HTML tree mutations run before conversion, in the order they run.
+
+This tuple is the single statement of which preprocess passes exist and what
+order they take; ``_preprocess_html`` only walks it.
+"""
+_PREPROCESS_STEPS: tuple[tuple[str, Callable[[BeautifulSoup | Tag], None]], ...] = (
+    ("drop style elements", _drop_style_elements),
+    ("drop cs1 maintenance spans", _drop_cs1_maintenance_spans),
+    ("merge adjacent numblk tables", _merge_adjacent_numblk_tables),
+    (
+        "normalize math wrappers; decompose mjx-container and unwrap a11y spans",
+        _normalize_math_wrappers,
+    ),
+    (
+        "lift math source from data-mw and annotation fallback",
+        _set_math_alttext_from_data_mw,
+    ),
+    ("merge adjacent inline math spans", _merge_adjacent_math_rows),
+    ("promote display-formula texhtml dls", _promote_display_formula_texhtml_dls),
+    ("absorb external math punctuation", _absorb_external_math_punctuation),
+    ("replace texhtml spans with math", _replace_texhtml_spans_with_math),
+    ("replace sfrac spans with math", _replace_sfrac_spans_with_math),
+    ("drop media player duration labels", _drop_media_player_durations),
+    ("clean annotated image divs", _clean_annotated_image_divs),
+    ("merge dls after thumbnails into lists", _merge_dl_after_thumb_into_list),
+    ("unwrap navbox inline divs", _unwrap_navbox_inline_divs),
+    ("merge templatequote citations", _merge_templatequote_citations),
+    ("rewrite title box tables", _rewrite_title_box_tables),
+)
+
+
+def _preprocess_html(soup: BeautifulSoup | Tag) -> None:
+    """Run each preprocess pass over the HTML tree in ``_PREPROCESS_STEPS`` order.
+
+    A document-level tree rewrite belongs in the tuple, so it can be inserted
+    or reordered without editing this function.  The converter's handlers also
+    rewrite a few nodes in place while rendering (see ``converter``'s module
+    docstring); that is not where document-level cleanup goes.
+    """
+    if not isinstance(soup, (BeautifulSoup, Tag)):
+        return
+    for _name, step in _PREPROCESS_STEPS:
+        step(soup)
+
+
 async def wiki_html_to_plaintext(
     ele: PageElement,
     *,
@@ -1300,6 +809,11 @@ async def wiki_html_to_plaintext(
 ) -> str:
     """Convert a Wikipedia HTML element tree to a Markdown string.
 
+    Preprocessing and conversion mutate the working tree.  To keep this
+    function side-effect free for callers, the input is deep-copied before
+    any preprocessing when it is a parsed ``BeautifulSoup``/``Tag`` tree.
+    The returned Markdown is the only observable output.
+
     Parameters
     ----------
     converter:
@@ -1308,22 +822,25 @@ async def wiki_html_to_plaintext(
     image_metadata:
         Pre-fetched image description metadata (``File:XXX`` → description).
     """
-    # Preprocess: mutate HTML tree before conversion.
-    if isinstance(ele, (BeautifulSoup, Tag)):
-        _preprocess_html(ele)
+    working = copy.deepcopy(ele) if isinstance(ele, (BeautifulSoup, Tag)) else ele
+    # Preprocess: mutate the working HTML tree before conversion.
+    if isinstance(working, (BeautifulSoup, Tag)):
+        _preprocess_html(working)
     if converter is None:
-        soup = ele if isinstance(ele, BeautifulSoup) else None
+        soup = working if isinstance(working, BeautifulSoup) else None
         converter = WikiHtmlConverter(image_metadata=image_metadata, soup=soup)
-    result = await converter.convert(
-        ele,
+    result = converter.convert(
+        working,
         out_to_archive=out_to_archive,
         list_stack=list_stack,
         escape=escape,
         refs=refs,
         redirect_map=redirect_map,
     )
-    # Create redirect symlinks collected during conversion.
-    for from_name, to_name in converter._pending_redirects:
+    # Create redirect symlinks collected during conversion.  The drain takes
+    # the actions off the converter, so a document converted next on the same
+    # instance cannot replay them.
+    for from_name, to_name in converter._drain_pending_redirects():
         await _create_redirect_symlinks(
             converter._converted_wiki_dir,
             converter._converted_wiki_lang_dir,
@@ -1342,21 +859,43 @@ async def wiki_html_to_plaintext(
     )
     # Strip trailing whitespace from each line.
     result = "\n".join(line.rstrip(" \t") for line in result.split("\n"))
-    # Deduplicate doubled <p> separators from overlapping suffix/prefix
-    # when a <dl> inside a <li> ends with `` <p>`` and a following <dl>
-    # (after </ul>) starts with `` <p> ``.  Run before math separation: a
-    # leftover `` <p>`` at the start of a line opens a mistune HTML block
-    # that ends at the next blank line, hiding the math inside it.
-    result = re.sub(r"(<p>?)\s*<p>", r"\1", result)
+    # Deduplicate doubled <p> separators from overlapping suffix/prefix.  A
+    # measured shape is two <dl> siblings inside one <li>: the first ends with
+    # `` <p> `` and the next starts with `` <p> ``, so the two meet.  A <dl>
+    # after ``</ul>`` was probed too and produced no doubled separator, so
+    # that pairing is unproven here.  Image alt text joined with `` <p> ``
+    # (``WikiHtmlConverter._derive_media_alt``) is exercised by the
+    # ``hydrogen atom`` fixture: its recorded image description carries
+    # ``\n\n\n\n`` runs, ``alt.split("\n\n")`` yields empty paragraphs, and
+    # the join emits `` <p>  <p> ``.  An enclosing block's whitespace collapse
+    # can narrow that gap to one space before this point; ``\s*`` absorbs
+    # either.
+    #
+    # The collapse is idempotent: a run of three separators such as
+    # `` <p> <p> <p> `` collapses to `` <p> `` after two passes.  One pass
+    # would leave a pair, so the substitution repeats until no further
+    # change occurs.
+    #
+    # The order against the math separation below is defensive: a pair split
+    # across a newline would leave `` <p>`` at the start of a line, where it
+    # opens a mistune HTML block that ends at the next blank line and hides
+    # the math on that line from the spacing pass (a line without math passes
+    # through unchanged).  No probed construct splits the pair across a line,
+    # and either order produced identical output on every probed input, so
+    # the hazard is not live on what has been measured.
+    previous = None
+    while previous != result:
+        previous = result
+        result = re.sub(r"(<p>?)\s*<p>", r"\1", result)
     # Separate math delimiters from adjacent text.  Run before table
     # reformatting so inserted spaces count toward column widths; running
     # it after would grow cells past their padding and misalign pipes
     # (MD060).
-    result = _separate_block_math(result)
+    result = md_postprocess._separate_block_math(result)
     # Pad table columns to the widest content per column.
-    result = _reformat_table(result)
+    result = table_markdown._reformat_table(result)
     # Insert MD028 suppression comments between adjacent blockquote blocks.
-    result = _separate_block_quotes(result)
+    result = md_postprocess._separate_block_quotes(result)
     # Collapse excessive blank lines.
     result = re.sub(r"\n{3,}", r"\n\n", result)
     result = result.strip()
@@ -1400,7 +939,9 @@ async def run_pipeline(
         Defaults to ``_REDIRECT_CACHE_PATH``.
     names_map:
         Alternative filename rename map. Passed to ``WikiHtmlConverter``.
-        ``None``, the module-level ``_NAMES_MAP`` is used.
+        ``None`` uses the module-level ``_NAMES_MAP``. An empty mapping means
+        "no map" (no renames), not "use default". Removals are not representable;
+        the conversion flow never deletes name-map entries.
     wiki_dir:
         Alternative wiki root directory.
         Defaults to ``_CONVERTED_WIKI_DIRECTORY``.
@@ -1437,6 +978,9 @@ async def run_pipeline(
 
     # Create a session if needed for API calls.
     if session is None:
+        # soup is deliberately not forwarded: converting with soup=html vs
+        # soup=None produced identical bytes on six fixtures (soup uses are
+        # tag factories only).
         return await _create_session_and_run(
             html,
             redirect_map=redirect_map,
@@ -1446,6 +990,7 @@ async def run_pipeline(
             wiki_dir=wiki_dir,
             wiki_lang_dir=wiki_lang_dir,
             refs=refs,
+            page_name=page_name,
         )
 
     # Resolve redirects if needed.
@@ -1462,7 +1007,9 @@ async def run_pipeline(
     # Resolve image metadata if needed.
     if image_metadata is None:
         image_filenames = _collect_image_filenames(html)
-        image_metadata = await _resolve_image_metadata(session, image_filenames)
+        image_metadata = await _resolve_image_metadata(
+            session, image_filenames, names_map=names_map
+        )
 
     # Convert.
     output = await wiki_html_to_plaintext(
@@ -1475,3 +1022,82 @@ async def run_pipeline(
         ),
     )
     return output, out_to_archive
+
+
+def _make_converter(
+    wiki_dir: PathLike[str] | None = None,
+    wiki_lang_dir: PathLike[str] | None = None,
+    image_metadata: Mapping[str, str] | None = None,
+    names_map: Mapping[str, str] | None = None,
+    soup: BeautifulSoup | None = None,
+    page_name: str | None = None,
+) -> WikiHtmlConverter:
+    """Create a WikiHtmlConverter with default path fallbacks."""
+    return WikiHtmlConverter(
+        converted_wiki_dir=wiki_dir or _cfg._CONVERTED_WIKI_DIRECTORY,
+        converted_wiki_lang_dir=wiki_lang_dir
+        or _cfg._CONVERTED_WIKI_LANGUAGE_DIRECTORY,
+        image_metadata=image_metadata or {},
+        names_map=names_map,
+        soup=soup,
+        page_name=page_name,
+    )
+
+
+@asynccontextmanager
+async def _make_session() -> AsyncIterator[RetryClient]:
+    """Yield a retrying session for the Wikimedia APIs.
+
+    Every caller reaches the APIs through the same connector, headers, and
+    retry policy, so the configuration has one definition.
+    """
+    async with ClientSession(
+        connector=TCPConnector(limit_per_host=_cfg._MAX_CONCURRENT_REQUESTS_PER_HOST),
+        headers={
+            "Accept-Encoding": "gzip",
+            "User-Agent": _cfg.USER_AGENT,
+        },
+        trust_env=True,
+    ) as raw_session:
+        session = RetryClient(
+            client_session=raw_session,
+            retry_options=_cfg._WikimediaRetry(
+                attempts=3,
+                start_timeout=1.0,
+                max_timeout=30.0,
+                statuses={429},
+            ),
+            raise_for_status=False,
+        )
+        try:
+            yield session
+        finally:
+            await session.close()
+
+
+async def _create_session_and_run(
+    html: BeautifulSoup,
+    *,
+    redirect_map: MutableMapping[str, _RedirectInfo] | None = None,
+    image_metadata: Mapping[str, str] | None = None,
+    cache_path: PurePath | None = None,
+    names_map: Mapping[str, str] | None = None,
+    wiki_dir: PathLike[str] | None = None,
+    wiki_lang_dir: PathLike[str] | None = None,
+    refs: bool = True,
+    page_name: str | None = None,
+) -> tuple[str, set[str]]:
+    """Create a ClientSession and run the full pipeline."""
+    async with _make_session() as session:
+        return await run_pipeline(
+            html,
+            session=session,
+            redirect_map=redirect_map,
+            image_metadata=image_metadata,
+            cache_path=cache_path,
+            names_map=names_map,
+            wiki_dir=wiki_dir,
+            wiki_lang_dir=wiki_lang_dir,
+            refs=refs,
+            page_name=page_name,
+        )

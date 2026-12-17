@@ -248,7 +248,7 @@ __Hard rule — the report is the only verification, at every later phase.__ The
 | Update name_map / symlinks only (no body edits) | `--mapping` or `--mapping-file` only (no `--article`) |
 | Preview before writing | `--dry-run` |
 
-`--mapping` and `--mapping-file` are mutually exclusive. At least one of `--mapping`, `--mapping-file`, `--article`, or `--update-links` is required.
+`--mapping` and `--mapping-file` are mutually exclusive. At least one of `--mapping`, `--mapping-file`, `--article`, `--update-links`, or `--repair-illegal-names` is required. Using any of these five flags without `--reprocess` is an error.
 
 `--reprocess` updates `name_map.jsonc`, reconciles redirect symlinks as-if the mappings existed at ingestion, and rewrites markdown link targets, link fragments (section anchors), and section headers at all levels (`#`-`######`) — it does __not__ re-fetch Wikipedia HTML and is not a substitute for Step 3. Merge precedence: `effective_map = base_names_map | cli_pairs` (inline `--mapping`) or `base_names_map | file_mappings` (`--mapping-file`).
 
@@ -336,13 +336,24 @@ __Command__: `uv run -m scripts.convert_wiki --update-redirects`
 - Retargets symlinks whose Wikipedia redirect target changed (prefers the final target of a redirect chain when the first hop is not ingested locally)
 - Removes symlinks for titles that became full articles
 - Leaves missing pages and real files untouched — an article that became a redirect is never changed
-- Refreshes the redirect cache so subsequent ingestion stays consistent
+- Refreshes the redirect cache for reconciled titles (retargeted, removed, kept); dangling skips are not refreshed and missing probes leave the cache untouched
 
 Add `--dry-run` to report what would change without modifying anything:
 
 __Command__: `uv run -m scripts.convert_wiki --update-redirects --dry-run`
 
-The `--dry-run` flag has no effect without `--update-redirects`. The report prints scan/retarget/remove/keep counts and the list of changed titles to stdout.
+The `--dry-run` flag also applies to ordinary conversion: it prints the Markdown to stdout, downloads no media, and writes nothing. The report prints six counts — scanned, retargeted, failed, dangling, removed, kept — and the list of changed titles to stdout. A non-zero exit code on `--update-redirects` (or on regular conversion when archiving fails) signals an archive failure; `failed > 0` in the reconciliation report causes exit code 1.
+
+## Stems and anchors
+
+Article names turn into filename stems and heading text turns into anchors. The
+rules that turn a string into a stem, and the way Wikipedia headings spell the
+same anchor as an uppercase or a LaTeX fragment, are the detail of this step;
+read them in [references/stems-and-anchors.md](references/stems-and-anchors.md).
+
+Name-map removals are not representable: reprocess never deletes name-map
+entries. To stop a rename, replace the mapping value rather than removing the
+key.
 
 ## Reference: name_map mechanism in `convert_wiki.py`
 

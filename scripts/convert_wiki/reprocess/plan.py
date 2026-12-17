@@ -129,7 +129,7 @@ async def plan_reprocess(
     )
     base = base_map if base_map is not None else _cfg._NAMES_MAP
     effective_map = _merge_names_maps(base, request.mappings)
-    new_keys = _new_mapping_keys(base, effective_map)
+    key_changes = _new_mapping_keys(base, effective_map)
     # A key two titles claim differently cannot be applied, so the lookup
     # index is built here first: planning fails before anything is decided,
     # and a dry run reports the defect instead of a plan.
@@ -186,10 +186,49 @@ async def plan_reprocess(
                 )
             )
 
-    scanned_lookup = {
-        (_planned_stem(from_stem), lang_dir.name): (from_stem, lang_dir, symlink)
-        for from_stem, lang_dir, symlink in scanned
-    }
+    scanned_lookup: dict[tuple[str, str], tuple[str, Path, Path]] = {}
+    for from_stem, lang_dir, symlink in scanned:
+        planned_stem = _planned_stem(from_stem)
+        key = (planned_stem, lang_dir.name)
+        previous = scanned_lookup.get(key)
+        if previous is not None:
+            # Both symlinks would answer to one name, so one of them would be
+            # silently dropped and the other retargeted or removed for it.
+            msg = (
+                f"redirect symlinks {previous[0]!r} and {from_stem!r} in "
+                f"{lang_dir.name} both plan the stem {planned_stem!r}"
+            )
+            raise ValueError(msg)
+        scanned_lookup[key] = (from_stem, lang_dir, symlink)
+
+    planned_redirects: dict[tuple[str, str], tuple[str, str]] = {}
+
+    def _plan_redirect_write(action: _SymlinkAction, title: str) -> None:
+        """Add a redirect write, refusing a name two titles claim differently.
+
+        Two titles whose stems coincide cannot both own the name, and the
+        later write would silently retarget the earlier one, so a differing
+        target stops the run before anything is written.  Two titles that
+        agree add one write rather than two.
+        """
+        planned = planned_redirects.get((action.from_stem, action.lang_dir_name))
+        if planned is None:
+            planned_redirects[(action.from_stem, action.lang_dir_name)] = (
+                title,
+                action.to_stem,
+            )
+            symlink_actions.append(action)
+            return
+        previous_title, previous_target = planned
+        if previous_target == action.to_stem:
+            return
+        msg = (
+            f"redirect titles {previous_title!r} and {title!r} in "
+            f"{action.lang_dir_name} plan one stem {action.from_stem!r} with "
+            f"different targets, {previous_target!r} and {action.to_stem!r}"
+        )
+        raise ValueError(msg)
+
     for title, info in redirect_cache.items():
         if title in _cfg._CITATION_UI_TITLES:
             continue
@@ -217,24 +256,26 @@ async def plan_reprocess(
                     )
                 continue
             if key not in scanned_lookup:
-                symlink_actions.append(
+                _plan_redirect_write(
                     _SymlinkAction(
                         kind=_SymlinkActionKind.CREATE,
                         from_stem=from_stem,
                         to_stem=expected_stem,
                         lang_dir_name=lang_dir_name,
-                    )
+                    ),
+                    title,
                 )
             else:
                 _, _, symlink = scanned_lookup[key]
                 if fspath(await symlink.readlink()) != expected:
-                    symlink_actions.append(
+                    _plan_redirect_write(
                         _SymlinkAction(
                             kind=_SymlinkActionKind.RETARGET,
                             from_stem=from_stem,
                             to_stem=expected_stem,
                             lang_dir_name=lang_dir_name,
-                        )
+                        ),
+                        title,
                     )
 
     rename_actions: list[_RenameAction] = []
@@ -292,14 +333,15 @@ async def plan_reprocess(
     return _ReprocessPlan(
         base_map=base,
         effective_map=effective_map,
-        new_mapping_keys=new_keys,
+        mapping_keys_added=key_changes.added,
+        mapping_keys_changed=key_changes.changed,
         stem_migrations=stem_migrations,
         symlink_actions=tuple(symlink_actions),
         rename_actions=tuple(rename_actions),
         rewrite_targets=rewrite_targets,
         heading_updates=heading_updates,
+        listed_paths=tuple(listed_paths),
         wiki_dir=wiki_dir,
-        cache_path=cache_path,
         name_map_path=name_map_path,
         repair_illegal_names=request.repair_illegal_names,
     )

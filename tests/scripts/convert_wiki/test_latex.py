@@ -49,6 +49,26 @@ class TestSfrac:
         )
         assert LatexConverter.texhtml_to_latex_sfrac(ele) == r"\dot{q}"
 
+    def test_style_based_overline_accent(self) -> None:
+        """A U+203E accent block over a base block is an overline."""
+        ele = _soup(
+            '<span class="sfrac nowrap"><span style="display: inline-block">'
+            '<span style="display: block; line-height: 0.3; font-size: 70%">\u203e</span>'
+            '<span style="display: block; line-height: 0.3"><i>x</i></span>'
+            "</span></span>"
+        )
+        assert LatexConverter.texhtml_to_latex_sfrac(ele) == r"\overline{x}"
+
+    def test_style_based_macron_accent(self) -> None:
+        """A U+00AF macron accent block over a base block is a bar."""
+        ele = _soup(
+            '<span class="sfrac nowrap"><span style="display: inline-block">'
+            '<span style="display: block; line-height: 0.3; font-size: 70%">\u00af</span>'
+            '<span style="display: block; line-height: 0.3"><i>x</i></span>'
+            "</span></span>"
+        )
+        assert LatexConverter.texhtml_to_latex_sfrac(ele) == r"\bar{x}"
+
     def test_style_based_fraction(self) -> None:
         """``0.3`` over ``0.7`` line-heights is a fraction."""
         ele = _soup(
@@ -145,4 +165,57 @@ class TestOperatorNames:
         not fire on the name behind it, which would yield
         ``\textbackslash{}\sin``.
         """
-        assert LatexConverter._escape_latex_text(r"\sin") == r"\textbackslash{}sin"
+        assert LatexConverter._escape_latex_text(r"\sin") == r"\backslash{}sin"
+
+
+class TestLatexSpecials:
+    """Tests for math-safe escaping of LaTeX special characters."""
+
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            ("\\", r"\backslash{}"),
+            ("~", r"\sim{}"),
+            ("a\\b", r"a\backslash{}b"),
+            ("a~b", r"a\sim{}b"),
+        ],
+    )
+    def test_math_safe_specials(self, text: str, expected: str) -> None:
+        """Backslash and tilde render as math-safe commands."""
+        assert LatexConverter._escape_latex_text(text) == expected
+
+
+def _children(fragment: str) -> str:
+    """Run the batch walker over a texhtml fragment."""
+    root = BeautifulSoup(
+        f'<span class="texhtml">{fragment}</span>', "html.parser"
+    ).find("span")
+    assert isinstance(root, Tag)
+    return LatexConverter.texhtml_to_latex_children(root.children)
+
+
+def test_word_joiner_is_stripped_not_the_whole_node() -> None:
+    """A word joiner is dropped without discarding the node content."""
+    assert _children("a\u2060b") == "ab"
+
+
+def test_comment_does_not_leak_into_latex() -> None:
+    """HTML comments are ignored by the batch walker."""
+    assert _children("<!-- note -->2") == "2"
+
+
+def _convert(html: str) -> str:
+    """Convert one top-level texhtml span to LaTeX."""
+    return LatexConverter.texhtml_to_latex(_soup(html))
+
+
+def test_radical_index_survives_a_whitespace_sibling() -> None:
+    """A whitespace-separated index before a radical is preserved."""
+    html = '<span class="texhtml"><sup>4</sup> <span typeof="mw:Entity">\u221a</span><span style="border-top:1px solid">2</span></span>'
+    assert "\\sqrt[4]{2}" in _convert(html)
+
+
+def test_border_top_color_is_not_a_radical_marker() -> None:
+    """A ``border-top-color`` style is not treated as a radical vinculum."""
+    html = '<span class="texhtml"><span typeof="mw:Entity">\u221a</span><span style="border-top-color: red">2</span></span>'
+    assert "\\sqrt" not in _convert(html)

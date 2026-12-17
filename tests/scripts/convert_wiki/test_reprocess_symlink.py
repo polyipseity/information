@@ -1,15 +1,19 @@
 """Tests for scripts.convert_wiki.reprocess."""
 
+import logging
+import os
 from dataclasses import replace
 from os import PathLike
 
 import pytest
 from anyio import Path as AnyioPath
 
+from scripts.convert_wiki import utils as _mod
 from scripts.convert_wiki.reprocess.apply import apply_reprocess_plan
 from scripts.convert_wiki.reprocess.plan import (
     plan_reprocess,
 )
+from scripts.convert_wiki.symlinks import _resolve_local_target_filename
 from scripts.convert_wiki.types import (
     _ReprocessRequest,
     _SymlinkActionKind,
@@ -174,10 +178,15 @@ class TestReprocessSymlinkRename:
         )
 
     @pytest.mark.anyio
-    async def test_dry_run_report_matches_apply_report(
+    async def test_dry_run_report_matches_apply_report_when_nothing_is_refused(
         self, tmp_path: PathLike[str]
     ) -> None:
-        """Dry-run and apply reports should match except for the dry_run flag."""
+        """A dry run counts the same work an apply run does.
+
+        The one field it cannot know is ``symlinks_skipped``: a skip is only
+        known once a write is attempted, so a dry run reports zero and this
+        fixture refuses no write.
+        """
         wiki_dir = AnyioPath(tmp_path)
         lang_dir = wiki_dir / "eng"
         await lang_dir.mkdir()
@@ -216,6 +225,7 @@ class TestReprocessSymlinkRename:
 
         assert dry_report.dry_run is True
         assert apply_report.dry_run is False
+        assert apply_report.symlinks_skipped == 0
         assert dry_report == replace(apply_report, dry_run=True)
 
     @pytest.mark.anyio
@@ -315,7 +325,8 @@ class TestCircularRedirectRefused:
         await lang_dir.mkdir()
         await (lang_dir / "Foo.md").symlink_to("stale.md", target_is_directory=False)
         await (wiki_dir / "cache.json").write_text(
-            '{"Foo": {"to": "Baar"}}\n', encoding="UTF-8"
+            '{"Foo": {"to": "Baar", "cached_at": "2099-01-01T00:00:00+00:00"}}\n',
+            encoding="UTF-8",
         )
         map_path = wiki_dir / "map.jsonc"
         await map_path.write_text("{}\n", encoding="UTF-8")
@@ -442,3 +453,531 @@ class TestCircularRedirectRefused:
         )
 
         assert [a for a in plan.symlink_actions if a.to_stem != a.from_stem] == []
+
+
+# ---------------------------------------------------------------------------
+# Symlink utility / target resolution
+# ---------------------------------------------------------------------------
+
+
+class TestCreateRedirectSymlinks:
+    """Tests for the _create_redirect_symlinks function."""
+
+    @pytest.mark.anyio
+    async def test_missing_creates_lang_and_mirror(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Should create both symlinks when neither exists."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        lang_link = lang_dir / "from page.md"
+        mirror = wiki_dir / "from page.md"
+        assert await lang_link.is_symlink()
+        assert str(await lang_link.readlink()) == "to page.md"
+        assert await mirror.is_symlink()
+        assert str(await mirror.readlink()) == "eng/from page.md"
+
+    @pytest.mark.anyio
+    async def test_mirror_target_does_not_require_a_parent_relationship(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """The mirror builds its target from the language directory name."""
+        wiki_dir = AnyioPath(tmp_path) / "wiki"
+        lang_dir = AnyioPath(tmp_path) / "notes" / "eng"
+        await wiki_dir.mkdir()
+        await lang_dir.mkdir(parents=True)
+
+        pointed = await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        mirror = wiki_dir / "from page.md"
+        assert pointed is True
+        assert await mirror.is_symlink()
+        assert str(await mirror.readlink()) == "eng/from page.md"
+
+    @pytest.mark.anyio
+    async def test_retargets_stale_symlink(self, tmp_path: PathLike[str]) -> None:
+        """Should retarget an existing symlink pointing elsewhere."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        lang_link = lang_dir / "from page.md"
+        await lang_link.symlink_to("old target.md", target_is_directory=False)
+        await (wiki_dir / "from page.md").symlink_to(
+            "eng/from page.md", target_is_directory=False
+        )
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "new target"
+        )
+
+        assert await lang_link.is_symlink()
+        assert str(await lang_link.readlink()) == "new target.md"
+        # Top-level mirror must remain intact.
+        assert await (wiki_dir / "from page.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_same_target_is_noop(self, tmp_path: PathLike[str]) -> None:
+        """Should leave a symlink with the matching target untouched."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        lang_link = lang_dir / "from page.md"
+        await lang_link.symlink_to("to page.md", target_is_directory=False)
+        await (wiki_dir / "from page.md").symlink_to(
+            "eng/from page.md", target_is_directory=False
+        )
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        assert str(await lang_link.readlink()) == "to page.md"
+        assert await lang_link.is_symlink()
+
+    @pytest.mark.anyio
+    async def test_real_file_is_untouched(self, tmp_path: PathLike[str]) -> None:
+        """Should never replace a real file at the redirect path."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        real_file = lang_dir / "from page.md"
+        await real_file.write_text("precious content")
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        assert not await real_file.is_symlink()
+        assert await real_file.read_text() == "precious content"
+        # The top-level mirror is still created.
+        assert await (wiki_dir / "from page.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_top_mirror_missing_is_created(self, tmp_path: PathLike[str]) -> None:
+        """Should create the top-level mirror when only the lang link exists."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        lang_link = lang_dir / "from page.md"
+        await lang_link.symlink_to("to page.md", target_is_directory=False)
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        mirror = wiki_dir / "from page.md"
+        assert await mirror.is_symlink()
+        assert str(await mirror.readlink()) == "eng/from page.md"
+
+    @pytest.mark.anyio
+    async def test_existing_mirror_real_file_untouched(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Should never replace a real file at the top-level mirror path."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        lang_link = lang_dir / "from page.md"
+        await lang_link.symlink_to("to page.md", target_is_directory=False)
+        mirror = wiki_dir / "from page.md"
+        await mirror.write_text("precious mirror")
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        assert not await mirror.is_symlink()
+        assert await mirror.read_text() == "precious mirror"
+
+    @pytest.mark.anyio
+    async def test_top_mirror_symlink_retargeted(self, tmp_path: PathLike[str]) -> None:
+        """Existing top-level mirror symlinks should retarget to the lang link."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        lang_link = lang_dir / "from page.md"
+        await lang_link.symlink_to("to page.md", target_is_directory=False)
+        mirror = wiki_dir / "from page.md"
+        await mirror.symlink_to("eng/stale page.md", target_is_directory=False)
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        assert await mirror.is_symlink()
+        assert str(await mirror.readlink()) == "eng/from page.md"
+
+    @pytest.mark.anyio
+    async def test_creates_canonical_name_when_only_wrong_case_exists(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Wrong-cased symlink must not satisfy canonical create checks."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        wrong = lang_dir / "From page.md"
+        await wrong.symlink_to("to page.md", target_is_directory=False)
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        canonical = lang_dir / "from page.md"
+        assert await canonical.is_symlink()
+        assert str(await canonical.readlink()) == "to page.md"
+        assert not await wrong.exists()
+
+    @pytest.mark.anyio
+    async def test_case_colliding_real_file_is_untouched(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A wrong-cased real file occupies the path on case-insensitive volumes."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        wrong = lang_dir / "From page.md"
+        await wrong.write_text("precious content")
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        assert not await wrong.is_symlink()
+        assert await wrong.read_text() == "precious content"
+
+    @pytest.mark.anyio
+    async def test_case_colliding_real_mirror_is_untouched(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A wrong-cased real top-level mirror is never replaced either."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        wrong = wiki_dir / "From page.md"
+        await wrong.write_text("precious mirror")
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        assert not await wrong.is_symlink()
+        assert await wrong.read_text() == "precious mirror"
+        # The language-directory symlink is still created.
+        assert await (lang_dir / "from page.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_mirror_not_created_when_lang_entry_skipped(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A skipped language entry leaves nothing to mirror at the top level."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        wrong = lang_dir / "From page.md"
+        await wrong.write_text("precious content")
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        assert await wrong.read_text() == "precious content"
+        assert not await (wiki_dir / "from page.md").exists()
+
+    @pytest.mark.anyio
+    async def test_mirror_not_retargeted_when_lang_entry_skipped(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """An existing mirror keeps its target when the language entry is skipped."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "From page.md").write_text("precious content")
+        mirror = wiki_dir / "from page.md"
+        await mirror.symlink_to("eng/From page.md", target_is_directory=False)
+
+        await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page", "to page"
+        )
+
+        assert str(await mirror.readlink()) == "eng/From page.md"
+
+
+class TestRemoveRedirectSymlinks:
+    """Tests for the _remove_redirect_symlinks function."""
+
+    @pytest.mark.anyio
+    async def test_removes_lang_symlink_and_mirror(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Should unlink the lang symlink and the top-level mirror."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        lang_link = lang_dir / "from page.md"
+        await lang_link.symlink_to("to page.md", target_is_directory=False)
+        mirror = wiki_dir / "from page.md"
+        await mirror.symlink_to("eng/from page.md", target_is_directory=False)
+
+        await _mod._remove_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page"
+        )
+
+        assert not await lang_link.exists()
+        assert not await mirror.exists()
+
+    @pytest.mark.anyio
+    async def test_real_file_kept(self, tmp_path: PathLike[str]) -> None:
+        """Should never unlink a real file at either path."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        real_file = lang_dir / "from page.md"
+        await real_file.write_text("precious content")
+
+        await _mod._remove_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page"
+        )
+
+        assert await real_file.read_text() == "precious content"
+
+    @pytest.mark.anyio
+    async def test_absent_paths_are_noop(self, tmp_path: PathLike[str]) -> None:
+        """Should do nothing when neither path exists."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+
+        await _mod._remove_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "from page"
+        )
+
+        assert not await (lang_dir / "from page.md").exists()
+        assert not await (wiki_dir / "from page.md").exists()
+
+
+class TestResolveLocalTargetFilename:
+    """Tests for redirect target filename resolution."""
+
+    @pytest.mark.anyio
+    async def test_requires_exact_casing(self, tmp_path: PathLike[str]) -> None:
+        """Wrong-cased on-disk targets must not satisfy canonical names."""
+        lang_dir = AnyioPath(tmp_path)
+        await (lang_dir / "Final page.md").write_text("x", encoding="UTF-8")
+
+        resolved = await _resolve_local_target_filename(
+            lang_dir=lang_dir,
+            to_title="Intermediate",
+            final_to_title="Final page",
+            names_map={"Intermediate": "intermediate", "Final page": "final page"},
+        )
+
+        assert resolved == "intermediate.md"
+
+    @pytest.mark.anyio
+    async def test_prefers_exact_final_target(self, tmp_path: PathLike[str]) -> None:
+        """Chain resolution should use final target when present with exact casing."""
+        lang_dir = AnyioPath(tmp_path)
+        await (lang_dir / "final page.md").write_text("x", encoding="UTF-8")
+
+        resolved = await _resolve_local_target_filename(
+            lang_dir=lang_dir,
+            to_title="Intermediate",
+            final_to_title="Final page",
+            names_map={"Intermediate": "intermediate", "Final page": "final page"},
+        )
+
+        assert resolved == "final page.md"
+
+
+# ---------------------------------------------------------------------------
+# Symlink cycle guard
+# ---------------------------------------------------------------------------
+
+
+class TestSymlinkCycleGuard:
+    """Symlink creation must never close a cycle.
+
+    Paths are compared case-insensitively, because a link and its target
+    name one file on a case-insensitive filesystem.
+    """
+
+    @pytest.mark.anyio
+    async def test_self_loop_is_refused(self, tmp_path: PathLike[str]) -> None:
+        """A redirect onto its own stem creates nothing."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+
+        pointed = await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "loop", "loop"
+        )
+
+        assert pointed is False
+        assert not await (lang_dir / "loop.md").is_symlink()
+        assert not await (wiki_dir / "loop.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_case_only_self_loop_is_refused(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A target differing only by letter case names the link itself."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+
+        pointed = await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "Loop", "loop"
+        )
+
+        assert pointed is False
+        assert not await (lang_dir / "Loop.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_indirect_cycle_is_refused(self, tmp_path: PathLike[str]) -> None:
+        """A link back into an existing chain is refused."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "B.md").symlink_to("A.md", target_is_directory=False)
+
+        pointed = await _mod._create_redirect_symlinks(  # noqa: SLF001
+            wiki_dir, lang_dir, "A", "B"
+        )
+
+        assert pointed is False
+        assert not await (lang_dir / "A.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_mirror_is_refused_over_a_looping_language_link(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """The mirror never points into a chain that already loops."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "A.md").symlink_to("A.md", target_is_directory=False)
+
+        pointed = await _mod._point_symlink(  # noqa: SLF001
+            wiki_dir, "A.md", "eng/A.md"
+        )
+
+        assert pointed is False
+        assert not await (wiki_dir / "A.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_short_chain_is_followed(self, tmp_path: PathLike[str]) -> None:
+        """A chain that ends at a real file is a legitimate target."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "real.md").write_text("content", encoding="UTF-8")
+        await (lang_dir / "hop.md").symlink_to("real.md", target_is_directory=False)
+
+        pointed = await _mod._point_symlink(  # noqa: SLF001
+            lang_dir, "start.md", "hop.md"
+        )
+
+        assert pointed is True
+        assert await (lang_dir / "start.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_long_chain_is_refused(self, tmp_path: PathLike[str]) -> None:
+        """A chain longer than the hop budget is not extended."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        for index in range(45):
+            await (lang_dir / f"hop{index}.md").symlink_to(
+                f"hop{index + 1}.md" if index < 44 else "missing.md",
+                target_is_directory=False,
+            )
+
+        pointed = await _mod._point_symlink(  # noqa: SLF001
+            lang_dir, "start.md", "hop0.md"
+        )
+
+        assert pointed is False
+        assert not await (lang_dir / "start.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_correct_link_is_left_untouched(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """An already-correct link is not unlinked and recreated."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        link = lang_dir / "kept.md"
+        await link.symlink_to("target.md", target_is_directory=False)
+        before = await link.lstat()
+
+        pointed = await _mod._point_symlink(  # noqa: SLF001
+            lang_dir, "kept.md", "target.md"
+        )
+
+        assert pointed is True
+        assert str(await link.readlink()) == "target.md"
+        after = await link.lstat()
+        assert (after.st_ino, after.st_mtime_ns) == (before.st_ino, before.st_mtime_ns)
+
+    @pytest.mark.anyio
+    async def test_retarget_leaves_no_temporary_link(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A retarget moves the new link into place and leaves no residue."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        link = lang_dir / "redirect.md"
+        await link.symlink_to("old.md", target_is_directory=False)
+
+        pointed = await _mod._point_symlink(  # noqa: SLF001
+            lang_dir, "redirect.md", "new.md"
+        )
+
+        assert pointed is True
+        assert str(await link.readlink()) == "new.md"
+        assert os.listdir(os.fspath(lang_dir)) == ["redirect.md"]
+
+    @pytest.mark.anyio
+    async def test_cycle_through_a_symlinked_directory_is_refused(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """Two spellings that reach one directory through a link fold together."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (wiki_dir / "alias").symlink_to("eng", target_is_directory=True)
+
+        pointed = await _mod._point_symlink(  # noqa: SLF001
+            lang_dir, "A.md", "../alias/A.md"
+        )
+
+        assert pointed is False
+        assert not await (lang_dir / "A.md").is_symlink()
+
+    @pytest.mark.anyio
+    async def test_real_file_skip_is_logged(
+        self, tmp_path: PathLike[str], caplog: pytest.LogCaptureFixture
+    ) -> None:
+        """A real file owning the name is named in the log, not just counted."""
+        wiki_dir = AnyioPath(tmp_path)
+        lang_dir = wiki_dir / "eng"
+        await lang_dir.mkdir()
+        await (lang_dir / "kept.md").write_text("content", encoding="UTF-8")
+
+        with caplog.at_level(logging.WARNING):
+            pointed = await _mod._point_symlink(  # noqa: SLF001
+                lang_dir, "kept.md", "target.md"
+            )
+
+        assert pointed is False
+        assert "leaving real file in place" in caplog.text

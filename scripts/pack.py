@@ -43,6 +43,15 @@ from numpy.typing import NDArray
 """Exported names from this module (none: standalone script, not importable as a library)."""
 __all__ = ()
 
+"""Regex matching transient temp files left by crashed writers."""
+_TEMP_FILE_RE = compile(r"^\..+\.\d+\.\d+~$")
+
+
+def _is_temp_file(path: Path) -> bool:
+    """True when *path* is a ``.unique_temp_name`` temp file."""
+    return bool(_TEMP_FILE_RE.match(path.name))
+
+
 # structural concurrency will be used instead of gather helper
 
 "Maximum number of concurrent file-processing workers."
@@ -100,11 +109,14 @@ async def main(args: Arguments) -> None:
         return await args.root.resolve(strict=True) if args.root else None
 
     async def resolve_file(file: Path) -> AsyncIterator[Path]:
-        """Yield resolved paths: expand directories recursively, yield files as-is."""
+        """Yield resolved paths: expand directories recursively, yield files as-is.
+
+        Temp files left by crashed writers are excluded so they never ship.
+        """
         file = await file.resolve(strict=True)
         if await file.is_dir():
             async for child in file.glob("**/*"):
-                if await child.is_file():
+                if await child.is_file() and not _is_temp_file(child):
                     yield child
             return
         yield file
@@ -168,7 +180,7 @@ async def main(args: Arguments) -> None:
             if await resolved.exists():
                 if await resolved.is_dir():
                     async for child in resolved.glob("**/*"):
-                        if await child.is_file():
+                        if await child.is_file() and not _is_temp_file(child):
                             yield child, True
                     return
                 yield resolved, True
