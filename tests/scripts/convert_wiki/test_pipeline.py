@@ -13,8 +13,6 @@ The Markdown postprocess passes moved to their own module; see
 ``test_md_postprocess``.
 """
 
-from __future__ import annotations
-
 import inspect
 import json
 from os import PathLike
@@ -651,10 +649,10 @@ class TestDataMwMergeOrdering:
             "html.parser",
         )
         _preprocess_html(soup)
-        assert _math_alttexts(soup) == ["a\ b"]
+        assert _math_alttexts(soup) == [r"a\ b"]
 
     def test_paragraph_merges_when_first_part_ends_with_equals(self) -> None:
-        """A trailing ``=`` plus a lifted source merges into ``a =\ b``.
+        r"""A trailing ``=`` plus a lifted source merges into ``a =\ b``.
 
         The guard only lets the run continue while the previous part looks
         unfinished, so the continuation is kept when it should be.
@@ -664,7 +662,7 @@ class TestDataMwMergeOrdering:
             "html.parser",
         )
         _preprocess_html(soup)
-        assert _math_alttexts(soup) == ["a =\ b"]
+        assert _math_alttexts(soup) == [r"a =\ b"]
 
     def test_paragraph_keeps_parts_apart_without_trailing_equals(self) -> None:
         """Without a trailing ``=`` the two spans stay separate.
