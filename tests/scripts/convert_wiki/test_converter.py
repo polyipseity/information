@@ -23,7 +23,7 @@ from scripts.convert_wiki.inline_context import (
 )
 from scripts.convert_wiki.latex import LatexConverter
 from scripts.convert_wiki.markdown_rewrite import _rewrite_link_target
-from scripts.convert_wiki.pipeline import _preprocess_html
+from scripts.convert_wiki.pipeline import _preprocess_html, wiki_html_to_plaintext
 from scripts.convert_wiki.types import _HandlerConfig, _RedirectInfo
 from tests.scripts.test_convert_wiki import _assert_markdownlint_clean
 
@@ -4226,7 +4226,17 @@ async def test_infobox_caption_emits_br_separator(
     assert " <br/> [Flywheels](/wiki/Flywheel)" in result
     # Mirror the snapshot harness: pipeline output is stripped and ends
     # with a single trailing newline before linting.
-    await _assert_markdownlint_clean(result.strip() + "\n", AnyioPath(tmp_path))
+    piped = await wiki_html_to_plaintext(
+        BeautifulSoup(html, "html.parser"),
+        out_to_archive=set(),
+        redirect_map={},
+        refs=False,
+        converter=WikiHtmlConverter(
+            converted_wiki_dir=AnyioPath(tmp_path) / "general",
+            converted_wiki_lang_dir=AnyioPath(tmp_path) / "general" / "eng",
+        ),
+    )
+    await _assert_markdownlint_clean(piped.strip() + "\n", AnyioPath(tmp_path))
 
 
 @pytest.mark.anyio
