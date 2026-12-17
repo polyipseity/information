@@ -2336,8 +2336,8 @@ class WikiHtmlConverter:
         2. Otherwise fall back to the uploaded filename: ``File:<name>`` with
            underscores→spaces, or an ``image_metadata`` description when present.
         3. Markdown-escape the label; for a description, balance brackets instead.
-        4. Normalize paragraphs (``\\n\\n`` → `` <p> ``) and line breaks
-           (``\\n`` → `` <br/> ``).
+        4. Normalize non-empty paragraphs (``\\n\\n`` → `` <p> ``) and line
+           breaks (``\\n`` → `` <br/> ``).
         """
         alt = (explicit_alt or "").strip()
         if not alt:
@@ -2355,7 +2355,7 @@ class WikiHtmlConverter:
                 alt = _cfg._MARKDOWN_ESCAPE_REGEX.sub(lambda m: Rf"\{m[0]}", alt)
         else:
             alt = _cfg._MARKDOWN_ESCAPE_REGEX.sub(lambda m: Rf"\{m[0]}", alt)
-        paragraphs = alt.split("\n\n")
+        paragraphs = [paragraph for paragraph in alt.split("\n\n") if paragraph]
         alt = (" <p> ".join(paragraphs)).strip()
         alt = alt.replace("\n", " <br/> ")
         return alt

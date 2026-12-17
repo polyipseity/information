@@ -1165,6 +1165,45 @@ class TestImageHandling:
         assert "thumb.wikimedia.org" not in result
 
 
+class TestDeriveMediaAlt:
+    """Tests for paragraph joining in ``_derive_media_alt``."""
+
+    @pytest.mark.anyio
+    async def test_empty_description_paragraphs_drop_separator(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """``\\n\\n\\n\\n`` emits one `` <p> ``, never a doubled pair."""
+        html = '<img src="//upload.wikimedia.org/wikipedia/commons/a/ab/Blank.png"/>'
+        img = BeautifulSoup(html, "html.parser").find("img")
+        assert isinstance(img, Tag)
+        converter._image_metadata = {"File:Blank.png": "alpha\n\n\n\nbeta"}
+        assert converter._derive_media_alt(ele=img) == "alpha <p> beta"
+
+        result = await wiki_html_to_plaintext(
+            BeautifulSoup(html, "html.parser"),
+            out_to_archive=set(),
+            redirect_map={},
+            refs=True,
+            converter=converter,
+        )
+        assert "![alpha <p> beta](" in result
+        assert "<p>  <p>" not in result
+        assert "<p> <p>" not in result
+
+    @pytest.mark.anyio
+    async def test_nonempty_description_paragraphs_keep_separator(
+        self, converter: WikiHtmlConverter
+    ) -> None:
+        """A blank line between non-empty paragraphs still joins with `` <p> ``."""
+        img = BeautifulSoup(
+            '<img src="//upload.wikimedia.org/wikipedia/commons/a/ab/Blank.png"/>',
+            "html.parser",
+        ).find("img")
+        assert isinstance(img, Tag)
+        converter._image_metadata = {"File:Blank.png": "alpha\n\nbeta"}
+        assert converter._derive_media_alt(ele=img) == "alpha <p> beta"
+
+
 # ---------------------------------------------------------------------------
 
 # Video handling

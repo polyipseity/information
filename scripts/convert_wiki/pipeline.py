@@ -863,13 +863,10 @@ async def wiki_html_to_plaintext(
     # measured shape is two <dl> siblings inside one <li>: the first ends with
     # `` <p> `` and the next starts with `` <p> ``, so the two meet.  A <dl>
     # after ``</ul>`` was probed too and produced no doubled separator, so
-    # that pairing is unproven here.  Image alt text joined with `` <p> ``
-    # (``WikiHtmlConverter._derive_media_alt``) is exercised by the
-    # ``hydrogen atom`` fixture: its recorded image description carries
-    # ``\n\n\n\n`` runs, ``alt.split("\n\n")`` yields empty paragraphs, and
-    # the join emits `` <p>  <p> ``.  An enclosing block's whitespace collapse
-    # can narrow that gap to one space before this point; ``\s*`` absorbs
-    # either.
+    # that pairing is unproven here.  Empty media-alt paragraphs are now
+    # filtered at the join (``WikiHtmlConverter._derive_media_alt``), so that
+    # source no longer creates a doubled separator; the collapse remains for
+    # the sibling-separator shape above.
     #
     # The collapse is idempotent: a run of three separators such as
     # `` <p> <p> <p> `` collapses to `` <p> `` after two passes.  One pass
