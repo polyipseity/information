@@ -371,6 +371,19 @@ class TestApiRequest:
         assert "None" not in str(exc_info.value)
 
     @pytest.mark.anyio
+    async def test_error_body_missing_code_omits_none(self) -> None:
+        """An error body with no code must name the present info, not 'None'."""
+
+        response = {"error": {"info": "Unrecognized value for parameter 'titles'."}}
+        with pytest.raises(
+            ValueError, match=r"Unrecognized value for parameter"
+        ) as exc_info:
+            await _mod._api_request(  # noqa: SLF001
+                _fake_session(response), {"action": "query"}
+            )
+        assert "None" not in str(exc_info.value)
+
+    @pytest.mark.anyio
     async def test_error_body_missing_code_and_info_omits_none(self) -> None:
         """An error body with no code or info must not render 'None: None'."""
 
@@ -615,23 +628,20 @@ class TestResolveRedirects:
     async def test_unanswered_title_warnings_are_not_deduped_across_calls(
         self, tmp_path: PathLike[str]
     ) -> None:
-        """Different unanswered titles must both warn, not be collapsed as duplicates."""
+        """Different unanswered titles must both warn under the default filter."""
 
         cache: dict[str, _RedirectInfo] = {}  # noqa: SLF001
         with warnings.catch_warnings(record=True) as caught:
-            warnings.simplefilter("always")
-            await _mod._resolve_redirects(  # noqa: SLF001
-                _fake_session({"batchcomplete": True, "query": {"pages": []}}),
-                {"Missing One"},
-                cache,
-                cache_path=Path(tmp_path) / "c1.json",
-            )
-            await _mod._resolve_redirects(  # noqa: SLF001
-                _fake_session({"batchcomplete": True, "query": {"pages": []}}),
-                {"Missing Two"},
-                cache,
-                cache_path=Path(tmp_path) / "c2.json",
-            )
+            warnings.simplefilter("default")
+            # Both calls share one source line so the default filter's
+            # (message, category, line) key differs only by the titles.
+            for index, titles in enumerate(({"Missing One"}, {"Missing Two"})):
+                await _mod._resolve_redirects(  # noqa: SLF001
+                    _fake_session({"batchcomplete": True, "query": {"pages": []}}),
+                    titles,
+                    cache,
+                    cache_path=Path(tmp_path) / f"c{index}.json",
+                )
         messages = [str(warning.message) for warning in caught]
         assert any("Missing One" in message for message in messages)
         assert any("Missing Two" in message for message in messages)
@@ -689,6 +699,33 @@ class TestResolveRedirects:
         assert "Beta" in cache
         assert "beta" not in cache
         assert result["beta"].to == "Beta target"
+
+    @pytest.mark.anyio
+    async def test_pages_hit_drops_overlapping_requested_title_key(
+        self, tmp_path: PathLike[str]
+    ) -> None:
+        """A normalized pages hit must not leave the requested title beside canonical."""
+
+        response = {
+            "batchcomplete": True,
+            "query": {
+                "normalized": [{"from": "beta", "to": "Beta"}],
+                "redirects": [
+                    {"from": "beta", "to": "Beta target", "tofragment": ""},
+                ],
+                "pages": [{"title": "Beta"}],
+            },
+        }
+        cache: dict[str, _RedirectInfo] = {}  # noqa: SLF001
+        result = await _mod._resolve_redirects(  # noqa: SLF001
+            _fake_session(response),
+            {"beta"},
+            cache,
+            cache_path=Path(tmp_path) / "c.json",
+        )
+        assert list(cache) == ["Beta"]
+        assert result["beta"] == cache["Beta"]
+        assert result["beta"].to == "Beta"
 
     @pytest.mark.anyio
     async def test_normalized_requested_title_uses_canonical_redirect_hit(
