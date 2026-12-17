@@ -717,6 +717,9 @@ TSWLatexianTemp*
 #*Notes.bib
 # }
 
+# Temp files from scripts/convert_wiki/utils._unique_temp_name
+.*.tmp
+
 # self {
 /.agents/skills/*/uv.lock
 /.obsidian/workspace-mobile.json
