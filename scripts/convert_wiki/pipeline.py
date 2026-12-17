@@ -931,7 +931,9 @@ async def run_pipeline(
         Defaults to ``_REDIRECT_CACHE_PATH``.
     names_map:
         Alternative filename rename map. Passed to ``WikiHtmlConverter``.
-        ``None``, the module-level ``_NAMES_MAP`` is used.
+        ``None`` uses the module-level ``_NAMES_MAP``. An empty mapping means
+        "no map" (no renames), not "use default". Removals are not representable;
+        the conversion flow never deletes name-map entries.
     wiki_dir:
         Alternative wiki root directory.
         Defaults to ``_CONVERTED_WIKI_DIRECTORY``.

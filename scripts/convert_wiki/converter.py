@@ -2535,7 +2535,15 @@ class WikiHtmlConverter:
             _fix_stem(to_filename),
         )
         if from_filename != to_filename:
-            self._pending_redirects.append((from_filename, to_filename))
+            for existing_from, existing_to in self._pending_redirects:
+                if existing_from == from_filename and existing_to != to_filename:
+                    msg = (
+                        f"conflicting redirect target for stem {from_filename!r}: "
+                        f"{existing_to!r} vs {to_filename!r}"
+                    )
+                    raise FileExistsError(msg)
+            if (from_filename, to_filename) not in self._pending_redirects:
+                self._pending_redirects.append((from_filename, to_filename))
         return config
 
     def _resolve_relative_link(self, href: str) -> str:

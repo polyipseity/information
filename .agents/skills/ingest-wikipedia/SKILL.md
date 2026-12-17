@@ -344,6 +344,17 @@ __Command__: `uv run -m scripts.convert_wiki --update-redirects --dry-run`
 
 The `--dry-run` flag also applies to ordinary conversion: it prints the Markdown to stdout, downloads no media, and writes nothing. The report prints six counts — scanned, retargeted, failed, dangling, removed, kept — and the list of changed titles to stdout. A non-zero exit code on `--update-redirects` (or on regular conversion when archiving fails) signals an archive failure; `failed > 0` in the reconciliation report causes exit code 1.
 
+## Stems and anchors
+
+Article names turn into filename stems and heading text turns into anchors. The
+rules that turn a string into a stem, and the way Wikipedia headings spell the
+same anchor as an uppercase or a LaTeX fragment, are the detail of this step;
+read them in [references/stems-and-anchors.md](references/stems-and-anchors.md).
+
+Name-map removals are not representable: reprocess never deletes name-map
+entries. To stop a rename, replace the mapping value rather than removing the
+key.
+
 ## Reference: name_map mechanism in `convert_wiki.py`
 
 The name_map is a `dict[str, str]` that maps Wikipedia page titles (or variants) to

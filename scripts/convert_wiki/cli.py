@@ -83,7 +83,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--mapping-file",
         type=Path,
-        help="JSONC name map for --reprocess (mutually exclusive with --mapping).",
+        help=(
+            "JSONC name map for --reprocess (mutually exclusive with --mapping). "
+            "Removals are not representable; reprocess never deletes name-map entries."
+        ),
     )
     parser.add_argument(
         "--article",

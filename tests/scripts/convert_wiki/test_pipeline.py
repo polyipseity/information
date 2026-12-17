@@ -847,6 +847,112 @@ class TestPendingRedirectDrain:
 
         assert created == [("alpha", "beta"), ("gamma", "delta")]
 
+    @pytest.mark.anyio
+    async def test_conflicting_redirect_stem_raises(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Two titles sanitising to same stem but different targets raise."""
+        created: list[tuple[str, str]] = []
+
+        async def record(
+            converted_wiki_dir: Path,
+            converted_wiki_lang_dir: Path,
+            from_name: str,
+            to_name: str,
+        ) -> None:
+            created.append((from_name, to_name))
+
+        monkeypatch.setattr(pipeline, "_create_redirect_symlinks", record)
+        tmp = Path(tmp_path)
+        converter = WikiHtmlConverter(
+            converted_wiki_dir=tmp / "general",
+            converted_wiki_lang_dir=tmp / "general" / "eng",
+        )
+        # A?B and A:B sanitise to the same stem A_B but redirect to different
+        # targets (Alpha vs Beta) — ambiguous, so the second claim must raise.
+        redirect_map = {
+            "A?B": _RedirectInfo(to="Alpha", tofragment=""),
+            "A:B": _RedirectInfo(to="Beta", tofragment=""),
+        }
+        html = BeautifulSoup(
+            '<p><a title="A?B" href="https://en.wikipedia.org/wiki/A%3FB">A?B</a> '
+            '<a title="A:B" href="https://en.wikipedia.org/wiki/A:B">A:B</a></p>',
+            "html.parser",
+        )
+        with pytest.raises(FileExistsError, match="conflicting redirect target"):
+            await wiki_html_to_plaintext(
+                html,
+                out_to_archive=set(),
+                redirect_map=redirect_map,
+                refs=True,
+                converter=converter,
+            )
+
+    @pytest.mark.anyio
+    async def test_identical_redirect_target_is_allowed(
+        self, tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Same from-stem with identical target is not an error."""
+        created: list[tuple[str, str]] = []
+
+        async def record(
+            converted_wiki_dir: Path,
+            converted_wiki_lang_dir: Path,
+            from_name: str,
+            to_name: str,
+        ) -> None:
+            created.append((from_name, to_name))
+
+        monkeypatch.setattr(pipeline, "_create_redirect_symlinks", record)
+        tmp = Path(tmp_path)
+        converter = WikiHtmlConverter(
+            converted_wiki_dir=tmp / "general",
+            converted_wiki_lang_dir=tmp / "general" / "eng",
+        )
+        redirect_map = {
+            "A?B": _RedirectInfo(to="Alpha", tofragment=""),
+        }
+        # Same redirect appears twice in one document — identical target is fine.
+        html = BeautifulSoup(
+            '<p><a title="A?B" href="https://en.wikipedia.org/wiki/A%3FB">A?B</a> '
+            '<a title="A?B" href="https://en.wikipedia.org/wiki/A%3FB">A?B</a></p>',
+            "html.parser",
+        )
+        await wiki_html_to_plaintext(
+            html,
+            out_to_archive=set(),
+            redirect_map=redirect_map,
+            refs=True,
+            converter=converter,
+        )
+        assert created.count(("A_B", "alpha")) == 1
+
+
+class TestRunPipelineNamesMap:
+    """Contract: ``names_map`` meaning is explicit."""
+
+    @pytest.mark.anyio
+    async def test_empty_names_map_means_no_map(self, tmp_path: PathLike[str]) -> None:
+        """An empty mapping disables renames; it does not fall back to default."""
+        html = BeautifulSoup(
+            "<p><a "
+            'href="./Nuclear_magnetic_resonance" '
+            'title="Nuclear magnetic resonance">NMR</a></p>',
+            "html.parser",
+        )
+        tmp = Path(tmp_path)
+        markdown, _ = await run_pipeline(
+            html,
+            redirect_map={},
+            image_metadata={},
+            names_map={},
+            wiki_dir=tmp / "general",
+            wiki_lang_dir=tmp / "general" / "eng",
+        )
+        # With no name map, the link stays as the raw page name (no NMR alias).
+        assert "NMR.md" not in markdown
+        assert "nuclear%20magnetic%20resonance.md" in markdown
+
 
 class TestWikiHtmlToPlaintext:
     """Integration tests for ``wiki_html_to_plaintext``.
