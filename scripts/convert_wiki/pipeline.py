@@ -22,10 +22,12 @@ Key functions:
 - ``run_pipeline``: top-level entry point; resolves redirects, fetches
   image metadata, and delegates to ``wiki_html_to_plaintext``.
 - ``wiki_html_to_plaintext``: converts a parsed HTML tree to Markdown,
-  applying preprocessing, conversion, and postprocessing.
+  applying preprocessing, conversion, and postprocessing on a working
+  copy so the caller's input is not mutated.
 - ``_preprocess_html``: runs ``_PREPROCESS_STEPS`` over the tree.
 """
 
+import copy
 import re
 from collections.abc import AsyncIterator, Callable, Mapping, MutableMapping, MutableSet
 from contextlib import asynccontextmanager
@@ -807,6 +809,11 @@ async def wiki_html_to_plaintext(
 ) -> str:
     """Convert a Wikipedia HTML element tree to a Markdown string.
 
+    Preprocessing and conversion mutate the working tree.  To keep this
+    function side-effect free for callers, the input is deep-copied before
+    any preprocessing when it is a parsed ``BeautifulSoup``/``Tag`` tree.
+    The returned Markdown is the only observable output.
+
     Parameters
     ----------
     converter:
@@ -815,14 +822,15 @@ async def wiki_html_to_plaintext(
     image_metadata:
         Pre-fetched image description metadata (``File:XXX`` → description).
     """
-    # Preprocess: mutate HTML tree before conversion.
-    if isinstance(ele, (BeautifulSoup, Tag)):
-        _preprocess_html(ele)
+    working = copy.deepcopy(ele) if isinstance(ele, (BeautifulSoup, Tag)) else ele
+    # Preprocess: mutate the working HTML tree before conversion.
+    if isinstance(working, (BeautifulSoup, Tag)):
+        _preprocess_html(working)
     if converter is None:
-        soup = ele if isinstance(ele, BeautifulSoup) else None
+        soup = working if isinstance(working, BeautifulSoup) else None
         converter = WikiHtmlConverter(image_metadata=image_metadata, soup=soup)
     result = converter.convert(
-        ele,
+        working,
         out_to_archive=out_to_archive,
         list_stack=list_stack,
         escape=escape,

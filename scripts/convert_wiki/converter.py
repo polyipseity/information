@@ -28,8 +28,10 @@ read-only: a few handlers rewrite their own node in place while rendering it.
 source, ``_handle_dl`` drops a definition list's whitespace-only text
 children before joining its rows, ``_wrap_bare_integer_number`` rewrites an
 equation-reference span, and the table handlers (``table_normalize``,
-``TableConverter``) normalize the table they are about to render.  A caller
-must not expect the tree it passes to ``convert`` to come back unchanged.
+``TableConverter``) normalize the table they are about to render.  ``convert``
+therefore mutates the tree it receives; ``pipeline.wiki_html_to_plaintext``
+copies the caller's input before preprocessing/conversion so the caller's
+original tree is not mutated (enforced by ``test_pipeline``).
 
 Related modules
 ---------------

@@ -961,6 +961,38 @@ class TestWikiHtmlToPlaintext:
     """
 
     @pytest.mark.anyio
+    async def test_does_not_mutate_input_tree(self) -> None:
+        """wiki_html_to_plaintext must not mutate the caller's parsed tree."""
+        html = (
+            "<p>Energy is "
+            '<math xmlns="http://www.w3.org/1998/Math/MathML" '
+            'alttext="{\\displaystyle E=mc^{2}}">'
+            "<semantics><mrow><mi>E</mi><mo>=</mo><mi>m</mi>"
+            "<msup><mi>c</mi><mn>2</mn></msup></mrow>"
+            '<annotation encoding="application/x-tex">E=mc^{2}</annotation>'
+            "</semantics></math>.</p>"
+            '<table class="wikitable">'
+            "<caption>Values</caption>"
+            "<tr><th>A</th><th>B</th></tr>"
+            "<tr><td>1</td><td>2</td></tr>"
+            "</table>"
+            '<p>See equation <span id="math_1" class="nourlexpansion reference">1</span>.</p>'
+            '<ol class="references">'
+            '<li id="cite_note-1"><span class="reference-text">Ref text.</span></li>'
+            "</ol>"
+        )
+        soup = BeautifulSoup(html, "html.parser")
+        before = str(soup)
+        await wiki_html_to_plaintext(
+            soup,
+            out_to_archive=set(),
+            redirect_map={},
+            refs=True,
+        )
+        after = str(soup)
+        assert after == before
+
+    @pytest.mark.anyio
     async def test_simple_paragraph(self) -> None:
         """Simple paragraph text → converted to Markdown paragraph."""
         result = await _convert_html("<p>Hello world</p>")
