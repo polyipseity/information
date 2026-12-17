@@ -5,6 +5,7 @@ These tests cover the pure helper functions used throughout the package.
 
 import inspect
 import os
+import re
 from os import PathLike
 
 import pytest
@@ -63,7 +64,9 @@ class TestUniqueTempName:
         second = _mod._unique_temp_name("page.md")  # noqa: SLF001
 
         assert first != second
-        assert first.endswith(".tmp~") and second.endswith(".tmp~")
+        pattern = re.compile(r"^\..+\.\d+\.\d+~$")
+        assert pattern.match(first)
+        assert pattern.match(second)
 
 
 class TestGetImageFilename:

@@ -44,7 +44,7 @@ from numpy.typing import NDArray
 __all__ = ()
 
 """Regex matching transient temp files left by crashed writers."""
-_TEMP_FILE_RE = compile(r"^\..*\.tmp~$")
+_TEMP_FILE_RE = compile(r"^\..+\.\d+\.\d+~$")
 
 
 def _is_temp_file(path: Path) -> bool:

@@ -461,9 +461,7 @@ class TestApplyFailureLeavesAReplannableState:
         assert await (lang_dir / "modern-physics-note.md").is_file()
         assert not await (lang_dir / "modern physics.md").exists()
         # The rename went through its temporary and left none behind.
-        assert not [
-            name for name in listdir(fspath(lang_dir)) if name.endswith(".tmp~")
-        ]
+        assert not [name for name in listdir(fspath(lang_dir)) if name.endswith("~")]
         assert await (lang_dir / "old topic.md").is_file()
         assert not await (lang_dir / "old-topic-note.md").exists()
         # Nothing recorded the moves, so a second pass names only the leftover.
