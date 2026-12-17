@@ -117,7 +117,7 @@ def _is_under(path: str, prefix: str) -> bool:
 
 
 def _git_env() -> dict[str, str]:
-    """Return an environment without Git's repository-selection variables.
+    """Return a copy of ``os.environ`` without inherited ``GIT_*`` variables.
 
     Git exports ``GIT_DIR``, ``GIT_WORK_TREE``, ``GIT_INDEX_FILE`` and
     related variables to hooks.  A command run with ``-C root`` must

@@ -6,7 +6,7 @@ prove the real commands agree with the parser.
 """
 
 import shutil
-from os import PathLike, fspath
+from os import PathLike, environ, fspath
 from pathlib import Path as SyncPath
 
 import pytest
@@ -142,19 +142,22 @@ async def test_head_text_and_added_lines(tmp_path: PathLike[str]):
 
 
 def test_git_env_scrubs_repository_selectors(
-    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: PathLike[str], monkeypatch: pytest.MonkeyPatch
 ):
     """Inherited Git hook variables do not reach a child command."""
-    monkeypatch.setenv("GIT_DIR", "/decoy/.git")
-    monkeypatch.setenv("GIT_WORK_TREE", "/decoy")
-    monkeypatch.setenv("GIT_INDEX_FILE", "/decoy/.git/index")
-    monkeypatch.setenv("GIT_COMMON_DIR", "/decoy/.git")
-    monkeypatch.setenv("GIT_OBJECT_DIRECTORY", "/decoy/.git/objects")
+    decoy = fspath(SyncPath(tmp_path) / "decoy")
+    git_dir = fspath(SyncPath(decoy) / ".git")
+    monkeypatch.setenv("GIT_DIR", git_dir)
+    monkeypatch.setenv("GIT_WORK_TREE", decoy)
+    monkeypatch.setenv("GIT_INDEX_FILE", fspath(SyncPath(git_dir) / "index"))
+    monkeypatch.setenv("GIT_COMMON_DIR", git_dir)
+    monkeypatch.setenv("GIT_OBJECT_DIRECTORY", fspath(SyncPath(git_dir) / "objects"))
     monkeypatch.setenv("GIT_PREFIX", "sub/")
     monkeypatch.setenv("TEST_KEEP", "kept")
     env = changes._git_env()
     assert not any(key.startswith("GIT_") for key in env)
     assert env["TEST_KEEP"] == "kept"
+    assert environ["GIT_DIR"] == git_dir
 
 
 @requires_git
@@ -204,16 +207,16 @@ async def _init_repo(root: str) -> None:
 
 
 def _poison_git_env(
-    monkeypatch: pytest.MonkeyPatch, git_dir: str, work_tree: str
+    monkeypatch: pytest.MonkeyPatch, repo_root: str, work_tree: str
 ) -> None:
     """Simulate the repository environment leaked by a Git hook."""
-    monkeypatch.setenv("GIT_DIR", fspath(SyncPath(git_dir) / ".git"))
+    monkeypatch.setenv("GIT_DIR", fspath(SyncPath(repo_root) / ".git"))
     monkeypatch.setenv("GIT_WORK_TREE", work_tree)
-    monkeypatch.setenv("GIT_INDEX_FILE", fspath(SyncPath(git_dir) / ".git" / "index"))
-    monkeypatch.setenv("GIT_COMMON_DIR", fspath(SyncPath(git_dir) / ".git"))
+    monkeypatch.setenv("GIT_INDEX_FILE", fspath(SyncPath(repo_root) / ".git" / "index"))
+    monkeypatch.setenv("GIT_COMMON_DIR", fspath(SyncPath(repo_root) / ".git"))
     monkeypatch.setenv(
         "GIT_OBJECT_DIRECTORY",
-        fspath(SyncPath(git_dir) / ".git" / "objects"),
+        fspath(SyncPath(repo_root) / ".git" / "objects"),
     )
     monkeypatch.setenv("GIT_PREFIX", "sub/")
 
