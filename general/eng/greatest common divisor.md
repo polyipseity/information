@@ -86,7 +86,7 @@ For example, to {@{compute gcd\(48,18\)}@}, one proceeds as follows: {@{$$\begin
 
 ### Euclidean algorithm
 
-- Main article: <!-- flashcard ID: a9235649-b30b-4561-a687-70ec1c69fa76 -->::@:: [Euclidean algorithm](Euclidean%20algorithm.md)
+- Main article: <!-- flashcard ID: a9235649-b30b-4561-a687-70ec1c69fa76 -->::@:: [Euclidean algorithm](Euclidean%20algorithm.md) <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 > {@{![Animation showing an application of the Euclidean Algorithm to find the Great Common Divisor of 62 and 36 which is 2.](../../archives/Wikimedia%20Commons/The%20Great%20Common%20Divisor%20of%2062%20and%2036%20is%202.ogv)}@}
 >
