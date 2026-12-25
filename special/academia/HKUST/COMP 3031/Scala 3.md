@@ -863,7 +863,7 @@ The expression immediately {@{terminates the current computation}@} and propagat
 >     case ex: Exception => println("fatal error; aborting"); throw ex
 >   }
 > ```
-<!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+<!--SR:!fsrs,2027-01-25T00:00:00.000Z,32,32.01322223,1,2,2,0,0,2026-12-24T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 {@{The semantics of `try`/`catch`}@} is: {@{the body is evaluated}@}, and if {@{an exception is thrown}@}, control jumps {@{to the nearest matching handler}@}. It can be expressed via {@{a variant of the substitution model}@}: {@{`try e[throw ex] catch case x: Exc => handler`}@} is transformed into {@{`[x := ex]handler`}@}, where `e[X]` is {@{some arbitrary "_evaluation context_" that will evaluate `X` in the next step}@}. <!--SR:!2028-09-04,858,449!2028-11-20,932,449!2028-10-28,912,449!2028-10-24,908,449!2028-10-01,882,449!2027-10-28,569,420!2028-09-12,863,449!2028-10-12,893,449-->
 
@@ -1048,7 +1048,7 @@ Here {@{`until`}@} creates {@{an exclusive range}@}; for each {@{outer element `
 >   if isPrime(i + j)
 > } yield (i, j)
 > ```
-<!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+<!--SR:!fsrs,2027-01-25T00:00:00.000Z,32,32.01322223,1,2,2,0,0,2026-12-24T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 {@{The comprehension}@} automatically expands into {@{the `flatMap`/`map`/`filter` chain}@} shown above. Once {@{the sequence of pairs is available}@}, {@{a simple filter}@} extracts {@{those whose sum is prime}@}: <!--SR:!2028-05-23,779,440!2028-10-07,888,449!2028-09-17,871,449!2028-11-05,920,449!2028-07-26,815,440-->
 

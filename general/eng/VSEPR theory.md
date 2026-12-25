@@ -65,7 +65,7 @@ tags:
 > - AX<sub>3</sub>E<sub>2</sub>
 >     - AX<sub>3</sub>E<sub>2</sub> / [shape](molecular%20geometry.md) ::@:: [T-shaped](T-shaped%20molecular%20geometry.md)<br/>![T-shaped](../../archives/Wikimedia%20Commons/AX3E2-3D-balls.png) <!--SR:!fsrs,2028-05-05T00:00:00.000Z,574,574.38216194,2.68004087,2,9,0,0,2026-10-09T00:00:00.000Z!2027-02-04,277,341-->
 >     - AX<sub>3</sub>E<sub>2</sub> / ideal bond angle(s) :@: 90°, 180° <!--SR:!2027-06-03,396,361-->
->     - AX<sub>3</sub>E<sub>2</sub> / example(s) ::@:: [ClF<sub>3</sub>](chlorine%20trifluoride.md) <!--SR:!fsrs,2026-12-20T16:38:59.223Z,196,196.18685601,1.22984669,2,6,0,0,2026-06-07T16:38:59.223Z!2027-05-29,392,361-->
+>     - AX<sub>3</sub>E<sub>2</sub> / example(s) ::@:: [ClF<sub>3</sub>](chlorine%20trifluoride.md) <!--SR:!fsrs,2029-09-29T00:00:00.000Z,1010,1009.93057375,1,2,7,0,0,2026-12-24T00:00:00.000Z!2027-05-29,392,361-->
 > - AX<sub>4</sub>E<sub>0</sub>
 >     - AX<sub>4</sub>E<sub>0</sub> / [shape](molecular%20geometry.md) ::@:: [tetrahedral](tetrahedral%20molecular%20geometry.md)<br/>![tetrahedral](../../archives/Wikimedia%20Commons/AX4E0-3D-balls.png) <!--SR:!2027-04-04,338,345!fsrs,2027-07-07T00:00:00.000Z,312,312.15146517,5.62873505,2,8,0,0,2026-08-29T00:00:00.000Z-->
 >     - AX<sub>4</sub>E<sub>0</sub> / ideal bond angle(s) :@: ~109.5° <!--SR:!fsrs,2028-05-02T00:00:00.000Z,572,571.8399695,2.68004087,2,9,0,0,2026-10-08T00:00:00.000Z-->
@@ -85,7 +85,7 @@ tags:
 > - AX<sub>5</sub>E<sub>1</sub>
 >     - AX<sub>5</sub>E<sub>1</sub> / [shape](molecular%20geometry.md) ::@:: [square pyramidal](square%20pyramidal%20molecular%20geometry.md)<br/>![square pyramidal](../../archives/Wikimedia%20Commons/AX5E1-3D-balls.png) <!--SR:!fsrs,2027-05-31T00:00:00.000Z,293,293.09684021,3.42929087,2,8,0,0,2026-08-11T00:00:00.000Z!2027-04-04,338,345-->
 >     - AX<sub>5</sub>E<sub>1</sub> / ideal bond angle(s) :@: 90° <!--SR:!2027-03-31,334,345-->
->     - AX<sub>5</sub>E<sub>1</sub> / example(s) ::@:: [BrF<sub>5</sub>](bromine%20pentafluoride.md) <!--SR:!fsrs,2026-12-20T16:38:58.456Z,196,196.18685601,1.22984669,2,6,0,0,2026-06-07T16:38:58.456Z!fsrs,2029-01-28T00:00:00.000Z,853,853.48513636,1,2,9,0,0,2026-09-28T00:00:00.000Z-->
+>     - AX<sub>5</sub>E<sub>1</sub> / example(s) ::@:: [BrF<sub>5</sub>](bromine%20pentafluoride.md) <!--SR:!fsrs,2028-09-15T00:00:00.000Z,631,630.67012674,1.22384521,2,7,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-01-28T00:00:00.000Z,853,853.48513636,1,2,9,0,0,2026-09-28T00:00:00.000Z-->
 > - AX<sub>5</sub>E<sub>2</sub>
 >     - AX<sub>5</sub>E<sub>2</sub> / [shape](molecular%20geometry.md) ::@:: [pentagonal planar](pentagonal%20planar%20molecular%20geometry.md)<br/>![pentagonal planar](../../archives/Wikimedia%20Commons/AX5E2-3D-balls.png) <!--SR:!fsrs,2027-09-05T00:00:00.000Z,392,391.68345654,3.42929087,2,8,0,0,2026-08-09T00:00:00.000Z!2027-02-17,290,341-->
 >     - AX<sub>5</sub>E<sub>2</sub> / ideal bond angle(s) :@: 72° <!--SR:!fsrs,2029-09-29T00:00:00.000Z,1016,1015.90913058,1,2,9,0,0,2026-12-18T00:00:00.000Z-->

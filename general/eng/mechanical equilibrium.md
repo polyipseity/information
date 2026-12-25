@@ -18,7 +18,7 @@ For a {@{2-dimensional body}@}, there are {@{3}@} equilibrium equations availabl
 
 - [statically indeterminate](statically%20indeterminate.md)
 
-Sometimes there are {@{not enough information to determine the internal forces and [reactions](reaction%20(physics).md) of a system in equilibrium}@}. Such a system is {@{[statically indeterminate](statically%20indeterminate.md)}@}. <!--SR:!fsrs,2034-06-20T00:00:00.000Z,2752,2751.77450859,1,2,10,0,0,2026-12-07T00:00:00.000Z!2026-12-21,722,330-->
+Sometimes there are {@{not enough information to determine the internal forces and [reactions](reaction%20(physics).md) of a system in equilibrium}@}. Such a system is {@{[statically indeterminate](statically%20indeterminate.md)}@}. <!--SR:!fsrs,2034-06-20T00:00:00.000Z,2752,2751.77450859,1,2,10,0,0,2026-12-07T00:00:00.000Z!fsrs,2034-08-23T00:00:00.000Z,2799,2798.59125406,1,2,10,0,0,2026-12-24T00:00:00.000Z-->
 
 ## references
 

@@ -52,7 +52,7 @@ To {@{recover the data reliably}@} a receiver must {@{know exactly which PN sequ
 
 ## advantages
 
-{@{The advantages}@} of {@{DS spreading}@} are: (annotation: 3 items: {@{interference suppression, low probability of interception, no additional channel-noise penalty}@}) <!--SR:!2027-04-09,345,350!2026-12-20,263,330!2027-04-05,341,350-->
+{@{The advantages}@} of {@{DS spreading}@} are: (annotation: 3 items: {@{interference suppression, low probability of interception, no additional channel-noise penalty}@}) <!--SR:!2027-04-09,345,350!fsrs,2030-03-05T00:00:00.000Z,1167,1166.55867248,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-04-05,341,350-->
 
 - _Interference suppression_ ::@:: – spreading reduces narrowband interference because the energy is spread over a larger spectrum; this is the _primary_ benefit. <!--SR:!2027-01-27,294,330!fsrs,2030-01-25T00:00:00.000Z,1138,1137.78464757,1,2,9,0,0,2026-12-14T00:00:00.000Z-->
 - _Low probability of interception (LPI)_ ::@:: – an unintended receiver that does not know the PN sequence sees only noise, making detection difficult. <!--SR:!2027-01-10,280,330!2027-01-10,280,330-->
@@ -70,7 +70,7 @@ When {@{several users transmit simultaneously over the same time slot and bandwi
 
 ## pseudo-noise code
 
-{@{A spread‑spectrum system}@} relies on {@{the statistical properties of its pseudorandom noise (PN) codes}@}. <!--SR:!2027-01-27,294,330!2026-12-24,266,330-->
+{@{A spread‑spectrum system}@} relies on {@{the statistical properties of its pseudorandom noise (PN) codes}@}. <!--SR:!2027-01-27,294,330!fsrs,2030-03-06T00:00:00.000Z,1168,1168.38706892,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 {@{The _correlation_ function}@} measures {@{how similar two sequences are as one is shifted relative to the other}@}: {@{$$R_{xy}(\tau)=\sum_n x[n]\,y^*[n-\tau]$$}@} When {@{the two sequences are identical}@}, this is {@{the _auto‑correlation_ of $c[n]$}@}: {@{$$R_{cc}(\tau)=\sum_n c[n]\,c^*[n-\tau].$$}@} <!--SR:!2027-01-16,285,330!2027-01-17,285,330!fsrs,2029-05-09T00:00:00.000Z,940,939.7520123,1,2,9,0,0,2026-10-12T00:00:00.000Z!2027-01-26,293,330!2027-04-11,347,350!2027-01-10,280,330-->
 
@@ -94,7 +94,7 @@ For {@{an i.i.d. PN sequence}@} {@{the _normalized_ cross-correlation of two mis
 
 {@{The spread spectrum}@} introduces {@{a _processing gain_}@} {@{$\text{PG} = W_{\text{spread} }/W_{\text{non-spread} }$}@}. {@{The _signal‑to‑interference‑plus‑noise ratio_ (SINR) per bit}@} at {@{each finger}@} is {@{multiplied by this factor}@}: {@{$$\text{SINR}_{\text{effective} } = \frac {\lvert a_i \rvert^2 E_b} {N_0 + \frac {(\text{\# users}) \cdot \lvert a_i \rvert^2 E_b} {\text{PG} } } \approx \frac {\text{PG} } {\text{\# users} } \,,$$}@} where {@{$E_b$}@} is {@{energy per bit}@}, {@{$N_0$}@} {@{the noise spectral density}@}, and {@{$(\text{\# users})$}@} {@{the number of _other_ users interfering with the current user}@}. {@{The final approximation}@} holds for {@{high SNR}@} (so {@{$N_0$}@} is {@{small relative to $E_b$}@}), where {@{the error rate is interference‑limited}@} and {@{the _BER floor_ from ISI}@} is {@{the limiting factor}@}. <!--SR:!2027-01-17,285,330!2027-04-07,343,350!2027-04-10,346,350!fsrs,2030-01-09T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-10T00:00:00.000Z!2027-01-11,281,330!2027-01-10,279,330!2027-03-31,336,350!2027-01-25,292,330!2027-03-31,336,350!2027-04-05,341,350!2027-01-11,281,330!2027-01-18,286,330!2027-01-05,276,330!2027-04-02,338,350!2027-04-08,344,350!2027-04-14,350,350!2027-01-21,289,330!fsrs,2029-10-30T00:00:00.000Z,1072,1072.36160804,1,2,9,0,0,2026-11-23T00:00:00.000Z!2027-01-22,290,330!fsrs,2030-01-15T00:00:00.000Z,1130,1130.11601442,1,2,9,0,0,2026-12-12T00:00:00.000Z-->
 
-Because each {@{finger provides an independent measurement of the same bit}@}, combining {@{(e.g., maximal ratio combining or equal‑gain combining)}@} steepens {@{the BER curve}@}: {@{the diversity order}@} equals {@{the number of fingers $L$}@}. <!--SR:!2027-04-17,352,350!2026-12-26,268,330!2026-12-23,265,330!2027-04-17,353,350!fsrs,2026-12-28T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-23T00:00:00.000Z-->
+Because each {@{finger provides an independent measurement of the same bit}@}, combining {@{(e.g., maximal ratio combining or equal‑gain combining)}@} steepens {@{the BER curve}@}: {@{the diversity order}@} equals {@{the number of fingers $L$}@}. <!--SR:!2027-04-17,352,350!2026-12-26,268,330!fsrs,2030-03-05T00:00:00.000Z,1167,1166.9806433,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-04-17,353,350!fsrs,2026-12-28T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-23T00:00:00.000Z-->
 
 ## performance
 
@@ -110,7 +110,7 @@ In {@{a DSSS receiver}@}, {@{each incoming chip}@} is multiplied by {@{the local
 
 {@{The despreader core}@} runs at {@{the chip rate}@}, typically {@{many times (e.g. 64, 1024) faster than the symbol clock}@}. Since {@{dynamic power scales with frequency}@}, {@{the high‑speed despreader dominates the power budget}@}. {@{The combinatorial logic between clocks (adders, sign‐inverters)}@} must {@{finish within one chip period}@}; {@{oversized logic}@} forces {@{a lower clock or higher energy consumption}@}. <!--SR:!2027-04-16,352,350!2027-01-27,294,330!2027-04-09,345,350!fsrs,2029-01-08T00:00:00.000Z,820,819.66773888,1,2,9,0,0,2026-10-11T00:00:00.000Z!2027-04-12,347,350!2027-04-04,340,350!2027-04-10,346,350!2027-04-04,339,350!2027-04-16,352,350-->
 
-{@{The core arithmetic for spreading and despreading}@} is {@{deliberately simple}@}: {@{full adders for accumulation}@} and {@{bit‑shift units for division by powers of two}@}. {@{Multiplication by $\pm1$}@} uses {@{sign inversion}@}, eliminating the need for {@{a multiplier}@}. This keeps {@{the data path short and power‑efficient}@} while meeting {@{chip‑clock timing constraints}@}. <!--SR:!2027-04-16,351,350!fsrs,2029-11-26T00:00:00.000Z,1092,1091.66087084,1,2,9,0,0,2026-11-30T00:00:00.000Z!fsrs,2029-08-27T00:00:00.000Z,1022,1021.94953015,1,2,9,0,0,2026-11-09T00:00:00.000Z!fsrs,2030-01-09T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-10T00:00:00.000Z!2026-12-22,264,330!2027-04-08,344,350!fsrs,2030-01-25T00:00:00.000Z,1138,1137.78464757,1,2,9,0,0,2026-12-14T00:00:00.000Z!2027-01-10,279,330!2027-04-10,346,350-->
+{@{The core arithmetic for spreading and despreading}@} is {@{deliberately simple}@}: {@{full adders for accumulation}@} and {@{bit‑shift units for division by powers of two}@}. {@{Multiplication by $\pm1$}@} uses {@{sign inversion}@}, eliminating the need for {@{a multiplier}@}. This keeps {@{the data path short and power‑efficient}@} while meeting {@{chip‑clock timing constraints}@}. <!--SR:!2027-04-16,351,350!fsrs,2029-11-26T00:00:00.000Z,1092,1091.66087084,1,2,9,0,0,2026-11-30T00:00:00.000Z!fsrs,2029-08-27T00:00:00.000Z,1022,1021.94953015,1,2,9,0,0,2026-11-09T00:00:00.000Z!fsrs,2030-01-09T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-10T00:00:00.000Z!fsrs,2030-03-04T00:00:00.000Z,1166,1165.5706412,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-04-08,344,350!fsrs,2030-01-25T00:00:00.000Z,1138,1137.78464757,1,2,9,0,0,2026-12-14T00:00:00.000Z!2027-01-10,279,330!2027-04-10,346,350-->
 
 ### rake receiver architecture
 

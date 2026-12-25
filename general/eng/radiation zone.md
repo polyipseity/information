@@ -9,7 +9,7 @@ tags:
 
 # radiation zone
 
-{@{A __radiation zone__, or __radiative region__}@} is {@{a layer of a [star](star.md)'s interior \(though not necessarily the core\)}@} where [energy](energy.md) is primarily {@{transported toward the exterior by means of [radiative diffusion](radiation.md) and [thermal conduction](thermal%20conduction.md)}@}, rather than {@{by [convection](convection%20(heat%20transfer).md)}@}. {@{Energy travels}@} through the radiation zone in the form of {@{[electromagnetic radiation](electromagnetic%20radiation.md) as [photons](photon.md)}@}. <!--SR:!2030-01-03,1478,310!2029-06-03,1401,350!2026-12-26,338,365!2026-12-31,343,365!2026-12-21,333,365!2026-12-27,339,365-->
+{@{A __radiation zone__, or __radiative region__}@} is {@{a layer of a [star](star.md)'s interior \(though not necessarily the core\)}@} where [energy](energy.md) is primarily {@{transported toward the exterior by means of [radiative diffusion](radiation.md) and [thermal conduction](thermal%20conduction.md)}@}, rather than {@{by [convection](convection%20(heat%20transfer).md)}@}. {@{Energy travels}@} through the radiation zone in the form of {@{[electromagnetic radiation](electromagnetic%20radiation.md) as [photons](photon.md)}@}. <!--SR:!2030-01-03,1478,310!2029-06-03,1401,350!2026-12-26,338,365!2026-12-31,343,365!fsrs,2031-05-09T00:00:00.000Z,1597,1596.56974001,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-27,339,365-->
 
 ## main sequence stars
 

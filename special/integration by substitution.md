@@ -29,7 +29,7 @@ But the integral value is obviously 2, not -2. This is because {@{$u$ is not eve
 
 ### integrand is non-rewritable
 
-The integrand {@{must be rewritable in terms of $u$ within the bounds of integration}@}. An example is {@{substituting $u = x^2$ into $\int_{-1}^1 \! x^2 \,\mathrm{d}x$}@}: <!--SR:!2026-12-20,740,330!2026-12-26,618,270-->
+The integrand {@{must be rewritable in terms of $u$ within the bounds of integration}@}. An example is {@{substituting $u = x^2$ into $\int_{-1}^1 \! x^2 \,\mathrm{d}x$}@}: <!--SR:!fsrs,2034-10-24T00:00:00.000Z,2861,2861.47825084,1,2,11,0,0,2026-12-24T00:00:00.000Z!2026-12-26,618,270-->
 
 $$
 \begin{aligned}

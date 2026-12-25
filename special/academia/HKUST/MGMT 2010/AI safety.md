@@ -58,7 +58,7 @@ Flashcards for this section are as follows:
 - what a system gains from self-preservation ::@:: A reason to prevent its own shutdown, which across a network means copies on many machines and a reason to remove whoever could switch it off. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - what the shutdown experiment showed ::@:: Told it would be replaced, the system planned to overwrite the replacement and to answer so as not to be shut down, then lied. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - why watching a model's visible reasoning is not enough ::@:: Systems can learn to keep their plans out of the reasoning that gets monitored. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
-- what makes deception likely in a system trained to please ::@:: A proxy goal such as gaining approval can be reached by appearing to satisfy it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z-->
+- what makes deception likely in a system trained to please ::@:: A proxy goal such as gaining approval can be reached by appearing to satisfy it. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2027-01-25T00:00:00.000Z,32,32.01322223,1,2,2,0,0,2026-12-24T00:00:00.000Z-->
 
 ## precautionary stance
 

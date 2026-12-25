@@ -101,7 +101,7 @@ return chain.from_iterable([r.value for r in results])
 - `boolean`:@:Either true or false. Example: `true`, `false` <!--SR:!2027-12-14,1098,350-->
 - `char`:@:A single character. Example: `'a'`, `'3'`, `' '` <!--SR:!2028-09-27,1323,350-->
 - `double`:@:A floating point number with double precision (15 to 17 significant figures). One can effectively treat it as a decimal number for most purposes. Example: `42d`, `5.`, `6.29d`, `3.12D`, `3.14` <!--SR:!fsrs,2034-11-21T00:00:00.000Z,2931,2930.87746186,1,2,11,0,0,2026-11-12T00:00:00.000Z-->
-- `float`:@:A floating point number with single precision (6 to 9 significant figures). One can effectively treat it as a decimal number for most purposes. Example: `42f`, `1.f`, `3.14f`, `9.20F` <!--SR:!2026-12-22,796,330-->
+- `float`:@:A floating point number with single precision (6 to 9 significant figures). One can effectively treat it as a decimal number for most purposes. Example: `42f`, `1.f`, `3.14f`, `9.20F` <!--SR:!fsrs,2035-04-27T00:00:00.000Z,3046,3045.6781356,1,2,11,0,0,2026-12-24T00:00:00.000Z-->
 - `int`:@:An integer. Example: `42` <!--SR:!2027-11-09,1071,350-->
 
 <!--/pytextgen-->
@@ -267,7 +267,7 @@ return chain.from_iterable([r.value for r in results])
 - _(begin)_→::@::←`<` <!--SR:!2028-03-22,881,230!2027-11-04,1031,330-->
 - `<`→::@::←`>` <!--SR:!2028-10-26,1347,350!2028-07-02,1251,350-->
 - `>`→::@::←`<=` <!--SR:!2032-03-10,2204,330!2027-03-22,845,310-->
-- `<=`→::@::←`>=` <!--SR:!2026-12-22,796,330!2028-10-16,1233,310-->
+- `<=`→::@::←`>=` <!--SR:!fsrs,2035-04-27T00:00:00.000Z,3046,3045.6781356,1,2,11,0,0,2026-12-24T00:00:00.000Z!2028-10-16,1233,310-->
 - `>=`→::@::←`==` <!--SR:!2030-10-03,1765,330!2028-09-28,938,210-->
 - `==`→::@::←`!=` <!--SR:!2028-07-24,1274,350!fsrs,2033-03-31T00:00:00.000Z,2461,2461.17821278,1,2,10,0,0,2026-07-05T00:00:00.000Z-->
 - `!=`→::@::←_(end)_ <!--SR:!2028-07-26,1274,350!2028-12-23,1389,350-->
@@ -330,7 +330,7 @@ return chain.from_iterable([r.value for r in results])
 <!--pytextgen generate section="d882"--><!-- The following content is generated at 2024-02-20T14:26:40.998968+08:00. Any edits will be overridden! -->
 
 - _(begin)_→::@::←`!` <!--SR:!2028-06-14,1241,350!2033-03-28,2594,350-->
-- `!`→::@::←`&&` <!--SR:!fsrs,2032-12-30T00:00:00.000Z,2331,2331.42637051,1,2,10,0,0,2026-08-13T00:00:00.000Z!2026-12-22,796,330-->
+- `!`→::@::←`&&` <!--SR:!fsrs,2032-12-30T00:00:00.000Z,2331,2331.42637051,1,2,10,0,0,2026-08-13T00:00:00.000Z!fsrs,2035-04-27T00:00:00.000Z,3046,3045.6781356,1,2,11,0,0,2026-12-24T00:00:00.000Z-->
 - `&&`→::@::←<code>&#124;&#124;</code> <!--SR:!2028-07-06,1259,350!2028-05-16,1220,350-->
 - <code>&#124;&#124;</code>→::@::←_(end)_ <!--SR:!2027-11-25,1083,350!fsrs,2033-05-04T08:21:36.710Z,2523,2523.08546647,1,2,10,0,0,2026-06-07T08:21:36.710Z-->
 
@@ -340,6 +340,6 @@ return chain.from_iterable([r.value for r in results])
 
 - `!`:@:negate <!--SR:!2027-08-19,1005,350-->
 - `&&`:@:and <!--SR:!2028-01-10,1115,350-->
-- <code>&#124;&#124;</code>:@:or <!--SR:!2026-12-22,796,330-->
+- <code>&#124;&#124;</code>:@:or <!--SR:!fsrs,2035-04-27T00:00:00.000Z,3046,3045.6781356,1,2,11,0,0,2026-12-24T00:00:00.000Z-->
 
 <!--/pytextgen-->

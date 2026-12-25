@@ -129,7 +129,7 @@ Since permutations are partitioned by number of cycles, one has {@{$$\sum _{k=0}
 
 {@{The table in section 6.1 of _Concrete Mathematics_}@} provides {@{a plethora of generalized forms of finite sums involving the Stirling numbers}@}. Several particular finite sums relevant to this article include <!--SR:!2027-11-19,847,339!2031-06-25,1931,379-->
 
-- reversed increment by binomial coefficient ::@:: $$\left[{n \atop m}\right]=\sum _{k=m}^{n}\left[{n+1 \atop k+1}\right](-1)^{k-m}{\binom {k}{m} }$$ <!--SR:!2026-12-23,210,179!2027-08-12,571,259-->
+- reversed increment by binomial coefficient ::@:: $$\left[{n \atop m}\right]=\sum _{k=m}^{n}\left[{n+1 \atop k+1}\right](-1)^{k-m}{\binom {k}{m} }$$ <!--SR:!fsrs,2028-03-26T00:00:00.000Z,458,458.38520809,7.5337215,2,9,0,0,2026-12-24T00:00:00.000Z!2027-08-12,571,259-->
 - increment by combinatorial argument ::@:: $$\left[{n+1 \atop m+1}\right]=\sum _{k=m}^{n} \frac {n!} {k!} \left[{k \atop m}\right]$$  \(annotation: Permutate _n_ − _k_ elements from _n_ elements to a partition with linear order. Add the 1 element to make the partition a cycle. Partition the remaining _k_ elements into _m_ cycles.\) <!--SR:!2027-11-24,846,339!2030-10-20,1606,319-->
 - increment by summing up to _k_ ::@:: $$\left[{n + k +1 \atop n}\right]=\sum _{j=0}^{k}(n+j)\left[{n+j \atop j}\right]$$ <!--SR:!fsrs,2030-11-25T00:00:00.000Z,1521,1520.69358708,2.53064624,2,10,0,0,2026-09-26T00:00:00.000Z!2029-06-18,1130,299-->
 - partition then choose partitions ::@:: $$\left[{n \atop l+m}\right]{\binom {l+m}{l} }=\sum _{k}{\binom {n}{k} }\left[{k \atop l}\right]\left[{n-k \atop m}\right]$$  (annotation: Choose _k_ elements from _n_ elements. Partition _k_ elements into the chosen _l_ cycles. Partition the remaining _n_ − _k_ elements into the unchosen _m_ cycles.) <!--SR:!2030-04-18,1582,371!2030-04-21,1587,375-->
@@ -179,7 +179,7 @@ Another exact nested sum expansion for these Stirling numbers is computed by {@{
 
 ### relations to natural logarithm function
 
-{@{The _n_-th [derivative](derivative.md) of the _μ_-th power of the [natural logarithm](natural%20logarithm.md)}@} involves {@{the signed Stirling numbers of the first kind}@}: {@{$${\operatorname {d} ^{n}\!(\ln x)^{\mu } \over \operatorname {d} \!x^{n} }=x^{-n}\sum _{k=1}^{n}s(n,n+1-k)\mu ^{\underline {k} }(\ln x)^{\mu -k},$$}@} where {@{$\mu ^{\underline {i} }$ is the [falling factorial](falling%20and%20rising%20factorials.md), and $s(n,n+1-k)$ is the signed Stirling number}@}. <!--SR:!2029-06-01,1220,309!2030-01-03,1383,311!fsrs,2027-04-02T00:00:00.000Z,144,143.51067385,9.47803521,2,8,0,0,2026-11-09T00:00:00.000Z!2026-12-21,535,309-->
+{@{The _n_-th [derivative](derivative.md) of the _μ_-th power of the [natural logarithm](natural%20logarithm.md)}@} involves {@{the signed Stirling numbers of the first kind}@}: {@{$${\operatorname {d} ^{n}\!(\ln x)^{\mu } \over \operatorname {d} \!x^{n} }=x^{-n}\sum _{k=1}^{n}s(n,n+1-k)\mu ^{\underline {k} }(\ln x)^{\mu -k},$$}@} where {@{$\mu ^{\underline {i} }$ is the [falling factorial](falling%20and%20rising%20factorials.md), and $s(n,n+1-k)$ is the signed Stirling number}@}. <!--SR:!2029-06-01,1220,309!2030-01-03,1383,311!fsrs,2027-04-02T00:00:00.000Z,144,143.51067385,9.47803521,2,8,0,0,2026-11-09T00:00:00.000Z!fsrs,2032-06-20T00:00:00.000Z,2005,2004.69996748,1.02972367,2,10,0,0,2026-12-24T00:00:00.000Z-->
 
 It can be proved by {@{using [mathematical induction](mathematical%20induction.md)}@}. <!--SR:!2030-03-16,1557,371-->
 

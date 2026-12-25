@@ -36,7 +36,7 @@ Investors may access various kinds of data: public market data, public fundament
 
 1. _Public market data_ ::@:: – historical prices, trading volume, dividends, and other observable statistics. <!--SR:!fsrs,2029-11-13T00:00:00.000Z,1092,1091.66087084,1,2,9,0,0,2026-11-17T00:00:00.000Z!fsrs,2029-12-29T00:00:00.000Z,1122,1122.43990816,1,2,9,0,0,2026-12-03T00:00:00.000Z-->
 2. _Public fundamental information_ ::@:: – apart from public market data, additionally includes news releases, corporate announcements, macroeconomic reports. <!--SR:!2027-01-05,281,330!fsrs,2029-10-03T00:00:00.000Z,1061,1060.7584061,1,2,9,0,0,2026-11-07T00:00:00.000Z-->
-3. _Insider or private information_ ::@:: – material facts not yet public. <!--SR:!2026-12-29,275,330!2026-12-22,269,330-->
+3. _Insider or private information_ ::@:: – material facts not yet public. <!--SR:!2026-12-29,275,330!fsrs,2030-03-23T00:00:00.000Z,1185,1184.64246619,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 In an efficient market each of these categories should be incorporated into the current price as soon as it becomes known.
 

@@ -79,7 +79,7 @@ Intuitively, {@{a type function}@} is like {@{an ordinary function}@}, but accep
 >     def map[U](f: T => U): F[U] = flatMap(f andThen unit)
 > ```
 >
-> {@{`unit`}@} {@{injects a value}@}, {@{`flatMap`}@} {@{chains computations}@}, and {@{`map`}@} is {@{derived from `flatMap`}@}. <!--SR:!2027-01-14,288,330!fsrs,2029-11-12T00:00:00.000Z,1092,1091.66087084,1,2,9,0,0,2026-11-16T00:00:00.000Z!fsrs,2029-09-28T00:00:00.000Z,1057,1056.88673602,1,2,9,0,0,2026-11-06T00:00:00.000Z!2026-12-24,271,330!fsrs,2029-11-12T00:00:00.000Z,1092,1091.66087084,1,2,9,0,0,2026-11-16T00:00:00.000Z!fsrs,2030-02-19T00:00:00.000Z,1161,1160.74715681,1,2,9,0,0,2026-12-16T00:00:00.000Z!fsrs,2029-12-27T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-11-27T00:00:00.000Z!fsrs,2030-01-03T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-04T00:00:00.000Z-->
+> {@{`unit`}@} {@{injects a value}@}, {@{`flatMap`}@} {@{chains computations}@}, and {@{`map`}@} is {@{derived from `flatMap`}@}. <!--SR:!2027-01-14,288,330!fsrs,2029-11-12T00:00:00.000Z,1092,1091.66087084,1,2,9,0,0,2026-11-16T00:00:00.000Z!fsrs,2029-09-28T00:00:00.000Z,1057,1056.88673602,1,2,9,0,0,2026-11-06T00:00:00.000Z!fsrs,2030-03-25T00:00:00.000Z,1187,1187.45608877,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-11-12T00:00:00.000Z,1092,1091.66087084,1,2,9,0,0,2026-11-16T00:00:00.000Z!fsrs,2030-02-19T00:00:00.000Z,1161,1160.74715681,1,2,9,0,0,2026-12-16T00:00:00.000Z!fsrs,2029-12-27T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-11-27T00:00:00.000Z!fsrs,2030-01-03T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-04T00:00:00.000Z-->
 
 {@{A concrete instance of `Monad`, `ListMonad`}@}, shows how {@{the abstraction works}@}: <!--SR:!fsrs,2029-02-10T00:00:00.000Z,846,845.59777468,1,2,9,0,0,2026-10-18T00:00:00.000Z!2027-01-10,285,330-->
 
@@ -100,7 +100,7 @@ Thus {@{the `Monad` type class}@} captures the semantics of both {@{constructing
 
 ### monad example motivation
 
-{@{The advantage of monad being a type class}@} is that we can define {@{very abstract and generic operations that work for all monadic structures}@}. For example, we can define {@{`sequence`}@}, a function that converts {@{a `List[F[A]]` into `F[List[A]]`}@} for some {@{monad type constructor  `F[_]`}@}: <!--SR:!fsrs,2030-02-03T00:00:00.000Z,1149,1149.27403969,1,2,9,0,0,2026-12-12T00:00:00.000Z!fsrs,2029-08-14T00:00:00.000Z,1022,1021.94953015,1,2,9,0,0,2026-10-27T00:00:00.000Z!2026-12-20,268,330!fsrs,2029-09-27T00:00:00.000Z,1057,1056.88673602,1,2,9,0,0,2026-11-05T00:00:00.000Z!fsrs,2030-01-24T00:00:00.000Z,1142,1141.61620684,1,2,9,0,0,2026-12-09T00:00:00.000Z-->
+{@{The advantage of monad being a type class}@} is that we can define {@{very abstract and generic operations that work for all monadic structures}@}. For example, we can define {@{`sequence`}@}, a function that converts {@{a `List[F[A]]` into `F[List[A]]`}@} for some {@{monad type constructor  `F[_]`}@}: <!--SR:!fsrs,2030-02-03T00:00:00.000Z,1149,1149.27403969,1,2,9,0,0,2026-12-12T00:00:00.000Z!fsrs,2029-08-14T00:00:00.000Z,1022,1021.94953015,1,2,9,0,0,2026-10-27T00:00:00.000Z!fsrs,2030-03-24T00:00:00.000Z,1186,1185.62486654,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-09-27T00:00:00.000Z,1057,1056.88673602,1,2,9,0,0,2026-11-05T00:00:00.000Z!fsrs,2030-01-24T00:00:00.000Z,1142,1141.61620684,1,2,9,0,0,2026-12-09T00:00:00.000Z-->
 
 > [!example] __`sequence`__
 >
@@ -129,7 +129,7 @@ Thus {@{the `Monad` type class}@} captures the semantics of both {@{constructing
 
 ### monad related kinds
 
-{@{A `Monad`}@} extends {@{the more basic `Applicative`}@}, which itself refines {@{a `Functor`}@}. The hierarchy is: <!--SR:!2026-12-22,269,330!fsrs,2029-12-14T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-29T00:00:00.000Z!fsrs,2030-01-19T00:00:00.000Z,1138,1137.78464757,1,2,9,0,0,2026-12-08T00:00:00.000Z-->
+{@{A `Monad`}@} extends {@{the more basic `Applicative`}@}, which itself refines {@{a `Functor`}@}. The hierarchy is: <!--SR:!fsrs,2030-03-23T00:00:00.000Z,1185,1184.64246619,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-12-14T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-29T00:00:00.000Z!fsrs,2030-01-19T00:00:00.000Z,1138,1137.78464757,1,2,9,0,0,2026-12-08T00:00:00.000Z-->
 
 - `Functor[F[_]]` ::@:: defines `map: (F[A], A => B) => F[B]`. <!--SR:!2027-01-01,277,330!fsrs,2029-11-07T00:00:00.000Z,1088,1087.80493378,1,2,9,0,0,2026-11-15T00:00:00.000Z-->
 - `Applicative[F[_]]` ::@:: extends `Functor` and adds `pure: A => F[A]` and `ap: (F[A], F[A => B]) => F[B]`; it derives `map` from them. <!--SR:!fsrs,2027-07-28T00:00:00.000Z,361,361.05065372,3.99122837,2,8,0,0,2026-08-01T00:00:00.000Z!fsrs,2029-12-08T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-23T00:00:00.000Z-->
@@ -145,7 +145,7 @@ Thus {@{the `Monad` type class}@} captures the semantics of both {@{constructing
 >     def map[U](f: T => U): F[U]
 > ```
 >
-> Intuitively, given {@{a function `T => U` in the original context}@}, `map` applies {@{the same function in the `Functor` context `F[_]`}@}. <!--SR:!2026-12-20,268,330!fsrs,2029-02-28T00:00:00.000Z,860,860.36514366,1,2,9,0,0,2026-10-22T00:00:00.000Z!2026-12-30,276,330!fsrs,2029-10-28T00:00:00.000Z,1080,1080.08717202,1,2,9,0,0,2026-11-13T00:00:00.000Z-->
+> Intuitively, given {@{a function `T => U` in the original context}@}, `map` applies {@{the same function in the `Functor` context `F[_]`}@}. <!--SR:!fsrs,2030-03-24T00:00:00.000Z,1186,1185.62486654,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-02-28T00:00:00.000Z,860,860.36514366,1,2,9,0,0,2026-10-22T00:00:00.000Z!2026-12-30,276,330!fsrs,2029-10-28T00:00:00.000Z,1080,1080.08717202,1,2,9,0,0,2026-11-13T00:00:00.000Z-->
 
 <!-- markdownlint MD028 -->
 
@@ -163,7 +163,7 @@ Thus {@{the `Monad` type class}@} captures the semantics of both {@{constructing
 >
 > Intuitively, given {@{any type `T` (including function types)}@}, it can be lifted to {@{the `Applicative` context `F[_]`}@}. Recall that {@{`map`}@} applies {@{any given function `T => U` in the `Functor` context `F[_]`}@}, and {@{an alternative way to express this using `Applicative`}@} is to lift {@{the function to the `Applicative` context, and then apply it in said context}@}; hence {@{the need for `ap`}@}. <!--SR:!2027-01-22,291,330!fsrs,2029-11-12T00:00:00.000Z,1092,1091.66087084,1,2,9,0,0,2026-11-16T00:00:00.000Z!fsrs,2028-10-08T00:00:00.000Z,764,763.71011863,1,2,8,0,0,2026-09-05T00:00:00.000Z!fsrs,2030-02-28T00:00:00.000Z,1168,1168.38706892,1,2,9,0,0,2026-12-18T00:00:00.000Z!2026-12-28,274,330!2027-01-21,288,330!2027-01-13,287,330!fsrs,2030-01-14T00:00:00.000Z,1134,1133.95119242,1,2,9,0,0,2026-12-07T00:00:00.000Z!fsrs,2028-02-08T00:00:00.000Z,503,502.58537907,3.24197837,2,9,0,0,2026-09-23T00:00:00.000Z!fsrs,2029-09-17T00:00:00.000Z,1049,1049.13725568,1,2,9,0,0,2026-11-03T00:00:00.000Z-->
 
-{@{`Traverse`}@} extends {@{`Functor`}@}. It can transform {@{a structure of values (`F[A]`, where `F[_]` is the structure)}@} into {@{an effect of structure of new values (`G[F[B]]`, where `G[_]` is the effect and `F[_]` is the structure)}@}: <!--SR:!2027-01-10,285,330!2027-01-18,285,330!fsrs,2028-10-03T00:00:00.000Z,756,756.20650093,1,2,8,0,0,2026-09-08T00:00:00.000Z!2026-12-23,270,330-->
+{@{`Traverse`}@} extends {@{`Functor`}@}. It can transform {@{a structure of values (`F[A]`, where `F[_]` is the structure)}@} into {@{an effect of structure of new values (`G[F[B]]`, where `G[_]` is the effect and `F[_]` is the structure)}@}: <!--SR:!2027-01-10,285,330!2027-01-18,285,330!fsrs,2028-10-03T00:00:00.000Z,756,756.20650093,1,2,8,0,0,2026-09-08T00:00:00.000Z!fsrs,2030-03-24T00:00:00.000Z,1186,1186.0509745,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 > [!example] __traverse__
 >
@@ -176,9 +176,9 @@ Thus {@{the `Monad` type class}@} captures the semantics of both {@{constructing
 >   def sequence[G[_]: Applicative, A](fga: F[G[A]]): G[F[A]] = traverse(fga)(id)
 > ```
 >
-> {@{Typical `sequence` implementations for other containers}@} follow {@{the same pattern}@}. For example, {@{`sequence` for the structure `List[_]`}@} is a function that converts {@{a `List[F[A]]` into `F[List[A]]`}@} for some {@{applicative type constructor `F[_]`}@}. <!--SR:!2026-12-21,268,330!fsrs,2030-02-14T00:00:00.000Z,1157,1156.92457827,1,2,9,0,0,2026-12-15T00:00:00.000Z!fsrs,2028-12-30T00:00:00.000Z,823,823.37893849,1,2,9,0,0,2026-09-29T00:00:00.000Z!fsrs,2030-03-05T00:00:00.000Z,1172,1172.20432607,1,2,9,0,0,2026-12-19T00:00:00.000Z!2027-01-10,285,330!fsrs,2029-11-27T00:00:00.000Z,1103,1103.2172026,1,2,9,0,0,2026-11-20T00:00:00.000Z!fsrs,2029-12-13T00:00:00.000Z,1115,1114.75652523,1,2,9,0,0,2026-11-24T00:00:00.000Z!fsrs,2028-06-16T00:00:00.000Z,684,684.3807954,1,2,8,0,0,2026-08-02T00:00:00.000Z!2027-01-05,276,330-->
+> {@{Typical `sequence` implementations for other containers}@} follow {@{the same pattern}@}. For example, {@{`sequence` for the structure `List[_]`}@} is a function that converts {@{a `List[F[A]]` into `F[List[A]]`}@} for some {@{applicative type constructor `F[_]`}@}. <!--SR:!fsrs,2029-01-19T00:00:00.000Z,757,756.67025543,2.49272837,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-02-14T00:00:00.000Z,1157,1156.92457827,1,2,9,0,0,2026-12-15T00:00:00.000Z!fsrs,2028-12-30T00:00:00.000Z,823,823.37893849,1,2,9,0,0,2026-09-29T00:00:00.000Z!fsrs,2030-03-05T00:00:00.000Z,1172,1172.20432607,1,2,9,0,0,2026-12-19T00:00:00.000Z!2027-01-10,285,330!fsrs,2029-11-27T00:00:00.000Z,1103,1103.2172026,1,2,9,0,0,2026-11-20T00:00:00.000Z!fsrs,2029-12-13T00:00:00.000Z,1115,1114.75652523,1,2,9,0,0,2026-11-24T00:00:00.000Z!fsrs,2028-06-16T00:00:00.000Z,684,684.3807954,1,2,8,0,0,2026-08-02T00:00:00.000Z!2027-01-05,276,330-->
 
-{@{The Cats library (<https://typelevel.org/cats>)}@} supplies {@{many such type classes}@}, allowing {@{concise and generic code across different data types}@}. <!--SR:!fsrs,2029-01-12T00:00:00.000Z,823,823.37893849,1,2,9,0,0,2026-10-12T00:00:00.000Z!2026-12-20,263,330!2026-12-25,272,330-->
+{@{The Cats library (<https://typelevel.org/cats>)}@} supplies {@{many such type classes}@}, allowing {@{concise and generic code across different data types}@}. <!--SR:!fsrs,2029-01-12T00:00:00.000Z,823,823.37893849,1,2,9,0,0,2026-10-12T00:00:00.000Z!fsrs,2030-03-05T00:00:00.000Z,1167,1166.55867248,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-25,272,330-->
 
 ## other languages
 

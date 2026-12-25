@@ -43,7 +43,7 @@ At {@{the termination of the algorithm}@}, {@{the forest forms a minimum spannin
 
 ## pseudocode
 
-The following code is implemented with {@{a [disjoint-set data structure](disjoint-set%20data%20structure.md)}@}. It represents {@{the forest _F_ as a set of undirected edges}@}, and {@{uses the disjoint-set data structure to efficiently determine whether two vertices are part of the same tree}@}. <!--SR:!2029-03-01,1212,350!2027-10-11,801,330!2026-12-23,556,310-->
+The following code is implemented with {@{a [disjoint-set data structure](disjoint-set%20data%20structure.md)}@}. It represents {@{the forest _F_ as a set of undirected edges}@}, and {@{uses the disjoint-set data structure to efficiently determine whether two vertices are part of the same tree}@}. <!--SR:!2029-03-01,1212,350!2027-10-11,801,330!fsrs,2032-08-31T00:00:00.000Z,2077,2076.80821838,1,2,10,0,0,2026-12-24T00:00:00.000Z-->
 
 <pre>
 <b>algorithm</b> Kruskal(<i>G</i>) <b>is</b>

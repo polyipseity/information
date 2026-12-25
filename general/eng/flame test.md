@@ -81,7 +81,7 @@ return await memorize_map(
 
 <!--pytextgen generate section="2837ca"--><!-- The following content is generated at 2024-01-04T20:17:51.882656+08:00. Any edits will be overridden! -->
 
-- [calcium](calcium.md):@:brick red, light green (through [cobalt blue glass](cobalt%20glass.md)) <!--SR:!2026-12-20,324,150-->
+- [calcium](calcium.md):@:brick red, light green (through [cobalt blue glass](cobalt%20glass.md)) <!--SR:!fsrs,2028-06-21T00:00:00.000Z,545,544.79270307,8.98461332,2,9,0,0,2026-12-24T00:00:00.000Z-->
 - [copper](copper.md)(I):@:blue-green <!--SR:!2027-02-19,263,150-->
 - [copper](copper.md)(II):@:green (non-halide), blue-green (halide) <!--SR:!fsrs,2027-08-20T00:00:00.000Z,282,281.67756917,8.63054678,2,8,0,0,2026-11-11T00:00:00.000Z-->
 - [iron](iron.md)(II):@:blue (very hot), gold, green to orange-brown, sparks <!--SR:!fsrs,2027-04-08T00:00:00.000Z,184,184.04344915,9.98522837,2,8,0,0,2026-10-06T00:00:00.000Z-->

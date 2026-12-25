@@ -87,7 +87,7 @@ return await memorize_map(
 
 #### x→∞
 
-To {@{derive the equivalent infinitesimals}@} when {@{$x \to \pm\infty$}@}, {@{replace all $x$ with $\frac 1 x$}@} in {@{the [equivalent infinitesimals when $x \to 0^\pm$](#x→0)}@} \({@{$x \to +\infty$}@} becomes {@{$x \to 0^+$}@}, {@{$x \to -\infty$ becomes $x \to 0^-$}@}\). <!--SR:!2029-08-13,1460,364!2027-01-12,409,373!2026-12-21,392,373!2027-01-20,416,373!2026-12-22,393,373!2026-12-21,392,373!2027-01-21,417,373-->
+To {@{derive the equivalent infinitesimals}@} when {@{$x \to \pm\infty$}@}, {@{replace all $x$ with $\frac 1 x$}@} in {@{the [equivalent infinitesimals when $x \to 0^\pm$](#x→0)}@} \({@{$x \to +\infty$}@} becomes {@{$x \to 0^+$}@}, {@{$x \to -\infty$ becomes $x \to 0^-$}@}\). <!--SR:!2029-08-13,1460,364!2027-01-12,409,373!fsrs,2032-02-01T00:00:00.000Z,1865,1865.34873084,1,2,10,0,0,2026-12-24T00:00:00.000Z!2027-01-20,416,373!fsrs,2032-02-03T00:00:00.000Z,1867,1866.79982669,1,2,10,0,0,2026-12-24T00:00:00.000Z!fsrs,2032-02-01T00:00:00.000Z,1865,1865.34873084,1,2,10,0,0,2026-12-24T00:00:00.000Z!2027-01-21,417,373-->
 
 ### L'Hôpital's rule
 

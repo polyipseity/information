@@ -35,7 +35,7 @@ tags:
 
 [Net profit](net%20profit.md) ::@:: = [operating profit](operating%20profit.md) – taxes – interest <!--SR:!2029-01-31,1140,350!2029-01-27,1137,350-->
 
-(annotation: full form) [Net profit](net%20profit.md) ::@:: = [net sales](net%20sales.md) – [cost of goods sold](cost%20of%20goods%20sold.md) – [operating expense](operating%20expense.md) – taxes – interest <!--SR:!2026-12-24,510,310!2027-02-25,552,310-->
+(annotation: full form) [Net profit](net%20profit.md) ::@:: = [net sales](net%20sales.md) – [cost of goods sold](cost%20of%20goods%20sold.md) – [operating expense](operating%20expense.md) – taxes – interest <!--SR:!fsrs,2032-03-31T00:00:00.000Z,1924,1923.55243045,1,2,10,0,0,2026-12-24T00:00:00.000Z!2027-02-25,552,310-->
 
 ## see also
 

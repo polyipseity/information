@@ -136,7 +136,7 @@ If {@{$f$ is purely imaginary}@}, then {@{${\widehat {f} }$ is [odd symmetric](.
 
 #### real and imaginary parts
 
-\(annotation: real and imaginary parts\) ::@:: $$\operatorname {Re} \{f(x)\}\ \ {\stackrel {\mathcal {F} }{\Longleftrightarrow } }\ \ {\tfrac {1}{2} }\left({\widehat {f} }(\xi )+{\bigl (}{\widehat {f} }(-\xi ){\bigr )}^{*}\right)$$ $$\operatorname {Im} \{f(x)\}\ \ {\stackrel {\mathcal {F} }{\Longleftrightarrow } }\ \ {\tfrac {1}{2i} }\left({\widehat {f} }(\xi )-{\bigl (}{\widehat {f} }(-\xi ){\bigr )}^{*}\right)$$ <!--SR:!2026-12-22,297,361!2027-04-13,408,381-->
+\(annotation: real and imaginary parts\) ::@:: $$\operatorname {Re} \{f(x)\}\ \ {\stackrel {\mathcal {F} }{\Longleftrightarrow } }\ \ {\tfrac {1}{2} }\left({\widehat {f} }(\xi )+{\bigl (}{\widehat {f} }(-\xi ){\bigr )}^{*}\right)$$ $$\operatorname {Im} \{f(x)\}\ \ {\stackrel {\mathcal {F} }{\Longleftrightarrow } }\ \ {\tfrac {1}{2i} }\left({\widehat {f} }(\xi )-{\bigl (}{\widehat {f} }(-\xi ){\bigr )}^{*}\right)$$ <!--SR:!fsrs,2030-11-20T00:00:00.000Z,1427,1426.57242162,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-04-13,408,381-->
 
 #### zero frequency component
 

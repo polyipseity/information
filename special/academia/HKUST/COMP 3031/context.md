@@ -19,14 +19,14 @@ tags:
 
 - HKUST COMP 3031
 
-Normally in Scala, {@{values \(terms\) and types}@} infer {@{types}@}, e.g. {@{inferring type parameters}@}. Sometimes you want {@{types to infer values}@} instead, called {@{_type-directed programming_}@}. This is helpful for abstracting {@{context based on types}@}. <!--SR:!2026-12-23,320,349!fsrs,2030-07-18T00:00:00.000Z,1337,1336.79156682,1,2,9,0,0,2026-11-19T00:00:00.000Z!fsrs,2030-08-12T00:00:00.000Z,1357,1356.83314545,1,2,9,0,0,2026-11-24T00:00:00.000Z!2027-01-26,347,349!2027-01-25,346,349!2026-12-30,326,349-->
+Normally in Scala, {@{values \(terms\) and types}@} infer {@{types}@}, e.g. {@{inferring type parameters}@}. Sometimes you want {@{types to infer values}@} instead, called {@{_type-directed programming_}@}. This is helpful for abstracting {@{context based on types}@}. <!--SR:!fsrs,2030-12-26T00:00:00.000Z,1463,1462.91890579,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-07-18T00:00:00.000Z,1337,1336.79156682,1,2,9,0,0,2026-11-19T00:00:00.000Z!fsrs,2030-08-12T00:00:00.000Z,1357,1356.83314545,1,2,9,0,0,2026-11-24T00:00:00.000Z!2027-01-26,347,349!2027-01-25,346,349!2026-12-30,326,349-->
 
 ## motivation
 
 We want to write {@{code that is _modular_}@} by {@{abstracting over the "context" in which it will run}@}. {@{Context}@} can be {@{the current configuration, security level}@}, or even {@{a user on whose behalf an operation executes}@}.  In practice this means making {@{functions and classes independent of global state \(dependent on "context"\)}@} so they can be {@{reused safely across modules}@}. There are several {@{common approaches}@}: \(annotation: 5 items: {@{globals, mutable globals, monkey patch}@}, {@{dependency injection, functional context}@}\) <!--SR:!2027-01-17,338,349!fsrs,2030-11-22T00:00:00.000Z,1437,1436.5833591,1,2,9,0,0,2026-12-16T00:00:00.000Z!2026-12-27,324,349!fsrs,2030-08-07T00:00:00.000Z,1353,1352.82828482,1,2,9,0,0,2026-11-23T00:00:00.000Z!2027-01-28,349,349!2027-01-26,347,349!fsrs,2029-10-17T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-10-02T00:00:00.000Z!fsrs,2028-08-08T00:00:00.000Z,685,684.89001444,2.49272837,2,9,0,0,2026-09-23T00:00:00.000Z!fsrs,2030-08-08T00:00:00.000Z,1357,1356.83314545,1,2,9,0,0,2026-11-20T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 - globals ::@:: Simple to use. Rigid, hard to change per module. <!--SR:!fsrs,2030-10-11T00:00:00.000Z,1405,1404.76144464,1,2,9,0,0,2026-12-06T00:00:00.000Z!fsrs,2030-12-06T00:00:00.000Z,1448,1448.49055385,1,2,9,0,0,2026-12-19T00:00:00.000Z-->
-- mutable globals ::@:: Flexible but unsafe. Risk of interference \(e.g. race conditions\). <!--SR:!2026-12-20,318,349!fsrs,2030-07-23T00:00:00.000Z,1341,1340.80330866,1,2,9,0,0,2026-11-20T00:00:00.000Z-->
+- mutable globals ::@:: Flexible but unsafe. Risk of interference \(e.g. race conditions\). <!--SR:!fsrs,2030-12-26T00:00:00.000Z,1463,1462.5831822,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-07-23T00:00:00.000Z,1341,1340.80330866,1,2,9,0,0,2026-11-20T00:00:00.000Z-->
 - monkey patch ::@:: Powerful and dynamic. Can break code and debugging. <!--SR:!2027-01-28,349,349!fsrs,2030-08-17T00:00:00.000Z,1361,1360.83635942,1,2,9,0,0,2026-11-25T00:00:00.000Z-->
 - dependency injection ::@:: Encapsulates configuration. Relies on bytecode rewriting and opaque. Frameworks include Guice, Spring, etc. <!--SR:!fsrs,2030-08-07T00:00:00.000Z,1353,1352.82828482,1,2,9,0,0,2026-11-23T00:00:00.000Z!fsrs,2030-08-03T00:00:00.000Z,1353,1352.82828482,1,2,9,0,0,2026-11-19T00:00:00.000Z-->
 - functional context ::@:: Normally, values and types infer types but not values, e.g. inferring type parameters. With `using`, types are used to infer values. Those values provide "context". <!--SR:!2027-01-24,345,349!fsrs,2030-06-13T00:00:00.000Z,1309,1308.66035919,1,2,9,0,0,2026-11-12T00:00:00.000Z-->
@@ -44,7 +44,7 @@ When {@{a method}@} needs to {@{operate over arbitrary types}@} – for example,
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-However, {@{sorting}@} requires {@{an ordering relation `<`}@}, which {@{does not exist for all types}@}.  {@{The resolution}@} is to {@{_parameterise with an ordering_ rather than just a type}@}. <!--SR:!fsrs,2029-10-13T00:00:00.000Z,1107,1107.06552019,1,2,9,0,0,2026-10-02T00:00:00.000Z!2026-12-24,321,349!2026-12-27,324,349!fsrs,2030-10-21T00:00:00.000Z,1413,1412.72658366,1,2,9,0,0,2026-12-08T00:00:00.000Z!2027-01-02,329,349-->
+However, {@{sorting}@} requires {@{an ordering relation `<`}@}, which {@{does not exist for all types}@}.  {@{The resolution}@} is to {@{_parameterise with an ordering_ rather than just a type}@}. <!--SR:!fsrs,2029-10-13T00:00:00.000Z,1107,1107.06552019,1,2,9,0,0,2026-10-02T00:00:00.000Z!fsrs,2030-12-27T00:00:00.000Z,1464,1464.34491303,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-27,324,349!fsrs,2030-10-21T00:00:00.000Z,1413,1412.72658366,1,2,9,0,0,2026-12-08T00:00:00.000Z!2027-01-02,329,349-->
 
 > [!example] __parameterized sort with ordering__
 >
@@ -64,7 +64,7 @@ However, {@{sorting}@} requires {@{an ordering relation `<`}@}, which {@{does no
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-Scala provides {@{the `scala.math.Ordering` trait}@} to {@{represent the sorting function}@}: <!--SR:!2026-12-22,320,349!2027-01-22,343,349-->
+Scala provides {@{the `scala.math.Ordering` trait}@} to {@{represent the sorting function}@}: <!--SR:!fsrs,2030-12-28T00:00:00.000Z,1465,1465.45009169,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-22,343,349-->
 
 > [!example] __parameterized sort with ordering using `Ordering`__
 >
@@ -101,7 +101,7 @@ To {@{reduce boilerplate}@} {@{the `ord` argument}@} can be declared {@{_implici
 >
 > Now {@{callers}@} need not {@{supply it explicitly \(though it could if it chooses to\)}@}; {@{the compiler}@} searches for {@{an implicit `Ordering[T]` in scope}@} and {@{supplies it automatically}@}. <!--SR:!2026-12-30,326,349!2027-01-25,346,349!fsrs,2030-11-17T00:00:00.000Z,1433,1432.61121036,1,2,9,0,0,2026-12-15T00:00:00.000Z!2027-03-03,380,368!2027-03-02,379,368!2027-03-09,385,368!2027-03-19,392,368!2027-03-14,388,368-->
 
-Now {@{callers}@} need not {@{supply it explicitly \(though it could if it chooses to\)}@}; {@{the compiler}@} searches for {@{an implicit `Ordering[T]` in scope}@} and {@{supplies it automatically}@}. {@{Calling it}@} becomes {@{simpler}@}: <!--SR:!fsrs,2029-09-19T00:00:00.000Z,1088,1087.80493378,1,2,9,0,0,2026-09-27T00:00:00.000Z!fsrs,2029-10-03T00:00:00.000Z,1099,1099.36699517,1,2,9,0,0,2026-09-30T00:00:00.000Z!2027-01-30,351,349!fsrs,2030-06-14T00:00:00.000Z,1313,1312.68438221,1,2,9,0,0,2026-11-09T00:00:00.000Z!2026-12-20,318,349!2027-01-31,352,349!fsrs,2030-08-04T00:00:00.000Z,1351,1351.39526865,1,2,9,0,0,2026-11-22T00:00:00.000Z-->
+Now {@{callers}@} need not {@{supply it explicitly \(though it could if it chooses to\)}@}; {@{the compiler}@} searches for {@{an implicit `Ordering[T]` in scope}@} and {@{supplies it automatically}@}. {@{Calling it}@} becomes {@{simpler}@}: <!--SR:!fsrs,2029-09-19T00:00:00.000Z,1088,1087.80493378,1,2,9,0,0,2026-09-27T00:00:00.000Z!fsrs,2029-10-03T00:00:00.000Z,1099,1099.36699517,1,2,9,0,0,2026-09-30T00:00:00.000Z!2027-01-30,351,349!fsrs,2030-06-14T00:00:00.000Z,1313,1312.68438221,1,2,9,0,0,2026-11-09T00:00:00.000Z!fsrs,2030-12-26T00:00:00.000Z,1463,1462.5831822,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-31,352,349!fsrs,2030-08-04T00:00:00.000Z,1351,1351.39526865,1,2,9,0,0,2026-11-22T00:00:00.000Z-->
 
 > [!example] __using parameterized sort with implicit ordering__
 >
@@ -114,7 +114,7 @@ Now {@{callers}@} need not {@{supply it explicitly \(though it could if it choos
 > sort(strings)  // `sort(strings)(using Ordering.String)`
 > ```
 >
-> The compiler also infers {@{the type argument `T` from the argument list}@}. If {@{a single obvious value exists for a type}@}, the compiler may even infer {@{that _term_ itself (e.g., `Ordering.Int`)}@}. <!--SR:!2027-03-13,388,367!2027-03-08,384,367!2027-03-17,390,367!fsrs,2030-12-02T00:00:00.000Z,1445,1444.52302436,1,2,9,0,0,2026-12-18T00:00:00.000Z!2026-12-23,320,349!2026-12-23,320,349!2026-12-21,319,349!fsrs,2030-10-16T00:00:00.000Z,1409,1408.744791,1,2,9,0,0,2026-12-07T00:00:00.000Z!fsrs,2030-07-24T00:00:00.000Z,1345,1344.81337366,1,2,9,0,0,2026-11-17T00:00:00.000Z!fsrs,2028-08-01T00:00:00.000Z,680,679.82874571,2.49272837,2,9,0,0,2026-09-21T00:00:00.000Z-->
+> The compiler also infers {@{the type argument `T` from the argument list}@}. If {@{a single obvious value exists for a type}@}, the compiler may even infer {@{that _term_ itself (e.g., `Ordering.Int`)}@}. <!--SR:!2027-03-13,388,367!2027-03-08,384,367!2027-03-17,390,367!fsrs,2030-12-02T00:00:00.000Z,1445,1444.52302436,1,2,9,0,0,2026-12-18T00:00:00.000Z!fsrs,2030-12-26T00:00:00.000Z,1463,1462.91890579,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-12-26T00:00:00.000Z,1463,1462.91890579,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-12-27T00:00:00.000Z,1464,1464.01820948,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-10-16T00:00:00.000Z,1409,1408.744791,1,2,9,0,0,2026-12-07T00:00:00.000Z!fsrs,2030-07-24T00:00:00.000Z,1345,1344.81337366,1,2,9,0,0,2026-11-17T00:00:00.000Z!fsrs,2028-08-01T00:00:00.000Z,680,679.82874571,2.49272837,2,9,0,0,2026-09-21T00:00:00.000Z-->
 
 The compiler also infers {@{the type argument `T` from the argument list}@}. If {@{a single obvious value exists for a type}@}, the compiler may even infer {@{that _term_ itself (e.g., `Ordering.Int`)}@}, as in the above example. <!--SR:!2027-03-06,381,368!2027-03-14,389,368!2027-03-21,395,368-->
 
@@ -188,7 +188,7 @@ Alternatively, {@{separate `using` clauses}@} can be {@{chained}@}. {@{`using` c
 >
 > can be written with {@{an unnamed `Ordering[T]`}@}, yet internally {@{each `merge` and `sort` implicitly receives the same ordering}@}. <!--SR:!fsrs,2028-07-28T00:00:00.000Z,677,677.29649533,2.49272837,2,9,0,0,2026-09-20T00:00:00.000Z!2027-01-01,328,349!2027-01-20,341,349!2027-01-23,344,349!fsrs,2028-01-21T00:00:00.000Z,493,492.57579613,5.00637887,2,9,0,0,2026-09-15T00:00:00.000Z-->
 
-{@{Writing `(using Ordering[T])` inside a parameter list}@} is equivalent to explicitly {@{passing a named `ord` through every call that needs an `Ordering` implicitly}@}, but keeps the body of `sort` {@{free from boilerplate}@} and shows that {@{the implicit context can propagate transparently}@} even when the method itself {@{never directly references the parameter}@}. <!--SR:!fsrs,2029-10-17T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-10-02T00:00:00.000Z!2026-12-21,319,349!fsrs,2029-10-31T00:00:00.000Z,1122,1122.43990816,1,2,9,0,0,2026-10-05T00:00:00.000Z!fsrs,2030-10-26T00:00:00.000Z,1417,1416.70671475,1,2,9,0,0,2026-12-09T00:00:00.000Z!2028-01-18,627,411-->
+{@{Writing `(using Ordering[T])` inside a parameter list}@} is equivalent to explicitly {@{passing a named `ord` through every call that needs an `Ordering` implicitly}@}, but keeps the body of `sort` {@{free from boilerplate}@} and shows that {@{the implicit context can propagate transparently}@} even when the method itself {@{never directly references the parameter}@}. <!--SR:!fsrs,2029-10-17T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-10-02T00:00:00.000Z!fsrs,2030-12-27T00:00:00.000Z,1464,1464.01820948,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-10-31T00:00:00.000Z,1122,1122.43990816,1,2,9,0,0,2026-10-05T00:00:00.000Z!fsrs,2030-10-26T00:00:00.000Z,1417,1416.70671475,1,2,9,0,0,2026-12-09T00:00:00.000Z!2028-01-18,627,411-->
 
 ### context bound
 
@@ -282,7 +282,7 @@ There are {@{three forms of import}@} to {@{import `given`s}@}: \(annotation: 3 
 - by type ::@:: using the `given` keyword, e.g., `import scala.math.Ordering.{given Ordering[Int]}`, `import scala.math.Ordering.{given Ordering[?]}` <!--SR:!fsrs,2030-07-13T00:00:00.000Z,1333,1332.77803171,1,2,9,0,0,2026-11-18T00:00:00.000Z!fsrs,2030-10-21T00:00:00.000Z,1413,1412.72658366,1,2,9,0,0,2026-12-08T00:00:00.000Z-->
 - by wildcard ::@:: via a blanket wildcard, e.g. `import scala.math.given` <!--SR:!fsrs,2030-09-11T00:00:00.000Z,1381,1380.82721279,1,2,9,0,0,2026-11-30T00:00:00.000Z!2027-01-23,344,349-->
 
-Since {@{the actual names of `given` instances}@} are {@{irrelevant to resolution}@}, {@{importing by type}@} is {@{preferred}@} because it explicitly {@{states which implicit instance you intend to use}@}. <!--SR:!2026-12-22,320,349!2027-01-02,329,349!2027-01-01,328,349!fsrs,2030-09-06T00:00:00.000Z,1377,1376.83234312,1,2,9,0,0,2026-11-29T00:00:00.000Z!fsrs,2030-07-18T00:00:00.000Z,1337,1336.79156682,1,2,9,0,0,2026-11-19T00:00:00.000Z-->
+Since {@{the actual names of `given` instances}@} are {@{irrelevant to resolution}@}, {@{importing by type}@} is {@{preferred}@} because it explicitly {@{states which implicit instance you intend to use}@}. <!--SR:!fsrs,2030-12-28T00:00:00.000Z,1465,1465.45009169,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-02,329,349!2027-01-01,328,349!fsrs,2030-09-06T00:00:00.000Z,1377,1376.83234312,1,2,9,0,0,2026-11-29T00:00:00.000Z!fsrs,2030-07-18T00:00:00.000Z,1337,1336.79156682,1,2,9,0,0,2026-11-19T00:00:00.000Z-->
 
 ### conditional `given`
 
@@ -324,7 +324,7 @@ When {@{a method}@} requires {@{an instance that depends on another instance}@},
 >
 > {@{The compiler}@} first finds {@{`Ordering[List[Int]]`}@}, then finds {@{`Ordering[Int]`}@}, and finally {@{builds them in reverse order}@} and {@{supplies it to `sort`}@}. <!--SR:!2027-02-28,377,367!2027-03-18,391,367!2027-03-01,379,367!2027-03-04,381,367!2026-12-25,322,349!2027-01-27,348,349!2027-01-01,328,349!fsrs,2030-07-29T00:00:00.000Z,1349,1348.82166006,1,2,9,0,0,2026-11-18T00:00:00.000Z!2027-03-06,382,368-->
 
-For {@{another example}@} of {@{recursive `given` resolution}@}, {@{pairs}@} can be {@{ordered lexicographically}@} if {@{both components are orderable}@}: <!--SR:!2026-12-20,318,349!fsrs,2030-06-14T00:00:00.000Z,1313,1312.68438221,1,2,9,0,0,2026-11-09T00:00:00.000Z!fsrs,2029-10-17T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-10-02T00:00:00.000Z!2027-01-19,340,349!fsrs,2030-08-27T00:00:00.000Z,1369,1368.83776698,1,2,9,0,0,2026-11-27T00:00:00.000Z-->
+For {@{another example}@} of {@{recursive `given` resolution}@}, {@{pairs}@} can be {@{ordered lexicographically}@} if {@{both components are orderable}@}: <!--SR:!fsrs,2030-12-26T00:00:00.000Z,1463,1462.5831822,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-06-14T00:00:00.000Z,1313,1312.68438221,1,2,9,0,0,2026-11-09T00:00:00.000Z!fsrs,2029-10-17T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-10-02T00:00:00.000Z!2027-01-19,340,349!fsrs,2030-08-27T00:00:00.000Z,1369,1368.83776698,1,2,9,0,0,2026-11-27T00:00:00.000Z-->
 
 > [!example] __`pairOrdering`__
 >
@@ -352,7 +352,7 @@ If {@{exactly one suitable instance exists}@} it is {@{used}@}; otherwise {@{com
 - companion objects ::@:: Companion objects of `T`, its super-classes, its type arguments, super-classes of its type arguments, etc. <!--SR:!fsrs,2030-11-27T00:00:00.000Z,1441,1440.55400055,1,2,9,0,0,2026-12-17T00:00:00.000Z!fsrs,2029-10-31T00:00:00.000Z,1122,1122.43990816,1,2,9,0,0,2026-10-05T00:00:00.000Z-->
 - enclosing objects ::@:: For inner classes, outer enclosing objects. <!--SR:!2027-01-30,351,349!fsrs,2030-09-01T00:00:00.000Z,1373,1372.8358637,1,2,9,0,0,2026-11-28T00:00:00.000Z-->
 
-{@{This mechanism}@} allows {@{libraries}@} to provide {@{default behaviours}@} that can be {@{overridden locally without changing every call site}@}. <!--SR:!2026-12-21,319,349!2026-12-26,323,349!fsrs,2030-06-28T00:00:00.000Z,1321,1320.72713296,1,2,9,0,0,2026-11-15T00:00:00.000Z!fsrs,2030-07-04T00:00:00.000Z,1329,1328.76280435,1,2,9,0,0,2026-11-13T00:00:00.000Z-->
+{@{This mechanism}@} allows {@{libraries}@} to provide {@{default behaviours}@} that can be {@{overridden locally without changing every call site}@}. <!--SR:!fsrs,2030-12-27T00:00:00.000Z,1464,1464.01820948,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-26,323,349!fsrs,2030-06-28T00:00:00.000Z,1321,1320.72713296,1,2,9,0,0,2026-11-15T00:00:00.000Z!fsrs,2030-07-04T00:00:00.000Z,1329,1328.76280435,1,2,9,0,0,2026-11-13T00:00:00.000Z-->
 
 If, after {@{searching the above scopes}@}, {@{more than one candidate exists}@}, the compiler selects {@{the _most specific_ one}@}. {@{A candidate is _more specific_ than another}@} when {@{at least one of the following 4 items hold}@}: \(annotation: 4 items: {@{lexical scope, hierarchy, subtyping, generic instance}@}\) <!--SR:!2026-12-27,324,349!fsrs,2029-09-04T00:00:00.000Z,1076,1076.22532725,1,2,9,0,0,2026-09-24T00:00:00.000Z!fsrs,2029-04-03T00:00:00.000Z,960,960.02764612,1,2,9,0,0,2026-08-17T00:00:00.000Z!2027-01-02,329,349!2027-06-04,457,391!2027-05-31,454,391-->
 
@@ -365,11 +365,11 @@ Thus you can provide {@{multiple `given`s}@} and rely on Scala's rules to pick {
 
 ## type class
 
-In Scala {@{a _type class_}@} is {@{a generic trait}@} that declares {@{operations for a type `A`}@} and is instantiated by {@{`given` definitions for particular types}@}. {@{The pattern}@} is inspired by {@{Haskell's type-class mechanism}@} but expressed in Scala through {@{contextual parameters (`using`) and implicit resolution}@}. <!--SR:!fsrs,2028-09-25T00:00:00.000Z,720,720.2031195,2.49272837,2,9,0,0,2026-10-06T00:00:00.000Z!fsrs,2030-08-22T00:00:00.000Z,1365,1364.83793445,1,2,9,0,0,2026-11-26T00:00:00.000Z!fsrs,2030-07-03T00:00:00.000Z,1325,1324.74576884,1,2,9,0,0,2026-11-16T00:00:00.000Z!fsrs,2028-07-28T00:00:00.000Z,677,677.29649533,2.49272837,2,9,0,0,2026-09-20T00:00:00.000Z!fsrs,2030-10-11T00:00:00.000Z,1405,1404.76144464,1,2,9,0,0,2026-12-06T00:00:00.000Z!2026-12-31,327,349!2026-12-23,320,349-->
+In Scala {@{a _type class_}@} is {@{a generic trait}@} that declares {@{operations for a type `A`}@} and is instantiated by {@{`given` definitions for particular types}@}. {@{The pattern}@} is inspired by {@{Haskell's type-class mechanism}@} but expressed in Scala through {@{contextual parameters (`using`) and implicit resolution}@}. <!--SR:!fsrs,2028-09-25T00:00:00.000Z,720,720.2031195,2.49272837,2,9,0,0,2026-10-06T00:00:00.000Z!fsrs,2030-08-22T00:00:00.000Z,1365,1364.83793445,1,2,9,0,0,2026-11-26T00:00:00.000Z!fsrs,2030-07-03T00:00:00.000Z,1325,1324.74576884,1,2,9,0,0,2026-11-16T00:00:00.000Z!fsrs,2028-07-28T00:00:00.000Z,677,677.29649533,2.49272837,2,9,0,0,2026-09-20T00:00:00.000Z!fsrs,2030-10-11T00:00:00.000Z,1405,1404.76144464,1,2,9,0,0,2026-12-06T00:00:00.000Z!2026-12-31,327,349!fsrs,2030-12-26T00:00:00.000Z,1463,1462.91890579,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 {@{Type classes}@} turn {@{a type into a value}@} by providing {@{a trait and concrete instances}@}. They enable {@{_ad-hoc polymorphism_}@}: {@{different implementations}@} for {@{different types}@}. <!--SR:!fsrs,2030-07-08T00:00:00.000Z,1329,1328.76280435,1,2,9,0,0,2026-11-17T00:00:00.000Z!fsrs,2030-11-05T00:00:00.000Z,1425,1424.6621323,1,2,9,0,0,2026-12-11T00:00:00.000Z!2027-01-18,339,349!fsrs,2030-08-27T00:00:00.000Z,1369,1368.83776698,1,2,9,0,0,2026-11-27T00:00:00.000Z!2027-01-21,342,349!fsrs,2030-08-27T00:00:00.000Z,1369,1368.83776698,1,2,9,0,0,2026-11-27T00:00:00.000Z-->
 
-{@{Other languages}@} adopt {@{similar concepts}@}: {@{Haskell}@}'s {@{built-in type classes}@}, {@{Rust}@}'s {@{traits}@}, and {@{emerging features}@} in {@{Agda, Lean, and OCaml}@}. In {@{Scala}@} {@{the mechanism is realized}@} through {@{contextual parameters (`using`) and implicit resolution}@}, giving programmers {@{fine-grained control over polymorphic behaviour}@}. <!--SR:!fsrs,2030-06-08T00:00:00.000Z,1305,1304.63448952,1,2,9,0,0,2026-11-11T00:00:00.000Z!fsrs,2030-08-02T00:00:00.000Z,1349,1348.82166006,1,2,9,0,0,2026-11-22T00:00:00.000Z!2026-12-21,319,349!fsrs,2030-09-26T00:00:00.000Z,1393,1392.80167216,1,2,9,0,0,2026-12-03T00:00:00.000Z!fsrs,2030-06-04T00:00:00.000Z,1305,1304.63448952,1,2,9,0,0,2026-11-07T00:00:00.000Z!fsrs,2030-06-28T00:00:00.000Z,1321,1320.72713296,1,2,9,0,0,2026-11-15T00:00:00.000Z!2027-01-24,345,349!fsrs,2030-10-11T00:00:00.000Z,1405,1404.76144464,1,2,9,0,0,2026-12-06T00:00:00.000Z!2026-12-28,325,349!2027-01-24,345,349!2027-01-22,343,349!2027-01-31,352,349-->
+{@{Other languages}@} adopt {@{similar concepts}@}: {@{Haskell}@}'s {@{built-in type classes}@}, {@{Rust}@}'s {@{traits}@}, and {@{emerging features}@} in {@{Agda, Lean, and OCaml}@}. In {@{Scala}@} {@{the mechanism is realized}@} through {@{contextual parameters (`using`) and implicit resolution}@}, giving programmers {@{fine-grained control over polymorphic behaviour}@}. <!--SR:!fsrs,2030-06-08T00:00:00.000Z,1305,1304.63448952,1,2,9,0,0,2026-11-11T00:00:00.000Z!fsrs,2030-08-02T00:00:00.000Z,1349,1348.82166006,1,2,9,0,0,2026-11-22T00:00:00.000Z!fsrs,2030-12-27T00:00:00.000Z,1464,1464.01820948,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-09-26T00:00:00.000Z,1393,1392.80167216,1,2,9,0,0,2026-12-03T00:00:00.000Z!fsrs,2030-06-04T00:00:00.000Z,1305,1304.63448952,1,2,9,0,0,2026-11-07T00:00:00.000Z!fsrs,2030-06-28T00:00:00.000Z,1321,1320.72713296,1,2,9,0,0,2026-11-15T00:00:00.000Z!2027-01-24,345,349!fsrs,2030-10-11T00:00:00.000Z,1405,1404.76144464,1,2,9,0,0,2026-12-06T00:00:00.000Z!2026-12-28,325,349!2027-01-24,345,349!2027-01-22,343,349!2027-01-31,352,349-->
 
 ### type class pattern
 
@@ -411,7 +411,7 @@ With {@{such `given` instances}@} in scope {@{a polymorphic method}@} can be wri
 >   xs.sorted // uses `ord` for comparison
 > ```
 >
-> {@{The compiler}@} resolves {@{the appropriate `Ordering[A]` at compile time}@}. <!--SR:!2026-12-31,327,349!fsrs,2029-10-08T00:00:00.000Z,1103,1103.2172026,1,2,9,0,0,2026-10-01T00:00:00.000Z!2026-12-22,320,349!fsrs,2030-09-11T00:00:00.000Z,1381,1380.82721279,1,2,9,0,0,2026-11-30T00:00:00.000Z-->
+> {@{The compiler}@} resolves {@{the appropriate `Ordering[A]` at compile time}@}. <!--SR:!2026-12-31,327,349!fsrs,2029-10-08T00:00:00.000Z,1103,1103.2172026,1,2,9,0,0,2026-10-01T00:00:00.000Z!fsrs,2030-12-28T00:00:00.000Z,1465,1465.45009169,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-09-11T00:00:00.000Z,1381,1380.82721279,1,2,9,0,0,2026-11-30T00:00:00.000Z-->
 
 ### retroactive extension
 
@@ -450,9 +450,9 @@ With {@{such `given` instances}@} in scope {@{a polymorphic method}@} can be wri
 >     def >(y: A)   = compare(x, y) > 0
 >     def >=(y: A)  = compare(x, y) >= 0
 > ```
-<!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+<!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2027-01-25T00:00:00.000Z,32,32.01322223,1,2,2,0,0,2026-12-24T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-With {@{an `Ordering[T]` in scope}@} one can {@{write}@}: <!--SR:!fsrs,2029-10-22T00:00:00.000Z,1115,1114.75652523,1,2,9,0,0,2026-10-03T00:00:00.000Z!2026-12-24,321,349-->
+With {@{an `Ordering[T]` in scope}@} one can {@{write}@}: <!--SR:!fsrs,2029-10-22T00:00:00.000Z,1115,1114.75652523,1,2,9,0,0,2026-10-03T00:00:00.000Z!fsrs,2030-12-27T00:00:00.000Z,1464,1464.34491303,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 > [!example] __type class extension methods usage__
 >
@@ -486,9 +486,9 @@ With {@{an `Ordering[T]` in scope}@} one can {@{write}@}: <!--SR:!fsrs,2029-10-2
 >
 > {@{`class Ord`}@} specifies {@{how values of any type `a` can be compared}@}. <!--SR:!2027-04-07,408,370!2027-03-12,388,370!2027-03-27,399,370!2027-03-25,397,370!2027-03-21,394,370!2027-03-11,387,370-->
 
-{@{`class Ord`}@} specifies {@{how values of any type `a` can be compared}@}. Because {@{the mechanism is built-in}@}, Haskell's {@{type-class system}@} is {@{simpler to reason about}@} than Scala's {@{more general contextual parameters}@}. <!--SR:!2027-04-02,404,371!2027-03-22,395,371!2027-04-12,413,371!2026-12-21,301,351!2027-04-10,411,371!2027-03-23,396,371-->
+{@{`class Ord`}@} specifies {@{how values of any type `a` can be compared}@}. Because {@{the mechanism is built-in}@}, Haskell's {@{type-class system}@} is {@{simpler to reason about}@} than Scala's {@{more general contextual parameters}@}. <!--SR:!2027-04-02,404,371!2027-03-22,395,371!2027-04-12,413,371!fsrs,2030-10-25T00:00:00.000Z,1401,1401.37558726,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-04-10,411,371!2027-03-23,396,371-->
 
-{@{Modern systems such as Rust}@} have adopted {@{an analogous construct}@}: the language offers {@{_traits_}@}, which are {@{essentially type classes}@}. {@{A typical Rust trait}@} that {@{mirrors `Ord`}@} looks like: <!--SR:!2026-12-24,321,349!fsrs,2030-09-06T00:00:00.000Z,1377,1376.83234312,1,2,9,0,0,2026-11-29T00:00:00.000Z!fsrs,2028-08-03T00:00:00.000Z,756,756.20650093,1,2,8,0,0,2026-07-09T00:00:00.000Z!2027-01-29,350,349!fsrs,2030-07-29T00:00:00.000Z,1349,1348.82166006,1,2,9,0,0,2026-11-18T00:00:00.000Z!2027-01-22,343,349-->
+{@{Modern systems such as Rust}@} have adopted {@{an analogous construct}@}: the language offers {@{_traits_}@}, which are {@{essentially type classes}@}. {@{A typical Rust trait}@} that {@{mirrors `Ord`}@} looks like: <!--SR:!fsrs,2030-12-27T00:00:00.000Z,1464,1464.34491303,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-09-06T00:00:00.000Z,1377,1376.83234312,1,2,9,0,0,2026-11-29T00:00:00.000Z!fsrs,2028-08-03T00:00:00.000Z,756,756.20650093,1,2,8,0,0,2026-07-09T00:00:00.000Z!2027-01-29,350,349!fsrs,2030-07-29T00:00:00.000Z,1349,1348.82166006,1,2,9,0,0,2026-11-18T00:00:00.000Z!2027-01-22,343,349-->
 
 > [!example] __type class in Rust__
 >
@@ -690,6 +690,6 @@ Replacing {@{a method signature ending in `/* ... */ (using Viewers): T`}@} with
 > type Viewed[T] = Viewers ?=> T
 > def rankings: Viewed[List[Paper]]
 > ```
-<!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+<!--SR:!fsrs,2027-01-25T00:00:00.000Z,32,32.01322223,1,2,2,0,0,2026-12-24T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 It trades {@{a term for a type}@}. Originally, the developer writes {@{the required implicit _type_ (`Viewers`)}@}, and {@{the compiler supplies the actual value}@}. Now with {@{implicit function types}@}, the developer writes {@{the _return type_ (`Viewed[List[Paper]]`)}@}, and the compiler {@{_additionally_ infers implicit function parameters before inferring its actual value}@}. <!--SR:!fsrs,2028-05-26T09:58:24.414Z,712,711.52185524,1,2,8,0,0,2026-06-14T09:58:24.414Z!fsrs,2028-04-29T05:18:42.229Z,694,694.12578032,1,2,8,0,0,2026-06-05T05:18:42.229Z!fsrs,2028-04-02T05:14:26.923Z,667,667.09117179,1,2,8,0,0,2026-06-05T05:14:26.923Z!fsrs,2028-04-21T05:22:20.239Z,686,686.17512362,1,2,8,0,0,2026-06-05T05:22:20.239Z!fsrs,2028-04-08T05:22:27.064Z,673,673.49403934,1,2,8,0,0,2026-06-05T05:22:27.064Z!fsrs,2028-04-23T05:14:23.042Z,688,687.78683449,1,2,8,0,0,2026-06-05T05:14:23.042Z-->

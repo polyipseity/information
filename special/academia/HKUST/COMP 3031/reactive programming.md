@@ -83,7 +83,7 @@ In {@{the classic _observer_ pattern}@}, {@{a model publishes events to interest
 
 {@{The observer style}@} is {@{_imperative_}@}: handlers are {@{side-effecting and tightly couple views to model state}@}. They must be {@{registered manually}@}, and concurrency can introduce {@{subtle bugs when notifications arrive while an update is in progress}@}. <!--SR:!2026-12-28,268,330!2026-12-27,268,330!2027-01-01,272,330!2027-02-06,285,330!2027-01-14,282,330-->
 
-{@{A more compositional approach}@} treats {@{events as first-class values}@} and chains {@{them with combinators such as `map`, `filter` or `scan`}@}. This removes the need for {@{explicit subscription lists}@} and makes it easier to {@{reason about data flow}@}. <!--SR:!2026-12-27,268,330!fsrs,2030-01-10T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-11T00:00:00.000Z!2026-12-24,265,330!2027-01-11,278,330!2027-02-13,292,330-->
+{@{A more compositional approach}@} treats {@{events as first-class values}@} and chains {@{them with combinators such as `map`, `filter` or `scan`}@}. This removes the need for {@{explicit subscription lists}@} and makes it easier to {@{reason about data flow}@}. <!--SR:!2026-12-27,268,330!fsrs,2030-01-10T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-11T00:00:00.000Z!fsrs,2030-03-03T00:00:00.000Z,1165,1164.5679841,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-11,278,330!2027-02-13,292,330-->
 
 ## functional reactive programming
 
@@ -197,7 +197,7 @@ FRP describes programs that react {@{to sequences of events or signals}@}. {@{A 
 
 ### signal implementation
 
-{@{The core of a Scala FRP library}@} is {@{the `Signal` abstraction and its mutable variant `Var`}@}. {@{A `Signal[T]`}@} represents {@{a value that can change over time}@}; {@{a `Var[T]`}@} extends {@{it with an `update` method}@} so callers can {@{re-define the underlying expression}@}. {@{The implementation hides details}@} inside {@{the companion object `frp.Signal`}@}. <!--SR:!fsrs,2029-12-21T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-12-06T00:00:00.000Z!2027-02-10,289,330!2026-12-30,270,330!2026-12-21,262,330!2026-12-20,261,330!2027-01-11,280,330!2027-01-01,272,330!fsrs,2030-01-10T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-11T00:00:00.000Z!fsrs,2029-12-04T00:00:00.000Z,1099,1099.36699517,1,2,9,0,0,2026-12-01T00:00:00.000Z-->
+{@{The core of a Scala FRP library}@} is {@{the `Signal` abstraction and its mutable variant `Var`}@}. {@{A `Signal[T]`}@} represents {@{a value that can change over time}@}; {@{a `Var[T]`}@} extends {@{it with an `update` method}@} so callers can {@{re-define the underlying expression}@}. {@{The implementation hides details}@} inside {@{the companion object `frp.Signal`}@}. <!--SR:!fsrs,2029-12-21T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-12-06T00:00:00.000Z!2027-02-10,289,330!2026-12-30,270,330!fsrs,2030-02-26T00:00:00.000Z,1160,1160.33732895,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-02-25T00:00:00.000Z,1159,1158.91993301,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-11,280,330!2027-01-01,272,330!fsrs,2030-01-10T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-11T00:00:00.000Z!fsrs,2029-12-04T00:00:00.000Z,1099,1099.36699517,1,2,9,0,0,2026-12-01T00:00:00.000Z-->
 
 > [!example] __FRP interface__
 >
@@ -228,7 +228,7 @@ FRP describes programs that react {@{to sequences of events or signals}@}. {@{A 
 > ```
 <!--SR:!2027-01-08,277,330!2027-01-18,285,330!2027-01-12,280,330!2027-01-01,272,330-->
 
-{@{The presented implementation}@} is {@{a minimal, imperative-style FRP}@} that works for {@{discrete signals}@}. It does not guarantee {@{thread safety}@} and treats {@{continuous values only by sampling}@}. {@{More sophisticated libraries}@} add {@{pure propagation, event streams, and continuous time support}@}. <!--SR:!fsrs,2030-01-08T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-09T00:00:00.000Z!2027-01-06,276,330!2026-12-27,268,330!2027-01-10,279,330!2027-01-06,276,330!2027-01-01,272,330!2026-12-21,263,330-->
+{@{The presented implementation}@} is {@{a minimal, imperative-style FRP}@} that works for {@{discrete signals}@}. It does not guarantee {@{thread safety}@} and treats {@{continuous values only by sampling}@}. {@{More sophisticated libraries}@} add {@{pure propagation, event streams, and continuous time support}@}. <!--SR:!fsrs,2030-01-08T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-09T00:00:00.000Z!2027-01-06,276,330!2026-12-27,268,330!2027-01-10,279,330!2027-01-06,276,330!2027-01-01,272,330!fsrs,2030-03-02T00:00:00.000Z,1164,1164.15719961,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 #### dependency tracking
 
@@ -257,7 +257,7 @@ When {@{a signal is read}@}, it registers {@{the calling signal as an observer}@
 > ```
 <!--SR:!2027-01-12,281,330!2027-01-10,279,330!2027-01-06,276,330!fsrs,2030-01-10T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-11T00:00:00.000Z!2027-02-12,291,330!fsrs,2029-12-21T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-12-06T00:00:00.000Z!2027-02-10,289,330-->
 
-To know {@{on whose behalf a signal expression is evaluated}@}, each signal must record {@{the _caller_ that triggered its computation}@}. {@{The straightforward approach}@} is to thread {@{an explicit `Signal.Observer` argument through every call}@}: replace {@{`expr: () => T` with `expr: Signal.Observer => T`}@}. During evaluation, `s()` {@{would be rewritten as `s(caller)`}@}, where `caller` {@{denotes the signal that requested the value}@}. This technique {@{works but introduces a lot of boilerplate and is easy to misuse}@}. Scala solves it by treating {@{the caller as an _implicit_ using argument}@}. With {@{`def expr: (using Signal.Observer) => T`}@} (not {@{valid Scala syntax}@}) the compiler {@{automatically supplies the current observer}@}, making signal definitions look like {@{ordinary code while still wiring up dependencies}@}. <!--SR:!fsrs,2030-01-08T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-09T00:00:00.000Z!2027-01-06,276,330!2027-02-10,289,330!2026-12-22,263,330!2026-12-29,269,330!2027-01-13,281,330!2027-02-14,293,330!2027-01-17,285,330!2027-01-17,284,330!fsrs,2030-01-08T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-09T00:00:00.000Z!2027-01-12,279,330!2027-02-09,288,330!fsrs,2030-01-31T00:00:00.000Z,1142,1141.61620684,1,2,9,0,0,2026-12-16T00:00:00.000Z-->
+To know {@{on whose behalf a signal expression is evaluated}@}, each signal must record {@{the _caller_ that triggered its computation}@}. {@{The straightforward approach}@} is to thread {@{an explicit `Signal.Observer` argument through every call}@}: replace {@{`expr: () => T` with `expr: Signal.Observer => T`}@}. During evaluation, `s()` {@{would be rewritten as `s(caller)`}@}, where `caller` {@{denotes the signal that requested the value}@}. This technique {@{works but introduces a lot of boilerplate and is easy to misuse}@}. Scala solves it by treating {@{the caller as an _implicit_ using argument}@}. With {@{`def expr: (using Signal.Observer) => T`}@} (not {@{valid Scala syntax}@}) the compiler {@{automatically supplies the current observer}@}, making signal definitions look like {@{ordinary code while still wiring up dependencies}@}. <!--SR:!fsrs,2030-01-08T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-09T00:00:00.000Z!2027-01-06,276,330!2027-02-10,289,330!fsrs,2030-02-28T00:00:00.000Z,1162,1161.75102421,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-29,269,330!2027-01-13,281,330!2027-02-14,293,330!2027-01-17,285,330!2027-01-17,284,330!fsrs,2030-01-08T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-09T00:00:00.000Z!2027-01-12,279,330!2027-02-09,288,330!fsrs,2030-01-31T00:00:00.000Z,1142,1141.61620684,1,2,9,0,0,2026-12-16T00:00:00.000Z-->
 
 > [!example] __implicit caller injection__
 >
@@ -275,7 +275,7 @@ To know {@{on whose behalf a signal expression is evaluated}@}, each signal must
 > ```
 <!--SR:!2027-02-12,291,330!fsrs,2030-01-08T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-09T00:00:00.000Z!fsrs,2030-01-08T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-09T00:00:00.000Z!2027-02-07,286,330!2027-02-11,290,330!2027-01-15,282,330!fsrs,2030-01-08T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-09T00:00:00.000Z!2027-02-04,283,330-->
 
-{@{The `noObserver` value}@} in {@{the companion object of `Signal`}@} provides {@{a default `Signal.Observer` context for top-level evaluations}@}, ensuring that {@{a signal can be read from ordinary code}@}. <!--SR:!2027-01-06,276,330!2027-02-11,290,330!2026-12-20,262,330!2027-02-11,290,330-->
+{@{The `noObserver` value}@} in {@{the companion object of `Signal`}@} provides {@{a default `Signal.Observer` context for top-level evaluations}@}, ensuring that {@{a signal can be read from ordinary code}@}. <!--SR:!2027-01-06,276,330!2027-02-11,290,330!fsrs,2030-03-01T00:00:00.000Z,1163,1162.74017423,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-02-11,290,330-->
 
 > [!example] __default `Signal.Observer`__
 >

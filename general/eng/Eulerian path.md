@@ -178,7 +178,7 @@ It is possible to {@{have a [directed graph](directed%20graph.md) that has all e
 - [handshaking lemma](handshaking%20lemma.md), ::@:: proven by Euler in his original paper, showing that any undirected connected graph has an even number of odd-degree vertices <!--SR:!2028-07-24,1037,350!2028-02-26,897,330-->
 - [Hamiltonian path](Hamiltonian%20path.md) – ::@:: a path that visits each _vertex_ exactly once. <!--SR:!2030-10-17,1717,382!2029-09-16,1302,362-->
 - [route inspection problem](Chinese%20postman%20problem.md), ::@:: search for the shortest path that visits all edges, possibly repeating edges if an Eulerian path does not exist. <!--SR:!2029-02-21,1216,362!2031-04-22,1866,382-->
-- [Veblen's theorem](Veblen's%20theorem.md), ::@:: which states that graphs with even vertex degree can be partitioned into edge-disjoint cycles regardless of their connectivity <!--SR:!2031-07-05,1925,382!2026-12-22,518,310-->
+- [Veblen's theorem](Veblen's%20theorem.md), ::@:: which states that graphs with even vertex degree can be partitioned into edge-disjoint cycles regardless of their connectivity <!--SR:!2031-07-05,1925,382!fsrs,2032-04-30T00:00:00.000Z,1954,1953.91517678,1,2,10,0,0,2026-12-24T00:00:00.000Z-->
 
 ## notes
 

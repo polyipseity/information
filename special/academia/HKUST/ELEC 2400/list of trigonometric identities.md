@@ -76,7 +76,7 @@ One cosine plus one sine at the same frequency collapses into a single cosine, $
 Flashcards for this section are as follows:
 
 - sums of sinusoids / two cosines: how does $\cos A + \cos B$ collapse? ::@:: $\cos A + \cos B = 2\cos\frac{A + B}{2}\cos\frac{A - B}{2}$, one cosine at the mean angle modulated by half the difference. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
-- sums of sinusoids / two sines: how does $\sin A + \sin B$ collapse? ::@:: $\sin A + \sin B = 2\sin\frac{A + B}{2}\cos\frac{A - B}{2}$. <!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- sums of sinusoids / two sines: how does $\sin A + \sin B$ collapse? ::@:: $\sin A + \sin B = 2\sin\frac{A + B}{2}\cos\frac{A - B}{2}$. <!--SR:!fsrs,2027-01-25T00:00:00.000Z,32,32.01322223,1,2,2,0,0,2026-12-24T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - sums of sinusoids / cosine plus sine: how does $a\cos\theta + b\sin\theta$ collapse, and what are the two quantities? ::@:: Into $\sqrt{a^2 + b^2}\cos\left(\theta - \phi\right)$ with $\phi = \tan^{-1}\left(b/a\right)$ in the quadrant of $(a, b)$: the magnitude and the phase of the sum phasor. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## quarter and half turns

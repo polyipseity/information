@@ -129,7 +129,7 @@ To {@{protect against soil loads}@}, {@{retaining structures are built and weep 
 
 #### seismic load
 
-{@{Seismic load}@} are {@{caused by [earthquakes](earthquake.md)}@}. It can induce {@{both horizontal and vertical load on structures}@}. <!--SR:!2032-06-22,2245,330!2026-12-20,729,340!fsrs,2029-07-14T00:00:00.000Z,952,951.94108585,1,2,7,0,0,2026-12-05T00:00:00.000Z-->
+{@{Seismic load}@} are {@{caused by [earthquakes](earthquake.md)}@}. It can induce {@{both horizontal and vertical load on structures}@}. <!--SR:!2032-06-22,2245,330!fsrs,2034-12-19T00:00:00.000Z,2917,2916.75569054,1,2,11,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-07-14T00:00:00.000Z,952,951.94108585,1,2,7,0,0,2026-12-05T00:00:00.000Z-->
 
 {@{The consequences}@} are {@{partial or complete collapse}@} of {@{structural elements or entire buildings}@}. <!--SR:!2027-10-16,939,330!fsrs,2028-07-26T00:00:00.000Z,664,663.84023351,1,2,8,0,0,2026-10-01T00:00:00.000Z!fsrs,2028-08-29T00:00:00.000Z,692,692.47822021,1,2,8,0,0,2026-10-07T00:00:00.000Z-->
 

@@ -35,7 +35,7 @@ A packet that arrives for a full queue is dropped. The router stays work-conserv
 
 Flashcards for this section are as follows:
 
-- queue per flow: how many queues does a fair queuing router keep? ::@:: One per flow. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z-->
+- queue per flow: how many queues does a fair queuing router keep? ::@:: One per flow. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2027-01-11T00:00:00.000Z,18,18.1678499,2.11121424,2,2,0,0,2026-12-24T00:00:00.000Z-->
 - round robin: how does the scheduler choose among the queues? ::@:: It serves them in turn, one after another. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - full queue: what happens to a packet that arrives for a queue with no room? ::@:: It is dropped, as in any other queue. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - weighted queues, drawn: ![three coloured flows arriving at a router funnel, each into its own queue weighted w1, w2 or w3, with each queue served at rate R1, R2 or R3 into one link of rate R](../../../../archives/Wikimedia%20Commons/QoS%20weighted%20fair%20queuing.svg) ::@:: One queue per flow, a weight on each queue, each queue served at its own reserved rate into the one shared link. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->

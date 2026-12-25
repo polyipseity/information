@@ -21,7 +21,7 @@ tags:
 
 ## motivation
 
-In {@{many search problems}@} one only needs {@{a small fragment of a potentially huge or infinite space}@}.  {@{Lazy evaluation}@} enable {@{algorithms such as breadth-first search or prime generation}@} to generate {@{successors on demand}@} without {@{allocating the entire search tree}@}.  This leads to {@{substantial savings in both time and memory}@}, as illustrated by {@{the prime example below}@}: {@{only the first few numbers are inspected}@} until {@{the second prime is found}@}. <!--SR:!fsrs,2030-09-01T00:00:00.000Z,1371,1371.11609951,1,2,9,0,0,2026-11-30T00:00:00.000Z!2027-01-16,339,345!fsrs,2030-07-22T00:00:00.000Z,1338,1338.10218951,1,2,9,0,0,2026-11-22T00:00:00.000Z!fsrs,2030-07-22T00:00:00.000Z,1338,1338.10218951,1,2,9,0,0,2026-11-22T00:00:00.000Z!2026-12-24,321,345!2026-12-30,325,345!fsrs,2030-07-28T00:00:00.000Z,1343,1343.48217174,1,2,9,0,0,2026-11-23T00:00:00.000Z!fsrs,2030-09-03T00:00:00.000Z,1371,1371.11609951,1,2,9,0,0,2026-12-02T00:00:00.000Z!fsrs,2030-04-21T00:00:00.000Z,1267,1266.62765366,1,2,9,0,0,2026-11-01T00:00:00.000Z!2027-01-09,333,345-->
+In {@{many search problems}@} one only needs {@{a small fragment of a potentially huge or infinite space}@}.  {@{Lazy evaluation}@} enable {@{algorithms such as breadth-first search or prime generation}@} to generate {@{successors on demand}@} without {@{allocating the entire search tree}@}.  This leads to {@{substantial savings in both time and memory}@}, as illustrated by {@{the prime example below}@}: {@{only the first few numbers are inspected}@} until {@{the second prime is found}@}. <!--SR:!fsrs,2030-09-01T00:00:00.000Z,1371,1371.11609951,1,2,9,0,0,2026-11-30T00:00:00.000Z!2027-01-16,339,345!fsrs,2030-07-22T00:00:00.000Z,1338,1338.10218951,1,2,9,0,0,2026-11-22T00:00:00.000Z!fsrs,2030-07-22T00:00:00.000Z,1338,1338.10218951,1,2,9,0,0,2026-11-22T00:00:00.000Z!fsrs,2030-12-09T00:00:00.000Z,1446,1445.72871363,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-30,325,345!fsrs,2030-07-28T00:00:00.000Z,1343,1343.48217174,1,2,9,0,0,2026-11-23T00:00:00.000Z!fsrs,2030-09-03T00:00:00.000Z,1371,1371.11609951,1,2,9,0,0,2026-12-02T00:00:00.000Z!fsrs,2030-04-21T00:00:00.000Z,1267,1266.62765366,1,2,9,0,0,2026-11-01T00:00:00.000Z!2027-01-09,333,345-->
 
 ## lazy list
 
@@ -36,7 +36,7 @@ In Scala {@{a _lazy list_}@} ({@{`scala.collection.immutable.LazyList`}@}, forme
 - `LazyList.head` ::@:: The first element, which may be computed lazily. <!--SR:!fsrs,2030-08-29T00:00:00.000Z,1367,1367.17336032,1,2,9,0,0,2026-12-01T00:00:00.000Z!fsrs,2030-11-03T00:00:00.000Z,1418,1418.305204,1,2,9,0,0,2026-12-16T00:00:00.000Z-->
 - `LazyList.tail` ::@:: A _by-name_ parameter that represents the rest of the list; it is evaluated only when needed and its result is memoised so that subsequent accesses reuse the same value. <!--SR:!fsrs,2030-03-28T00:00:00.000Z,1248,1248.10391817,1,2,9,0,0,2026-10-27T00:00:00.000Z!fsrs,2030-09-06T00:00:00.000Z,1375,1375.05727587,1,2,9,0,0,2026-12-01T00:00:00.000Z-->
 
-{@{The standard implementation}@} in Scala keeps {@{a lazy `state` field}@} that holds either {@{an empty state or a cons cell with head and tail}@}.  {@{This state}@} is computed {@{on first access, cached, and never recomputed}@}. <!--SR:!2026-12-22,319,345!2027-01-08,332,345!2026-12-29,325,345!2027-01-03,328,345!fsrs,2030-10-19T00:00:00.000Z,1407,1406.52923463,1,2,9,0,0,2026-12-12T00:00:00.000Z-->
+{@{The standard implementation}@} in Scala keeps {@{a lazy `state` field}@} that holds either {@{an empty state or a cons cell with head and tail}@}.  {@{This state}@} is computed {@{on first access, cached, and never recomputed}@}. <!--SR:!fsrs,2030-12-06T00:00:00.000Z,1443,1442.88748209,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-08,332,345!2026-12-29,325,345!2027-01-03,328,345!fsrs,2030-10-19T00:00:00.000Z,1407,1406.52923463,1,2,9,0,0,2026-12-12T00:00:00.000Z-->
 
 ### lazy list construction
 
@@ -49,7 +49,7 @@ In Scala {@{a _lazy list_}@} ({@{`scala.collection.immutable.LazyList`}@}, forme
 > ```Scala
 > val xs = LazyList.cons(1, LazyList.cons(2, LazyList.empty))
 > ```
-<!--SR:!fsrs,2030-10-19T00:00:00.000Z,1407,1406.52923463,1,2,9,0,0,2026-12-12T00:00:00.000Z!2026-12-20,317,345!2027-01-12,335,345!fsrs,2030-07-01T00:00:00.000Z,1324,1323.69389251,1,2,9,0,0,2026-11-15T00:00:00.000Z-->
+<!--SR:!fsrs,2030-10-19T00:00:00.000Z,1407,1406.52923463,1,2,9,0,0,2026-12-12T00:00:00.000Z!fsrs,2030-12-03T00:00:00.000Z,1440,1440.03430107,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-12,335,345!fsrs,2030-07-01T00:00:00.000Z,1324,1323.69389251,1,2,9,0,0,2026-11-15T00:00:00.000Z-->
 
 or {@{more conveniently}@} via {@{the factory syntax}@}, in which {@{parameters are by-value \(eager\)}@}: <!--SR:!fsrs,2029-12-17T00:00:00.000Z,1165,1164.5679841,1,2,9,0,0,2026-10-09T00:00:00.000Z!fsrs,2030-07-09T00:00:00.000Z,1328,1327.65494695,1,2,9,0,0,2026-11-19T00:00:00.000Z!2026-12-29,325,345-->
 
@@ -85,7 +85,7 @@ or {@{more conveniently}@} via {@{the factory syntax}@}, in which {@{parameters 
 > ```
 <!--SR:!fsrs,2030-11-14T00:00:00.000Z,1426,1426.14815829,1,2,9,0,0,2026-12-19T00:00:00.000Z!fsrs,2030-01-20T00:00:00.000Z,1191,1191.26470738,1,2,9,0,0,2026-10-17T00:00:00.000Z!fsrs,2030-10-29T00:00:00.000Z,1414,1414.38144845,1,2,9,0,0,2026-12-15T00:00:00.000Z-->
 
-{@{A hand-rolled recursive function}@} illustrates {@{the laziness}@}: <!--SR:!2026-12-21,318,345!2026-12-30,325,345-->
+{@{A hand-rolled recursive function}@} illustrates {@{the laziness}@}: <!--SR:!fsrs,2030-12-04T00:00:00.000Z,1441,1441.46247952,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-30,325,345-->
 
 > [!example] __lazy construction__
 >
@@ -358,7 +358,7 @@ Under {@{the class `Pouring`}@}, {@{all glasses and possible moves}@} are {@{gen
 > ```
 <!--SR:!fsrs,2030-03-23T00:00:00.000Z,1244,1244.10763092,1,2,9,0,0,2026-10-26T00:00:00.000Z!fsrs,2030-07-24T00:00:00.000Z,1340,1339.52785678,1,2,9,0,0,2026-11-22T00:00:00.000Z!2027-01-03,328,345-->
 
-{@{A sequence of solution paths}@} is obtained by {@{filtering paths that reach the target amount}@}: <!--SR:!2027-01-18,340,345!2026-12-23,320,345-->
+{@{A sequence of solution paths}@} is obtained by {@{filtering paths that reach the target amount}@}: <!--SR:!2027-01-18,340,345!fsrs,2030-12-07T00:00:00.000Z,1444,1444.30964273,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 > [!example] __water pouring problem solution__
 >

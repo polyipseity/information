@@ -33,7 +33,7 @@ An agent's turn has three steps. It thinks about what to do next. It acts by cal
 
 Flashcards for this section are as follows:
 
-- an agent's turn: which three steps repeat, and what ends the loop? ::@:: Think, act and observe. A turn that calls no tool is the answer, so the loop ends. <!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- an agent's turn: which three steps repeat, and what ends the loop? ::@:: Think, act and observe. A turn that calls no tool is the answer, so the loop ends. <!--SR:!fsrs,2027-01-25T00:00:00.000Z,32,32.01322223,1,2,2,0,0,2026-12-24T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - inside the loop, what does the observe step pass on, and where does it go? ::@:: The tool's result, which opens the next turn. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 ## tool set

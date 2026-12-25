@@ -73,7 +73,7 @@ Giffen goods are {@{difficult to study}@} because {@{the definition requires a n
 
 {@{The Giffen nature of the Irish potato}@} was also {@{later discredited}@} by {@{[Sherwin Rosen](Sherwin%20Rosen.md) of the [University of Chicago](University%20of%20Chicago.md)}@} in {@{his 1999 paper _Potato Paradoxes_}@}.<sup>[\[12\]](#^ref-12)</sup> Rosen showed that {@{the phenomenon could be explained by a normal [demand](supply%20and%20demand.md) model}@}. <!--SR:!2028-12-03,1146,350!2029-05-16,1274,350!2027-05-18,676,329!2028-03-08,906,330!2029-01-03,1169,350-->
 
-{@{Charles Read}@} has shown {@{with quantitative evidence that [bacon](bacon.md) pigs showed Giffen-style behaviour}@} during the Irish Famine, but {@{that potatoes did not}@}.<sup>[\[13\]](#^ref-13)</sup><sup>[\[14\]](#^ref-14)</sup> <!--SR:!2029-07-01,1311,350!2026-12-22,557,310!2028-12-09,1151,350-->
+{@{Charles Read}@} has shown {@{with quantitative evidence that [bacon](bacon.md) pigs showed Giffen-style behaviour}@} during the Irish Famine, but {@{that potatoes did not}@}.<sup>[\[13\]](#^ref-13)</sup><sup>[\[14\]](#^ref-14)</sup> <!--SR:!2029-07-01,1311,350!fsrs,2032-09-05T00:00:00.000Z,2082,2082.02539853,1,2,10,0,0,2026-12-24T00:00:00.000Z!2028-12-09,1151,350-->
 
 ### other proposed examples
 

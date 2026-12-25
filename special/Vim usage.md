@@ -87,7 +87,7 @@ See also [Vim help files](https://vimhelp.org/).
 - repeat last search reversed ::@:: N <!--SR:!2032-11-23,2731,333!2027-07-07,1088,288-->
 - repeat last search forward ::@:: /\<Enter\> <!--SR:!2027-06-26,1080,293!2027-09-29,1159,293-->
 - repeat last search backward ::@:: ?\<Enter\> <!--SR:!2029-10-17,1826,313!2031-11-16,2257,288-->
-- substitute (pattern) with (string) in \[range=.\] with \[flags\] ::@:: :\[range\]s\[ubstitute\]/(pattern)/(string)/\[flags\]\<Enter\> <!--SR:!2031-02-08,2118,293!2026-12-23,1021,333-->
+- substitute (pattern) with (string) in \[range=.\] with \[flags\] ::@:: :\[range\]s\[ubstitute\]/(pattern)/(string)/\[flags\]\<Enter\> <!--SR:!2031-02-08,2118,293!fsrs,2037-06-11T00:00:00.000Z,3822,3822.37943506,1,2,11,0,0,2026-12-24T00:00:00.000Z-->
 
 ## command
 

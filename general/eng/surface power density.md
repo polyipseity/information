@@ -9,7 +9,7 @@ tags:
 
 # surface power density
 
-In [physics](physics.md) and [engineering](engineering.md), __surface power density__ is {@{[power](power%20(physics).md) per unit [area](area.md)}@}. <!--SR:!2026-12-21,686,330-->
+In [physics](physics.md) and [engineering](engineering.md), __surface power density__ is {@{[power](power%20(physics).md) per unit [area](area.md)}@}. <!--SR:!fsrs,2034-04-22T00:00:00.000Z,2676,2676.34431435,1,2,10,0,0,2026-12-24T00:00:00.000Z-->
 
 ## references
 

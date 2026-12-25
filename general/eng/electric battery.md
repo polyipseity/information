@@ -116,7 +116,7 @@ return chain.from_iterable([r.value for r in results])
 
 <!--pytextgen generate section="aa92"--><!-- The following content is generated at 2024-01-04T20:17:51.686624+08:00. Any edits will be overridden! -->
 
-- _(begin)_→::@::←[alkaline](alkaline%20battery.md) <!--SR:!2026-12-24,979,330!2028-09-26,1564,350-->
+- _(begin)_→::@::←[alkaline](alkaline%20battery.md) <!--SR:!fsrs,2036-12-18T00:00:00.000Z,3647,3646.88690575,1,2,11,0,0,2026-12-24T00:00:00.000Z!2028-09-26,1564,350-->
 - [alkaline](alkaline%20battery.md)→::@::←[silver oxide](silver%20oxide%20battery.md) <!--SR:!2035-12-29,3616,350!2036-10-24,3833,350-->
 - [silver oxide](silver%20oxide%20battery.md)→::@::←[zinc–carbon](zinc–carbon%20battery.md)/zinc–chloride <!--SR:!2035-05-12,3433,350!2030-08-30,1851,310-->
 - [zinc–carbon](zinc–carbon%20battery.md)/zinc–chloride→::@::←_(end)_ <!--SR:!2028-01-02,1354,350!2027-03-29,397,310-->

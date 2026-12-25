@@ -53,7 +53,7 @@ __Nonprobability sampling__ is {@{any sampling method where some elements of the
 
 - see: [sampling error](sampling%20error.md)
 
-Survey results are {@{typically subject to some error}@}. Total errors can be classified into {@{sampling errors and non-sampling errors}@}. The term "error" here includes {@{systematic biases as well as random errors}@}. <!--SR:!2028-09-16,1149,350!2026-12-21,640,330!2029-02-09,1262,350-->
+Survey results are {@{typically subject to some error}@}. Total errors can be classified into {@{sampling errors and non-sampling errors}@}. The term "error" here includes {@{systematic biases as well as random errors}@}. <!--SR:!2028-09-16,1149,350!fsrs,2033-11-16T00:00:00.000Z,2519,2519.03660244,1,2,10,0,0,2026-12-24T00:00:00.000Z!2029-02-09,1262,350-->
 
 ### sampling errors and biases
 

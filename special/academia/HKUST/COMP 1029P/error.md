@@ -19,7 +19,7 @@ Runtime errors occur when {@{something error or unexpected}@} happens. The progr
 
 ## catching errors
 
-Sometimes, we can {@{handle some errors using `try...except...else`}@}. It consists of {@{a statement block, and one or more error types \(optional\), error names \(optional\)}@}, {@{error handler statement blocks, and a no-error statement block \(optional\)}@}: <!--SR:!2026-12-22,796,330!2031-03-16,1965,330!2027-05-13,467,383-->
+Sometimes, we can {@{handle some errors using `try...except...else`}@}. It consists of {@{a statement block, and one or more error types \(optional\), error names \(optional\)}@}, {@{error handler statement blocks, and a no-error statement block \(optional\)}@}: <!--SR:!fsrs,2035-04-27T00:00:00.000Z,3046,3045.6781356,1,2,11,0,0,2026-12-24T00:00:00.000Z!2031-03-16,1965,330!2027-05-13,467,383-->
 
 ```Python
 try:

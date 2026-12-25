@@ -22,7 +22,7 @@ tags:
 
 ## geometric domain
 
-{@{A signal $s(t)$}@} can be described in {@{time domain, frequency domain, or geometric domain}@}; the first two are {@{special cases of the geometric domain}@}. <!--SR:!2027-03-28,370,364!2026-12-21,287,345!2027-02-14,333,345-->
+{@{A signal $s(t)$}@} can be described in {@{time domain, frequency domain, or geometric domain}@}; the first two are {@{special cases of the geometric domain}@}. <!--SR:!2027-03-28,370,364!fsrs,2030-08-04T00:00:00.000Z,1319,1319.40363108,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-02-14,333,345-->
 
 {@{Time domain}@}: {@{A signal $s(t)$}@} is {@{a function of continuous time}@} showing {@{waveform shape, duration, and temporal features}@}. {@{Energy}@} is {@{$\int|s(t)|^{2}$ over the signal's support}@}. <!--SR:!2027-04-19,387,364!fsrs,2030-05-02T00:00:00.000Z,1248,1248.10391817,1,2,9,0,0,2026-12-01T00:00:00.000Z!2027-01-07,302,345!2027-01-24,315,345!2027-02-02,323,345!2027-01-02,298,345-->
 
@@ -30,7 +30,7 @@ tags:
 
 {@{Geometric domain}@}: {@{Each waveform}@} is {@{a vector in an abstract Hilbert space}@} with {@{inner product}@} {@{$\langle u,v\rangle=\int_{0}^{T}u(t)v^{*}(t)\,dt$}@}. {@{Choosing a finite-dimensional orthonormal basis}@} converts {@{the signal into a coordinate vector}@}, letting {@{Euclidean geometry tools}@} analyze {@{constellations, design matched filters, and evaluate error probabilities}@}. <!--SR:!2027-02-15,334,345!2027-01-22,312,345!2027-02-11,330,345!2026-12-26,292,345!fsrs,2030-07-09T00:00:00.000Z,1300,1299.89180509,1,2,9,0,0,2026-12-17T00:00:00.000Z!fsrs,2030-05-23T00:00:00.000Z,1264,1264.07090886,1,2,9,0,0,2026-12-06T00:00:00.000Z!fsrs,2030-07-19T00:00:00.000Z,1308,1307.83267627,1,2,9,0,0,2026-12-19T00:00:00.000Z!2027-03-22,365,364!2027-02-08,328,345-->
 
-{@{The time-domain waveform}@} uses {@{basis $\{\,\delta(t-t_k)\,\}$}@}, {@{the frequency domain}@} uses {@{complex exponentials $\{e^{j2\pi ft}\}$}@}; both are {@{orthonormal bases of the same Hilbert space}@} — merely {@{different coordinate systems}@} within {@{the same geometric framework}@}. <!--SR:!2027-01-06,301,345!2027-02-04,325,345!2027-02-21,338,345!2027-01-02,298,345!fsrs,2030-05-22T00:00:00.000Z,1264,1264.07090886,1,2,9,0,0,2026-12-05T00:00:00.000Z!2026-12-23,290,345!2026-12-25,291,345-->
+{@{The time-domain waveform}@} uses {@{basis $\{\,\delta(t-t_k)\,\}$}@}, {@{the frequency domain}@} uses {@{complex exponentials $\{e^{j2\pi ft}\}$}@}; both are {@{orthonormal bases of the same Hilbert space}@} — merely {@{different coordinate systems}@} within {@{the same geometric framework}@}. <!--SR:!2027-01-06,301,345!2027-02-04,325,345!2027-02-21,338,345!2027-01-02,298,345!fsrs,2030-05-22T00:00:00.000Z,1264,1264.07090886,1,2,9,0,0,2026-12-05T00:00:00.000Z!fsrs,2030-08-11T00:00:00.000Z,1326,1326.22841807,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-25,291,345-->
 
 ## definition
 
@@ -44,7 +44,7 @@ Choose {@{a set of _orthonormal_ basis functions $\{\phi_k(t)\}$}@}. {@{Any fini
 2. Linearity in the first argument ::@:: $\langle u+v,w\rangle = \langle u,w\rangle + \langle v,w\rangle$, and $\langle au,v\rangle = a\,\langle u,v\rangle$. <!--SR:!2027-02-02,323,345!2027-02-22,339,345-->
 3. Positive definiteness: ::@:: $\langle u,u\rangle \ge 0$ with equality iff $u=0$. <!--SR:!2027-02-15,334,345!2027-02-16,334,345-->
 
-These imply {@{the _induced norm_ $$\|v\|=\sqrt{\langle v,v\rangle}$$ (Euclidean length)}@}. {@{Two vectors}@} are {@{_orthogonal_}@} if {@{$\langle u,v\rangle=0$}@}; {@{_orthonormal_}@} when {@{also unit norm}@}. <!--SR:!2027-02-06,326,345!2026-12-22,288,345!2027-04-03,375,364!2027-01-05,300,345!2027-01-21,311,345!fsrs,2029-09-13T00:00:00.000Z,1057,1056.88673602,1,2,9,0,0,2026-10-22T00:00:00.000Z-->
+These imply {@{the _induced norm_ $$\|v\|=\sqrt{\langle v,v\rangle}$$ (Euclidean length)}@}. {@{Two vectors}@} are {@{_orthogonal_}@} if {@{$\langle u,v\rangle=0$}@}; {@{_orthonormal_}@} when {@{also unit norm}@}. <!--SR:!2027-02-06,326,345!fsrs,2030-08-06T00:00:00.000Z,1321,1320.83708802,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-04-03,375,364!2027-01-05,300,345!2027-01-21,311,345!fsrs,2029-09-13T00:00:00.000Z,1057,1056.88673602,1,2,9,0,0,2026-10-22T00:00:00.000Z-->
 
 For {@{continuous-time signals}@}: {@{$$\langle u,v\rangle = \int_{0}^{T}u(t)v^*(t)\,dt \,.$$}@} {@{A signal $s(t)$ has unit norm}@} when {@{energy equals one}@}: {@{$$\|s\|^2 = \langle s,s\rangle = \int_{0}^{T}|s(t)|^{2}\,dt = 1 \,.$$}@} <!--SR:!2027-02-19,337,345!fsrs,2029-03-06T00:00:00.000Z,816,816.06125296,1.93079087,2,9,0,0,2026-12-11T00:00:00.000Z!2027-01-08,303,345!2027-03-23,365,364!fsrs,2030-04-22T00:00:00.000Z,1240,1240.10942973,1,2,9,0,0,2026-11-29T00:00:00.000Z-->
 
@@ -60,7 +60,7 @@ For {@{continuous-time signals}@}: {@{$$\langle u,v\rangle = \int_{0}^{T}u(t)v^*
 
 ### energy
 
-{@{Signal energy}@}: {@{$$E=\langle s,s\rangle \,.$$}@} Equivalently, {@{$\int|s(t)|^2 \, dt = \int |S(f)|^2 \,df$}@}; in {@{geometric space with an _orthonormal_ basis}@} it equals {@{the _squared_ Euclidean norm of the coordinate vector}@}. <!--SR:!2026-12-23,290,345!fsrs,2029-09-19T00:00:00.000Z,1061,1060.7584061,1,2,9,0,0,2026-10-24T00:00:00.000Z!2027-02-18,336,345!2027-01-30,320,345!2027-02-18,335,345-->
+{@{Signal energy}@}: {@{$$E=\langle s,s\rangle \,.$$}@} Equivalently, {@{$\int|s(t)|^2 \, dt = \int |S(f)|^2 \,df$}@}; in {@{geometric space with an _orthonormal_ basis}@} it equals {@{the _squared_ Euclidean norm of the coordinate vector}@}. <!--SR:!fsrs,2030-08-11T00:00:00.000Z,1326,1326.22841807,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-09-19T00:00:00.000Z,1061,1060.7584061,1,2,9,0,0,2026-10-24T00:00:00.000Z!2027-02-18,336,345!2027-01-30,320,345!2027-02-18,335,345-->
 
 ### coordinates
 
@@ -74,7 +74,7 @@ To locate {@{a transmitted waveform $s(t)$}@} within {@{its signal-space represe
 
 For {@{any three signals $x(t),y(t),z(t)$}@}: {@{$$[x(t)+y(t)] + z(t)= x(t) + [y(t)+z(t)] \,.$$}@} {@{_Associativity_}@}: {@{addition order does not matter}@}. {@{_Commutativity_}@}: {@{$$x(t)+y(t)= y(t)+x(t) \,.$$}@} <!--SR:!2027-01-28,318,345!2027-02-09,329,345!2027-01-19,312,345!2027-01-04,299,345!2027-02-25,342,345!2027-01-06,301,345-->
 
-{@{Distributivity}@}: {@{$$a\, [x(t)+y(t)] = a\,x(t)+ a\,y(t) \,.$$}@} and {@{$$(a+b)\,x(t)= a\,x(t)+ b\,x(t) \,.$$}@} <!--SR:!2027-04-06,377,364!2027-01-30,321,345!2026-12-22,289,345-->
+{@{Distributivity}@}: {@{$$a\, [x(t)+y(t)] = a\,x(t)+ a\,y(t) \,.$$}@} and {@{$$(a+b)\,x(t)= a\,x(t)+ b\,x(t) \,.$$}@} <!--SR:!2027-04-06,377,364!2027-01-30,321,345!fsrs,2030-08-10T00:00:00.000Z,1325,1324.7986686,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 {@{_Additive identity_ $0(t)$}@} leaves {@{any signal unchanged}@}: {@{$$x(t)+0(t)= x(t) \,.$$}@} {@{_Additive inverse_ $-x(t)$}@}: {@{$$x(t)+[-x(t)] = 0(t) \,.$$}@} <!--SR:!2027-02-04,325,345!2027-02-13,332,345!2027-02-19,337,345!2027-02-20,338,345!fsrs,2029-12-04T00:00:00.000Z,1119,1118.59914239,1,2,9,0,0,2026-11-11T00:00:00.000Z-->
 
@@ -82,7 +82,7 @@ For {@{any three signals $x(t),y(t),z(t)$}@}: {@{$$[x(t)+y(t)] + z(t)= x(t) + [y
 
 ### basis
 
-{@{An $n$-dimensional vector space $S$}@} is {@{the span of $n$ basis vectors $\{e_1,\dots,e_n\}$}@}: {@{$$S=\operatorname{span}(e_1,e_2,\dots ,e_n)$$}@} {@{Any $a\in S$}@} has {@{a unique linear combination}@}: {@{$$a=\sum_{i=1}^{n}c_i\,e_i \,.$$}@} {@{The _dimension_}@} equals {@{the maximum number of linearly independent vectors in $S$}@}. <!--SR:!2027-04-15,384,364!2027-04-02,374,364!2027-01-31,321,345!2027-02-01,322,345!2027-01-22,312,345!2027-04-16,385,364!2027-01-26,316,345!2026-12-24,290,345-->
+{@{An $n$-dimensional vector space $S$}@} is {@{the span of $n$ basis vectors $\{e_1,\dots,e_n\}$}@}: {@{$$S=\operatorname{span}(e_1,e_2,\dots ,e_n)$$}@} {@{Any $a\in S$}@} has {@{a unique linear combination}@}: {@{$$a=\sum_{i=1}^{n}c_i\,e_i \,.$$}@} {@{The _dimension_}@} equals {@{the maximum number of linearly independent vectors in $S$}@}. <!--SR:!2027-04-15,384,364!2027-04-02,374,364!2027-01-31,321,345!2027-02-01,322,345!2027-01-22,312,345!2027-04-16,385,364!2027-01-26,316,345!fsrs,2030-08-09T00:00:00.000Z,1324,1323.69389251,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 {@{A subspace}@} has {@{infinitely many orthonormal bases}@}; the choice is {@{arbitrary}@}. What matters is {@{the subspace itself}@}. {@{_Orthonormal_ bases}@} are preferred because they {@{simplify coordinate extraction}@} and preserve {@{energy without scaling factors}@}. <!--SR:!fsrs,2026-12-28T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-23T00:00:00.000Z!fsrs,2026-12-28T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-23T00:00:00.000Z!fsrs,2026-12-28T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-23T00:00:00.000Z!fsrs,2026-12-28T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-23T00:00:00.000Z!fsrs,2026-12-28T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-23T00:00:00.000Z!fsrs,2026-12-28T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-23T00:00:00.000Z!fsrs,2026-12-28T00:00:00.000Z,66,65.62422648,1,2,2,0,0,2026-10-23T00:00:00.000Z-->
 
@@ -122,7 +122,7 @@ Given {@{any linearly independent set $\{s_1,\dots,s_M\}$}@}, {@{the _Gram–Sch
 
 1. first basis vector ::@:: Set $\phi_1 = s_1/\|s_1\|$. <!--SR:!2026-12-27,293,345!2026-12-28,294,345-->
 2. remaining basis vectors ::@:: For $k=2$ to $M$: compute the projection of $s_k$ onto the span of $\{\phi_1,\dots,\phi_{k-1}\}$; subtract this projection from $s_k$ and normalise the remainder to get $\phi_k$. <!--SR:!2027-02-14,333,345!fsrs,2029-02-03T00:00:00.000Z,893,892.52825833,1,2,9,0,0,2026-08-25T00:00:00.000Z-->
-3. skip conditions ::@:: If a residual becomes zero, skip to the next signal; the dimension of the signal space is less than $M$. <!--SR:!2026-12-20,287,345!2027-01-29,320,345-->
+3. skip conditions ::@:: If a residual becomes zero, skip to the next signal; the dimension of the signal space is less than $M$. <!--SR:!fsrs,2030-08-07T00:00:00.000Z,1322,1321.92889835,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-29,320,345-->
 
 \(__this course__: Whenever possible, {@{identify orthogonal signals}@} {@{by inspection}@} and {@{normalize them}@}, which is {@{usually much faster}@}. Only if {@{the problem is complex or explicitly asks for a Gram–Schmidt process}@}, then {@{use the Gram–Schmidt process}@}.\) <!--SR:!2027-02-18,336,345!fsrs,2029-09-03T00:00:00.000Z,1049,1049.13725568,1,2,9,0,0,2026-10-20T00:00:00.000Z!2027-01-07,302,345!2027-01-21,311,345!2027-02-10,330,345!2027-01-03,299,345-->
 
@@ -134,7 +134,7 @@ Given {@{any linearly independent set $\{s_1,\dots,s_M\}$}@}, {@{the _Gram–Sch
 
 {@{Two signals $$s_1(t)=A\cos(2\pi f_ct)$$ and $$s_2(t)=A\sin(2\pi f_ct)$$}@} over {@{$[0,T)$ where $f_c$ is a _multiple_ of $1 / T$}@} are {@{orthogonal (inner product integrates to zero)}@}. Basis: {@{two-dimensional, same signals _normalized_}@}. <!--SR:!2027-02-13,332,345!2027-02-11,330,345!2027-02-12,331,345!2027-03-17,360,364-->
 
-For {@{$$s_m'(t) = A\cos\left(2\pi f_ct + \frac {2 \pi (m - 1)} {M} \right)$$}@} with {@{$M \ge 3$ and $f_c$ as above}@}, {@{trigonometric identities}@} give {@{$$s_m'(t) = A\cos\left(\frac {2 \pi (m - 1)} {M} \right) \cos(2\pi f_c t) - A \sin\left(\frac {2 \pi (m - 1)} M \right) \sin(2\pi f_c t) \,.$$}@} {@{Same basis}@} as before. <!--SR:!2027-01-31,321,345!2027-02-03,324,345!2026-12-21,288,345!fsrs,2029-11-23T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-08T00:00:00.000Z!2027-02-10,330,345-->
+For {@{$$s_m'(t) = A\cos\left(2\pi f_ct + \frac {2 \pi (m - 1)} {M} \right)$$}@} with {@{$M \ge 3$ and $f_c$ as above}@}, {@{trigonometric identities}@} give {@{$$s_m'(t) = A\cos\left(\frac {2 \pi (m - 1)} {M} \right) \cos(2\pi f_c t) - A \sin\left(\frac {2 \pi (m - 1)} M \right) \sin(2\pi f_c t) \,.$$}@} {@{Same basis}@} as before. <!--SR:!2027-01-31,321,345!2027-02-03,324,345!fsrs,2030-08-08T00:00:00.000Z,1323,1323.36546611,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-11-23T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-08T00:00:00.000Z!2027-02-10,330,345-->
 
 {@{Sinusoidal signals over $[0, T)$}@} always reduce to {@{a two-dimensional linear combination}@}, so {@{_M_-PSK and _M_-QAM constellations}@} are {@{two-dimensional}@}. {@{The _inphase_ signal $I(t)$}@} is {@{the amplitude of $\cos(2\pi f_c t)$}@}; {@{the _quadrature_ signal $Q(t)$}@} is {@{the amplitude of $-\sin(2\pi f_c t)$}@}. Represented as {@{$Z(t) = I(t) + j Q(t)$}@} or plotted on {@{the constellation plane as $(I(t), Q(t))$}@}. <!--SR:!fsrs,2029-10-24T00:00:00.000Z,1088,1087.80493378,1,2,9,0,0,2026-11-01T00:00:00.000Z!2027-02-23,340,345!2027-02-21,339,345!2027-02-01,322,345!2027-01-03,299,345!2027-01-03,299,345!2027-02-22,339,345!2027-01-01,297,345!2027-01-25,315,345!fsrs,2030-05-07T00:00:00.000Z,1252,1252.09840125,1,2,9,0,0,2026-12-02T00:00:00.000Z-->
 

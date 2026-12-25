@@ -165,7 +165,7 @@ return chain.from_iterable([r.value for r in results])
 
 <!--pytextgen generate section="1e32"--><!-- The following content is generated at 2024-02-17T20:43:14.994069+08:00. Any edits will be overridden! -->
 
-- [caesium](caesium.md):@:Cs<sup>+</sup> <!--SR:!2026-12-21,1055,350-->
+- [caesium](caesium.md):@:Cs<sup>+</sup> <!--SR:!fsrs,2038-05-06T00:00:00.000Z,4151,4151.04902746,1,2,11,0,0,2026-12-24T00:00:00.000Z-->
 - [rubidium](rubidium.md):@:Rb<sup>+</sup> <!--SR:!2029-06-11,1657,310-->
 - [potassium](potassium.md):@:K<sup>+</sup> <!--SR:!2027-01-16,1077,350-->
 - [sodium](sodium.md):@:Na<sup>+</sup> <!--SR:!2027-02-19,1104,350-->
@@ -256,7 +256,7 @@ return chain.from_iterable([r.value for r in results])
 - [nickel](nickel.md):@:reacts with [acids](acid.md), poorly with [steam](steam.md) <!--SR:!2032-02-17,2428,330-->
 - [tin](tin.md):@:reacts with [acids](acid.md), poorly with [steam](steam.md) <!--SR:!2027-07-02,1046,290-->
 - [lead](lead.md):@:reacts with [acids](acid.md), poorly with [steam](steam.md) <!--SR:!fsrs,2033-05-05T00:00:00.000Z,2390,2390.19547886,2.49272837,2,11,0,0,2026-10-19T00:00:00.000Z-->
-- [antimony](antimony.md):@:may react with some strong [oxidizing agents](oxidizing%20agent.md) <!--SR:!2026-12-24,751,290-->
+- [antimony](antimony.md):@:may react with some strong [oxidizing agents](oxidizing%20agent.md) <!--SR:!fsrs,2033-11-10T00:00:00.000Z,2513,2512.90575206,1.98030797,2,11,0,0,2026-12-24T00:00:00.000Z-->
 - [bismuth](bismuth.md):@:may react with some strong [oxidizing agents](oxidizing%20agent.md) <!--SR:!2028-11-26,1306,310-->
 - [copper](copper.md):@:reacts slowly with [air](air.md) <!--SR:!2034-12-12,3155,310-->
 - [tungsten](tungsten.md):@:may react with some strong [oxidizing agents](oxidizing%20agent.md) <!--SR:!2036-09-07,3754,350-->
@@ -270,7 +270,7 @@ return chain.from_iterable([r.value for r in results])
 <!--pytextgen generate section="671a"--><!-- The following content is generated at 2024-02-17T20:43:15.023699+08:00. Any edits will be overridden! -->
 
 - reacts with cold [water](water.md):@:[caesium](caesium.md), [rubidium](rubidium.md), [potassium](potassium.md), [sodium](sodium.md), [lithium](lithium.md), [barium](barium.md), [strontium](strontium.md), [calcium](calcium.md) <!--SR:!2027-07-23,580,185-->
-- reacts very slowly with cold [water](water.md), rapidly with boiling water, and very vigorously with [acids](acid.md):@:[magnesium](magnesium.md) <!--SR:!2026-12-20,785,345-->
+- reacts very slowly with cold [water](water.md), rapidly with boiling water, and very vigorously with [acids](acid.md):@:[magnesium](magnesium.md) <!--SR:!fsrs,2035-08-19T00:00:00.000Z,3160,3160.28144086,1,2,11,0,0,2026-12-24T00:00:00.000Z-->
 - reacts with [steam](steam.md) and [acids](acid.md):@:[beryllium](beryllium.md), [aluminium](aluminium.md) <!--SR:!fsrs,2028-04-10T00:00:00.000Z,591,591.49181631,7.98399827,2,9,0,0,2026-08-28T00:00:00.000Z-->
 - reacts with concentrated [mineral acids](mineral%20acid.md):@:[titanium](titanium.md) <!--SR:!2031-11-20,2146,345-->
 - reacts with [acids](acid.md), poorly with [steam](steam.md):@:[manganese](manganese.md), [zinc](zinc.md), [chromium](chromium.md), [iron](iron.md), [cadmium](cadmium.md), [cobalt](cobalt.md), [nickel](nickel.md), [tin](tin.md), [lead](lead.md) <!--SR:!2027-01-19,236,150-->
@@ -284,7 +284,7 @@ return chain.from_iterable([r.value for r in results])
 <!--pytextgen generate section="ba24"--><!-- The following content is generated at 2024-02-17T20:43:15.115428+08:00. Any edits will be overridden! -->
 
 - [caesium](caesium.md):@:[electrolysis](electrolysis.md) <!--SR:!2027-12-20,1337,350-->
-- [rubidium](rubidium.md):@:[electrolysis](electrolysis.md) <!--SR:!2026-12-20,972,330-->
+- [rubidium](rubidium.md):@:[electrolysis](electrolysis.md) <!--SR:!fsrs,2036-12-03T00:00:00.000Z,3632,3631.77558124,1,2,11,0,0,2026-12-24T00:00:00.000Z-->
 - [potassium](potassium.md):@:[electrolysis](electrolysis.md) <!--SR:!2036-04-21,3645,350-->
 - [sodium](sodium.md):@:[electrolysis](electrolysis.md) <!--SR:!2028-07-07,1498,350-->
 - [lithium](lithium.md):@:[electrolysis](electrolysis.md) <!--SR:!2035-11-01,3558,350-->

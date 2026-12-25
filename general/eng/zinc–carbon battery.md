@@ -24,7 +24,7 @@ For [ammonium chloride](ammonium%20chloride.md) [electrolyte](electrolyte.md):
 
 For [zinc chloride](zinc%20chloride.md) [electrolyte](electrolyte.md):
 
-- cathode for [zinc chloride](zinc%20chloride.md) [electrolyte](electrolyte.md) ::@:: ZnCl<sub>2</sub>(aq) + 2MnO<sub>2</sub>(s) + H<sub>2</sub>O(l) + 2e<sup>-</sup> → Zn(OH)<sub>2</sub>(s) + Mn<sub>2</sub>O<sub>3</sub>(s) + 2Cl<sup>-</sup>(aq) <!--SR:!fsrs,2027-03-15T00:00:00.000Z,152,152.35569598,9.97047151,2,9,0,0,2026-10-14T00:00:00.000Z!2026-12-21,612,252-->
+- cathode for [zinc chloride](zinc%20chloride.md) [electrolyte](electrolyte.md) ::@:: ZnCl<sub>2</sub>(aq) + 2MnO<sub>2</sub>(s) + H<sub>2</sub>O(l) + 2e<sup>-</sup> → Zn(OH)<sub>2</sub>(s) + Mn<sub>2</sub>O<sub>3</sub>(s) + 2Cl<sup>-</sup>(aq) <!--SR:!fsrs,2027-03-15T00:00:00.000Z,152,152.35569598,9.97047151,2,9,0,0,2026-10-14T00:00:00.000Z!fsrs,2031-11-28T00:00:00.000Z,1800,1799.56524471,3.88147656,2,10,0,0,2026-12-24T00:00:00.000Z-->
 - overall for [zinc chloride](zinc%20chloride.md) [electrolyte](electrolyte.md) ::@:: Zn(s) + 2MnO<sub>2</sub>(s) + H<sub>2</sub>O(l) → Zn(OH)<sub>2</sub>(s) + Mn<sub>2</sub>O<sub>3</sub>(s) <!--SR:!2029-09-19,1345,250!2027-04-10,715,272-->
 
 ## references

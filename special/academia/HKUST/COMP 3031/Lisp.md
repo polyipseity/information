@@ -30,7 +30,7 @@ Over {@{five decades}@} the language has {@{branched into several dialects}@}: {
 
 ### Lisp programs
 
-{@{A _Lisp program_}@} is written as {@{nested parentheses}@}. {@{Every expression inside a pair of brackets}@} is called {@{a _combination_}@}; {@{its first element}@} is {@{an operator (often a function)}@} and {@{the remaining elements}@} are {@{operands, separated by whitespace}@}. {@{The most common operators}@} are {@{_special forms_}@}: {@{`(define ...)` creates a binding}@}, {@{`(lambda ...)` builds an anonymous function}@}, and {@{`(if ...)` chooses between two branches}@}. These do not follow {@{ordinary function–application rules}@}; they decide how {@{their arguments are evaluated}@}. {@{All other combinations}@} are treated as {@{normal calls}@}: {@{the operator}@} is {@{first evaluated, then its operands}@}, and {@{the result of the operator}@} is {@{the evaluation result of the operator and operands enclosed in the outermost parentheses}@}. <!--SR:!2027-03-12,317,340!2027-03-17,322,340!2027-03-09,314,340!2027-03-04,309,340!2026-12-25,267,340!2027-03-02,307,340!2027-03-04,309,340!fsrs,2029-12-17T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-12-02T00:00:00.000Z!fsrs,2030-03-18T00:00:00.000Z,1185,1184.50985919,1,2,9,0,0,2026-12-19T00:00:00.000Z!2027-01-08,278,340!2027-01-15,284,340!2027-03-17,322,340!2027-02-28,305,340!2027-03-18,323,340!2027-03-13,318,340!2026-12-22,263,340!2026-12-21,262,340!2027-03-03,308,340!2026-12-22,263,340!fsrs,2029-10-22T00:00:00.000Z,1068,1068.495917,1,2,9,0,0,2026-11-19T00:00:00.000Z!fsrs,2030-03-08T00:00:00.000Z,1177,1176.59867613,1,2,9,0,0,2026-12-17T00:00:00.000Z-->
+{@{A _Lisp program_}@} is written as {@{nested parentheses}@}. {@{Every expression inside a pair of brackets}@} is called {@{a _combination_}@}; {@{its first element}@} is {@{an operator (often a function)}@} and {@{the remaining elements}@} are {@{operands, separated by whitespace}@}. {@{The most common operators}@} are {@{_special forms_}@}: {@{`(define ...)` creates a binding}@}, {@{`(lambda ...)` builds an anonymous function}@}, and {@{`(if ...)` chooses between two branches}@}. These do not follow {@{ordinary function–application rules}@}; they decide how {@{their arguments are evaluated}@}. {@{All other combinations}@} are treated as {@{normal calls}@}: {@{the operator}@} is {@{first evaluated, then its operands}@}, and {@{the result of the operator}@} is {@{the evaluation result of the operator and operands enclosed in the outermost parentheses}@}. <!--SR:!2027-03-12,317,340!2027-03-17,322,340!2027-03-09,314,340!2027-03-04,309,340!2026-12-25,267,340!2027-03-02,307,340!2027-03-04,309,340!fsrs,2029-12-17T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-12-02T00:00:00.000Z!fsrs,2030-03-18T00:00:00.000Z,1185,1184.50985919,1,2,9,0,0,2026-12-19T00:00:00.000Z!2027-01-08,278,340!2027-01-15,284,340!2027-03-17,322,340!2027-02-28,305,340!2027-03-18,323,340!2027-03-13,318,340!fsrs,2030-04-08T00:00:00.000Z,1201,1201.40180469,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-04-07T00:00:00.000Z,1200,1199.96985817,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-03,308,340!fsrs,2030-04-08T00:00:00.000Z,1201,1201.40180469,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-10-22T00:00:00.000Z,1068,1068.495917,1,2,9,0,0,2026-11-19T00:00:00.000Z!fsrs,2030-03-08T00:00:00.000Z,1177,1176.59867613,1,2,9,0,0,2026-12-17T00:00:00.000Z-->
 
 Because Lisp was originally {@{an intermediate language for compilers}@}, it contains only {@{a handful of rules}@}. This minimalism makes it easy to {@{write interpreters and reason about evaluation}@}, which is we can easily {@{implement a small Scheme subset}@} in Scala. The simplicity stems from the fact that {@{programs themselves are lists}@}; code can be {@{generated, transformed and executed}@} by treating them as {@{ordinary data structures}@}. <!--SR:!2027-03-04,309,340!2027-03-22,327,340!2027-03-28,333,340!2027-02-23,300,340!2027-03-10,315,340!2027-03-27,332,340!2027-02-19,296,340-->
 
@@ -54,9 +54,9 @@ Because Lisp was originally {@{an intermediate language for compilers}@}, it con
 
 {@{The primitive data types in Lisp}@} are {@{numbers, strings, symbols and lists}@}. {@{Numbers}@} can be {@{integers or floating–point values}@}; many dialects allow {@{arbitrarily large integers}@}. {@{Strings}@} behave {@{like Java strings}@}, while {@{symbols}@} are {@{unquoted identifiers that are looked up in an environment when a program is evaluated}@}. In {@{conditional expressions}@} every value counts as {@{_truthy_ except certain specific values}@}, which represents {@{false}@}. The specific values may be {@{the empty list `nil`, the number `0`, the special falsy value `#f`, etc.}@} <!--SR:!2027-03-13,318,340!2027-02-25,302,340!2026-12-25,265,340!2027-03-29,334,340!2027-03-23,328,340!2027-02-28,305,340!2027-03-04,309,340!2027-03-10,315,340!2026-12-31,271,340!2027-02-25,302,340!2027-03-10,315,340!2027-02-27,304,340!2027-03-29,334,340-->
 
-{@{Lists themselves}@} are constructed with {@{the function `cons`}@} and terminated by {@{the special value `nil`}@}. A list such as {@{`(quote (1 2 3))` or `'(1 2 3)`}@} is actually {@{a nested chain of pairs: `(cons 1 (cons 2 (cons 3 nil)))`}@}. Because Lisp has {@{no static type system}@}, lists can be {@{represented solely with functions}@}. {@{A cons cell}@} may be defined as {@{a function that receives a continuation `k`}@}; {@{the operations `cons`, `car` and `cdr`}@} are then just {@{applications of that function to suitable continuations}@}: <!--SR:!2027-01-07,277,340!2027-02-28,305,340!2027-02-20,297,340!fsrs,2030-03-13T00:00:00.000Z,1181,1180.55515714,1,2,9,0,0,2026-12-18T00:00:00.000Z!2027-03-18,323,340!2027-03-04,309,340!2027-03-05,310,340!2027-02-27,304,340!2027-02-18,295,340!2026-12-29,269,340!2026-12-24,265,340-->
+{@{Lists themselves}@} are constructed with {@{the function `cons`}@} and terminated by {@{the special value `nil`}@}. A list such as {@{`(quote (1 2 3))` or `'(1 2 3)`}@} is actually {@{a nested chain of pairs: `(cons 1 (cons 2 (cons 3 nil)))`}@}. Because Lisp has {@{no static type system}@}, lists can be {@{represented solely with functions}@}. {@{A cons cell}@} may be defined as {@{a function that receives a continuation `k`}@}; {@{the operations `cons`, `car` and `cdr`}@} are then just {@{applications of that function to suitable continuations}@}: <!--SR:!2027-01-07,277,340!2027-02-28,305,340!2027-02-20,297,340!fsrs,2030-03-13T00:00:00.000Z,1181,1180.55515714,1,2,9,0,0,2026-12-18T00:00:00.000Z!2027-03-18,323,340!2027-03-04,309,340!2027-03-05,310,340!2027-02-27,304,340!2027-02-18,295,340!2026-12-29,269,340!fsrs,2030-04-11T00:00:00.000Z,1204,1204.25480693,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
-> [!example] __functional cons implementation__  
+> [!example] __functional cons implementation__
 >
 > {@{A cons cell}@} may be defined as {@{a function that receives a continuation `k`}@}; {@{the operations `cons`, `car` and `cdr`}@} are then just {@{applications of that function to suitable continuations}@}:
 >
@@ -68,7 +68,7 @@ Because Lisp was originally {@{an intermediate language for compilers}@}, it con
 > (define (null? l) (l (lambda (x y) (= y 'none))))
 > ```
 >
-> {@{This illustrates}@} that {@{a cons cell can be built from pure functions}@}, even though in real implementations it is {@{stored as two pointers}@}. <!--SR:!2027-03-21,326,340!fsrs,2029-01-31T00:00:00.000Z,854,853.88114519,1,2,9,0,0,2026-09-30T00:00:00.000Z!2026-12-26,266,340!2026-12-24,265,340!2027-03-02,307,340!2026-12-21,261,340!2027-03-28,333,340-->
+> {@{This illustrates}@} that {@{a cons cell can be built from pure functions}@}, even though in real implementations it is {@{stored as two pointers}@}. <!--SR:!2027-03-21,326,340!fsrs,2029-01-31T00:00:00.000Z,854,853.88114519,1,2,9,0,0,2026-09-30T00:00:00.000Z!2026-12-26,266,340!fsrs,2030-04-11T00:00:00.000Z,1204,1204.25480693,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-02,307,340!fsrs,2030-04-03T00:00:00.000Z,1196,1196.02363357,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-28,333,340-->
 
 {@{The primitives `null?`, `car` and `cdr`}@} respectively {@{test for emptiness, return the first element, or return the rest of the list}@}. Their names come from {@{the original IBM 704 implementation}@} where a cons cell stored {@{an address part (`car`) and a decrement part (`cdr`)}@}. In Scala these map naturally to respectively {@{`.isEmpty`, `.head` and `.tail`}@}. <!--SR:!2027-01-22,290,340!2027-03-27,332,340!2026-12-29,269,340!2026-12-29,269,340!2027-03-17,322,340-->
 
@@ -86,11 +86,11 @@ Because Lisp was originally {@{an intermediate language for compilers}@}, it con
 
 ## interpreter
 
-We will implement {@{a tiny Scheme interpreter in Scala}@}, reusing {@{the same data structures that Lisp uses internally}@}. The implementation is split into {@{four parts}@}: {@{representation, tokenization, parsing, and evaluation}@}. <!--SR:!2027-02-24,301,340!2026-12-30,270,340!2027-03-25,330,340!2026-12-23,265,340-->
+We will implement {@{a tiny Scheme interpreter in Scala}@}, reusing {@{the same data structures that Lisp uses internally}@}. The implementation is split into {@{four parts}@}: {@{representation, tokenization, parsing, and evaluation}@}. <!--SR:!2027-02-24,301,340!2026-12-30,270,340!2027-03-25,330,340!fsrs,2030-04-14T00:00:00.000Z,1207,1206.77390697,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 ## internal representation
 
-{@{Lisp values}@} are represented by {@{a single type `Data` that aliases `scala.Any`}@}. {@{Numbers, strings and lists}@} map to {@{their Scala counterparts}@}; {@{symbols}@} become {@{instances of `scala.Symbol`}@}. {@{A convenient syntax}@} lets the reader write {@{`'name` instead of `Symbol("name")`}@}. <!--SR:!2027-02-24,301,340!2027-02-24,301,340!2027-03-29,334,340!2027-03-25,330,340!2026-12-23,263,340!2027-03-14,319,340!2027-02-18,295,340!2027-01-13,281,340-->
+{@{Lisp values}@} are represented by {@{a single type `Data` that aliases `scala.Any`}@}. {@{Numbers, strings and lists}@} map to {@{their Scala counterparts}@}; {@{symbols}@} become {@{instances of `scala.Symbol`}@}. {@{A convenient syntax}@} lets the reader write {@{`'name` instead of `Symbol("name")`}@}. <!--SR:!2027-02-24,301,340!2027-02-24,301,340!2027-03-29,334,340!2027-03-25,330,340!fsrs,2030-04-06T00:00:00.000Z,1199,1198.88456774,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-14,319,340!2027-02-18,295,340!2027-01-13,281,340-->
 
 > [!example] __`scala.Symbol`__
 >
@@ -145,7 +145,7 @@ We will implement {@{a tiny Scheme interpreter in Scala}@}, reusing {@{the same 
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-{@{`hasNext()`}@} checks for {@{more input}@}, ignoring {@{leading whitespace in the remaining input}@}; {@{`next()`}@} returns {@{the next token}@}, which can be {@{`"("`, `")"`, a number, a string literal or an identifier}@}. If {@{the end of input is reached without matching parentheses}@}, {@{an error is raised}@}. <!--SR:!2027-02-20,297,340!2026-12-25,267,340!2026-12-24,266,340!2027-02-22,299,340!2026-12-28,268,340!2026-12-23,264,340!2026-12-30,271,340!2027-02-27,304,340-->
+{@{`hasNext()`}@} checks for {@{more input}@}, ignoring {@{leading whitespace in the remaining input}@}; {@{`next()`}@} returns {@{the next token}@}, which can be {@{`"("`, `")"`, a number, a string literal or an identifier}@}. If {@{the end of input is reached without matching parentheses}@}, {@{an error is raised}@}. <!--SR:!2027-02-20,297,340!2026-12-25,267,340!fsrs,2030-04-15T00:00:00.000Z,1208,1208.19826314,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-02-22,299,340!2026-12-28,268,340!fsrs,2030-04-10T00:00:00.000Z,1203,1202.83013544,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-30,271,340!2027-02-27,304,340-->
 
 ## parser
 
@@ -173,11 +173,11 @@ We will implement {@{a tiny Scheme interpreter in Scala}@}, reusing {@{the same 
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-{@{Running `string2lisp("(lambda (x) (+ (* x x) 1))")`}@} yields {@{a nested list of `Data`, ready for evaluation}@}. The next step is implementing {@{an evaluator}@}. <!--SR:!2026-12-23,265,340!2027-03-16,321,340!2026-12-31,271,340-->
+{@{Running `string2lisp("(lambda (x) (+ (* x x) 1))")`}@} yields {@{a nested list of `Data`, ready for evaluation}@}. The next step is implementing {@{an evaluator}@}. <!--SR:!fsrs,2030-04-14T00:00:00.000Z,1207,1206.77390697,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-16,321,340!2026-12-31,271,340-->
 
 ## syntax
 
-{@{The interpreter}@} evaluates {@{a single Scheme expression}@} that may contain {@{_special forms_ such as `val`, `def`, `lambda`, `quote` and `if`}@}. {@{A __`val`__}@} binds {@{an immutable value}@}, while {@{__`def`__}@} creates {@{a definition that is re‑evaluated each time it is used}@}. These two form {@{the core of local bindings}@}; {@{higher-level binders}@} like {@{`let`, `let*` or `letrec`}@} are only {@{syntactic sugar for combinations of these primitives}@}. <!--SR:!2027-01-09,279,340!2027-02-23,300,340!2026-12-22,262,340!2027-01-17,285,340!2027-02-27,304,340!2027-02-28,305,340!2027-03-24,329,340!2027-03-24,329,340!2027-02-23,300,340!2027-03-12,317,340!2026-12-27,267,340-->
+{@{The interpreter}@} evaluates {@{a single Scheme expression}@} that may contain {@{_special forms_ such as `val`, `def`, `lambda`, `quote` and `if`}@}. {@{A __`val`__}@} binds {@{an immutable value}@}, while {@{__`def`__}@} creates {@{a definition that is re‑evaluated each time it is used}@}. These two form {@{the core of local bindings}@}; {@{higher-level binders}@} like {@{`let`, `let*` or `letrec`}@} are only {@{syntactic sugar for combinations of these primitives}@}. <!--SR:!2027-01-09,279,340!2027-02-23,300,340!fsrs,2030-04-04T00:00:00.000Z,1197,1197.45592124,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-17,285,340!2027-02-27,304,340!2027-02-28,305,340!2027-03-24,329,340!2027-03-24,329,340!2027-02-23,300,340!2027-03-12,317,340!2026-12-27,267,340-->
 
 > [!example] __using `val` and `def`__
 >
@@ -192,7 +192,7 @@ We will implement {@{a tiny Scheme interpreter in Scala}@}, reusing {@{the same 
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-{@{A __`lambda`__}@} creates {@{an anonymous function}@}; {@{its parameters}@} are {@{a list of symbols}@} and {@{the body}@} is {@{a single expression}@}. {@{__`quote`__}@} returns {@{its argument without evaluation}@}, enabling {@{data to be distinguished from code}@}. {@{__`if`__}@} evaluates {@{the condition first and then chooses between two branches}@}. <!--SR:!2027-03-07,312,340!fsrs,2030-03-18T00:00:00.000Z,1185,1184.50985919,1,2,9,0,0,2026-12-19T00:00:00.000Z!2027-02-18,295,340!2027-03-11,316,340!2026-12-23,263,340!2027-03-20,325,340!2026-12-25,266,340!2027-03-29,334,340!2027-03-02,307,340!2027-02-21,298,340!2027-03-26,331,340-->
+{@{A __`lambda`__}@} creates {@{an anonymous function}@}; {@{its parameters}@} are {@{a list of symbols}@} and {@{the body}@} is {@{a single expression}@}. {@{__`quote`__}@} returns {@{its argument without evaluation}@}, enabling {@{data to be distinguished from code}@}. {@{__`if`__}@} evaluates {@{the condition first and then chooses between two branches}@}. <!--SR:!2027-03-07,312,340!fsrs,2030-03-18T00:00:00.000Z,1185,1184.50985919,1,2,9,0,0,2026-12-19T00:00:00.000Z!2027-02-18,295,340!2027-03-11,316,340!fsrs,2030-04-06T00:00:00.000Z,1199,1198.88456774,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-20,325,340!2026-12-25,266,340!2027-03-29,334,340!2027-03-02,307,340!2027-02-21,298,340!2027-03-26,331,340-->
 
 ### syntactic sugar
 
@@ -212,7 +212,7 @@ Because Scheme has {@{many convenient syntactic sugar}@}, we first rewrite {@{th
 >     normalize('if :: x :: 1 :: y :: Nil)
 >   // other rules...
 > ```
-<!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+<!--SR:!fsrs,2027-01-25T00:00:00.000Z,32,32.01322223,1,2,2,0,0,2026-12-24T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
 {@{Other derived forms}@} are handled {@{in a similar way}@}. {@{The `cond` macro}@} expands into {@{nested `if`s}@}: <!--SR:!2027-03-15,320,340!2027-02-25,302,340!2027-03-26,331,340!2027-01-09,279,340-->
 
@@ -234,7 +234,7 @@ Because Scheme has {@{many convenient syntactic sugar}@}, we first rewrite {@{th
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-{@{The `def` form}@} is also {@{a derived form}@}: it expands into {@{an ordinary `def` binding plus a lambda that captures the arguments}@}: <!--SR:!2026-12-23,265,340!2027-03-12,317,340!2027-03-14,319,340-->
+{@{The `def` form}@} is also {@{a derived form}@}: it expands into {@{an ordinary `def` binding plus a lambda that captures the arguments}@}: <!--SR:!fsrs,2030-04-14T00:00:00.000Z,1207,1206.77390697,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-12,317,340!2027-03-14,319,340-->
 
 > [!example] __normalizing `def`__
 >
@@ -250,7 +250,7 @@ Because Scheme has {@{many convenient syntactic sugar}@}, we first rewrite {@{th
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-With {@{these rules in place}@}, {@{every Scheme expression}@} is reduced to {@{a tree that only uses the primitive forms `val`, `def`, `lambda`, `quote` and `if`}@}. {@{The evaluator}@} can then work on {@{this simplified representation}@} without having to {@{recognise any other syntactic sugar}@}. <!--SR:!2027-03-28,333,340!2027-03-16,321,340!2027-03-08,313,340!2027-03-17,322,340!2026-12-24,266,340!2027-01-02,273,340-->
+With {@{these rules in place}@}, {@{every Scheme expression}@} is reduced to {@{a tree that only uses the primitive forms `val`, `def`, `lambda`, `quote` and `if`}@}. {@{The evaluator}@} can then work on {@{this simplified representation}@} without having to {@{recognise any other syntactic sugar}@}. <!--SR:!2027-03-28,333,340!2027-03-16,321,340!2027-03-08,313,340!2027-03-17,322,340!fsrs,2030-04-15T00:00:00.000Z,1208,1208.19826314,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-02,273,340-->
 
 ## characteristics
 
@@ -264,7 +264,7 @@ Finally, {@{treating programs as data}@} enables {@{powerful macro systems and m
 
 ## evaluator
 
-{@{The evaluator for Scheme--}@} is {@{a small interpreter written in Scala}@} that takes {@{a value of type `Data` (a number, string, symbol or list)}@} and returns {@{another `Data`}@}. For instance, evaluating {@{`List('*, 2, 7)`}@} yields {@{the numeric literal `14`}@}. It can be implemented by {@{a recursive function that walks the abstract syntax tree of a Scheme-- expression}@} and produces {@{a `Data` value}@}. It takes two arguments: {@{the expression to evaluate and an `Environment`}@}. <!--SR:!2027-03-04,309,340!2026-12-24,264,340!2027-03-22,327,340!2027-03-05,310,340!2027-03-09,314,340!2027-01-27,294,340!2026-12-21,263,340!2026-12-26,266,340!fsrs,2030-03-14T00:00:00.000Z,1181,1180.55515714,1,2,9,0,0,2026-12-19T00:00:00.000Z-->
+{@{The evaluator for Scheme--}@} is {@{a small interpreter written in Scala}@} that takes {@{a value of type `Data` (a number, string, symbol or list)}@} and returns {@{another `Data`}@}. For instance, evaluating {@{`List('*, 2, 7)`}@} yields {@{the numeric literal `14`}@}. It can be implemented by {@{a recursive function that walks the abstract syntax tree of a Scheme-- expression}@} and produces {@{a `Data` value}@}. It takes two arguments: {@{the expression to evaluate and an `Environment`}@}. <!--SR:!2027-03-04,309,340!fsrs,2030-04-07T00:00:00.000Z,1200,1200.30953138,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-22,327,340!2027-03-05,310,340!2027-03-09,314,340!2027-01-27,294,340!fsrs,2030-04-11T00:00:00.000Z,1204,1203.91413489,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-26,266,340!fsrs,2030-03-14T00:00:00.000Z,1181,1180.55515714,1,2,9,0,0,2026-12-19T00:00:00.000Z-->
 
 ### environment
 
@@ -302,15 +302,15 @@ Finally, {@{treating programs as data}@} enables {@{powerful macro systems and m
 >
 > {@{This version}@} has {@{linear-time lookups}@} because {@{each `lookup` walks the chain of bindings}@}. <!--SR:!2027-05-27,393,360!2027-05-18,384,360!2027-05-29,395,360!2027-05-11,377,360!2027-05-26,392,360-->
 
-Note that {@{the environment with only `lookup` and `extend` as implemented above}@} does not {@{support using `def` to define recursive functions}@}. {@{The `extendRec` function}@} intends to {@{fix this}@}; see below. <!--SR:!2027-05-23,389,360!2026-12-30,270,340!2027-03-13,318,340!2026-12-22,264,340-->
+Note that {@{the environment with only `lookup` and `extend` as implemented above}@} does not {@{support using `def` to define recursive functions}@}. {@{The `extendRec` function}@} intends to {@{fix this}@}; see below. <!--SR:!2027-05-23,389,360!2026-12-30,270,340!2027-03-13,318,340!fsrs,2030-04-12T00:00:00.000Z,1205,1205.34581654,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
-{@{The same structure}@} can be replaced by {@{a map for _O(log n)_ performance}@}, but {@{the simple list form}@} is often used {@{in educational settings to keep the code readable}@}. {@{The inner class `Environment.this`}@} refers to {@{the outer environment that the new object closes over}@}; this allows {@{a fresh binding to shadow older ones without mutating the existing structure}@}. <!--SR:!2027-03-19,324,340!2027-03-25,330,340!2026-12-22,263,340!2027-03-20,325,340!2027-02-23,300,340!2027-01-13,282,340!2027-03-07,312,340-->
+{@{The same structure}@} can be replaced by {@{a map for _O(log n)_ performance}@}, but {@{the simple list form}@} is often used {@{in educational settings to keep the code readable}@}. {@{The inner class `Environment.this`}@} refers to {@{the outer environment that the new object closes over}@}; this allows {@{a fresh binding to shadow older ones without mutating the existing structure}@}. <!--SR:!2027-03-19,324,340!2027-03-25,330,340!fsrs,2030-04-08T00:00:00.000Z,1201,1201.40180469,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-20,325,340!2027-02-23,300,340!2027-01-13,282,340!2027-03-07,312,340-->
 
-The evaluator uses {@{these operations during evaluation}@}: every time it {@{encounters a symbol}@}, it calls {@{`lookup`}@}; when {@{a binding is defined with `(val name expr)` or `(define name expr)`}@} it adds {@{the binding respectively via `extend` or `extendRec`}@}. Together they provide {@{lexical scoping for Scheme-- programs}@}. <!--SR:!2026-12-21,263,340!fsrs,2030-03-13T00:00:00.000Z,1181,1180.55515714,1,2,9,0,0,2026-12-18T00:00:00.000Z!2027-03-23,328,340!2027-03-21,326,340!2027-03-06,311,340!2026-12-21,262,340-->
+The evaluator uses {@{these operations during evaluation}@}: every time it {@{encounters a symbol}@}, it calls {@{`lookup`}@}; when {@{a binding is defined with `(val name expr)` or `(define name expr)`}@} it adds {@{the binding respectively via `extend` or `extendRec`}@}. Together they provide {@{lexical scoping for Scheme-- programs}@}. <!--SR:!fsrs,2030-04-11T00:00:00.000Z,1204,1203.91413489,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-03-13T00:00:00.000Z,1181,1180.55515714,1,2,9,0,0,2026-12-18T00:00:00.000Z!2027-03-23,328,340!2027-03-21,326,340!2027-03-06,311,340!fsrs,2030-04-07T00:00:00.000Z,1200,1199.96985817,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 ### predefined bindings
 
-{@{The interpreter}@} needs {@{a starting environment that contains the values of built-in symbols such as `*`}@}. Those values are not {@{simple data}@}; they must represent {@{functions that can be applied to Scheme expressions}@}. We therefore introduce {@{a Scala type that captures a function from a list of `Data` to a `Data`}@}. <!--SR:!2027-02-22,299,340!2027-03-24,329,340!2026-12-23,264,340!2027-02-18,295,340!2026-12-24,265,340-->
+{@{The interpreter}@} needs {@{a starting environment that contains the values of built-in symbols such as `*`}@}. Those values are not {@{simple data}@}; they must represent {@{functions that can be applied to Scheme expressions}@}. We therefore introduce {@{a Scala type that captures a function from a list of `Data` to a `Data`}@}. <!--SR:!2027-02-22,299,340!2027-03-24,329,340!fsrs,2030-04-10T00:00:00.000Z,1203,1202.83013544,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-02-18,295,340!fsrs,2030-04-11T00:00:00.000Z,1204,1204.25480693,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 > [!example] __`Closure` for builtin operators__
 >
@@ -322,13 +322,13 @@ The evaluator uses {@{these operations during evaluation}@}: every time it {@{en
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-{@{The partial function inside the `Closure`}@} allows us to express {@{both arity and type checks in one pattern}@}. When the interpreter evaluates {@{a list whose first element is the symbol `*`}@}, it looks up {@{this closure in the initial environment and applies its function to the evaluated operands}@}. If {@{the arguments do not match the pattern}@}, {@{the partial function throws an exception}@}; {@{a safer approach}@} would be to use {@{`f.lift(a)` which returns an `Option[Data]` whenever `f(a)` would have thrown an exception}@}. <!--SR:!2027-03-03,308,340!2027-02-20,297,340!2026-12-23,264,340!2027-03-20,325,340!2027-03-14,319,340!2027-02-19,296,340!2026-12-21,262,340!2027-02-19,296,340-->
+{@{The partial function inside the `Closure`}@} allows us to express {@{both arity and type checks in one pattern}@}. When the interpreter evaluates {@{a list whose first element is the symbol `*`}@}, it looks up {@{this closure in the initial environment and applies its function to the evaluated operands}@}. If {@{the arguments do not match the pattern}@}, {@{the partial function throws an exception}@}; {@{a safer approach}@} would be to use {@{`f.lift(a)` which returns an `Option[Data]` whenever `f(a)` would have thrown an exception}@}. <!--SR:!2027-03-03,308,340!2027-02-20,297,340!fsrs,2030-04-10T00:00:00.000Z,1203,1202.83013544,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-20,325,340!2027-03-14,319,340!2027-02-19,296,340!fsrs,2030-04-07T00:00:00.000Z,1200,1199.96985817,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-02-19,296,340-->
 
 ### evaluation rules
 
 {@{The evaluator}@} is {@{a recursive function that walks the abstract syntax tree of a Scheme-- expression}@} and produces {@{a `Data` value}@}. It takes {@{two arguments: the expression to evaluate and an `Environment`}@}. The following sections sketch the main rules. <!--SR:!fsrs,2030-03-13T00:00:00.000Z,1181,1180.55515714,1,2,9,0,0,2026-12-18T00:00:00.000Z!2027-02-23,300,340!2027-03-01,306,340!2027-03-03,308,340-->
 
-{@{Atoms}@} are {@{returned unchanged}@}, while {@{symbols}@} are {@{looked up in the current environment}@}. <!--SR:!2026-12-24,265,340!2026-12-21,263,340!2027-03-20,325,340!2027-03-11,316,340-->
+{@{Atoms}@} are {@{returned unchanged}@}, while {@{symbols}@} are {@{looked up in the current environment}@}. <!--SR:!fsrs,2030-04-11T00:00:00.000Z,1204,1204.25480693,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-04-11T00:00:00.000Z,1204,1203.91413489,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-20,325,340!2027-03-11,316,340-->
 
 > [!example] __atom evaluation__
 >
@@ -342,7 +342,7 @@ The evaluator uses {@{these operations during evaluation}@}: every time it {@{en
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-{@{Special forms}@}, which includes {@{`def`, `val`, `if`, `quote`, and `lambda`}@} are {@{handled explicitly}@}; all other lists are {@{treated as ordinary function applications}@}. <!--SR:!2027-03-16,321,340!2026-12-22,263,340!fsrs,2029-11-17T00:00:00.000Z,1088,1087.80493378,1,2,9,0,0,2026-11-25T00:00:00.000Z!2027-02-26,303,340-->
+{@{Special forms}@}, which includes {@{`def`, `val`, `if`, `quote`, and `lambda`}@} are {@{handled explicitly}@}; all other lists are {@{treated as ordinary function applications}@}. <!--SR:!2027-03-16,321,340!fsrs,2030-04-08T00:00:00.000Z,1201,1201.40180469,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-11-17T00:00:00.000Z,1088,1087.80493378,1,2,9,0,0,2026-11-25T00:00:00.000Z!2027-02-26,303,340-->
 
 {@{__`val`__}@} introduces {@{a new binding that is visible for the rest of the expression}@}. It evaluates {@{its body in an environment extended with the new pair}@}. <!--SR:!2027-02-25,302,340!2027-02-21,298,340!2027-03-08,313,340-->
 
@@ -380,7 +380,7 @@ The evaluator uses {@{these operations during evaluation}@}: every time it {@{en
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-{@{__`lambda`__}@} creates {@{a closure that remembers the surrounding environment}@}. <!--SR:!2026-12-23,264,340!2027-01-27,294,340-->
+{@{__`lambda`__}@} creates {@{a closure that remembers the surrounding environment}@}. <!--SR:!fsrs,2030-04-10T00:00:00.000Z,1203,1202.83013544,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-27,294,340-->
 
 > [!example] __`lambda` special form__
 >
@@ -392,9 +392,9 @@ The evaluator uses {@{these operations during evaluation}@}: every time it {@{en
 > ```
 <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 
-{@{__`def`__, similar to `val`}@}, also introduces {@{a new binding that is visible for the rest of the expression}@}; unlike `val`, this new binding is {@{evaluated _every time_ it is looked up (i.e. _by name_)}@}, and also {@{visible to the expression defining the binding itself}@}. Then, same as `val`, it evaluates {@{its body in an environment extended with the new pair}@}. <!--SR:!2027-02-26,303,340!2027-03-23,328,340!2027-02-25,302,340!2026-12-22,264,340!2027-03-08,313,340-->
+{@{__`def`__, similar to `val`}@}, also introduces {@{a new binding that is visible for the rest of the expression}@}; unlike `val`, this new binding is {@{evaluated _every time_ it is looked up (i.e. _by name_)}@}, and also {@{visible to the expression defining the binding itself}@}. Then, same as `val`, it evaluates {@{its body in an environment extended with the new pair}@}. <!--SR:!2027-02-26,303,340!2027-03-23,328,340!2027-02-25,302,340!fsrs,2030-04-12T00:00:00.000Z,1205,1205.34581654,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-08,313,340-->
 
-> [!example] __`def` special form__  
+> [!example] __`def` special form__
 >
 > {@{__`def`__, similar to `val`}@}, also introduces {@{a new binding that is visible for the rest of the expression}@}; unlike `val`, this new binding is {@{evaluated _every time_ it is looked up (i.e. _by name_)}@}, and also {@{visible to the expression defining the binding itself}@}. Then, same as `val`, it evaluates {@{its body in an environment extended with the new pair}@}.
 >
@@ -403,7 +403,7 @@ The evaluator uses {@{these operations during evaluation}@}: every time it {@{en
 >   eval(rest, env.extendRec(name, env2 => eval(expr, env2)))
 > ```
 >
-> Note {@{`extendRec` is used}@}, which is needed to support {@{using `def` to define recursive functions}@}; see below. <!--SR:!2027-03-21,326,340!2027-03-17,322,340!2027-03-02,307,340!2026-12-20,261,340!2027-03-09,314,340!2027-03-25,330,340!2026-12-24,266,340-->
+> Note {@{`extendRec` is used}@}, which is needed to support {@{using `def` to define recursive functions}@}; see below. <!--SR:!2027-03-21,326,340!2027-03-17,322,340!2027-03-02,307,340!fsrs,2030-04-06T00:00:00.000Z,1199,1198.5340477,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-09,314,340!2027-03-25,330,340!fsrs,2030-04-15T00:00:00.000Z,1208,1208.19826314,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 When {@{an expression is not a special form}@}, it is treated as {@{a function call}@}. {@{The operator and all operands}@} are {@{first evaluated}@}, then the operator value is {@{applied to the list of operand values}@}. <!--SR:!fsrs,2030-03-03T00:00:00.000Z,1173,1172.64021562,1,2,9,0,0,2026-12-16T00:00:00.000Z!2027-03-07,312,340!2027-03-18,323,340!2027-03-22,327,340!2027-02-24,301,340-->
 
@@ -433,7 +433,7 @@ When {@{an expression is not a special form}@}, it is treated as {@{a function c
 
 ### closure
 
-{@{The Scheme-- interpreter}@} implements {@{lexical scoping by capturing the environment at the moment a function is created}@}. When {@{`mkClosure` is called}@}, it packages {@{a Scala anonymous function together with the current `Environment`}@}. {@{The resulting `Closure`}@} holds {@{a function that, when invoked, evaluates its body}@} in an environment {@{extended with bindings that pair each formal parameter from `ps`}@} to {@{the actual argument value supplied in `args`}@}. <!--SR:!2027-03-09,314,340!2027-03-04,309,340!2026-12-22,264,340!2027-03-28,333,340!2026-12-23,263,340!2026-12-23,265,340!2027-01-16,284,340!fsrs,2030-03-18T00:00:00.000Z,1185,1184.50985919,1,2,9,0,0,2026-12-19T00:00:00.000Z-->
+{@{The Scheme-- interpreter}@} implements {@{lexical scoping by capturing the environment at the moment a function is created}@}. When {@{`mkClosure` is called}@}, it packages {@{a Scala anonymous function together with the current `Environment`}@}. {@{The resulting `Closure`}@} holds {@{a function that, when invoked, evaluates its body}@} in an environment {@{extended with bindings that pair each formal parameter from `ps`}@} to {@{the actual argument value supplied in `args`}@}. <!--SR:!2027-03-09,314,340!2027-03-04,309,340!fsrs,2030-04-12T00:00:00.000Z,1205,1205.34581654,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-28,333,340!fsrs,2030-04-06T00:00:00.000Z,1199,1198.88456774,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-04-14T00:00:00.000Z,1207,1206.77390697,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-16,284,340!fsrs,2030-03-18T00:00:00.000Z,1185,1184.50985919,1,2,9,0,0,2026-12-19T00:00:00.000Z-->
 
 > [!example] __creating a closure__
 >
@@ -535,7 +535,7 @@ With {@{the newly defined `extendRec`}@}, {@{a `def` is evaluated}@} as <!--SR:!
 > ))
 > ```
 >
-> Here `self` refers to {@{the inner lambda}@}, and each call passes {@{the lambda itself as an argument}@}. The interpreter evaluates {@{the outer lambda once}@}; the inner lambda {@{repeatedly calls its own first argument}@}, which implements {@{the factorial loop}@}. <!--SR:!2027-03-29,334,340!2027-03-03,308,340!2026-12-25,266,340!2026-12-23,264,340!2027-03-10,315,340!2027-02-26,303,340!2027-02-20,297,340!2026-12-24,266,340!2027-05-28,394,360-->
+> Here `self` refers to {@{the inner lambda}@}, and each call passes {@{the lambda itself as an argument}@}. The interpreter evaluates {@{the outer lambda once}@}; the inner lambda {@{repeatedly calls its own first argument}@}, which implements {@{the factorial loop}@}. <!--SR:!2027-03-29,334,340!2027-03-03,308,340!2026-12-25,266,340!fsrs,2030-04-10T00:00:00.000Z,1203,1202.83013544,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-03-10,315,340!2027-02-26,303,340!2027-02-20,297,340!fsrs,2030-04-15T00:00:00.000Z,1208,1208.19826314,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-05-28,394,360-->
 
 ### global environment  
 
@@ -587,4 +587,4 @@ To evaluate {@{a program}@}, {@{the function `evaluate`}@} is called with {@{an 
 
 ## extensions
 
-One can extend {@{the Scheme-- language}@} by writing {@{a simple REPL that reads one line at a time}@}, evaluates {@{it with `evaluate`}@}, and prints {@{the outcome}@}. When {@{the input is a top-level definition (`def ...`, `val ...`)}@}, the REPL must add {@{the new binding to the global environment before continuing}@}; when {@{the input is an ordinary expression}@} it should simply evaluate {@{it in the current global state and display the result}@}. <!--SR:!2027-02-21,298,340!2027-03-01,306,340!2026-12-24,264,340!2026-12-24,264,340!fsrs,2030-03-18T00:00:00.000Z,1185,1184.50985919,1,2,9,0,0,2026-12-19T00:00:00.000Z!2027-02-28,305,340!2027-02-22,299,340!2027-03-18,323,340-->
+One can extend {@{the Scheme-- language}@} by writing {@{a simple REPL that reads one line at a time}@}, evaluates {@{it with `evaluate`}@}, and prints {@{the outcome}@}. When {@{the input is a top-level definition (`def ...`, `val ...`)}@}, the REPL must add {@{the new binding to the global environment before continuing}@}; when {@{the input is an ordinary expression}@} it should simply evaluate {@{it in the current global state and display the result}@}. <!--SR:!2027-02-21,298,340!2027-03-01,306,340!fsrs,2030-04-07T00:00:00.000Z,1200,1200.30953138,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-04-07T00:00:00.000Z,1200,1200.30953138,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-03-18T00:00:00.000Z,1185,1184.50985919,1,2,9,0,0,2026-12-19T00:00:00.000Z!2027-02-28,305,340!2027-02-22,299,340!2027-03-18,323,340-->

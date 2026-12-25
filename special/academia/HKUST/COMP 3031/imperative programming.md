@@ -38,7 +38,7 @@ Scala lets programmers write code that {@{looks like traditional _imperative_ la
 >
 > In Scala, {@{every expression}@} evaluates {@{to a value}@}. For {@{a `while` loop}@}, it always evaluates to {@{the `Unit` value `()`}@}. <!--SR:!2027-01-04,281,330!fsrs,2029-12-27T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-11-27T00:00:00.000Z!fsrs,2030-01-23T00:00:00.000Z,1142,1141.61620684,1,2,9,0,0,2026-12-08T00:00:00.000Z!fsrs,2029-12-13T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-28T00:00:00.000Z!fsrs,2030-03-09T00:00:00.000Z,1176,1176.0199518,1,2,9,0,0,2026-12-19T00:00:00.000Z-->
 
-{@{The `while` loop}@} can be implemented as {@{a function that receives the condition and the body, both by name}@}, so they are {@{re‑evaluated each iteration}@}. This function is {@{tail‑recursive and uses constant stack space}@}. <!--SR:!fsrs,2029-09-08T00:00:00.000Z,1041,1041.37962848,1,2,9,0,0,2026-11-02T00:00:00.000Z!2026-12-29,276,330!fsrs,2029-10-28T00:00:00.000Z,1080,1080.08717202,1,2,9,0,0,2026-11-13T00:00:00.000Z!2026-12-20,268,330-->
+{@{The `while` loop}@} can be implemented as {@{a function that receives the condition and the body, both by name}@}, so they are {@{re‑evaluated each iteration}@}. This function is {@{tail‑recursive and uses constant stack space}@}. <!--SR:!fsrs,2029-09-08T00:00:00.000Z,1041,1041.37962848,1,2,9,0,0,2026-11-02T00:00:00.000Z!2026-12-29,276,330!fsrs,2029-10-28T00:00:00.000Z,1080,1080.08717202,1,2,9,0,0,2026-11-13T00:00:00.000Z!fsrs,2030-03-24T00:00:00.000Z,1186,1185.62486654,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 > [!example] __`whileDo` implementation__
 >
@@ -83,7 +83,7 @@ Scala lets programmers write code that {@{looks like traditional _imperative_ la
 > ```Scala
 > repeat { /* ... */ } until cond
 > ```
-<!--SR:!2026-12-21,269,330!fsrs,2028-08-18T00:00:00.000Z,722,722.30900974,1,2,8,0,0,2026-08-27T00:00:00.000Z!fsrs,2029-12-27T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-11-27T00:00:00.000Z-->
+<!--SR:!fsrs,2030-03-25T00:00:00.000Z,1187,1187.03997961,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2028-08-18T00:00:00.000Z,722,722.30900974,1,2,8,0,0,2026-08-27T00:00:00.000Z!fsrs,2029-12-27T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-11-27T00:00:00.000Z-->
 
 ### for-loops
 
@@ -131,7 +131,7 @@ Scala can be used to {@{build a simple digital‑circuit simulator}@} that demon
 > ```
 <!--SR:!fsrs,2029-12-13T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-28T00:00:00.000Z!fsrs,2029-09-03T00:00:00.000Z,1037,1037.49777357,1,2,9,0,0,2026-11-01T00:00:00.000Z!fsrs,2029-08-19T00:00:00.000Z,1026,1025.83973773,1,2,9,0,0,2026-10-28T00:00:00.000Z!fsrs,2030-02-02T00:00:00.000Z,1149,1149.27403969,1,2,9,0,0,2026-12-11T00:00:00.000Z-->
 
-{@{Wires}@} are {@{first‑class values}@}. They expose {@{three operations: `getSignal`, `setSignal`, and `addAction`}@}. {@{`getSignal` and `setSignal`}@} respectively {@{gets and sets the wire's current state}@}. {@{`addAction`}@} adds an action to {@{run whenever the wire state changes}@}. {@{A function}@} can assemble {@{gates into larger components}@}: <!--SR:!fsrs,2029-12-27T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-11-27T00:00:00.000Z!2026-12-22,270,330!fsrs,2029-12-27T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-11-27T00:00:00.000Z!fsrs,2029-12-28T00:00:00.000Z,1122,1122.43990816,1,2,9,0,0,2026-12-02T00:00:00.000Z!fsrs,2029-10-18T00:00:00.000Z,1072,1072.36160804,1,2,9,0,0,2026-11-11T00:00:00.000Z!fsrs,2030-01-18T00:00:00.000Z,1138,1137.78464757,1,2,9,0,0,2026-12-07T00:00:00.000Z!fsrs,2029-10-28T00:00:00.000Z,1080,1080.08717202,1,2,9,0,0,2026-11-13T00:00:00.000Z!fsrs,2030-02-23T00:00:00.000Z,1165,1164.5679841,1,2,9,0,0,2026-12-16T00:00:00.000Z!2027-01-03,280,330-->
+{@{Wires}@} are {@{first‑class values}@}. They expose {@{three operations: `getSignal`, `setSignal`, and `addAction`}@}. {@{`getSignal` and `setSignal`}@} respectively {@{gets and sets the wire's current state}@}. {@{`addAction`}@} adds an action to {@{run whenever the wire state changes}@}. {@{A function}@} can assemble {@{gates into larger components}@}: <!--SR:!fsrs,2029-12-27T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-11-27T00:00:00.000Z!fsrs,2030-03-26T00:00:00.000Z,1188,1188.45162933,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-12-27T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-11-27T00:00:00.000Z!fsrs,2029-12-28T00:00:00.000Z,1122,1122.43990816,1,2,9,0,0,2026-12-02T00:00:00.000Z!fsrs,2029-10-18T00:00:00.000Z,1072,1072.36160804,1,2,9,0,0,2026-11-11T00:00:00.000Z!fsrs,2030-01-18T00:00:00.000Z,1138,1137.78464757,1,2,9,0,0,2026-12-07T00:00:00.000Z!fsrs,2029-10-28T00:00:00.000Z,1080,1080.08717202,1,2,9,0,0,2026-11-13T00:00:00.000Z!fsrs,2030-02-23T00:00:00.000Z,1165,1164.5679841,1,2,9,0,0,2026-12-16T00:00:00.000Z!2027-01-03,280,330-->
 
 > [!example] __half‑adder construction__
 >
@@ -148,7 +148,7 @@ Scala can be used to {@{build a simple digital‑circuit simulator}@} that demon
 
 ### simulation engine
 
-{@{The simulation}@} is driven by {@{an agenda of delayed actions}@}. {@{The abstract `Simulation` trait}@} supplies {@{the core API}@}: <!--SR:!2026-12-24,272,330!2026-12-27,274,330!fsrs,2029-12-13T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-28T00:00:00.000Z!fsrs,2029-08-24T00:00:00.000Z,1030,1029.72783972,1,2,9,0,0,2026-10-29T00:00:00.000Z-->
+{@{The simulation}@} is driven by {@{an agenda of delayed actions}@}. {@{The abstract `Simulation` trait}@} supplies {@{the core API}@}: <!--SR:!fsrs,2030-03-29T00:00:00.000Z,1191,1191.26470738,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-27,274,330!fsrs,2029-12-13T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-28T00:00:00.000Z!fsrs,2029-08-24T00:00:00.000Z,1030,1029.72783972,1,2,9,0,0,2026-10-29T00:00:00.000Z-->
 
 > [!example] __simulation trait skeleton__
 >
@@ -164,7 +164,7 @@ Scala can be used to {@{build a simple digital‑circuit simulator}@} that demon
 > ```
 <!--SR:!fsrs,2029-12-13T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-28T00:00:00.000Z!2027-01-04,281,330!fsrs,2029-11-02T00:00:00.000Z,1084,1083.94697941,1,2,9,0,0,2026-11-14T00:00:00.000Z!fsrs,2030-01-18T00:00:00.000Z,1138,1137.78464757,1,2,9,0,0,2026-12-07T00:00:00.000Z-->
 
-{@{An `afterDelay` call}@} inserts {@{an event into a sorted list}@}; {@{the `run` method}@} repeatedly executes {@{the earliest event until the agenda is empty}@}. {@{Wires react to signal changes}@} by executing {@{all attached actions}@}, which may in turn schedule {@{further events}@}, thereby producing {@{the discrete‑event dynamics of the circuit}@}. <!--SR:!2027-01-20,294,330!fsrs,2029-10-24T00:00:00.000Z,1076,1076.22532725,1,2,9,0,0,2026-11-13T00:00:00.000Z!2027-01-15,290,330!fsrs,2030-01-13T00:00:00.000Z,1134,1133.95119242,1,2,9,0,0,2026-12-06T00:00:00.000Z!2027-01-16,290,330!fsrs,2030-02-07T00:00:00.000Z,1153,1153.10014712,1,2,9,0,0,2026-12-12T00:00:00.000Z!2026-12-23,271,330!2027-01-14,289,330-->
+{@{An `afterDelay` call}@} inserts {@{an event into a sorted list}@}; {@{the `run` method}@} repeatedly executes {@{the earliest event until the agenda is empty}@}. {@{Wires react to signal changes}@} by executing {@{all attached actions}@}, which may in turn schedule {@{further events}@}, thereby producing {@{the discrete‑event dynamics of the circuit}@}. <!--SR:!2027-01-20,294,330!fsrs,2029-10-24T00:00:00.000Z,1076,1076.22532725,1,2,9,0,0,2026-11-13T00:00:00.000Z!2027-01-15,290,330!fsrs,2030-01-13T00:00:00.000Z,1134,1133.95119242,1,2,9,0,0,2026-12-06T00:00:00.000Z!2027-01-16,290,330!fsrs,2030-02-07T00:00:00.000Z,1153,1153.10014712,1,2,9,0,0,2026-12-12T00:00:00.000Z!fsrs,2030-03-28T00:00:00.000Z,1190,1189.85985823,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-14,289,330-->
 
 {@{The simulator}@} also offers {@{_probes_}@} that print {@{a wire’s value whenever it changes}@}, making it easy to {@{observe a circuit’s behaviour}@}. <!--SR:!fsrs,2029-11-07T00:00:00.000Z,1088,1087.80493378,1,2,9,0,0,2026-11-15T00:00:00.000Z!2026-12-28,275,330!2026-12-26,273,330!2027-01-13,288,330-->
 

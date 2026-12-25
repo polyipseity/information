@@ -45,8 +45,8 @@ return await memorize_seq(
 
 <!--pytextgen generate section="23ba9d"--><!-- The following content is generated at 2024-01-04T20:17:52.690628+08:00. Any edits will be overridden! -->
 
-- _(begin)_→::@::←Light a wooden splint. <!--SR:!2026-12-21,973,330!2028-06-01,1468,350-->
-- Light a wooden splint.→::@::←Blow out the flame. <!--SR:!2026-12-24,975,330!2028-01-04,1350,350-->
+- _(begin)_→::@::←Light a wooden splint. <!--SR:!fsrs,2036-12-04T00:00:00.000Z,3633,3633.10238505,1,2,11,0,0,2026-12-24T00:00:00.000Z!2028-06-01,1468,350-->
+- Light a wooden splint.→::@::←Blow out the flame. <!--SR:!fsrs,2036-12-05T00:00:00.000Z,3634,3633.80738398,1,2,11,0,0,2026-12-24T00:00:00.000Z!2028-01-04,1350,350-->
 - Blow out the flame.→::@::←Introduce the [ember](ember.md) into the gas sample trapped in a container. <!--SR:!2031-10-16,2246,290!2034-08-04,3106,330-->
 - Introduce the [ember](ember.md) into the gas sample trapped in a container.→::@::←Positive: The ember flares and reignites. <!--SR:!2029-06-06,1711,330!2028-02-15,1321,310-->
 - Positive: The ember flares and reignites.→::@::←_(end)_ <!--SR:!2028-03-23,1410,350!2035-08-25,3512,350-->

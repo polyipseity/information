@@ -20,7 +20,7 @@ if condition:
   statement_block
 ```
 
-The semantics of `if` is obvious: If {@{the condition is `true`, then the following statement is executed}@}. Otherwise, {@{it is not executed}@}. Note that the condition itself is {@{always executed}@}. <!--SR:!2028-01-22,634,330!fsrs,2031-02-19T00:00:00.000Z,1526,1525.65139621,1,2,9,0,0,2026-12-16T00:00:00.000Z!2026-12-21,344,347-->
+The semantics of `if` is obvious: If {@{the condition is `true`, then the following statement is executed}@}. Otherwise, {@{it is not executed}@}. Note that the condition itself is {@{always executed}@}. <!--SR:!2028-01-22,634,330!fsrs,2031-02-19T00:00:00.000Z,1526,1525.65139621,1,2,9,0,0,2026-12-16T00:00:00.000Z!fsrs,2031-03-26T00:00:00.000Z,1553,1552.626781,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 An `if...else` statement consists of {@{a condition and two statement blocks}@}: <!--SR:!fsrs,2029-08-14T00:00:00.000Z,1088,1087.80493378,1,2,9,0,0,2026-08-22T00:00:00.000Z-->
 
@@ -31,9 +31,9 @@ else:
   statement_block
 ```
 
-The semantics of `if...else` is also obvious: If {@{the condition is `true`, then the first statement block is executed}@}. Otherwise, {@{the second statement block is executed}@}. Note that the condition itself is {@{always executed}@}. <!--SR:!fsrs,2029-07-05T00:00:00.000Z,1057,1056.88673602,1,2,9,0,0,2026-08-13T00:00:00.000Z!2026-12-20,343,347!fsrs,2031-02-04T00:00:00.000Z,1514,1513.91512007,1,2,9,0,0,2026-12-13T00:00:00.000Z-->
+The semantics of `if...else` is also obvious: If {@{the condition is `true`, then the first statement block is executed}@}. Otherwise, {@{the second statement block is executed}@}. Note that the condition itself is {@{always executed}@}. <!--SR:!fsrs,2029-07-05T00:00:00.000Z,1057,1056.88673602,1,2,9,0,0,2026-08-13T00:00:00.000Z!fsrs,2031-03-24T00:00:00.000Z,1551,1551.20170878,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2031-02-04T00:00:00.000Z,1514,1513.91512007,1,2,9,0,0,2026-12-13T00:00:00.000Z-->
 
-In Python, one usually does not chain `if...else`. Instead, Python provides {@{the keyword `elif`}@} so that {@{`if...elif...else` represents the chained `if...else if...else` in most programming languages}@}: <!--SR:!fsrs,2029-11-17T00:00:00.000Z,1145,1145.44606232,1,2,9,0,0,2026-09-29T00:00:00.000Z!2026-12-22,345,347-->
+In Python, one usually does not chain `if...else`. Instead, Python provides {@{the keyword `elif`}@} so that {@{`if...elif...else` represents the chained `if...else if...else` in most programming languages}@}: <!--SR:!fsrs,2029-11-17T00:00:00.000Z,1145,1145.44606232,1,2,9,0,0,2026-09-29T00:00:00.000Z!fsrs,2031-03-27T00:00:00.000Z,1554,1554.04905726,1,2,9,0,0,2026-12-24T00:00:00.000Z-->
 
 ```Python
 if condition1:

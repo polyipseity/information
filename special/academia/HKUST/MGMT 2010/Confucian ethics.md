@@ -237,7 +237,7 @@ Wong Wai-ying draws a line between two kinds of virtue. Virtue ethics in the Wes
 
 Flashcards for this section are as follows:
 
-- the two kinds of virtue Wong Wai-ying separates in Confucian ethics ::@:: Moral virtues such as honesty and justice, and non-moral virtues that make a life good without being strictly moral. <!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the two kinds of virtue Wong Wai-ying separates in Confucian ethics ::@:: Moral virtues such as honesty and justice, and non-moral virtues that make a life good without being strictly moral. <!--SR:!fsrs,2027-01-25T00:00:00.000Z,32,32.01322223,1,2,2,0,0,2026-12-24T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - the non-moral virtues Wong Wai-ying names ::@:: Aesthetic satisfaction, wisdom, courage in facing obstacles, and physical grace. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - what the ideal Confucian life is beyond moral correctness ::@:: A balanced, harmonious, and beautiful life. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 

@@ -33,7 +33,7 @@ Universalist impartiality counts the pain of a dog we do not know for as much as
 
 Flashcards for this section are as follows:
 
-- the universalist demand on a system of ethics ::@:: Impartiality: no one's interests or needs favoured over anyone else's. <!--SR:!fsrs,2026-12-19T00:10:00.000Z,0,2.3065,2.11810397,1,1,0,1,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
+- the universalist demand on a system of ethics ::@:: Impartiality: no one's interests or needs favoured over anyone else's. <!--SR:!fsrs,2027-01-25T00:00:00.000Z,32,32.01322223,1,2,2,0,0,2026-12-24T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - partiality, the opposite of universalist impartiality ::@:: Favouring a person one is close to, so their interests count for more than a stranger's. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - the two theories care ethics was originally developed against ::@:: Rights-based theories and utilitarian theories, both universalist and impartial. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
 - the charge care ethics makes against universalist theories ::@:: That they rest on moral responses more typical of men and boys than of women and girls. <!--SR:!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z!fsrs,2026-12-27T00:00:00.000Z,8,8.2956,1,2,1,0,0,2026-12-19T00:00:00.000Z-->
