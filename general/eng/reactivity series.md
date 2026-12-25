@@ -301,7 +301,7 @@ return chain.from_iterable([r.value for r in results])
 - [iron](iron.md):@:[smelting](smelting.md) with [coke](<coke%20(fuel).md>) <!--SR:!2035-07-04,3333,330-->
 - [cadmium](cadmium.md):@:[smelting](smelting.md) with [coke](<coke%20(fuel).md>) <!--SR:!2032-10-21,2617,330-->
 - [cobalt](cobalt.md):@:[smelting](smelting.md) with [coke](<coke%20(fuel).md>) <!--SR:!2032-04-03,2458,330-->
-- [nickel](nickel.md):@:[smelting](smelting.md) with [coke](<coke%20(fuel).md>) <!--SR:!2026-12-25,976,330-->
+- [nickel](nickel.md):@:[smelting](smelting.md) with [coke](<coke%20(fuel).md>) <!--SR:!fsrs,2036-12-12T00:00:00.000Z,3639,3639.02367048,1,2,11,0,0,2026-12-26T00:00:00.000Z-->
 - [tin](tin.md):@:[smelting](smelting.md) with [coke](<coke%20(fuel).md>) <!--SR:!fsrs,2033-09-28T00:00:00.000Z,2492,2492.2241549,1.98030797,2,11,0,0,2026-12-02T00:00:00.000Z-->
 - [lead](lead.md):@:[smelting](smelting.md) with [coke](<coke%20(fuel).md>) <!--SR:!2027-03-23,812,290-->
 - [antimony](antimony.md):@:heat or physical extraction <!--SR:!2030-03-29,1742,310-->

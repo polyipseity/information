@@ -49,7 +49,7 @@ Scala lets programmers write code that {@{looks like traditional _imperative_ la
 >   if cond then { body; whileDo(cond)(body) } else ()
 > ```
 >
-> {@{The `cond` and `body` arguments}@} are {@{_by‑name_ parameters}@}, allowing {@{the loop to re‑evaluate them each time}@}. It returns {@{the `Unit` value `()`}@} when {@{the loop ends}@}. <!--SR:!fsrs,2029-11-18T00:00:00.000Z,1096,1095.51488793,1,2,9,0,0,2026-11-18T00:00:00.000Z!fsrs,2030-03-04T00:00:00.000Z,1172,1172.20432607,1,2,9,0,0,2026-12-18T00:00:00.000Z!2026-12-26,273,330!fsrs,2029-12-13T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-28T00:00:00.000Z!fsrs,2029-12-19T00:00:00.000Z,1115,1114.75652523,1,2,9,0,0,2026-11-30T00:00:00.000Z!fsrs,2029-10-17T00:00:00.000Z,1072,1072.36160804,1,2,9,0,0,2026-11-10T00:00:00.000Z!fsrs,2029-12-07T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-22T00:00:00.000Z!fsrs,2030-02-18T00:00:00.000Z,1161,1160.74715681,1,2,9,0,0,2026-12-15T00:00:00.000Z!2027-01-03,280,330-->
+> {@{The `cond` and `body` arguments}@} are {@{_by‑name_ parameters}@}, allowing {@{the loop to re‑evaluate them each time}@}. It returns {@{the `Unit` value `()`}@} when {@{the loop ends}@}. <!--SR:!fsrs,2029-11-18T00:00:00.000Z,1096,1095.51488793,1,2,9,0,0,2026-11-18T00:00:00.000Z!fsrs,2030-03-04T00:00:00.000Z,1172,1172.20432607,1,2,9,0,0,2026-12-18T00:00:00.000Z!fsrs,2030-04-04T00:00:00.000Z,1195,1195.07164214,1,2,9,0,0,2026-12-26T00:00:00.000Z!fsrs,2029-12-13T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-28T00:00:00.000Z!fsrs,2029-12-19T00:00:00.000Z,1115,1114.75652523,1,2,9,0,0,2026-11-30T00:00:00.000Z!fsrs,2029-10-17T00:00:00.000Z,1072,1072.36160804,1,2,9,0,0,2026-11-10T00:00:00.000Z!fsrs,2029-12-07T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-22T00:00:00.000Z!fsrs,2030-02-18T00:00:00.000Z,1161,1160.74715681,1,2,9,0,0,2026-12-15T00:00:00.000Z!2027-01-03,280,330-->
 
 ### repeat loops
 
@@ -166,7 +166,7 @@ Scala can be used to {@{build a simple digital‑circuit simulator}@} that demon
 
 {@{An `afterDelay` call}@} inserts {@{an event into a sorted list}@}; {@{the `run` method}@} repeatedly executes {@{the earliest event until the agenda is empty}@}. {@{Wires react to signal changes}@} by executing {@{all attached actions}@}, which may in turn schedule {@{further events}@}, thereby producing {@{the discrete‑event dynamics of the circuit}@}. <!--SR:!2027-01-20,294,330!fsrs,2029-10-24T00:00:00.000Z,1076,1076.22532725,1,2,9,0,0,2026-11-13T00:00:00.000Z!2027-01-15,290,330!fsrs,2030-01-13T00:00:00.000Z,1134,1133.95119242,1,2,9,0,0,2026-12-06T00:00:00.000Z!2027-01-16,290,330!fsrs,2030-02-07T00:00:00.000Z,1153,1153.10014712,1,2,9,0,0,2026-12-12T00:00:00.000Z!fsrs,2030-03-28T00:00:00.000Z,1190,1189.85985823,1,2,9,0,0,2026-12-24T00:00:00.000Z!2027-01-14,289,330-->
 
-{@{The simulator}@} also offers {@{_probes_}@} that print {@{a wire’s value whenever it changes}@}, making it easy to {@{observe a circuit’s behaviour}@}. <!--SR:!fsrs,2029-11-07T00:00:00.000Z,1088,1087.80493378,1,2,9,0,0,2026-11-15T00:00:00.000Z!2026-12-28,275,330!2026-12-26,273,330!2027-01-13,288,330-->
+{@{The simulator}@} also offers {@{_probes_}@} that print {@{a wire’s value whenever it changes}@}, making it easy to {@{observe a circuit’s behaviour}@}. <!--SR:!fsrs,2029-11-07T00:00:00.000Z,1088,1087.80493378,1,2,9,0,0,2026-11-15T00:00:00.000Z!2026-12-28,275,330!fsrs,2030-04-04T00:00:00.000Z,1195,1195.07164214,1,2,9,0,0,2026-12-26T00:00:00.000Z!2027-01-13,288,330-->
 
 > [!example] __circuit probe__
 >

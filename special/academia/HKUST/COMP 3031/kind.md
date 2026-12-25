@@ -23,7 +23,7 @@ tags:
 
 - see: [general/kind (type theory)](../../../../general/kind%20(type%20theory).md)
 
-In Scala 3, {@{a _higher‑kinded type_}@} is written {@{`F[_]`}@} and represents {@{a constructor that expects one type argument}@}. It lets {@{a function be polymorphic over any container}@}: <!--SR:!2026-12-25,272,330!fsrs,2030-02-08T00:00:00.000Z,1153,1153.10014712,1,2,9,0,0,2026-12-13T00:00:00.000Z!fsrs,2030-01-29T00:00:00.000Z,1145,1145.44606232,1,2,9,0,0,2026-12-11T00:00:00.000Z!2027-01-12,286,330-->
+In Scala 3, {@{a _higher‑kinded type_}@} is written {@{`F[_]`}@} and represents {@{a constructor that expects one type argument}@}. It lets {@{a function be polymorphic over any container}@}: <!--SR:!fsrs,2030-04-03T00:00:00.000Z,1194,1193.66708625,1,2,9,0,0,2026-12-26T00:00:00.000Z!fsrs,2030-02-08T00:00:00.000Z,1153,1153.10014712,1,2,9,0,0,2026-12-13T00:00:00.000Z!fsrs,2030-01-29T00:00:00.000Z,1145,1145.44606232,1,2,9,0,0,2026-12-11T00:00:00.000Z!2027-01-12,286,330-->
 
 > [!example] __generic foo__
 >
@@ -65,7 +65,7 @@ Intuitively, {@{a type function}@} is like {@{an ordinary function}@}, but accep
 - _right unit_: ::@:: `m.flatMap(M.unit) == m` <!--SR:!fsrs,2029-09-12T00:00:00.000Z,1045,1045.2595081,1,2,9,0,0,2026-11-02T00:00:00.000Z!fsrs,2029-10-17T00:00:00.000Z,1072,1072.36160804,1,2,9,0,0,2026-11-10T00:00:00.000Z-->
 - _essential-associativity_: ::@:: `m.flatMap(f).flatMap(g) == m.flatMap(x => f(x).flatMap(g))` <!--SR:!fsrs,2027-09-27T00:00:00.000Z,379,378.55589827,5.50426382,2,9,0,0,2026-09-13T00:00:00.000Z!fsrs,2029-03-05T00:00:00.000Z,864,864.05150394,1,2,9,0,0,2026-10-23T00:00:00.000Z-->
 
-{@{These laws}@} guarantee that the generic `reduce` {@{behaves consistently when instantiated with a monoid}@}. Because {@{a monad}@} is {@{a property of a _type constructor_ (`F[_]`) rather than a plain type}@}, it is expressed as {@{a higher‑kinded type class}@}: <!--SR:!2027-01-11,285,330!fsrs,2029-08-29T00:00:00.000Z,1034,1033.61384781,1,2,9,0,0,2026-10-30T00:00:00.000Z!fsrs,2030-02-13T00:00:00.000Z,1157,1156.92457827,1,2,9,0,0,2026-12-14T00:00:00.000Z!2027-01-07,282,330!2026-12-25,272,330-->
+{@{These laws}@} guarantee that the generic `reduce` {@{behaves consistently when instantiated with a monoid}@}. Because {@{a monad}@} is {@{a property of a _type constructor_ (`F[_]`) rather than a plain type}@}, it is expressed as {@{a higher‑kinded type class}@}: <!--SR:!2027-01-11,285,330!fsrs,2029-08-29T00:00:00.000Z,1034,1033.61384781,1,2,9,0,0,2026-10-30T00:00:00.000Z!fsrs,2030-02-13T00:00:00.000Z,1157,1156.92457827,1,2,9,0,0,2026-12-14T00:00:00.000Z!2027-01-07,282,330!fsrs,2030-04-03T00:00:00.000Z,1194,1193.66708625,1,2,9,0,0,2026-12-26T00:00:00.000Z-->
 
 > [!example] __monad trait__
 >
@@ -178,7 +178,7 @@ Thus {@{the `Monad` type class}@} captures the semantics of both {@{constructing
 >
 > {@{Typical `sequence` implementations for other containers}@} follow {@{the same pattern}@}. For example, {@{`sequence` for the structure `List[_]`}@} is a function that converts {@{a `List[F[A]]` into `F[List[A]]`}@} for some {@{applicative type constructor `F[_]`}@}. <!--SR:!fsrs,2029-01-19T00:00:00.000Z,757,756.67025543,2.49272837,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-02-14T00:00:00.000Z,1157,1156.92457827,1,2,9,0,0,2026-12-15T00:00:00.000Z!fsrs,2028-12-30T00:00:00.000Z,823,823.37893849,1,2,9,0,0,2026-09-29T00:00:00.000Z!fsrs,2030-03-05T00:00:00.000Z,1172,1172.20432607,1,2,9,0,0,2026-12-19T00:00:00.000Z!2027-01-10,285,330!fsrs,2029-11-27T00:00:00.000Z,1103,1103.2172026,1,2,9,0,0,2026-11-20T00:00:00.000Z!fsrs,2029-12-13T00:00:00.000Z,1115,1114.75652523,1,2,9,0,0,2026-11-24T00:00:00.000Z!fsrs,2028-06-16T00:00:00.000Z,684,684.3807954,1,2,8,0,0,2026-08-02T00:00:00.000Z!2027-01-05,276,330-->
 
-{@{The Cats library (<https://typelevel.org/cats>)}@} supplies {@{many such type classes}@}, allowing {@{concise and generic code across different data types}@}. <!--SR:!fsrs,2029-01-12T00:00:00.000Z,823,823.37893849,1,2,9,0,0,2026-10-12T00:00:00.000Z!fsrs,2030-03-05T00:00:00.000Z,1167,1166.55867248,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-25,272,330-->
+{@{The Cats library (<https://typelevel.org/cats>)}@} supplies {@{many such type classes}@}, allowing {@{concise and generic code across different data types}@}. <!--SR:!fsrs,2029-01-12T00:00:00.000Z,823,823.37893849,1,2,9,0,0,2026-10-12T00:00:00.000Z!fsrs,2030-03-05T00:00:00.000Z,1167,1166.55867248,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-04-03T00:00:00.000Z,1194,1193.66708625,1,2,9,0,0,2026-12-26T00:00:00.000Z-->
 
 ## other languages
 

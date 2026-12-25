@@ -59,7 +59,7 @@ return await memorize_seq(
 
 <!--pytextgen generate section="48ff"--><!-- The following content is generated at 2024-05-16T15:50:23.869379+08:00. Any edits will be overridden! -->
 
-- _(begin)_→::@::←air pollution <!--SR:!2026-12-25,713,330!2027-12-13,1011,350-->
+- _(begin)_→::@::←air pollution <!--SR:!fsrs,2034-07-21T00:00:00.000Z,2764,2764.00300359,1,2,10,0,0,2026-12-26T00:00:00.000Z!2027-12-13,1011,350-->
 - air pollution→::@::←land contamination <!--SR:!2027-08-28,843,290!2028-06-19,1161,350-->
 - land contamination→::@::←noise pollution <!--SR:!2030-01-30,1436,290!2028-03-18,1022,310-->
 - noise pollution→::@::←solid waste disposal <!--SR:!2027-06-10,788,290!2028-10-06,1053,290-->
@@ -243,7 +243,7 @@ Hong Kong Harbour Area Treatment Scheme Stage I (HATS)
 
 - Hong Kong Harbour Area Treatment Scheme Stage I ::@:: HATS Stage 1 <!--SR:!2028-03-09,1079,350!2028-06-02,1142,350-->
     - HATS Stage 1 scheme period ::@:: 1994 to 2001 <!--SR:!2028-07-05,991,290!2027-07-06,745,270-->
-    - HATS Stage 1 scheme cost ::@:: HK$8.2 billion <!--SR:!2026-12-26,574,290!2027-10-13,865,290-->
+    - HATS Stage 1 scheme cost ::@:: HK$8.2 billion <!--SR:!fsrs,2032-05-31T00:00:00.000Z,1983,1982.73322282,1.98030797,2,10,0,0,2026-12-26T00:00:00.000Z!2027-10-13,865,290-->
     - HATS Stage 1 details ::@:: Stonecutters Island Sewage Treatment Works (SCISTW), sewage tunnel of 23.6 km, upgrade 8 preliminary treatment works (PTWs) <!--SR:!2027-12-19,911,290!fsrs,2032-05-12T00:00:00.000Z,2094,2094.48771386,1,2,10,0,0,2026-08-18T00:00:00.000Z-->
     - HATS Stage 1 geographic coverage ::@:: collect sewage from Kowloon, Kwai Tsing, Tseung Kwan O, and north-eastern Hong Kong Island to SCISTW <!--SR:!fsrs,2031-10-31T00:00:00.000Z,1820,1820.49931635,2.98092302,2,10,0,0,2026-11-06T00:00:00.000Z!fsrs,2030-02-07T00:00:00.000Z,1243,1243.14401319,5.00637887,2,10,0,0,2026-09-13T00:00:00.000Z-->
     - HATS Stage 1 coverage in numbers ::@:: 3.5 million people, 75% from harbour area <!--SR:!2030-03-15,1547,310!2028-02-27,1001,310-->

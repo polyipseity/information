@@ -90,7 +90,7 @@ tags:
 > ```
 <!--SR:!fsrs,2029-10-30T00:00:00.000Z,1076,1076.22532725,1,2,9,0,0,2026-11-19T00:00:00.000Z!fsrs,2029-10-15T00:00:00.000Z,1065,1064.62815785,1,2,9,0,0,2026-11-15T00:00:00.000Z-->
 
-{@{Instances of `BankAccountProxy`}@} are {@{stateful}@} because they expose {@{the mutable behaviour of the wrapped account}@}, showing that {@{statefulness is _infectious_}@}. <!--SR:!fsrs,2030-01-30T00:00:00.000Z,1142,1141.61620684,1,2,9,0,0,2026-12-15T00:00:00.000Z!fsrs,2030-03-05T00:00:00.000Z,1167,1166.55867248,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-25,267,330!fsrs,2030-02-10T00:00:00.000Z,1149,1149.27403969,1,2,9,0,0,2026-12-19T00:00:00.000Z-->
+{@{Instances of `BankAccountProxy`}@} are {@{stateful}@} because they expose {@{the mutable behaviour of the wrapped account}@}, showing that {@{statefulness is _infectious_}@}. <!--SR:!fsrs,2030-01-30T00:00:00.000Z,1142,1141.61620684,1,2,9,0,0,2026-12-15T00:00:00.000Z!fsrs,2030-03-05T00:00:00.000Z,1167,1166.55867248,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-03-15T00:00:00.000Z,1175,1174.61401324,1,2,9,0,0,2026-12-26T00:00:00.000Z!fsrs,2030-02-10T00:00:00.000Z,1149,1149.27403969,1,2,9,0,0,2026-12-19T00:00:00.000Z-->
 
 Sometimes, {@{a function}@} may be either {@{stateless or stateful depending on the function inputs}@}. For example, {@{a lazy list built with a mutable field to cache the `tail`}@} is either {@{stateless or stateful}@} depending if {@{the `tail` expression `tl` is stateful}@}: <!--SR:!2026-12-29,270,330!fsrs,2029-10-10T00:00:00.000Z,1061,1060.7584061,1,2,9,0,0,2026-11-14T00:00:00.000Z!fsrs,2030-01-09T00:00:00.000Z,1126,1126.27892251,1,2,9,0,0,2026-12-10T00:00:00.000Z!fsrs,2029-10-10T00:00:00.000Z,1061,1060.7584061,1,2,9,0,0,2026-11-14T00:00:00.000Z!fsrs,2029-12-14T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-11-29T00:00:00.000Z-->
 
@@ -111,7 +111,7 @@ Sometimes, {@{a function}@} may be either {@{stateless or stateful depending on 
 
 ## `var`
 
-{@{Variables declared with `var`}@} can be {@{reassigned}@}: <!--SR:!fsrs,2029-10-15T00:00:00.000Z,1065,1064.62815785,1,2,9,0,0,2026-11-15T00:00:00.000Z!2026-12-26,268,330-->
+{@{Variables declared with `var`}@} can be {@{reassigned}@}: <!--SR:!fsrs,2029-10-15T00:00:00.000Z,1065,1064.62815785,1,2,9,0,0,2026-11-15T00:00:00.000Z!fsrs,2030-03-16T00:00:00.000Z,1176,1176.0199518,1,2,9,0,0,2026-12-26T00:00:00.000Z-->
 
 > [!example] __`var__
 >

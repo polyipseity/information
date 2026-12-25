@@ -12,7 +12,7 @@ tags:
 
 # spectroscopic parallax
 
-__Spectroscopic parallax__ or __main sequence fitting__<sup>[\[1\]](#^ref-1)</sup> is {@{an astronomical method for measuring the distances to stars}@}. <!--SR:!2026-12-26,660,330-->
+__Spectroscopic parallax__ or __main sequence fitting__<sup>[\[1\]](#^ref-1)</sup> is {@{an astronomical method for measuring the distances to stars}@}. <!--SR:!fsrs,2034-01-19T00:00:00.000Z,2581,2581.36586655,1,2,10,0,0,2026-12-26T00:00:00.000Z-->
 
 Despite its name, it {@{does not rely on the geometric [parallax](parallax.md) effect}@}. The spectroscopic parallax technique can be {@{applied to any [main sequence](main%20sequence.md) star for which a [spectrum](astronomical%20spectroscopy.md) can be recorded}@}. The method depends on {@{the star being sufficiently bright to provide a measurable spectrum}@}, which {@{as of 2013}@} limits {@{its range to about 10&nbsp;000 [parsecs](parsec.md)}@}.<sup>[\[2\]](#^ref-2)</sup> <!--SR:!2028-12-15,1238,350!2027-01-27,687,330!2027-10-23,569,290!2027-03-19,402,377!2027-03-09,393,377-->
 

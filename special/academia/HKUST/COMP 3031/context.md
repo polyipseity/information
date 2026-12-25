@@ -276,7 +276,7 @@ To refer to {@{an instance directly without using `using`}@}, you may {@{use `su
 
 ### importing `given`s
 
-There are {@{three forms of import}@} to {@{import `given`s}@}: \(annotation: 3 items: {@{by name, by type, by wildcard}@}\) <!--SR:!fsrs,2030-06-18T00:00:00.000Z,1313,1312.68438221,1,2,9,0,0,2026-11-13T00:00:00.000Z!2026-12-25,322,349!2027-01-27,348,349-->
+There are {@{three forms of import}@} to {@{import `given`s}@}: \(annotation: 3 items: {@{by name, by type, by wildcard}@}\) <!--SR:!fsrs,2030-06-18T00:00:00.000Z,1313,1312.68438221,1,2,9,0,0,2026-11-13T00:00:00.000Z!fsrs,2031-01-05T00:00:00.000Z,1471,1470.83733083,1,2,9,0,0,2026-12-26T00:00:00.000Z!2027-01-27,348,349-->
 
 - by name ::@:: `import scala.math.Ordering.Int` <!--SR:!fsrs,2029-10-17T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-10-02T00:00:00.000Z!2027-01-26,347,349-->
 - by type ::@:: using the `given` keyword, e.g., `import scala.math.Ordering.{given Ordering[Int]}`, `import scala.math.Ordering.{given Ordering[?]}` <!--SR:!fsrs,2030-07-13T00:00:00.000Z,1333,1332.77803171,1,2,9,0,0,2026-11-18T00:00:00.000Z!fsrs,2030-10-21T00:00:00.000Z,1413,1412.72658366,1,2,9,0,0,2026-12-08T00:00:00.000Z-->
@@ -311,7 +311,7 @@ In {@{some sense}@}, {@{conditional `given`}@} {@{pattern matches on types and t
 
 ### recursive `given` resolution
 
-When {@{a method}@} requires {@{an instance that depends on another instance}@}, {@{the compiler}@} {@{resolves them recursively}@}. For example: <!--SR:!2027-01-24,345,349!2027-01-23,344,349!fsrs,2030-09-26T00:00:00.000Z,1393,1392.80167216,1,2,9,0,0,2026-12-03T00:00:00.000Z!2026-12-25,322,349-->
+When {@{a method}@} requires {@{an instance that depends on another instance}@}, {@{the compiler}@} {@{resolves them recursively}@}. For example: <!--SR:!2027-01-24,345,349!2027-01-23,344,349!fsrs,2030-09-26T00:00:00.000Z,1393,1392.80167216,1,2,9,0,0,2026-12-03T00:00:00.000Z!fsrs,2031-01-05T00:00:00.000Z,1471,1470.83733083,1,2,9,0,0,2026-12-26T00:00:00.000Z-->
 
 > [!example] __`listOrdering`__
 >
@@ -322,7 +322,7 @@ When {@{a method}@} requires {@{an instance that depends on another instance}@},
 >   sort(xs)  // uses `listOrdering[List[Int]]`, then uses `Ordering.Int` inside `listOrdering`
 > ```
 >
-> {@{The compiler}@} first finds {@{`Ordering[List[Int]]`}@}, then finds {@{`Ordering[Int]`}@}, and finally {@{builds them in reverse order}@} and {@{supplies it to `sort`}@}. <!--SR:!2027-02-28,377,367!2027-03-18,391,367!2027-03-01,379,367!2027-03-04,381,367!2026-12-25,322,349!2027-01-27,348,349!2027-01-01,328,349!fsrs,2030-07-29T00:00:00.000Z,1349,1348.82166006,1,2,9,0,0,2026-11-18T00:00:00.000Z!2027-03-06,382,368-->
+> {@{The compiler}@} first finds {@{`Ordering[List[Int]]`}@}, then finds {@{`Ordering[Int]`}@}, and finally {@{builds them in reverse order}@} and {@{supplies it to `sort`}@}. <!--SR:!2027-02-28,377,367!2027-03-18,391,367!2027-03-01,379,367!2027-03-04,381,367!fsrs,2031-01-05T00:00:00.000Z,1471,1470.83733083,1,2,9,0,0,2026-12-26T00:00:00.000Z!2027-01-27,348,349!2027-01-01,328,349!fsrs,2030-07-29T00:00:00.000Z,1349,1348.82166006,1,2,9,0,0,2026-11-18T00:00:00.000Z!2027-03-06,382,368-->
 
 For {@{another example}@} of {@{recursive `given` resolution}@}, {@{pairs}@} can be {@{ordered lexicographically}@} if {@{both components are orderable}@}: <!--SR:!fsrs,2030-12-26T00:00:00.000Z,1463,1462.5831822,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2030-06-14T00:00:00.000Z,1313,1312.68438221,1,2,9,0,0,2026-11-09T00:00:00.000Z!fsrs,2029-10-17T00:00:00.000Z,1111,1110.91195779,1,2,9,0,0,2026-10-02T00:00:00.000Z!2027-01-19,340,349!fsrs,2030-08-27T00:00:00.000Z,1369,1368.83776698,1,2,9,0,0,2026-11-27T00:00:00.000Z-->
 
@@ -352,7 +352,7 @@ If {@{exactly one suitable instance exists}@} it is {@{used}@}; otherwise {@{com
 - companion objects ::@:: Companion objects of `T`, its super-classes, its type arguments, super-classes of its type arguments, etc. <!--SR:!fsrs,2030-11-27T00:00:00.000Z,1441,1440.55400055,1,2,9,0,0,2026-12-17T00:00:00.000Z!fsrs,2029-10-31T00:00:00.000Z,1122,1122.43990816,1,2,9,0,0,2026-10-05T00:00:00.000Z-->
 - enclosing objects ::@:: For inner classes, outer enclosing objects. <!--SR:!2027-01-30,351,349!fsrs,2030-09-01T00:00:00.000Z,1373,1372.8358637,1,2,9,0,0,2026-11-28T00:00:00.000Z-->
 
-{@{This mechanism}@} allows {@{libraries}@} to provide {@{default behaviours}@} that can be {@{overridden locally without changing every call site}@}. <!--SR:!fsrs,2030-12-27T00:00:00.000Z,1464,1464.01820948,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-26,323,349!fsrs,2030-06-28T00:00:00.000Z,1321,1320.72713296,1,2,9,0,0,2026-11-15T00:00:00.000Z!fsrs,2030-07-04T00:00:00.000Z,1329,1328.76280435,1,2,9,0,0,2026-11-13T00:00:00.000Z-->
+{@{This mechanism}@} allows {@{libraries}@} to provide {@{default behaviours}@} that can be {@{overridden locally without changing every call site}@}. <!--SR:!fsrs,2030-12-27T00:00:00.000Z,1464,1464.01820948,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2031-01-06T00:00:00.000Z,1472,1472.26293449,1,2,9,0,0,2026-12-26T00:00:00.000Z!fsrs,2030-06-28T00:00:00.000Z,1321,1320.72713296,1,2,9,0,0,2026-11-15T00:00:00.000Z!fsrs,2030-07-04T00:00:00.000Z,1329,1328.76280435,1,2,9,0,0,2026-11-13T00:00:00.000Z-->
 
 If, after {@{searching the above scopes}@}, {@{more than one candidate exists}@}, the compiler selects {@{the _most specific_ one}@}. {@{A candidate is _more specific_ than another}@} when {@{at least one of the following 4 items hold}@}: \(annotation: 4 items: {@{lexical scope, hierarchy, subtyping, generic instance}@}\) <!--SR:!2026-12-27,324,349!fsrs,2029-09-04T00:00:00.000Z,1076,1076.22532725,1,2,9,0,0,2026-09-24T00:00:00.000Z!fsrs,2029-04-03T00:00:00.000Z,960,960.02764612,1,2,9,0,0,2026-08-17T00:00:00.000Z!2027-01-02,329,349!2027-06-04,457,391!2027-05-31,454,391-->
 
@@ -435,7 +435,7 @@ With {@{such `given` instances}@} in scope {@{a polymorphic method}@} can be wri
 
 ### extension methods
 
-{@{A type-class trait}@} may declare {@{_extension methods_}@} that become {@{available when an instance is in scope}@}: <!--SR:!fsrs,2030-09-21T00:00:00.000Z,1389,1388.81181426,1,2,9,0,0,2026-12-02T00:00:00.000Z!fsrs,2030-08-02T00:00:00.000Z,1349,1348.82166006,1,2,9,0,0,2026-11-22T00:00:00.000Z!2026-12-25,322,349-->
+{@{A type-class trait}@} may declare {@{_extension methods_}@} that become {@{available when an instance is in scope}@}: <!--SR:!fsrs,2030-09-21T00:00:00.000Z,1389,1388.81181426,1,2,9,0,0,2026-12-02T00:00:00.000Z!fsrs,2030-08-02T00:00:00.000Z,1349,1348.82166006,1,2,9,0,0,2026-11-22T00:00:00.000Z!fsrs,2031-01-05T00:00:00.000Z,1471,1470.83733083,1,2,9,0,0,2026-12-26T00:00:00.000Z-->
 
 > [!example] __type class extension methods__
 >

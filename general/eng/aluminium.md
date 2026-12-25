@@ -41,7 +41,7 @@ return await memorize_table(
 > | {@{kitchen foil}@}          | {@{[corrosion](corrosion.md)-resistant, low [toxicity](toxicity.md), [malleable](malleable.md), [thermally conductive](thermal%20conductivity.md)}@} |
 > | {@{overhead power cables}@} | {@{[ductile](ductility.md), [electrically conductive](electrical%20conductivity.md), low [density](density.md), relatively cheap}@}                  |
 > | {@{soft drink cans}@}       | {@{[corrosion](corrosion.md)-resistant, low [density](density.md), low [toxicity](toxicity.md), [malleable](malleability.md)}@}                      |
-> | {@{window frames}@}         | {@{[corrosion](corrosion.md)-resistant, [strong](strength%20of%20materials.md)}@}                                                                    | <!--SR:!2026-12-26,539,190!2031-04-15,2038,270!2027-06-04,962,270!2030-07-24,1732,250!fsrs,2033-08-16T00:00:00.000Z,2604,2604.24394784,1.98030797,2,11,0,0,2026-06-30T00:00:00.000Z!2028-02-12,711,170!2033-02-03,2699,330!2028-09-25,1202,230!2027-01-27,1091,350!2028-09-15,1290,250-->
+> | {@{window frames}@}         | {@{[corrosion](corrosion.md)-resistant, [strong](strength%20of%20materials.md)}@}                                                                    | <!--SR:!fsrs,2030-02-28T00:00:00.000Z,1160,1159.69465056,6.98338322,2,10,0,0,2026-12-26T00:00:00.000Z!2031-04-15,2038,270!2027-06-04,962,270!2030-07-24,1732,250!fsrs,2033-08-16T00:00:00.000Z,2604,2604.24394784,1.98030797,2,11,0,0,2026-06-30T00:00:00.000Z!2028-02-12,711,170!2033-02-03,2699,330!2028-09-25,1202,230!2027-01-27,1091,350!2028-09-15,1290,250-->
 
 <!--/pytextgen-->
 

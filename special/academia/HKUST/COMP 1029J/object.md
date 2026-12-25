@@ -15,7 +15,7 @@ To help with debugging objects, one can use {@{the [object bench](BlueJ.md#objec
 
 ## almost everything is an object
 
-In Java, {@{everything except for primitive types}@} are objects. Primitive types include {@{8 types: `boolean`, `byte`, `char`, `double`, `float`, `short`, `int`, and `long`}@}. <!--SR:!2028-01-20,1125,350!2026-12-26,792,330-->
+In Java, {@{everything except for primitive types}@} are objects. Primitive types include {@{8 types: `boolean`, `byte`, `char`, `double`, `float`, `short`, `int`, and `long`}@}. <!--SR:!2028-01-20,1125,350!fsrs,2035-04-11T00:00:00.000Z,3028,3028.25564389,1,2,11,0,0,2026-12-26T00:00:00.000Z-->
 
 ## equality
 

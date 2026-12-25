@@ -77,7 +77,7 @@ See also [Vim help files](https://vimhelp.org/).
 - restore last changed line ::@:: U <!--SR:!2036-02-15,3570,333!2036-08-30,3836,348-->
 - copy from cursor to (motion) into \["register=(latest)\] ::@:: \["register\]y(motion) <!--SR:!fsrs,2033-02-14T02:05:44.891Z,2443,2442.56315879,2.83083076,2,11,0,0,2026-06-08T02:05:44.891Z!fsrs,2036-01-25T00:00:00.000Z,3434,3434.24042033,1,2,11,0,0,2026-08-31T00:00:00.000Z-->
 - paste \["register=(latest)\] after cursor ::@:: \[[repeat N](#^repeatN)\]\["register\]p <!--SR:!2035-09-08,3528,347!2029-05-25,1822,368-->
-- paste \["register=(latest)\] before cursor ::@:: \[[repeat N](#^repeatN)\]\["register\]P <!--SR:!2026-12-25,1077,333!2035-07-25,3505,347-->
+- paste \["register=(latest)\] before cursor ::@:: \[[repeat N](#^repeatN)\]\["register\]P <!--SR:!fsrs,2037-12-14T00:00:00.000Z,4006,4005.64619279,1,2,11,0,0,2026-12-26T00:00:00.000Z!2035-07-25,3505,347-->
 
 ## search and substitute
 

@@ -14,7 +14,7 @@ FP stands for {@{frequent pattern}@}. <!--SR:!2028-07-13,1206,350-->
 
 ## overview
 
-The FP-growth algorithm {@{outperforms the [Apriori](Apriori%20algorithm.md) and [Eclat](Eclat%20algorithm.md) algorithms}@}. This is because {@{it does not generate and test candidates}@}, and {@{scan the entire database only once \(or twice, depending on how you define "scan"\) to construct a [FP-tree](#FP-tree)}@}, which is {@{a compact tree structure called [trie](trie.md)}@}. The [FP-tree](#FP-tree) is {@{usually compact enough to fit into the memory, which is fast}@}, allowing {@{quick generation of large item sets from it}@}. <!--SR:!2029-11-26,1457,290!2029-04-20,1342,310!2029-03-16,1306,310!2026-12-25,393,377!2027-01-06,402,377!2027-01-04,401,377-->
+The FP-growth algorithm {@{outperforms the [Apriori](Apriori%20algorithm.md) and [Eclat](Eclat%20algorithm.md) algorithms}@}. This is because {@{it does not generate and test candidates}@}, and {@{scan the entire database only once \(or twice, depending on how you define "scan"\) to construct a [FP-tree](#FP-tree)}@}, which is {@{a compact tree structure called [trie](trie.md)}@}. The [FP-tree](#FP-tree) is {@{usually compact enough to fit into the memory, which is fast}@}, allowing {@{quick generation of large item sets from it}@}. <!--SR:!2029-11-26,1457,290!2029-04-20,1342,310!2029-03-16,1306,310!fsrs,2032-02-02T00:00:00.000Z,1864,1864.14277831,1,2,10,0,0,2026-12-26T00:00:00.000Z!2027-01-06,402,377!2027-01-04,401,377-->
 
 ### FP-tree
 

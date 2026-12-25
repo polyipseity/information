@@ -25,9 +25,9 @@ tags:
 {@{The probability axioms}@} do not {@{specify or assume any particular [interpretation of probability](probability%20interpretations.md)}@}, but may be motivated by starting {@{from a philosophical definition of probability}@} and arguing that {@{the axioms are satisfied by this definition}@}. For example, (annotation: 2 items: {@{Cox's theorem and Dutch book arguments}@}) <!--SR:!2027-01-01,235,330!2027-02-14,274,330!2027-01-21,255,330!2027-02-06,266,330!fsrs,2027-03-19T04:16:37.184Z,279,278.89980359,1.74347837,2,7,0,0,2026-06-13T04:16:37.184Z-->
 
 - {@{[Cox's theorem](Cox's%20theorem.md)}@} derives {@{the laws of probability}@} based on {@{a "logical" definition of probability}@} as {@{the likelihood or credibility of arbitrary logical propositions}@}.<sup>[\[3\]](#^ref-3)</sup><sup>[\[4\]](#^ref-4)</sup>
-- {@{The [Dutch book arguments](Dutch%20book%20arguments.md)}@} show that {@{[rational agents](rational%20agent.md)}@} must make {@{bets which are in proportion}@} with {@{a subjective measure of the probability of events}@}. <!--SR:!2027-01-19,253,330!2027-01-18,252,330!2027-02-10,270,330!2026-12-25,228,330!2026-12-28,231,330!2027-01-29,262,330!2027-02-22,281,330!2027-01-09,243,330-->
+- {@{The [Dutch book arguments](Dutch%20book%20arguments.md)}@} show that {@{[rational agents](rational%20agent.md)}@} must make {@{bets which are in proportion}@} with {@{a subjective measure of the probability of events}@}. <!--SR:!2027-01-19,253,330!2027-01-18,252,330!2027-02-10,270,330!fsrs,2029-10-15T00:00:00.000Z,1024,1024.42223378,1,2,9,0,0,2026-12-26T00:00:00.000Z!2026-12-28,231,330!2027-01-29,262,330!2027-02-22,281,330!2027-01-09,243,330-->
 
-{@{The third axiom, [σ-additivity](σ-additivity.md)}@}, is relatively {@{modern, and originates with Lebesgue's [measure theory](measure%20(mathematics).md)}@}. {@{Some authors}@} replace this with {@{the strictly weaker axiom of finite additivity}@}, which is {@{sufficient to deal with some applications}@}.<sup>[\[5\]](#^ref-5)</sup> <!--SR:!2027-01-12,246,330!fsrs,2029-10-07T00:00:00.000Z,1018,1018.05728725,1,2,9,0,0,2026-12-24T00:00:00.000Z!2026-12-26,229,330!2027-01-19,253,330!2027-02-22,281,330-->
+{@{The third axiom, [σ-additivity](σ-additivity.md)}@}, is relatively {@{modern, and originates with Lebesgue's [measure theory](measure%20(mathematics).md)}@}. {@{Some authors}@} replace this with {@{the strictly weaker axiom of finite additivity}@}, which is {@{sufficient to deal with some applications}@}.<sup>[\[5\]](#^ref-5)</sup> <!--SR:!2027-01-12,246,330!fsrs,2029-10-07T00:00:00.000Z,1018,1018.05728725,1,2,9,0,0,2026-12-24T00:00:00.000Z!fsrs,2029-10-17T00:00:00.000Z,1026,1025.83973773,1,2,9,0,0,2026-12-26T00:00:00.000Z!2027-01-19,253,330!2027-02-22,281,330-->
 
 ## Kolmogorov axioms
 
@@ -41,11 +41,11 @@ In order to state {@{the Kolmogorov axioms}@}, {@{the following pieces of data}@
 
 ### first axiom
 
-{@{The probability of an event}@} is {@{a non-negative real number}@}. {@{This assumption}@} is implied by the fact that {@{$P$ is a measure on $F$}@}. {@{$$P(E)\geq 0\qquad \forall E\in F$$}@} {@{Theories which assign [negative probability](negative%20probability.md)}@} {@{relax the first axiom}@}. <!--SR:!2026-12-25,228,330!2027-02-08,268,330!2027-01-30,261,330!2026-12-31,234,330!2027-02-03,265,330!2027-01-01,235,330!2027-01-07,241,330-->
+{@{The probability of an event}@} is {@{a non-negative real number}@}. {@{This assumption}@} is implied by the fact that {@{$P$ is a measure on $F$}@}. {@{$$P(E)\geq 0\qquad \forall E\in F$$}@} {@{Theories which assign [negative probability](negative%20probability.md)}@} {@{relax the first axiom}@}. <!--SR:!fsrs,2029-10-15T00:00:00.000Z,1024,1024.42223378,1,2,9,0,0,2026-12-26T00:00:00.000Z!2027-02-08,268,330!2027-01-30,261,330!2026-12-31,234,330!2027-02-03,265,330!2027-01-01,235,330!2027-01-07,241,330-->
 
 ### second axiom
 
-This is {@{the assumption of [unit measure](unit%20measure.md)}@}: that {@{the probability that at least one of the [elementary events](elementary%20event.md)}@} in {@{the entire sample space will occur is 1}@}. {@{$$P(\Omega )=1$$}@} From {@{this axiom}@} it {@{follows that $P(E)$ is always finite}@}, in contrast with {@{more general [measure theory](measure%20(mathematics).md)}@}. <!--SR:!2027-01-10,244,330!2026-12-29,232,330!2027-01-30,262,330!2027-02-25,282,330!2027-01-05,239,330!2027-02-05,267,330!2026-12-26,229,330-->
+This is {@{the assumption of [unit measure](unit%20measure.md)}@}: that {@{the probability that at least one of the [elementary events](elementary%20event.md)}@} in {@{the entire sample space will occur is 1}@}. {@{$$P(\Omega )=1$$}@} From {@{this axiom}@} it {@{follows that $P(E)$ is always finite}@}, in contrast with {@{more general [measure theory](measure%20(mathematics).md)}@}. <!--SR:!2027-01-10,244,330!2026-12-29,232,330!2027-01-30,262,330!2027-02-25,282,330!2027-01-05,239,330!2027-02-05,267,330!fsrs,2029-10-17T00:00:00.000Z,1026,1025.83973773,1,2,9,0,0,2026-12-26T00:00:00.000Z-->
 
 ### third axiom
 

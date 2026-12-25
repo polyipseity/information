@@ -84,7 +84,7 @@ return chain.from_iterable([r.value for r in results])
 
 <!--pytextgen generate section="30f9"--><!-- The following content is generated at 2024-01-04T20:17:52.436922+08:00. Any edits will be overridden! -->
 
-- [high-density polyethylene](high-density%20polyethylene.md) (HDPE):@:![polyethylene](../../archives/Wikimedia%20Commons/Polyethylene%20repeat%20unit.svg) <!--SR:!2026-12-25,977,330-->
+- [high-density polyethylene](high-density%20polyethylene.md) (HDPE):@:![polyethylene](../../archives/Wikimedia%20Commons/Polyethylene%20repeat%20unit.svg) <!--SR:!fsrs,2036-12-15T00:00:00.000Z,3642,3642.29326137,1,2,11,0,0,2026-12-26T00:00:00.000Z-->
 - [low-density polyethylene](low-density%20polyethylene.md) (LDPE):@:![polyethylene](../../archives/Wikimedia%20Commons/Polyethylene%20repeat%20unit.svg) <!--SR:!2028-06-07,1476,354-->
 - [polyethylene terephthalate](polyethylene%20terephthalate.md) (PET):@:![polyethylene terephthalate](../../archives/Wikimedia%20Commons/Polyethyleneterephthalate.svg) <!--SR:!2027-08-14,1051,274-->
 - [polymethyl methacrylate](poly(methyl%20methacrylate).md) (PMMA), Perspex:@:![poly(methyl methacrylate)](../../archives/Wikimedia%20Commons/PMMA%20repeating%20unit.svg) <!--SR:!fsrs,2027-11-21T00:00:00.000Z,345,345.40639956,8.48672837,2,9,0,0,2026-12-11T00:00:00.000Z-->

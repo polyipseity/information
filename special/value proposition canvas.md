@@ -109,7 +109,7 @@ vagueness: vague jobs, pains, and gains
 
 <!--pytextgen generate section="39ba"--><!-- The following content is generated at 2025-06-03T13:49:09.435620+08:00. Any edits will be overridden! -->
 
-- _(begin)_→::@::←hyperfocus: focusing on functional jobs only <!--SR:!2026-12-25,482,229!2029-02-09,1389,369-->
+- _(begin)_→::@::←hyperfocus: focusing on functional jobs only <!--SR:!fsrs,2030-07-21T00:00:00.000Z,1303,1303.29806755,5.03218387,2,10,0,0,2026-12-26T00:00:00.000Z!2029-02-09,1389,369-->
 - hyperfocus: focusing on functional jobs only→::@::←insufficiency: not enough jobs, pains, and gains <!--SR:!2028-05-02,1004,269!2029-06-09,1180,269-->
 - insufficiency: not enough jobs, pains, and gains→::@::←mix: mixing customer segments <!--SR:!2028-12-23,951,209!2027-06-12,397,170-->
 - mix: mixing customer segments→::@::←mix: mixing jobs and outcomes <!--SR:!2029-03-08,1297,309!2027-06-01,683,269-->

@@ -156,7 +156,7 @@ FRP describes programs that react {@{to sequences of events or signals}@}. {@{A 
 >     else throw Error("insufficient funds")
 > }
 > ```
-<!--SR:!2027-02-13,292,330!2026-12-26,267,330-->
+<!--SR:!2027-02-13,292,330!fsrs,2030-03-12T00:00:00.000Z,1172,1172.20432607,1,2,9,0,0,2026-12-26T00:00:00.000Z-->
 
 {@{A _consolidator_}@} aggregates {@{balances of many accounts}@}: <!--SR:!2027-02-15,294,330!fsrs,2029-12-02T00:00:00.000Z,1096,1095.51488793,1,2,9,0,0,2026-12-02T00:00:00.000Z-->
 
@@ -169,7 +169,7 @@ FRP describes programs that react {@{to sequences of events or signals}@}. {@{A 
 >   Signal(accounts.map(_.balance()).sum)
 > ```
 >
-> {@{The signal `c = consolidated(accounts)`}@} reflects {@{the total automatically whenever any account changes}@}. <!--SR:!2027-02-08,287,330!2026-12-25,266,330!2027-02-14,293,330!2027-01-08,277,330-->
+> {@{The signal `c = consolidated(accounts)`}@} reflects {@{the total automatically whenever any account changes}@}. <!--SR:!2027-02-08,287,330!fsrs,2030-03-11T00:00:00.000Z,1171,1170.79813229,1,2,9,0,0,2026-12-26T00:00:00.000Z!2027-02-14,293,330!2027-01-08,277,330-->
 
 ### signal reassignment
 
