@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="400" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <path id="a" d="m150 50-100 300m100-200-100 200 100-100m0 100-100-100m100-100-100 100 100-200m0 300-100-200 100 100m-100-100 100-100m0 300-100-300m100 200-100-200 100 100" fill="none" stroke="#000" stroke-width="2.5"/>
+ <use transform="translate(200)" xlink:href="#a"/>
+ <g stroke="#000" stroke-width="2.5">
+  <g fill="#ff8b8b">
+   <circle cx="50" cy="50" r="25"/>
+   <circle cx="50" cy="150" r="25"/>
+   <circle cx="50" cy="250" r="25"/>
+   <circle cx="50" cy="350" r="25"/>
+  </g>
+  <g fill="#8bc5ff">
+   <circle cx="150" cy="50" r="25"/>
+   <circle cx="150" cy="150" r="25"/>
+   <circle cx="150" cy="250" r="25"/>
+   <circle cx="150" cy="350" r="25"/>
+  </g>
+  <circle cx="250" cy="50" r="25" fill="#eaff8b"/>
+  <circle cx="250" cy="150" r="25" fill="#8bffa1"/>
+  <circle cx="250" cy="250" r="25" fill="#8bc5ff"/>
+  <circle cx="250" cy="350" r="25" fill="#ff8b8b"/>
+  <circle cx="350" cy="50" r="25" fill="#eaff8b"/>
+  <circle cx="350" cy="150" r="25" fill="#8bffa1"/>
+  <circle cx="350" cy="250" r="25" fill="#8bc5ff"/>
+  <circle cx="350" cy="350" r="25" fill="#ff8b8b"/>
+ </g>
+ <g font-family="DejaVu Sans" font-size="30" font-weight="bold" text-anchor="middle">
+  <text x="49" y="360">1</text>
+  <text x="50" y="261">2</text>
+  <text x="50" y="160">3</text>
+  <text x="50" y="60">4</text>
+  <text x="149" y="360">5</text>
+  <text x="149" y="260">6</text>
+  <text x="150" y="160">7</text>
+  <text x="150" y="60">8</text>
+  <text x="249" y="360">1</text>
+  <text x="350" y="361">2</text>
+  <text x="250" y="260">3</text>
+  <text x="350" y="260">4</text>
+  <text x="249" y="160">5</text>
+  <text x="349" y="160">6</text>
+  <text x="250" y="60">7</text>
+  <text x="350" y="60">8</text>
+ </g>
+</svg>

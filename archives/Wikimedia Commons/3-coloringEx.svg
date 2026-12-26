@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="142" version="1.0">
+  <g fill="none" stroke="#222" stroke-dashoffset="37.5">
+    <path stroke-width="2.25" d="M47.105973 14.571822h65.643822v114.66246H47.105973z"/>
+    <path stroke-width="2.24999928" d="m13.86659776 71.66205417 32.8218995-56.84917103 99.30052228 57.33121-32.8218995 56.84917103z"/>
+    <path stroke-width="2.24999928" d="m113.16721692 14.81279409 32.8218995 56.84917103-99.30052229 57.33121-32.8218995-56.84917103z"/>
+  </g>
+  <g transform="translate(-15.91727 -27.85523)">
+    <path id="a" fill="red" fill-opacity="1" fill-rule="nonzero" stroke="#7d0000" stroke-dasharray="none" stroke-dashoffset="37.5" stroke-miterlimit="4" stroke-opacity="1" stroke-width="1.25" d="M38.689785 99.230693a8.4414082 8.4414082 0 1 1-16.882816 0 8.4414082 8.4414082 0 1 1 16.882816 0z" opacity="1"/>
+    <use xlink:href="#a" width="200" height="200" transform="translate(130.7239 -5e-7)"/>
+    <path id="b" fill="#00f" fill-opacity="1" fill-rule="nonzero" stroke="#00007d" stroke-dasharray="none" stroke-dashoffset="37.5" stroke-miterlimit="4" stroke-opacity="1" stroke-width="1.25" d="M70.975976 42.602894a8.4414082 8.4414082 0 1 1-16.882816 0 8.4414082 8.4414082 0 1 1 16.882816 0z" opacity="1"/>
+    <use xlink:href="#b" width="200" height="200" transform="translate(65.70016 113.7483)"/>
+    <path id="c" fill="#00d200" fill-opacity="1" fill-rule="nonzero" stroke="#006000" stroke-dasharray="none" stroke-dashoffset="37.5" stroke-miterlimit="4" stroke-opacity="1" stroke-width="1.25" d="M136.676126 42.602894a8.4414082 8.4414082 0 1 1-16.882816 0 8.4414082 8.4414082 0 1 1 16.882816 0z" opacity="1"/>
+    <use xlink:href="#c" width="200" height="200" transform="translate(-65.70014 113.7483)"/>
+  </g>
+</svg>
