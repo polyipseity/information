@@ -1556,7 +1556,7 @@ class WikiHtmlConverter:
         in_list = self._in_list_item(ele)
         # Inside a list item, join <dd> children inline with <p> separator
         # so the list item stays on one line.  Outside a list, use newlines.
-        joiner = "" if in_table else (" <p> " if in_list else "\n")
+        joiner = " " if in_table else (" <p> " if in_list else "\n")
         prefix = ""
         if joiner:
             for child in tuple(ele.children):
