@@ -1,0 +1,3001 @@
+{
+  "api_titles": [
+    "Semidefinite programming",
+    "ACM SIGACT News",
+    "Closed-form expression",
+    "University College London",
+    "Ordered graph",
+    "List coloring",
+    "Axiom of choice",
+    "NP (complexity)",
+    "Hajós construction",
+    "Alfred Kempe",
+    "Branch-decomposition",
+    "Colored matroid",
+    "Paul Erdős",
+    "Clique (graph theory)",
+    "George David Birkhoff",
+    "Vertex (graph theory)",
+    "Tutte polynomial",
+    "Mathematical Proceedings of the Cambridge Philosophical Society",
+    "Wheel graph",
+    "Erdős–Faber–Lovász conjecture",
+    "Perfect elimination ordering",
+    "MR (identifier)",
+    "De Bruijn–Erdős theorem (graph theory)",
+    "Daniel Brélaz",
+    "Dynamic programming",
+    "Group action (mathematics)",
+    "Frederick Guthrie (scientist)",
+    "Degree (graph theory)",
+    "History of the four color theorem",
+    "Weak coloring",
+    "Communications of the ACM",
+    "Unit disk graph",
+    "Graph (discrete mathematics)",
+    "ArXiv (identifier)",
+    "Total coloring",
+    "Ramsey theory",
+    "International Colloquium on Automata, Languages, and Programming",
+    "Complete coloring",
+    "Fractional chromatic number",
+    "ISBN (identifier)",
+    "Discrete Mathematics (journal)",
+    "Perfect graph",
+    "T-coloring",
+    "L(2,1)-coloring",
+    "Percy John Heawood",
+    "Leibniz International Proceedings in Informatics",
+    "Political map",
+    "Larry Stockmeyer",
+    "Brute-force search",
+    "SIAM Journal on Computing",
+    "Arthur Cayley",
+    "Journal of Algorithms",
+    "Map coloring",
+    "Circular coloring",
+    "Harmonious coloring",
+    "Isomorphism",
+    "Neil Robertson (mathematician)",
+    "Rational point",
+    "Packing coloring",
+    "Multipartite graph",
+    "Proceedings of the Cambridge Philosophical Society",
+    "SIAM Journal on Discrete Mathematics",
+    "David S. Johnson",
+    "Karp's 21 NP-complete problems",
+    "Leslie Ann Goldberg",
+    "Perfect matching",
+    "William T. Tutte",
+    "3SAT",
+    "Jaroslav Nešetřil",
+    "Polynomial",
+    "Infinite graph",
+    "Donald Knuth",
+    "Interval coloring",
+    "Equitable coloring",
+    "Glossary of graph theory",
+    "Girth (graph theory)",
+    "Frank Yates",
+    "Centered coloring",
+    "Interval edge coloring",
+    "Signed graph",
+    "Tree graph",
+    "Subcoloring",
+    "Hdl (identifier)",
+    "Line graph",
+    "Path coloring",
+    "Euler characteristic",
+    "Planar graph",
+    "P = NP",
+    "R. Leonard Brooks",
+    "ISSN (identifier)",
+    "Pedagogy",
+    "Crossing number (graph theory)",
+    "Triangle-free graph",
+    "Greedy algorithm",
+    "Symmetry breaking",
+    "W. T. Tutte",
+    "Χ-bounded",
+    "Odd cycle",
+    "Eugene Lawler",
+    "Compiler optimization",
+    "Tree (graph theory)",
+    "Complete graph",
+    "David Eppstein",
+    "Graph (graph theory)",
+    "B-coloring",
+    "Claude Shannon",
+    "Springer-Verlag",
+    "Loop (graph theory)",
+    "FPRAS",
+    "Cycle graph",
+    "NP-hard",
+    "Greedy coloring",
+    "Sum coloring",
+    "Star (graph theory)",
+    "Uniquely colorable graph",
+    "Interval graph",
+    "Integer",
+    "Compiler",
+    "Rank coloring",
+    "Doi (identifier)",
+    "Chromatic number",
+    "Five color theorem",
+    "Gain graph",
+    "Graph theory",
+    "Computer language",
+    "Graph coloring game",
+    "Nowhere-zero flows",
+    "Mycielskian",
+    "Acyclic orientation",
+    "Nicolaas Govert de Bruijn",
+    "Strong coloring",
+    "Lecture Notes in Computer Science",
+    "Francis Guthrie",
+    "Graph labeling",
+    "Cubic graph",
+    "Contraction (graph theory)",
+    "Introduction to Algorithms",
+    "Andréa W. Richa",
+    "The Art of Computer Programming",
+    "Petersen graph",
+    "Breadth-first search",
+    "Register allocation",
+    "Journal of Combinatorial Theory",
+    "Lexicographic order",
+    "Recurrence relation",
+    "Royal Society",
+    "Incidence coloring",
+    "Information theory",
+    "Gallai–Hasse–Roy–Vitaver theorem",
+    "Kenneth Appel",
+    "Depth-first search",
+    "Processor register",
+    "Recursive largest first algorithm",
+    "Polynomial-time approximation scheme",
+    "Planar graphs",
+    "Exact coloring",
+    "L(h, k)-coloring",
+    "Strong edge coloring",
+    "Dominic Welsh",
+    "Computer-aided proof",
+    "Lovász number",
+    "Distinguishing coloring",
+    "Four color theorem",
+    "Exact algorithm",
+    "Clique problem",
+    "Mark Jerrum",
+    "Oriented coloring",
+    "Fractional coloring",
+    "Polynomial time",
+    "DSatur",
+    "Wolfgang Haken",
+    "Defective coloring",
+    "Albertson conjecture",
+    "Bibcode (identifier)",
+    "Dual graph",
+    "Symposium on Theory of Computing",
+    "Nati Linial",
+    "Jan Mycielski",
+    "Computer program",
+    "London Mathematical Society",
+    "Augustus De Morgan",
+    "Four color conjecture",
+    "Graph minor",
+    "Symposium on Parallelism in Algorithms and Architectures",
+    "Bandwidth allocation",
+    "Acyclic coloring",
+    "Intersection graph",
+    "Branch and bound",
+    "Uzi Vishkin",
+    "William Rowan Hamilton",
+    "Maximal independent set",
+    "Blanche Descartes",
+    "Approximation algorithm",
+    "Graph automorphism",
+    "Spanning tree (mathematics)",
+    "Critical graph",
+    "Inclusion–exclusion",
+    "Face (graph theory)",
+    "Sharp-P-complete",
+    "Patrice Ossona de Mendez",
+    "Grötzsch graph",
+    "Star coloring",
+    "Kőnig's theorem (graph theory)",
+    "Longest path",
+    "Algebraic graph theory",
+    "Mathematics of Sudoku",
+    "Linear time",
+    "Scheduling (computing)",
+    "Theory of Computing (journal)",
+    "History of graph theory",
+    "Fibonacci numbers",
+    "Information and Control",
+    "Chordal graph",
+    "Theorem on friends and strangers",
+    "Canadian Journal of Mathematics",
+    "Strong perfect graph theorem",
+    "Hadwiger conjecture (graph theory)",
+    "Cocoloring",
+    "Matching (graph theory)",
+    "Andrew V. Goldberg",
+    "Chromatic polynomial",
+    "Vizing's theorem",
+    "United States",
+    "RP (complexity)",
+    "Iterated logarithm",
+    "Unsolved problems in mathematics",
+    "Monochromatic triangle",
+    "Radio coloring",
+    "List edge-coloring",
+    "CiteSeerX (identifier)",
+    "Michael R. Garey",
+    "Distributed algorithm",
+    "Information and Computation",
+    "NP-complete",
+    "Indifference graph",
+    "Robin Thomas (mathematician)",
+    "Message passing",
+    "Multi-trials technique",
+    "Edge (graph theory)",
+    "Edge coloring",
+    "Adjacent-vertex-distinguishing-total coloring",
+    "Induced subgraph",
+    "Information Processing Letters",
+    "Finite set",
+    "Sudoku",
+    "Claude Berge",
+    "Symmetric graph",
+    "Wayback Machine",
+    "S2CID (identifier)",
+    "Hadwiger–Nelson problem",
+    "Paul Seymour (mathematician)",
+    "Clique number",
+    "Deterministic algorithm",
+    "Brooks' theorem",
+    "Graph embedding",
+    "Grundy number",
+    "Crown graph",
+    "Independent set (graph theory)",
+    "SIGPLAN Symposium on Compiler Construction",
+    "Maria Chudnovsky",
+    "Fedor Fomin",
+    "Graph homomorphism",
+    "Permutation",
+    "Bridge (graph theory)",
+    "Bipartite graph",
+    "Hamiltonian coloring",
+    "Perfectly orderable graph",
+    "Edgeless graph",
+    "Computers and Intractability: A Guide to the Theory of NP-Completeness"
+  ],
+  "api_responses": [
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Fractional chromatic number",
+            "to": "Fractional coloring"
+          },
+          {
+            "from": "Political map",
+            "to": "Map",
+            "tofragment": "Map types and projections"
+          },
+          {
+            "from": "History of the four color theorem",
+            "to": "Four color theorem",
+            "tofragment": "History"
+          },
+          {
+            "from": "ACM SIGACT News",
+            "to": "ACM SIGACT",
+            "tofragment": "Publications"
+          },
+          {
+            "from": "Perfect elimination ordering",
+            "to": "Chordal graph",
+            "tofragment": "Perfect elimination and efficient recognition"
+          },
+          {
+            "from": "Leibniz International Proceedings in Informatics",
+            "to": "Dagstuhl",
+            "tofragment": "Publications"
+          },
+          {
+            "from": "L(2,1)-coloring",
+            "to": "Radio coloring"
+          },
+          {
+            "from": "ISBN (identifier)",
+            "to": "ISBN"
+          },
+          {
+            "from": "ArXiv (identifier)",
+            "to": "ArXiv"
+          },
+          {
+            "from": "MR (identifier)",
+            "to": "Mathematical Reviews"
+          },
+          {
+            "from": "Group action (mathematics)",
+            "to": "Group action"
+          },
+          {
+            "from": "International Colloquium on Automata, Languages, and Programming",
+            "to": "International Colloquium on Automata, Languages and Programming"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 840,
+            "ns": 0,
+            "title": "Axiom of choice"
+          },
+          {
+            "pageid": 10949,
+            "ns": 0,
+            "title": "Four color theorem"
+          },
+          {
+            "pageid": 12781,
+            "ns": 0,
+            "title": "Group action"
+          },
+          {
+            "pageid": 14919,
+            "ns": 0,
+            "title": "ISBN"
+          },
+          {
+            "pageid": 19877,
+            "ns": 0,
+            "title": "Map"
+          },
+          {
+            "pageid": 21562,
+            "ns": 0,
+            "title": "NP (complexity)"
+          },
+          {
+            "pageid": 38751,
+            "ns": 0,
+            "title": "ArXiv"
+          },
+          {
+            "pageid": 52029,
+            "ns": 0,
+            "title": "University College London"
+          },
+          {
+            "pageid": 103127,
+            "ns": 0,
+            "title": "Brute-force search"
+          },
+          {
+            "pageid": 125297,
+            "ns": 0,
+            "title": "Dynamic programming"
+          },
+          {
+            "pageid": 157175,
+            "ns": 0,
+            "title": "Ramsey theory"
+          },
+          {
+            "pageid": 291161,
+            "ns": 0,
+            "title": "Communications of the ACM"
+          },
+          {
+            "pageid": 325806,
+            "ns": 0,
+            "title": "Graph (discrete mathematics)"
+          },
+          {
+            "pageid": 504507,
+            "ns": 0,
+            "title": "Frederick Guthrie (scientist)"
+          },
+          {
+            "pageid": 524466,
+            "ns": 0,
+            "title": "Clique (graph theory)"
+          },
+          {
+            "pageid": 585143,
+            "ns": 0,
+            "title": "Closed-form expression"
+          },
+          {
+            "pageid": 601284,
+            "ns": 0,
+            "title": "Paul Erdős"
+          },
+          {
+            "pageid": 638899,
+            "ns": 0,
+            "title": "Vertex (graph theory)"
+          },
+          {
+            "pageid": 670531,
+            "ns": 0,
+            "title": "Perfect graph"
+          },
+          {
+            "pageid": 690669,
+            "ns": 0,
+            "title": "List coloring"
+          },
+          {
+            "pageid": 690702,
+            "ns": 0,
+            "title": "Total coloring"
+          },
+          {
+            "pageid": 690736,
+            "ns": 0,
+            "title": "Complete coloring"
+          },
+          {
+            "pageid": 691803,
+            "ns": 0,
+            "title": "Erdős–Faber–Lovász conjecture"
+          },
+          {
+            "pageid": 692369,
+            "ns": 0,
+            "title": "Fractional coloring"
+          },
+          {
+            "pageid": 744165,
+            "ns": 0,
+            "title": "Chordal graph"
+          },
+          {
+            "pageid": 1230724,
+            "ns": 0,
+            "title": "SIAM Journal on Computing"
+          },
+          {
+            "pageid": 1367386,
+            "ns": 0,
+            "title": "Dagstuhl"
+          },
+          {
+            "pageid": 1374448,
+            "ns": 0,
+            "title": "Degree (graph theory)"
+          },
+          {
+            "pageid": 1485646,
+            "ns": 0,
+            "title": "Mathematical Reviews"
+          },
+          {
+            "pageid": 1655876,
+            "ns": 0,
+            "title": "Wheel graph"
+          },
+          {
+            "pageid": 2472622,
+            "ns": 0,
+            "title": "Colored matroid"
+          },
+          {
+            "pageid": 3287281,
+            "ns": 0,
+            "title": "International Colloquium on Automata, Languages and Programming"
+          },
+          {
+            "pageid": 3605843,
+            "ns": 0,
+            "title": "Percy John Heawood"
+          },
+          {
+            "pageid": 3686677,
+            "ns": 0,
+            "title": "Unit disk graph"
+          },
+          {
+            "pageid": 3892303,
+            "ns": 0,
+            "title": "Tutte polynomial"
+          },
+          {
+            "pageid": 3934869,
+            "ns": 0,
+            "title": "Ordered graph"
+          },
+          {
+            "pageid": 4356782,
+            "ns": 0,
+            "title": "ACM SIGACT"
+          },
+          {
+            "pageid": 4993539,
+            "ns": 0,
+            "title": "Semidefinite programming"
+          },
+          {
+            "pageid": 9092767,
+            "ns": 0,
+            "title": "Alfred Kempe"
+          },
+          {
+            "pageid": 16823137,
+            "ns": 0,
+            "title": "Branch-decomposition"
+          },
+          {
+            "pageid": 20505205,
+            "ns": 0,
+            "title": "Weak coloring"
+          },
+          {
+            "pageid": 21449443,
+            "ns": 0,
+            "title": "Larry Stockmeyer"
+          },
+          {
+            "pageid": 21988115,
+            "ns": 0,
+            "title": "Discrete Mathematics (journal)"
+          },
+          {
+            "pageid": 22728378,
+            "ns": 0,
+            "title": "De Bruijn–Erdős theorem (graph theory)"
+          },
+          {
+            "pageid": 24334026,
+            "ns": 0,
+            "title": "Mathematical Proceedings of the Cambridge Philosophical Society"
+          },
+          {
+            "pageid": 30871906,
+            "ns": 0,
+            "title": "George David Birkhoff"
+          },
+          {
+            "pageid": 32490744,
+            "ns": 0,
+            "title": "Hajós construction"
+          },
+          {
+            "pageid": 32824069,
+            "ns": 0,
+            "title": "Daniel Brélaz"
+          },
+          {
+            "pageid": 38341734,
+            "ns": 0,
+            "title": "T-coloring"
+          },
+          {
+            "pageid": 47160384,
+            "ns": 0,
+            "title": "Radio coloring"
+          }
+        ]
+      }
+    },
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Tree graph",
+            "to": "Tree (graph theory)"
+          },
+          {
+            "from": "Odd cycle",
+            "to": "Cycle graph",
+            "tofragment": "Terminology"
+          },
+          {
+            "from": "P = NP",
+            "to": "P versus NP problem"
+          },
+          {
+            "from": "3SAT",
+            "to": "Boolean satisfiability problem",
+            "tofragment": "3-satisfiability"
+          },
+          {
+            "from": "Proceedings of the Cambridge Philosophical Society",
+            "to": "Mathematical Proceedings of the Cambridge Philosophical Society"
+          },
+          {
+            "from": "William T. Tutte",
+            "to": "W. T. Tutte"
+          },
+          {
+            "from": "Infinite graph",
+            "to": "Glossary of graph theory",
+            "tofragment": "infinite"
+          },
+          {
+            "from": "Compiler optimization",
+            "to": "Optimizing compiler"
+          },
+          {
+            "from": "Journal of Algorithms",
+            "to": "Elsevier",
+            "tofragment": "Resignation of editorial boards"
+          },
+          {
+            "from": "ISSN (identifier)",
+            "to": "ISSN"
+          },
+          {
+            "from": "Hdl (identifier)",
+            "to": "Handle System"
+          },
+          {
+            "from": "Χ-bounded",
+            "to": "Chi-bounded"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 4715,
+            "ns": 0,
+            "title": "Boolean satisfiability problem"
+          },
+          {
+            "pageid": 6115,
+            "ns": 0,
+            "title": "P versus NP problem"
+          },
+          {
+            "pageid": 8095,
+            "ns": 0,
+            "title": "Donald Knuth"
+          },
+          {
+            "pageid": 12013,
+            "ns": 0,
+            "title": "Girth (graph theory)"
+          },
+          {
+            "pageid": 14828,
+            "ns": 0,
+            "title": "Isomorphism"
+          },
+          {
+            "pageid": 23000,
+            "ns": 0,
+            "title": "Polynomial"
+          },
+          {
+            "pageid": 24314,
+            "ns": 0,
+            "title": "Planar graph"
+          },
+          {
+            "pageid": 40355,
+            "ns": 0,
+            "title": "Optimizing compiler"
+          },
+          {
+            "pageid": 44031,
+            "ns": 0,
+            "title": "Perfect matching"
+          },
+          {
+            "pageid": 48560,
+            "ns": 0,
+            "title": "Tree (graph theory)"
+          },
+          {
+            "pageid": 52021,
+            "ns": 0,
+            "title": "W. T. Tutte"
+          },
+          {
+            "pageid": 89247,
+            "ns": 0,
+            "title": "Greedy algorithm"
+          },
+          {
+            "pageid": 148420,
+            "ns": 0,
+            "title": "Euler characteristic"
+          },
+          {
+            "pageid": 165733,
+            "ns": 0,
+            "title": "Frank Yates"
+          },
+          {
+            "pageid": 234930,
+            "ns": 0,
+            "title": "ISSN"
+          },
+          {
+            "pageid": 311034,
+            "ns": 0,
+            "title": "Arthur Cayley"
+          },
+          {
+            "pageid": 325802,
+            "ns": 0,
+            "title": "Glossary of graph theory"
+          },
+          {
+            "pageid": 419686,
+            "ns": 0,
+            "title": "Pedagogy"
+          },
+          {
+            "pageid": 420561,
+            "ns": 0,
+            "title": "Elsevier"
+          },
+          {
+            "pageid": 577983,
+            "ns": 0,
+            "title": "David S. Johnson"
+          },
+          {
+            "pageid": 675231,
+            "ns": 0,
+            "title": "Line graph"
+          },
+          {
+            "pageid": 690728,
+            "ns": 0,
+            "title": "Harmonious coloring"
+          },
+          {
+            "pageid": 702867,
+            "ns": 0,
+            "title": "Subcoloring"
+          },
+          {
+            "pageid": 878962,
+            "ns": 0,
+            "title": "Cycle graph"
+          },
+          {
+            "pageid": 1240378,
+            "ns": 0,
+            "title": "Symmetry breaking"
+          },
+          {
+            "pageid": 1575704,
+            "ns": 0,
+            "title": "Neil Robertson (mathematician)"
+          },
+          {
+            "pageid": 2012564,
+            "ns": 0,
+            "title": "Karp's 21 NP-complete problems"
+          },
+          {
+            "pageid": 2472618,
+            "ns": 0,
+            "title": "Signed graph"
+          },
+          {
+            "pageid": 2960200,
+            "ns": 0,
+            "title": "Rational point"
+          },
+          {
+            "pageid": 4587101,
+            "ns": 0,
+            "title": "Map coloring"
+          },
+          {
+            "pageid": 4606726,
+            "ns": 0,
+            "title": "Path coloring"
+          },
+          {
+            "pageid": 6948446,
+            "ns": 0,
+            "title": "Jaroslav Nešetřil"
+          },
+          {
+            "pageid": 7667996,
+            "ns": 0,
+            "title": "Triangle-free graph"
+          },
+          {
+            "pageid": 16456063,
+            "ns": 0,
+            "title": "Interval coloring"
+          },
+          {
+            "pageid": 18298594,
+            "ns": 0,
+            "title": "Crossing number (graph theory)"
+          },
+          {
+            "pageid": 19448392,
+            "ns": 0,
+            "title": "Circular coloring"
+          },
+          {
+            "pageid": 21796230,
+            "ns": 0,
+            "title": "Equitable coloring"
+          },
+          {
+            "pageid": 22048289,
+            "ns": 0,
+            "title": "Handle System"
+          },
+          {
+            "pageid": 24334026,
+            "ns": 0,
+            "title": "Mathematical Proceedings of the Cambridge Philosophical Society"
+          },
+          {
+            "pageid": 28209555,
+            "ns": 0,
+            "title": "R. Leonard Brooks"
+          },
+          {
+            "pageid": 28830309,
+            "ns": 0,
+            "title": "Eugene Lawler"
+          },
+          {
+            "pageid": 30666823,
+            "ns": 0,
+            "title": "SIAM Journal on Discrete Mathematics"
+          },
+          {
+            "pageid": 39469099,
+            "ns": 0,
+            "title": "Multipartite graph"
+          },
+          {
+            "pageid": 47314514,
+            "ns": 0,
+            "title": "Interval edge coloring"
+          },
+          {
+            "pageid": 47859629,
+            "ns": 0,
+            "title": "Leslie Ann Goldberg"
+          },
+          {
+            "pageid": 56030164,
+            "ns": 0,
+            "title": "Chi-bounded"
+          },
+          {
+            "pageid": 81758007,
+            "ns": 0,
+            "title": "Centered coloring"
+          },
+          {
+            "pageid": 81821737,
+            "ns": 0,
+            "title": "Packing coloring"
+          }
+        ]
+      }
+    },
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Graph (graph theory)",
+            "to": "Graph (discrete mathematics)"
+          },
+          {
+            "from": "Chromatic number",
+            "to": "Graph coloring",
+            "tofragment": "Chromatic number"
+          },
+          {
+            "from": "Springer-Verlag",
+            "to": "Springer Science+Business Media",
+            "tofragment": "History"
+          },
+          {
+            "from": "FPRAS",
+            "to": "Polynomial-time approximation scheme"
+          },
+          {
+            "from": "Nowhere-zero flows",
+            "to": "Nowhere-zero flow"
+          },
+          {
+            "from": "Rank coloring",
+            "to": "Cycle rank"
+          },
+          {
+            "from": "Contraction (graph theory)",
+            "to": "Edge contraction"
+          },
+          {
+            "from": "NP-hard",
+            "to": "NP-hardness"
+          },
+          {
+            "from": "Doi (identifier)",
+            "to": "Digital object identifier"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 5693,
+            "ns": 0,
+            "title": "Claude Shannon"
+          },
+          {
+            "pageid": 5739,
+            "ns": 0,
+            "title": "Compiler"
+          },
+          {
+            "pageid": 12401,
+            "ns": 0,
+            "title": "Graph theory"
+          },
+          {
+            "pageid": 14563,
+            "ns": 0,
+            "title": "Integer"
+          },
+          {
+            "pageid": 14773,
+            "ns": 0,
+            "title": "Information theory"
+          },
+          {
+            "pageid": 31358,
+            "ns": 0,
+            "title": "The Art of Computer Programming"
+          },
+          {
+            "pageid": 48560,
+            "ns": 0,
+            "title": "Tree (graph theory)"
+          },
+          {
+            "pageid": 54681,
+            "ns": 0,
+            "title": "NP-hardness"
+          },
+          {
+            "pageid": 64750,
+            "ns": 0,
+            "title": "Computer language"
+          },
+          {
+            "pageid": 85816,
+            "ns": 0,
+            "title": "Complete graph"
+          },
+          {
+            "pageid": 97026,
+            "ns": 0,
+            "title": "Breadth-first search"
+          },
+          {
+            "pageid": 146806,
+            "ns": 0,
+            "title": "Recurrence relation"
+          },
+          {
+            "pageid": 194926,
+            "ns": 0,
+            "title": "Petersen graph"
+          },
+          {
+            "pageid": 311544,
+            "ns": 0,
+            "title": "Kenneth Appel"
+          },
+          {
+            "pageid": 325806,
+            "ns": 0,
+            "title": "Graph (discrete mathematics)"
+          },
+          {
+            "pageid": 363423,
+            "ns": 0,
+            "title": "Interval graph"
+          },
+          {
+            "pageid": 422994,
+            "ns": 0,
+            "title": "Digital object identifier"
+          },
+          {
+            "pageid": 426743,
+            "ns": 0,
+            "title": "Graph coloring"
+          },
+          {
+            "pageid": 485122,
+            "ns": 0,
+            "title": "Register allocation"
+          },
+          {
+            "pageid": 496064,
+            "ns": 0,
+            "title": "Royal Society"
+          },
+          {
+            "pageid": 567667,
+            "ns": 0,
+            "title": "Lexicographic order"
+          },
+          {
+            "pageid": 666431,
+            "ns": 0,
+            "title": "Polynomial-time approximation scheme"
+          },
+          {
+            "pageid": 676304,
+            "ns": 0,
+            "title": "Uniquely colorable graph"
+          },
+          {
+            "pageid": 690775,
+            "ns": 0,
+            "title": "Strong coloring"
+          },
+          {
+            "pageid": 878962,
+            "ns": 0,
+            "title": "Cycle graph"
+          },
+          {
+            "pageid": 980508,
+            "ns": 0,
+            "title": "Cubic graph"
+          },
+          {
+            "pageid": 1177603,
+            "ns": 0,
+            "title": "Francis Guthrie"
+          },
+          {
+            "pageid": 1418949,
+            "ns": 0,
+            "title": "Springer Science+Business Media"
+          },
+          {
+            "pageid": 1449083,
+            "ns": 0,
+            "title": "Loop (graph theory)"
+          },
+          {
+            "pageid": 1609861,
+            "ns": 0,
+            "title": "Graph labeling"
+          },
+          {
+            "pageid": 1982872,
+            "ns": 0,
+            "title": "Five color theorem"
+          },
+          {
+            "pageid": 2578159,
+            "ns": 0,
+            "title": "Lecture Notes in Computer Science"
+          },
+          {
+            "pageid": 3166399,
+            "ns": 0,
+            "title": "Nicolaas Govert de Bruijn"
+          },
+          {
+            "pageid": 3499226,
+            "ns": 0,
+            "title": "Introduction to Algorithms"
+          },
+          {
+            "pageid": 3758115,
+            "ns": 0,
+            "title": "Edge contraction"
+          },
+          {
+            "pageid": 4015871,
+            "ns": 0,
+            "title": "David Eppstein"
+          },
+          {
+            "pageid": 5297369,
+            "ns": 0,
+            "title": "Gain graph"
+          },
+          {
+            "pageid": 7685346,
+            "ns": 0,
+            "title": "Mycielskian"
+          },
+          {
+            "pageid": 9909979,
+            "ns": 0,
+            "title": "Nowhere-zero flow"
+          },
+          {
+            "pageid": 15094960,
+            "ns": 0,
+            "title": "Journal of Combinatorial Theory"
+          },
+          {
+            "pageid": 19310129,
+            "ns": 0,
+            "title": "Star (graph theory)"
+          },
+          {
+            "pageid": 21051195,
+            "ns": 0,
+            "title": "Greedy coloring"
+          },
+          {
+            "pageid": 25646409,
+            "ns": 0,
+            "title": "Cycle rank"
+          },
+          {
+            "pageid": 36619881,
+            "ns": 0,
+            "title": "Acyclic orientation"
+          },
+          {
+            "pageid": 36620043,
+            "ns": 0,
+            "title": "Gallai–Hasse–Roy–Vitaver theorem"
+          },
+          {
+            "pageid": 42960994,
+            "ns": 0,
+            "title": "Graph coloring game"
+          },
+          {
+            "pageid": 47290509,
+            "ns": 0,
+            "title": "Incidence coloring"
+          },
+          {
+            "pageid": 49943104,
+            "ns": 0,
+            "title": "B-coloring"
+          },
+          {
+            "pageid": 56619239,
+            "ns": 0,
+            "title": "Sum coloring"
+          },
+          {
+            "pageid": 69068344,
+            "ns": 0,
+            "title": "Andréa W. Richa"
+          }
+        ]
+      }
+    },
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Polynomial time",
+            "to": "Time complexity",
+            "tofragment": "Polynomial time"
+          },
+          {
+            "from": "Planar graphs",
+            "to": "Planar graph"
+          },
+          {
+            "from": "Computer-aided proof",
+            "to": "Computer-assisted proof"
+          },
+          {
+            "from": "Four color conjecture",
+            "to": "Four color theorem"
+          },
+          {
+            "from": "Inclusion–exclusion",
+            "to": "Inclusion–exclusion principle"
+          },
+          {
+            "from": "Spanning tree (mathematics)",
+            "to": "Spanning tree"
+          },
+          {
+            "from": "Face (graph theory)",
+            "to": "Glossary of graph theory",
+            "tofragment": "face"
+          },
+          {
+            "from": "Sharp-P-complete",
+            "to": "♯P-complete"
+          },
+          {
+            "from": "Bibcode (identifier)",
+            "to": "Bibcode"
+          },
+          {
+            "from": "Strong edge coloring",
+            "to": "Induced matching"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 5783,
+            "ns": 0,
+            "title": "Computer program"
+          },
+          {
+            "pageid": 10949,
+            "ns": 0,
+            "title": "Four color theorem"
+          },
+          {
+            "pageid": 24314,
+            "ns": 0,
+            "title": "Planar graph"
+          },
+          {
+            "pageid": 27925,
+            "ns": 0,
+            "title": "♯P-complete"
+          },
+          {
+            "pageid": 39817,
+            "ns": 0,
+            "title": "William Rowan Hamilton"
+          },
+          {
+            "pageid": 97034,
+            "ns": 0,
+            "title": "Depth-first search"
+          },
+          {
+            "pageid": 249254,
+            "ns": 0,
+            "title": "Clique problem"
+          },
+          {
+            "pageid": 311546,
+            "ns": 0,
+            "title": "Wolfgang Haken"
+          },
+          {
+            "pageid": 325802,
+            "ns": 0,
+            "title": "Glossary of graph theory"
+          },
+          {
+            "pageid": 342684,
+            "ns": 0,
+            "title": "Inclusion–exclusion principle"
+          },
+          {
+            "pageid": 353042,
+            "ns": 0,
+            "title": "Graph minor"
+          },
+          {
+            "pageid": 405944,
+            "ns": 0,
+            "title": "Time complexity"
+          },
+          {
+            "pageid": 455770,
+            "ns": 0,
+            "title": "Spanning tree"
+          },
+          {
+            "pageid": 456580,
+            "ns": 0,
+            "title": "Branch and bound"
+          },
+          {
+            "pageid": 486432,
+            "ns": 0,
+            "title": "Processor register"
+          },
+          {
+            "pageid": 563105,
+            "ns": 0,
+            "title": "Approximation algorithm"
+          },
+          {
+            "pageid": 591097,
+            "ns": 0,
+            "title": "London Mathematical Society"
+          },
+          {
+            "pageid": 666431,
+            "ns": 0,
+            "title": "Polynomial-time approximation scheme"
+          },
+          {
+            "pageid": 680672,
+            "ns": 0,
+            "title": "Critical graph"
+          },
+          {
+            "pageid": 690742,
+            "ns": 0,
+            "title": "Exact coloring"
+          },
+          {
+            "pageid": 690769,
+            "ns": 0,
+            "title": "Acyclic coloring"
+          },
+          {
+            "pageid": 692369,
+            "ns": 0,
+            "title": "Fractional coloring"
+          },
+          {
+            "pageid": 1793590,
+            "ns": 0,
+            "title": "Maximal independent set"
+          },
+          {
+            "pageid": 2536864,
+            "ns": 0,
+            "title": "Dual graph"
+          },
+          {
+            "pageid": 2840305,
+            "ns": 0,
+            "title": "Computer-assisted proof"
+          },
+          {
+            "pageid": 6024570,
+            "ns": 0,
+            "title": "Bandwidth allocation"
+          },
+          {
+            "pageid": 7726759,
+            "ns": 0,
+            "title": "Intersection graph"
+          },
+          {
+            "pageid": 12606685,
+            "ns": 0,
+            "title": "Oriented coloring"
+          },
+          {
+            "pageid": 14092434,
+            "ns": 0,
+            "title": "Bibcode"
+          },
+          {
+            "pageid": 15094186,
+            "ns": 0,
+            "title": "Graph automorphism"
+          },
+          {
+            "pageid": 18949289,
+            "ns": 0,
+            "title": "Augustus De Morgan"
+          },
+          {
+            "pageid": 20942679,
+            "ns": 0,
+            "title": "Mark Jerrum"
+          },
+          {
+            "pageid": 21235214,
+            "ns": 0,
+            "title": "Symposium on Parallelism in Algorithms and Architectures"
+          },
+          {
+            "pageid": 21464146,
+            "ns": 0,
+            "title": "Symposium on Theory of Computing"
+          },
+          {
+            "pageid": 21737745,
+            "ns": 0,
+            "title": "Uzi Vishkin"
+          },
+          {
+            "pageid": 24205238,
+            "ns": 0,
+            "title": "Albertson conjecture"
+          },
+          {
+            "pageid": 26510464,
+            "ns": 0,
+            "title": "Jan Mycielski"
+          },
+          {
+            "pageid": 26959280,
+            "ns": 0,
+            "title": "Blanche Descartes"
+          },
+          {
+            "pageid": 28111101,
+            "ns": 0,
+            "title": "Lovász number"
+          },
+          {
+            "pageid": 28646503,
+            "ns": 0,
+            "title": "Defective coloring"
+          },
+          {
+            "pageid": 28755276,
+            "ns": 0,
+            "title": "Nati Linial"
+          },
+          {
+            "pageid": 35037691,
+            "ns": 0,
+            "title": "Dominic Welsh"
+          },
+          {
+            "pageid": 47161006,
+            "ns": 0,
+            "title": "L(h, k)-coloring"
+          },
+          {
+            "pageid": 47480525,
+            "ns": 0,
+            "title": "Distinguishing coloring"
+          },
+          {
+            "pageid": 47882601,
+            "ns": 0,
+            "title": "Patrice Ossona de Mendez"
+          },
+          {
+            "pageid": 48448587,
+            "ns": 0,
+            "title": "Exact algorithm"
+          },
+          {
+            "pageid": 59742671,
+            "ns": 0,
+            "title": "DSatur"
+          },
+          {
+            "pageid": 59861597,
+            "ns": 0,
+            "title": "Induced matching"
+          },
+          {
+            "pageid": 69680802,
+            "ns": 0,
+            "title": "Recursive largest first algorithm"
+          }
+        ]
+      }
+    },
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Edge (graph theory)",
+            "to": "Glossary of graph theory",
+            "tofragment": "edge"
+          },
+          {
+            "from": "Linear time",
+            "to": "Time complexity",
+            "tofragment": "Linear time"
+          },
+          {
+            "from": "Michael R. Garey",
+            "to": "Michael Garey"
+          },
+          {
+            "from": "Fibonacci numbers",
+            "to": "Fibonacci sequence"
+          },
+          {
+            "from": "History of graph theory",
+            "to": "Graph theory",
+            "tofragment": "History"
+          },
+          {
+            "from": "Information and Control",
+            "to": "Information and Computation"
+          },
+          {
+            "from": "Unsolved problems in mathematics",
+            "to": "List of unsolved problems in mathematics"
+          },
+          {
+            "from": "Longest path",
+            "to": "Longest path problem"
+          },
+          {
+            "from": "Theory of Computing (journal)",
+            "to": "Theory of Computing"
+          },
+          {
+            "from": "NP-complete",
+            "to": "NP-completeness"
+          },
+          {
+            "from": "S2CID (identifier)",
+            "to": "Semantic Scholar",
+            "tofragment": "S2CID"
+          },
+          {
+            "from": "CiteSeerX (identifier)",
+            "to": "CiteSeerX"
+          },
+          {
+            "from": "Mathematics of Sudoku",
+            "to": "Mathematics of sudoku"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 10918,
+            "ns": 0,
+            "title": "Fibonacci sequence"
+          },
+          {
+            "pageid": 11742,
+            "ns": 0,
+            "title": "Finite set"
+          },
+          {
+            "pageid": 12401,
+            "ns": 0,
+            "title": "Graph theory"
+          },
+          {
+            "pageid": 54771,
+            "ns": 0,
+            "title": "RP (complexity)"
+          },
+          {
+            "pageid": 158949,
+            "ns": 0,
+            "title": "CiteSeerX"
+          },
+          {
+            "pageid": 183091,
+            "ns": 0,
+            "title": "List of unsolved problems in mathematics"
+          },
+          {
+            "pageid": 231920,
+            "ns": 0,
+            "title": "Scheduling (computing)"
+          },
+          {
+            "pageid": 325802,
+            "ns": 0,
+            "title": "Glossary of graph theory"
+          },
+          {
+            "pageid": 405944,
+            "ns": 0,
+            "title": "Time complexity"
+          },
+          {
+            "pageid": 581797,
+            "ns": 0,
+            "title": "Matching (graph theory)"
+          },
+          {
+            "pageid": 690647,
+            "ns": 0,
+            "title": "Edge coloring"
+          },
+          {
+            "pageid": 690686,
+            "ns": 0,
+            "title": "List edge-coloring"
+          },
+          {
+            "pageid": 702837,
+            "ns": 0,
+            "title": "Cocoloring"
+          },
+          {
+            "pageid": 744165,
+            "ns": 0,
+            "title": "Chordal graph"
+          },
+          {
+            "pageid": 744171,
+            "ns": 0,
+            "title": "Strong perfect graph theorem"
+          },
+          {
+            "pageid": 1038048,
+            "ns": 0,
+            "title": "Iterated logarithm"
+          },
+          {
+            "pageid": 1324867,
+            "ns": 0,
+            "title": "Message passing"
+          },
+          {
+            "pageid": 1365807,
+            "ns": 0,
+            "title": "Sudoku"
+          },
+          {
+            "pageid": 1460126,
+            "ns": 0,
+            "title": "Chromatic polynomial"
+          },
+          {
+            "pageid": 1577896,
+            "ns": 0,
+            "title": "Symmetric graph"
+          },
+          {
+            "pageid": 1620216,
+            "ns": 0,
+            "title": "Algebraic graph theory"
+          },
+          {
+            "pageid": 1655188,
+            "ns": 0,
+            "title": "Induced subgraph"
+          },
+          {
+            "pageid": 1657860,
+            "ns": 0,
+            "title": "Hadwiger conjecture (graph theory)"
+          },
+          {
+            "pageid": 1709372,
+            "ns": 0,
+            "title": "Michael Garey"
+          },
+          {
+            "pageid": 1864042,
+            "ns": 0,
+            "title": "Monochromatic triangle"
+          },
+          {
+            "pageid": 2431128,
+            "ns": 0,
+            "title": "Theorem on friends and strangers"
+          },
+          {
+            "pageid": 2912292,
+            "ns": 0,
+            "title": "Mathematics of sudoku"
+          },
+          {
+            "pageid": 3133115,
+            "ns": 0,
+            "title": "Hadwiger–Nelson problem"
+          },
+          {
+            "pageid": 3367202,
+            "ns": 0,
+            "title": "Distributed algorithm"
+          },
+          {
+            "pageid": 3434750,
+            "ns": 0,
+            "title": "United States"
+          },
+          {
+            "pageid": 5449464,
+            "ns": 0,
+            "title": "Vizing's theorem"
+          },
+          {
+            "pageid": 5465118,
+            "ns": 0,
+            "title": "Kőnig's theorem (graph theory)"
+          },
+          {
+            "pageid": 5508085,
+            "ns": 0,
+            "title": "Theory of Computing"
+          },
+          {
+            "pageid": 5893760,
+            "ns": 0,
+            "title": "Claude Berge"
+          },
+          {
+            "pageid": 7685783,
+            "ns": 0,
+            "title": "Grötzsch graph"
+          },
+          {
+            "pageid": 18757567,
+            "ns": 0,
+            "title": "Longest path problem"
+          },
+          {
+            "pageid": 19916093,
+            "ns": 0,
+            "title": "Canadian Journal of Mathematics"
+          },
+          {
+            "pageid": 20933302,
+            "ns": 0,
+            "title": "Star coloring"
+          },
+          {
+            "pageid": 23385892,
+            "ns": 0,
+            "title": "NP-completeness"
+          },
+          {
+            "pageid": 23538754,
+            "ns": 0,
+            "title": "Wayback Machine"
+          },
+          {
+            "pageid": 24480524,
+            "ns": 0,
+            "title": "Information and Computation"
+          },
+          {
+            "pageid": 24641679,
+            "ns": 0,
+            "title": "Robin Thomas (mathematician)"
+          },
+          {
+            "pageid": 26374420,
+            "ns": 0,
+            "title": "Information Processing Letters"
+          },
+          {
+            "pageid": 29722894,
+            "ns": 0,
+            "title": "Multi-trials technique"
+          },
+          {
+            "pageid": 39479572,
+            "ns": 0,
+            "title": "Adjacent-vertex-distinguishing-total coloring"
+          },
+          {
+            "pageid": 40780091,
+            "ns": 0,
+            "title": "Andrew V. Goldberg"
+          },
+          {
+            "pageid": 42535190,
+            "ns": 0,
+            "title": "Indifference graph"
+          },
+          {
+            "pageid": 47160384,
+            "ns": 0,
+            "title": "Radio coloring"
+          },
+          {
+            "pageid": 48455863,
+            "ns": 0,
+            "title": "Semantic Scholar"
+          }
+        ]
+      }
+    },
+    {
+      "batchcomplete": true,
+      "query": {
+        "redirects": [
+          {
+            "from": "Clique number",
+            "to": "Clique (graph theory)",
+            "tofragment": "Definitions"
+          },
+          {
+            "from": "Edgeless graph",
+            "to": "Null graph",
+            "tofragment": "Edgeless graph"
+          },
+          {
+            "from": "SIGPLAN Symposium on Compiler Construction",
+            "to": "Programming Language Design and Implementation"
+          },
+          {
+            "from": "Computers and Intractability: A Guide to the Theory of NP-Completeness",
+            "to": "Computers and Intractability"
+          }
+        ],
+        "pages": [
+          {
+            "pageid": 44027,
+            "ns": 0,
+            "title": "Permutation"
+          },
+          {
+            "pageid": 244431,
+            "ns": 0,
+            "title": "Bipartite graph"
+          },
+          {
+            "pageid": 524466,
+            "ns": 0,
+            "title": "Clique (graph theory)"
+          },
+          {
+            "pageid": 524501,
+            "ns": 0,
+            "title": "Independent set (graph theory)"
+          },
+          {
+            "pageid": 665951,
+            "ns": 0,
+            "title": "Deterministic algorithm"
+          },
+          {
+            "pageid": 676328,
+            "ns": 0,
+            "title": "Graph homomorphism"
+          },
+          {
+            "pageid": 1226359,
+            "ns": 0,
+            "title": "Programming Language Design and Implementation"
+          },
+          {
+            "pageid": 1305071,
+            "ns": 0,
+            "title": "Bridge (graph theory)"
+          },
+          {
+            "pageid": 1520758,
+            "ns": 0,
+            "title": "Null graph"
+          },
+          {
+            "pageid": 1575708,
+            "ns": 0,
+            "title": "Paul Seymour (mathematician)"
+          },
+          {
+            "pageid": 5224898,
+            "ns": 0,
+            "title": "Grundy number"
+          },
+          {
+            "pageid": 8149170,
+            "ns": 0,
+            "title": "Graph embedding"
+          },
+          {
+            "pageid": 14054604,
+            "ns": 0,
+            "title": "Computers and Intractability"
+          },
+          {
+            "pageid": 19731900,
+            "ns": 0,
+            "title": "Maria Chudnovsky"
+          },
+          {
+            "pageid": 21042117,
+            "ns": 0,
+            "title": "Brooks' theorem"
+          },
+          {
+            "pageid": 21051205,
+            "ns": 0,
+            "title": "Perfectly orderable graph"
+          },
+          {
+            "pageid": 21062705,
+            "ns": 0,
+            "title": "Crown graph"
+          },
+          {
+            "pageid": 47650504,
+            "ns": 0,
+            "title": "Hamiltonian coloring"
+          },
+          {
+            "pageid": 54198876,
+            "ns": 0,
+            "title": "Fedor Fomin"
+          }
+        ]
+      }
+    }
+  ],
+  "redirect_cache": {
+    "3SAT": {
+      "to": "Boolean satisfiability problem",
+      "tofragment": "3-satisfiability"
+    },
+    "ACM SIGACT News": {
+      "to": "ACM SIGACT",
+      "tofragment": "Publications"
+    },
+    "Acyclic coloring": {
+      "to": "Acyclic coloring",
+      "tofragment": ""
+    },
+    "Acyclic orientation": {
+      "to": "Acyclic orientation",
+      "tofragment": ""
+    },
+    "Adjacent-vertex-distinguishing-total coloring": {
+      "to": "Adjacent-vertex-distinguishing-total coloring",
+      "tofragment": ""
+    },
+    "Albertson conjecture": {
+      "to": "Albertson conjecture",
+      "tofragment": ""
+    },
+    "Alfred Kempe": {
+      "to": "Alfred Kempe",
+      "tofragment": ""
+    },
+    "Algebraic graph theory": {
+      "to": "Algebraic graph theory",
+      "tofragment": ""
+    },
+    "Andrew V. Goldberg": {
+      "to": "Andrew V. Goldberg",
+      "tofragment": ""
+    },
+    "Andréa W. Richa": {
+      "to": "Andréa W. Richa",
+      "tofragment": ""
+    },
+    "Approximation algorithm": {
+      "to": "Approximation algorithm",
+      "tofragment": ""
+    },
+    "ArXiv (identifier)": {
+      "to": "ArXiv",
+      "tofragment": ""
+    },
+    "Arthur Cayley": {
+      "to": "Arthur Cayley",
+      "tofragment": ""
+    },
+    "Augustus De Morgan": {
+      "to": "Augustus De Morgan",
+      "tofragment": ""
+    },
+    "Axiom of choice": {
+      "to": "Axiom of choice",
+      "tofragment": ""
+    },
+    "B-coloring": {
+      "to": "B-coloring",
+      "tofragment": ""
+    },
+    "Bandwidth allocation": {
+      "to": "Bandwidth allocation",
+      "tofragment": ""
+    },
+    "Bibcode (identifier)": {
+      "to": "Bibcode",
+      "tofragment": ""
+    },
+    "Bipartite graph": {
+      "to": "Bipartite graph",
+      "tofragment": ""
+    },
+    "Blanche Descartes": {
+      "to": "Blanche Descartes",
+      "tofragment": ""
+    },
+    "Branch and bound": {
+      "to": "Branch and bound",
+      "tofragment": ""
+    },
+    "Branch-decomposition": {
+      "to": "Branch-decomposition",
+      "tofragment": ""
+    },
+    "Breadth-first search": {
+      "to": "Breadth-first search",
+      "tofragment": ""
+    },
+    "Bridge (graph theory)": {
+      "to": "Bridge (graph theory)",
+      "tofragment": ""
+    },
+    "Brooks' theorem": {
+      "to": "Brooks' theorem",
+      "tofragment": ""
+    },
+    "Brute-force search": {
+      "to": "Brute-force search",
+      "tofragment": ""
+    },
+    "Canadian Journal of Mathematics": {
+      "to": "Canadian Journal of Mathematics",
+      "tofragment": ""
+    },
+    "Centered coloring": {
+      "to": "Centered coloring",
+      "tofragment": ""
+    },
+    "Chordal graph": {
+      "to": "Chordal graph",
+      "tofragment": ""
+    },
+    "Chromatic number": {
+      "to": "Graph coloring",
+      "tofragment": "Chromatic number"
+    },
+    "Chromatic polynomial": {
+      "to": "Chromatic polynomial",
+      "tofragment": ""
+    },
+    "Circular coloring": {
+      "to": "Circular coloring",
+      "tofragment": ""
+    },
+    "CiteSeerX (identifier)": {
+      "to": "CiteSeerX",
+      "tofragment": ""
+    },
+    "Claude Berge": {
+      "to": "Claude Berge",
+      "tofragment": ""
+    },
+    "Claude Shannon": {
+      "to": "Claude Shannon",
+      "tofragment": ""
+    },
+    "Clique (graph theory)": {
+      "to": "Clique (graph theory)",
+      "tofragment": ""
+    },
+    "Clique number": {
+      "to": "Clique (graph theory)",
+      "tofragment": "Definitions"
+    },
+    "Clique problem": {
+      "to": "Clique problem",
+      "tofragment": ""
+    },
+    "Closed-form expression": {
+      "to": "Closed-form expression",
+      "tofragment": ""
+    },
+    "Cocoloring": {
+      "to": "Cocoloring",
+      "tofragment": ""
+    },
+    "Colored matroid": {
+      "to": "Colored matroid",
+      "tofragment": ""
+    },
+    "Communications of the ACM": {
+      "to": "Communications of the ACM",
+      "tofragment": ""
+    },
+    "Compiler": {
+      "to": "Compiler",
+      "tofragment": ""
+    },
+    "Compiler optimization": {
+      "to": "Optimizing compiler",
+      "tofragment": ""
+    },
+    "Complete coloring": {
+      "to": "Complete coloring",
+      "tofragment": ""
+    },
+    "Complete graph": {
+      "to": "Complete graph",
+      "tofragment": ""
+    },
+    "Computer language": {
+      "to": "Computer language",
+      "tofragment": ""
+    },
+    "Computer program": {
+      "to": "Computer program",
+      "tofragment": ""
+    },
+    "Computer-aided proof": {
+      "to": "Computer-assisted proof",
+      "tofragment": ""
+    },
+    "Computers and Intractability: A Guide to the Theory of NP-Completeness": {
+      "to": "Computers and Intractability",
+      "tofragment": ""
+    },
+    "Contraction (graph theory)": {
+      "to": "Edge contraction",
+      "tofragment": ""
+    },
+    "Critical graph": {
+      "to": "Critical graph",
+      "tofragment": ""
+    },
+    "Crossing number (graph theory)": {
+      "to": "Crossing number (graph theory)",
+      "tofragment": ""
+    },
+    "Crown graph": {
+      "to": "Crown graph",
+      "tofragment": ""
+    },
+    "Cubic graph": {
+      "to": "Cubic graph",
+      "tofragment": ""
+    },
+    "Cycle graph": {
+      "to": "Cycle graph",
+      "tofragment": ""
+    },
+    "DSatur": {
+      "to": "DSatur",
+      "tofragment": ""
+    },
+    "Daniel Brélaz": {
+      "to": "Daniel Brélaz",
+      "tofragment": ""
+    },
+    "David Eppstein": {
+      "to": "David Eppstein",
+      "tofragment": ""
+    },
+    "David S. Johnson": {
+      "to": "David S. Johnson",
+      "tofragment": ""
+    },
+    "De Bruijn–Erdős theorem (graph theory)": {
+      "to": "De Bruijn–Erdős theorem (graph theory)",
+      "tofragment": ""
+    },
+    "Defective coloring": {
+      "to": "Defective coloring",
+      "tofragment": ""
+    },
+    "Degree (graph theory)": {
+      "to": "Degree (graph theory)",
+      "tofragment": ""
+    },
+    "Depth-first search": {
+      "to": "Depth-first search",
+      "tofragment": ""
+    },
+    "Deterministic algorithm": {
+      "to": "Deterministic algorithm",
+      "tofragment": ""
+    },
+    "Discrete Mathematics (journal)": {
+      "to": "Discrete Mathematics (journal)",
+      "tofragment": ""
+    },
+    "Distinguishing coloring": {
+      "to": "Distinguishing coloring",
+      "tofragment": ""
+    },
+    "Distributed algorithm": {
+      "to": "Distributed algorithm",
+      "tofragment": ""
+    },
+    "Doi (identifier)": {
+      "to": "Digital object identifier",
+      "tofragment": ""
+    },
+    "Dominic Welsh": {
+      "to": "Dominic Welsh",
+      "tofragment": ""
+    },
+    "Donald Knuth": {
+      "to": "Donald Knuth",
+      "tofragment": ""
+    },
+    "Dual graph": {
+      "to": "Dual graph",
+      "tofragment": ""
+    },
+    "Dynamic programming": {
+      "to": "Dynamic programming",
+      "tofragment": ""
+    },
+    "Edge (graph theory)": {
+      "to": "Glossary of graph theory",
+      "tofragment": "edge"
+    },
+    "Edge coloring": {
+      "to": "Edge coloring",
+      "tofragment": ""
+    },
+    "Edgeless graph": {
+      "to": "Null graph",
+      "tofragment": "Edgeless graph"
+    },
+    "Equitable coloring": {
+      "to": "Equitable coloring",
+      "tofragment": ""
+    },
+    "Erdős–Faber–Lovász conjecture": {
+      "to": "Erdős–Faber–Lovász conjecture",
+      "tofragment": ""
+    },
+    "Eugene Lawler": {
+      "to": "Eugene Lawler",
+      "tofragment": ""
+    },
+    "Euler characteristic": {
+      "to": "Euler characteristic",
+      "tofragment": ""
+    },
+    "Exact algorithm": {
+      "to": "Exact algorithm",
+      "tofragment": ""
+    },
+    "Exact coloring": {
+      "to": "Exact coloring",
+      "tofragment": ""
+    },
+    "FPRAS": {
+      "to": "Polynomial-time approximation scheme",
+      "tofragment": ""
+    },
+    "Face (graph theory)": {
+      "to": "Glossary of graph theory",
+      "tofragment": "face"
+    },
+    "Fedor Fomin": {
+      "to": "Fedor Fomin",
+      "tofragment": ""
+    },
+    "Fibonacci numbers": {
+      "to": "Fibonacci sequence",
+      "tofragment": ""
+    },
+    "Finite set": {
+      "to": "Finite set",
+      "tofragment": ""
+    },
+    "Five color theorem": {
+      "to": "Five color theorem",
+      "tofragment": ""
+    },
+    "Four color conjecture": {
+      "to": "Four color theorem",
+      "tofragment": ""
+    },
+    "Four color theorem": {
+      "to": "Four color theorem",
+      "tofragment": ""
+    },
+    "Fractional chromatic number": {
+      "to": "Fractional coloring",
+      "tofragment": ""
+    },
+    "Fractional coloring": {
+      "to": "Fractional coloring",
+      "tofragment": ""
+    },
+    "Francis Guthrie": {
+      "to": "Francis Guthrie",
+      "tofragment": ""
+    },
+    "Frank Yates": {
+      "to": "Frank Yates",
+      "tofragment": ""
+    },
+    "Frederick Guthrie (scientist)": {
+      "to": "Frederick Guthrie (scientist)",
+      "tofragment": ""
+    },
+    "Gain graph": {
+      "to": "Gain graph",
+      "tofragment": ""
+    },
+    "Gallai–Hasse–Roy–Vitaver theorem": {
+      "to": "Gallai–Hasse–Roy–Vitaver theorem",
+      "tofragment": ""
+    },
+    "George David Birkhoff": {
+      "to": "George David Birkhoff",
+      "tofragment": ""
+    },
+    "Girth (graph theory)": {
+      "to": "Girth (graph theory)",
+      "tofragment": ""
+    },
+    "Glossary of graph theory": {
+      "to": "Glossary of graph theory",
+      "tofragment": ""
+    },
+    "Graph (discrete mathematics)": {
+      "to": "Graph (discrete mathematics)",
+      "tofragment": ""
+    },
+    "Graph (graph theory)": {
+      "to": "Graph (discrete mathematics)",
+      "tofragment": ""
+    },
+    "Graph automorphism": {
+      "to": "Graph automorphism",
+      "tofragment": ""
+    },
+    "Graph coloring game": {
+      "to": "Graph coloring game",
+      "tofragment": ""
+    },
+    "Graph embedding": {
+      "to": "Graph embedding",
+      "tofragment": ""
+    },
+    "Graph homomorphism": {
+      "to": "Graph homomorphism",
+      "tofragment": ""
+    },
+    "Graph labeling": {
+      "to": "Graph labeling",
+      "tofragment": ""
+    },
+    "Graph minor": {
+      "to": "Graph minor",
+      "tofragment": ""
+    },
+    "Graph theory": {
+      "to": "Graph theory",
+      "tofragment": ""
+    },
+    "Greedy algorithm": {
+      "to": "Greedy algorithm",
+      "tofragment": ""
+    },
+    "Greedy coloring": {
+      "to": "Greedy coloring",
+      "tofragment": ""
+    },
+    "Group action (mathematics)": {
+      "to": "Group action",
+      "tofragment": ""
+    },
+    "Grundy number": {
+      "to": "Grundy number",
+      "tofragment": ""
+    },
+    "Grötzsch graph": {
+      "to": "Grötzsch graph",
+      "tofragment": ""
+    },
+    "Hadwiger conjecture (graph theory)": {
+      "to": "Hadwiger conjecture (graph theory)",
+      "tofragment": ""
+    },
+    "Hadwiger–Nelson problem": {
+      "to": "Hadwiger–Nelson problem",
+      "tofragment": ""
+    },
+    "Hajós construction": {
+      "to": "Hajós construction",
+      "tofragment": ""
+    },
+    "Hamiltonian coloring": {
+      "to": "Hamiltonian coloring",
+      "tofragment": ""
+    },
+    "Harmonious coloring": {
+      "to": "Harmonious coloring",
+      "tofragment": ""
+    },
+    "Hdl (identifier)": {
+      "to": "Handle System",
+      "tofragment": ""
+    },
+    "History of graph theory": {
+      "to": "Graph theory",
+      "tofragment": "History"
+    },
+    "History of the four color theorem": {
+      "to": "Four color theorem",
+      "tofragment": "History"
+    },
+    "ISBN (identifier)": {
+      "to": "ISBN",
+      "tofragment": ""
+    },
+    "ISSN (identifier)": {
+      "to": "ISSN",
+      "tofragment": ""
+    },
+    "Incidence coloring": {
+      "to": "Incidence coloring",
+      "tofragment": ""
+    },
+    "Inclusion–exclusion": {
+      "to": "Inclusion–exclusion principle",
+      "tofragment": ""
+    },
+    "Independent set (graph theory)": {
+      "to": "Independent set (graph theory)",
+      "tofragment": ""
+    },
+    "Indifference graph": {
+      "to": "Indifference graph",
+      "tofragment": ""
+    },
+    "Induced subgraph": {
+      "to": "Induced subgraph",
+      "tofragment": ""
+    },
+    "Infinite graph": {
+      "to": "Glossary of graph theory",
+      "tofragment": "infinite"
+    },
+    "Information Processing Letters": {
+      "to": "Information Processing Letters",
+      "tofragment": ""
+    },
+    "Information and Computation": {
+      "to": "Information and Computation",
+      "tofragment": ""
+    },
+    "Information and Control": {
+      "to": "Information and Computation",
+      "tofragment": ""
+    },
+    "Information theory": {
+      "to": "Information theory",
+      "tofragment": ""
+    },
+    "Integer": {
+      "to": "Integer",
+      "tofragment": ""
+    },
+    "International Colloquium on Automata, Languages, and Programming": {
+      "to": "International Colloquium on Automata, Languages and Programming",
+      "tofragment": ""
+    },
+    "Intersection graph": {
+      "to": "Intersection graph",
+      "tofragment": ""
+    },
+    "Interval coloring": {
+      "to": "Interval coloring",
+      "tofragment": ""
+    },
+    "Interval edge coloring": {
+      "to": "Interval edge coloring",
+      "tofragment": ""
+    },
+    "Interval graph": {
+      "to": "Interval graph",
+      "tofragment": ""
+    },
+    "Introduction to Algorithms": {
+      "to": "Introduction to Algorithms",
+      "tofragment": ""
+    },
+    "Isomorphism": {
+      "to": "Isomorphism",
+      "tofragment": ""
+    },
+    "Iterated logarithm": {
+      "to": "Iterated logarithm",
+      "tofragment": ""
+    },
+    "Jan Mycielski": {
+      "to": "Jan Mycielski",
+      "tofragment": ""
+    },
+    "Jaroslav Nešetřil": {
+      "to": "Jaroslav Nešetřil",
+      "tofragment": ""
+    },
+    "Journal of Algorithms": {
+      "to": "Elsevier",
+      "tofragment": "Resignation of editorial boards"
+    },
+    "Journal of Combinatorial Theory": {
+      "to": "Journal of Combinatorial Theory",
+      "tofragment": ""
+    },
+    "Karp's 21 NP-complete problems": {
+      "to": "Karp's 21 NP-complete problems",
+      "tofragment": ""
+    },
+    "Kenneth Appel": {
+      "to": "Kenneth Appel",
+      "tofragment": ""
+    },
+    "Kőnig's theorem (graph theory)": {
+      "to": "Kőnig's theorem (graph theory)",
+      "tofragment": ""
+    },
+    "L(2,1)-coloring": {
+      "to": "Radio coloring",
+      "tofragment": ""
+    },
+    "L(h, k)-coloring": {
+      "to": "L(h, k)-coloring",
+      "tofragment": ""
+    },
+    "Larry Stockmeyer": {
+      "to": "Larry Stockmeyer",
+      "tofragment": ""
+    },
+    "Lecture Notes in Computer Science": {
+      "to": "Lecture Notes in Computer Science",
+      "tofragment": ""
+    },
+    "Leibniz International Proceedings in Informatics": {
+      "to": "Dagstuhl",
+      "tofragment": "Publications"
+    },
+    "Leslie Ann Goldberg": {
+      "to": "Leslie Ann Goldberg",
+      "tofragment": ""
+    },
+    "Lexicographic order": {
+      "to": "Lexicographic order",
+      "tofragment": ""
+    },
+    "Line graph": {
+      "to": "Line graph",
+      "tofragment": ""
+    },
+    "Linear time": {
+      "to": "Time complexity",
+      "tofragment": "Linear time"
+    },
+    "List coloring": {
+      "to": "List coloring",
+      "tofragment": ""
+    },
+    "List edge-coloring": {
+      "to": "List edge-coloring",
+      "tofragment": ""
+    },
+    "London Mathematical Society": {
+      "to": "London Mathematical Society",
+      "tofragment": ""
+    },
+    "Longest path": {
+      "to": "Longest path problem",
+      "tofragment": ""
+    },
+    "Loop (graph theory)": {
+      "to": "Loop (graph theory)",
+      "tofragment": ""
+    },
+    "Lovász number": {
+      "to": "Lovász number",
+      "tofragment": ""
+    },
+    "MR (identifier)": {
+      "to": "Mathematical Reviews",
+      "tofragment": ""
+    },
+    "Map coloring": {
+      "to": "Map coloring",
+      "tofragment": ""
+    },
+    "Maria Chudnovsky": {
+      "to": "Maria Chudnovsky",
+      "tofragment": ""
+    },
+    "Mark Jerrum": {
+      "to": "Mark Jerrum",
+      "tofragment": ""
+    },
+    "Matching (graph theory)": {
+      "to": "Matching (graph theory)",
+      "tofragment": ""
+    },
+    "Mathematical Proceedings of the Cambridge Philosophical Society": {
+      "to": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "tofragment": ""
+    },
+    "Mathematics of Sudoku": {
+      "to": "Mathematics of sudoku",
+      "tofragment": ""
+    },
+    "Maximal independent set": {
+      "to": "Maximal independent set",
+      "tofragment": ""
+    },
+    "Message passing": {
+      "to": "Message passing",
+      "tofragment": ""
+    },
+    "Michael R. Garey": {
+      "to": "Michael Garey",
+      "tofragment": ""
+    },
+    "Monochromatic triangle": {
+      "to": "Monochromatic triangle",
+      "tofragment": ""
+    },
+    "Multi-trials technique": {
+      "to": "Multi-trials technique",
+      "tofragment": ""
+    },
+    "Multipartite graph": {
+      "to": "Multipartite graph",
+      "tofragment": ""
+    },
+    "Mycielskian": {
+      "to": "Mycielskian",
+      "tofragment": ""
+    },
+    "NP (complexity)": {
+      "to": "NP (complexity)",
+      "tofragment": ""
+    },
+    "NP-complete": {
+      "to": "NP-completeness",
+      "tofragment": ""
+    },
+    "NP-hard": {
+      "to": "NP-hardness",
+      "tofragment": ""
+    },
+    "Nati Linial": {
+      "to": "Nati Linial",
+      "tofragment": ""
+    },
+    "Neil Robertson (mathematician)": {
+      "to": "Neil Robertson (mathematician)",
+      "tofragment": ""
+    },
+    "Nicolaas Govert de Bruijn": {
+      "to": "Nicolaas Govert de Bruijn",
+      "tofragment": ""
+    },
+    "Nowhere-zero flows": {
+      "to": "Nowhere-zero flow",
+      "tofragment": ""
+    },
+    "Odd cycle": {
+      "to": "Cycle graph",
+      "tofragment": "Terminology"
+    },
+    "Ordered graph": {
+      "to": "Ordered graph",
+      "tofragment": ""
+    },
+    "Oriented coloring": {
+      "to": "Oriented coloring",
+      "tofragment": ""
+    },
+    "P = NP": {
+      "to": "P versus NP problem",
+      "tofragment": ""
+    },
+    "Packing coloring": {
+      "to": "Packing coloring",
+      "tofragment": ""
+    },
+    "Path coloring": {
+      "to": "Path coloring",
+      "tofragment": ""
+    },
+    "Patrice Ossona de Mendez": {
+      "to": "Patrice Ossona de Mendez",
+      "tofragment": ""
+    },
+    "Paul Erdős": {
+      "to": "Paul Erdős",
+      "tofragment": ""
+    },
+    "Paul Seymour (mathematician)": {
+      "to": "Paul Seymour (mathematician)",
+      "tofragment": ""
+    },
+    "Pedagogy": {
+      "to": "Pedagogy",
+      "tofragment": ""
+    },
+    "Percy John Heawood": {
+      "to": "Percy John Heawood",
+      "tofragment": ""
+    },
+    "Perfect elimination ordering": {
+      "to": "Chordal graph",
+      "tofragment": "Perfect elimination and efficient recognition"
+    },
+    "Perfect graph": {
+      "to": "Perfect graph",
+      "tofragment": ""
+    },
+    "Perfect matching": {
+      "to": "Perfect matching",
+      "tofragment": ""
+    },
+    "Perfectly orderable graph": {
+      "to": "Perfectly orderable graph",
+      "tofragment": ""
+    },
+    "Permutation": {
+      "to": "Permutation",
+      "tofragment": ""
+    },
+    "Petersen graph": {
+      "to": "Petersen graph",
+      "tofragment": ""
+    },
+    "Planar graph": {
+      "to": "Planar graph",
+      "tofragment": ""
+    },
+    "Planar graphs": {
+      "to": "Planar graph",
+      "tofragment": ""
+    },
+    "Political map": {
+      "to": "Map",
+      "tofragment": "Map types and projections"
+    },
+    "Polynomial": {
+      "to": "Polynomial",
+      "tofragment": ""
+    },
+    "Polynomial time": {
+      "to": "Time complexity",
+      "tofragment": "Polynomial time"
+    },
+    "Polynomial-time approximation scheme": {
+      "to": "Polynomial-time approximation scheme",
+      "tofragment": ""
+    },
+    "Proceedings of the Cambridge Philosophical Society": {
+      "to": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "tofragment": ""
+    },
+    "Processor register": {
+      "to": "Processor register",
+      "tofragment": ""
+    },
+    "R. Leonard Brooks": {
+      "to": "R. Leonard Brooks",
+      "tofragment": ""
+    },
+    "RP (complexity)": {
+      "to": "RP (complexity)",
+      "tofragment": ""
+    },
+    "Radio coloring": {
+      "to": "Radio coloring",
+      "tofragment": ""
+    },
+    "Ramsey theory": {
+      "to": "Ramsey theory",
+      "tofragment": ""
+    },
+    "Rank coloring": {
+      "to": "Cycle rank",
+      "tofragment": ""
+    },
+    "Rational point": {
+      "to": "Rational point",
+      "tofragment": ""
+    },
+    "Recurrence relation": {
+      "to": "Recurrence relation",
+      "tofragment": ""
+    },
+    "Recursive largest first algorithm": {
+      "to": "Recursive largest first algorithm",
+      "tofragment": ""
+    },
+    "Register allocation": {
+      "to": "Register allocation",
+      "tofragment": ""
+    },
+    "Robin Thomas (mathematician)": {
+      "to": "Robin Thomas (mathematician)",
+      "tofragment": ""
+    },
+    "Royal Society": {
+      "to": "Royal Society",
+      "tofragment": ""
+    },
+    "S2CID (identifier)": {
+      "to": "Semantic Scholar",
+      "tofragment": "S2CID"
+    },
+    "SIAM Journal on Computing": {
+      "to": "SIAM Journal on Computing",
+      "tofragment": ""
+    },
+    "SIAM Journal on Discrete Mathematics": {
+      "to": "SIAM Journal on Discrete Mathematics",
+      "tofragment": ""
+    },
+    "SIGPLAN Symposium on Compiler Construction": {
+      "to": "Programming Language Design and Implementation",
+      "tofragment": ""
+    },
+    "Scheduling (computing)": {
+      "to": "Scheduling (computing)",
+      "tofragment": ""
+    },
+    "Semidefinite programming": {
+      "to": "Semidefinite programming",
+      "tofragment": ""
+    },
+    "Sharp-P-complete": {
+      "to": "♯P-complete",
+      "tofragment": ""
+    },
+    "Signed graph": {
+      "to": "Signed graph",
+      "tofragment": ""
+    },
+    "Spanning tree (mathematics)": {
+      "to": "Spanning tree",
+      "tofragment": ""
+    },
+    "Springer-Verlag": {
+      "to": "Springer Science+Business Media",
+      "tofragment": "History"
+    },
+    "Star (graph theory)": {
+      "to": "Star (graph theory)",
+      "tofragment": ""
+    },
+    "Star coloring": {
+      "to": "Star coloring",
+      "tofragment": ""
+    },
+    "Strong coloring": {
+      "to": "Strong coloring",
+      "tofragment": ""
+    },
+    "Strong edge coloring": {
+      "to": "Induced matching",
+      "tofragment": ""
+    },
+    "Strong perfect graph theorem": {
+      "to": "Strong perfect graph theorem",
+      "tofragment": ""
+    },
+    "Subcoloring": {
+      "to": "Subcoloring",
+      "tofragment": ""
+    },
+    "Sudoku": {
+      "to": "Sudoku",
+      "tofragment": ""
+    },
+    "Sum coloring": {
+      "to": "Sum coloring",
+      "tofragment": ""
+    },
+    "Symmetric graph": {
+      "to": "Symmetric graph",
+      "tofragment": ""
+    },
+    "Symmetry breaking": {
+      "to": "Symmetry breaking",
+      "tofragment": ""
+    },
+    "Symposium on Parallelism in Algorithms and Architectures": {
+      "to": "Symposium on Parallelism in Algorithms and Architectures",
+      "tofragment": ""
+    },
+    "Symposium on Theory of Computing": {
+      "to": "Symposium on Theory of Computing",
+      "tofragment": ""
+    },
+    "T-coloring": {
+      "to": "T-coloring",
+      "tofragment": ""
+    },
+    "The Art of Computer Programming": {
+      "to": "The Art of Computer Programming",
+      "tofragment": ""
+    },
+    "Theorem on friends and strangers": {
+      "to": "Theorem on friends and strangers",
+      "tofragment": ""
+    },
+    "Theory of Computing (journal)": {
+      "to": "Theory of Computing",
+      "tofragment": ""
+    },
+    "Total coloring": {
+      "to": "Total coloring",
+      "tofragment": ""
+    },
+    "Tree (graph theory)": {
+      "to": "Tree (graph theory)",
+      "tofragment": ""
+    },
+    "Tree graph": {
+      "to": "Tree (graph theory)",
+      "tofragment": ""
+    },
+    "Triangle-free graph": {
+      "to": "Triangle-free graph",
+      "tofragment": ""
+    },
+    "Tutte polynomial": {
+      "to": "Tutte polynomial",
+      "tofragment": ""
+    },
+    "Uniquely colorable graph": {
+      "to": "Uniquely colorable graph",
+      "tofragment": ""
+    },
+    "Unit disk graph": {
+      "to": "Unit disk graph",
+      "tofragment": ""
+    },
+    "United States": {
+      "to": "United States",
+      "tofragment": ""
+    },
+    "University College London": {
+      "to": "University College London",
+      "tofragment": ""
+    },
+    "Unsolved problems in mathematics": {
+      "to": "List of unsolved problems in mathematics",
+      "tofragment": ""
+    },
+    "Uzi Vishkin": {
+      "to": "Uzi Vishkin",
+      "tofragment": ""
+    },
+    "Vertex (graph theory)": {
+      "to": "Vertex (graph theory)",
+      "tofragment": ""
+    },
+    "Vizing's theorem": {
+      "to": "Vizing's theorem",
+      "tofragment": ""
+    },
+    "W. T. Tutte": {
+      "to": "W. T. Tutte",
+      "tofragment": ""
+    },
+    "Wayback Machine": {
+      "to": "Wayback Machine",
+      "tofragment": ""
+    },
+    "Weak coloring": {
+      "to": "Weak coloring",
+      "tofragment": ""
+    },
+    "Wheel graph": {
+      "to": "Wheel graph",
+      "tofragment": ""
+    },
+    "William Rowan Hamilton": {
+      "to": "William Rowan Hamilton",
+      "tofragment": ""
+    },
+    "William T. Tutte": {
+      "to": "W. T. Tutte",
+      "tofragment": ""
+    },
+    "Wolfgang Haken": {
+      "to": "Wolfgang Haken",
+      "tofragment": ""
+    },
+    "Χ-bounded": {
+      "to": "Chi-bounded",
+      "tofragment": ""
+    }
+  },
+  "image_metadata": {
+    "File:Commons-logo.svg": "The Wikimedia Commons logo, SVG version.",
+    "File:3-coloringEx.svg": "A graph with a 3-coloring",
+    "File:Greedy colourings.svg": "Greedy colouring of a bipartite graph with 8 vertices",
+    "File:Map of United States vivid colors shown.png": "A map of the United States showing four colors. According to the four color theorem, only four colors are needed to complete a map containing any type of shapes provided that two touching shapes share a border of at least two points \\(a line\\).",
+    "File:Graph with all three-colourings 2.svg": "A graph with all valid three-colourings.",
+    "File:OOjs UI icon edit-ltr-progressive.svg": "An icon from the OOjs UI MediaWiki lib.",
+    "File:Chromatic polynomial of all 3-vertex graphs.png": "All 3-vertex graphs with their chromatic polynomials"
+  },
+  "name_map_overrides": {}
+}
