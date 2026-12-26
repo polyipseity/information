@@ -202,81 +202,6 @@ def _bold_infobox_dividers(ele: Tag, soup: Tag) -> None:
         cell.append(bold)
 
 
-def _transform_col_begin_table(ele: Tag, soup: Tag) -> None:
-    """Restructure ``col-begin`` tables so each definition-list entry is its own row.
-
-    Wikipedia ``col-begin`` tables are two-column definition lists: a single
-    ``<tr>`` whose cells each hold a ``<dl>`` of ``<dt>`` term / ``<dd>``
-    description pairs (border 0, no column headers).  The pipe-table writer
-    renders a table as one row per ``<tr>``, so a single-row table crams all
-    entries of both cells onto one line, making the section unreadable.
-
-    This pass restructures each ``col-begin`` table so every entry becomes its
-    own row: row *i* puts entry *i* of the left cell in column 1 and entry *i*
-    of the right cell in column 2 (empty cell where one side runs out).  Each
-    cell keeps its ``<dl>`` with ``<dt>``/``<dd>`` so bold terms and descriptions
-    survive downstream; the table gains one row per entry instead of one row
-    total.
-    """
-    table = ele if ele.name == "table" else ele.find_parent("table")
-    if not isinstance(table, Tag):
-        return
-    classes = table.get_attribute_list("class")
-    if "col-begin" not in classes:
-        return
-
-    trs = table_dom._table_rows(table)
-    if not trs:
-        return
-
-    # Collect each cell's dl entries as (dt_tag, dd_tag) pairs, preserving
-    # the original tags and all their children (links, bold styles, etc.).
-    # Extract the dt/dd tags from the tree BEFORE decomposing any rows, since
-    # tr.decompose() would destroy their descendant dt/dd tags.
-    cell_entries: list[list[tuple[Tag | None, Tag | None]]] = []
-    for tr in trs:
-        cells = table_dom._cell_children(tr)
-        if not cells:
-            continue
-        for cell in cells:
-            entries: list[tuple[Tag | None, Tag | None]] = []
-            dl = cell.find("dl", recursive=False)
-            if dl is None:
-                entries.append((None, None))
-            else:
-                dts = dl.find_all("dt", recursive=False)
-                dds = dl.find_all("dd", recursive=False)
-                for dt, dd in zip(dts, dds):
-                    dt.extract()
-                    dd.extract()
-                    entries.append((dt, dd))
-            cell_entries.append(entries)
-
-    if not cell_entries:
-        return
-
-    n_rows = max(len(entries) for entries in cell_entries)
-
-    # Remove all existing rows and rebuild: row i pairs entry i of each cell.
-    # Original dt/dd tags are moved (already extracted) so links/styles survive.
-    for tr in list(trs):
-        tr.decompose()
-
-    for i in range(n_rows):
-        new_tr = soup.new_tag("tr")
-        for entries in cell_entries:
-            new_cell = soup.new_tag("td")
-            if i < len(entries):
-                dt_tag, dd_tag = entries[i]
-                if dt_tag is not None and dd_tag is not None:
-                    dl = soup.new_tag("dl")
-                    dl.append(dt_tag)
-                    dl.append(dd_tag)
-                    new_cell.append(dl)
-            new_tr.append(new_cell)
-        table.append(new_tr)
-
-
 def _ensure_th_less_header_row(ele: Tag, soup: Tag) -> None:
     """Give a ``<th>``-less table an empty ``<th>`` header row.
 
@@ -574,7 +499,6 @@ _TBODY_NORMALIZE_STEPS: tuple[tuple[str, Callable[[Tag, Tag], None]], ...] = (
     ("rewrite infobox caption rows", _transform_infobox_caption_rows),
     ("expand colspans and rowspans", _normalize_table_cells),
     ("bold infobox dividers", _bold_infobox_dividers),
-    ("restructure col-begin tables", _transform_col_begin_table),
     ("synthesize a header row for th-less tables", _ensure_th_less_header_row),
     ("merge header rows", _merge_header_rows),
     ("format sidebar rows", _transform_sidebar_rows),
