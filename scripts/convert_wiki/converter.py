@@ -514,6 +514,22 @@ class WikiHtmlConverter:
 
         indent_dd = ele.name == "dd" and _is_indented_dd_row(ele)
 
+        # An unwrapped col-begin layout table leaves its cell <dl>s as direct
+        # children of a <div class="col-begin"> (see
+        # table_normalize._transform_col_begin_table).  The blank-line dl
+        # joiner renders each <dt> term as a standalone bold paragraph, which
+        # markdownlint MD036 (no-emphasis-as-heading) false-positives on.
+        # Emit the same per-line suppression the bold-only <p> and duplicate
+        # heading (MD024) paths emit; the comment must sit directly above the
+        # term with no blank line in between.  Scoped to col-begin terms only,
+        # so ordinary definition lists are untouched.
+        if ele.name == "dt" and self._in_col_begin_container(ele):
+            config = replace(
+                config,
+                prefix="<!-- markdownlint-disable-next-line MD036 -->\n"
+                + config.prefix,
+            )
+
         # Ensure a single blank line separates a single-newline block from a
         # following heading (markdownlint MD022/MD032). Blocks already ending
         # in "\n\n" are left untouched to avoid double blank lines.
@@ -1335,6 +1351,21 @@ class WikiHtmlConverter:
         )
 
     @staticmethod
+    def _in_col_begin_container(ele: Tag) -> bool:
+        """Return True when *ele* is inside an unwrapped col-begin container.
+
+        ``table_normalize._transform_col_begin_table`` renames a layout table
+        to ``<div class="col-begin">`` and keeps the class token, so this is
+        the contract both the MD036 term suppression and the dl joiner rely on.
+        """
+        return any(
+            isinstance(ancestor, Tag)
+            and ancestor.name == "div"
+            and "col-begin" in ancestor.get_attribute_list("class")
+            for ancestor in ele.parents
+        )
+
+    @staticmethod
     def _is_inline_emphasis(ele: Tag) -> bool:
         """Return True for inline emphasis elements.
 
@@ -1554,9 +1585,20 @@ class WikiHtmlConverter:
         # output).  Keep the current no-joiner behavior inside table cells.
         in_table = self._in_table_cell(ele)
         in_list = self._in_list_item(ele)
+        # An unwrapped col-begin layout table keeps its cell <dl>s as direct
+        # children of a <div class="col-begin"> (see
+        # table_normalize._transform_col_begin_table).  There, separate every
+        # dt/dd child with a blank line so each term and description is its own
+        # paragraph in single-column reading order.  Scoped to that container:
+        # ordinary definition lists keep the single-newline row joiner below.
+        in_col_begin = (
+            not in_table and not in_list and self._in_col_begin_container(ele)
+        )
         # Inside a list item, join <dd> children inline with <p> separator
         # so the list item stays on one line.  Outside a list, use newlines.
         joiner = "" if in_table else (" <p> " if in_list else "\n")
+        if in_col_begin:
+            joiner = "\n\n"
         prefix = ""
         if joiner:
             for child in tuple(ele.children):
@@ -2282,6 +2324,13 @@ class WikiHtmlConverter:
             return TableConverter.handle_standalone_numblk(
                 ele, self._soup, self._names_map
             )
+
+        if "col-begin" in classes:
+            # Borderless multi-column definition-list layout.  Unwrap the
+            # table into plain <dl> blocks and let normal block child
+            # conversion render them in single-column reading order.
+            table_normalize._transform_col_begin_table(ele)
+            return None
 
         if "numblk" not in classes and ele.find("tbody", recursive=False) is None:
             table_normalize._flatten_nested_tables(ele, self._soup)

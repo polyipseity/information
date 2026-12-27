@@ -26,7 +26,7 @@ Every maximum independent set also is maximal, but the converse implication does
 
 ### relationship to other graph parameters
 
-A set is independent if and only if it is a [clique](clique%20(graph%20theory).md) in the graph's [complement](complement%20graph.md), so the two concepts are complementary. In fact, sufficiently large graphs with no large cliques have large independent sets, a theme that is explored in [Ramsey theory](ramsey%20theory.md).
+A set is independent if and only if it is a [clique](clique%20(graph%20theory).md) in the graph's [complement](complement%20graph.md), so the two concepts are complementary. In fact, sufficiently large graphs with no large cliques have large independent sets, a theme that is explored in [Ramsey theory](Ramsey%20theory.md).
 
 A set is independent if and only if its complement is a [vertex cover](vertex%20cover.md).<sup>[\[4\]](#^ref-4)</sup> Therefore, the sum of the size of the largest independent set $\alpha(G)$ and the size of a minimum vertex cover $\beta(G)$ is equal to the number of vertices in the graph.
 
