@@ -523,12 +523,7 @@ class WikiHtmlConverter:
         # heading (MD024) paths emit; the comment must sit directly above the
         # term with no blank line in between.  Scoped to col-begin terms only,
         # so ordinary definition lists are untouched.
-        if ele.name == "dt" and any(
-            isinstance(ancestor, Tag)
-            and ancestor.name == "div"
-            and "col-begin" in ancestor.get_attribute_list("class")
-            for ancestor in ele.parents
-        ):
+        if ele.name == "dt" and self._in_col_begin_container(ele):
             config = replace(
                 config,
                 prefix="<!-- markdownlint-disable-next-line MD036 -->\n"
@@ -1356,6 +1351,21 @@ class WikiHtmlConverter:
         )
 
     @staticmethod
+    def _in_col_begin_container(ele: Tag) -> bool:
+        """Return True when *ele* is inside an unwrapped col-begin container.
+
+        ``table_normalize._transform_col_begin_table`` renames a layout table
+        to ``<div class="col-begin">`` and keeps the class token, so this is
+        the contract both the MD036 term suppression and the dl joiner rely on.
+        """
+        return any(
+            isinstance(ancestor, Tag)
+            and ancestor.name == "div"
+            and "col-begin" in ancestor.get_attribute_list("class")
+            for ancestor in ele.parents
+        )
+
+    @staticmethod
     def _is_inline_emphasis(ele: Tag) -> bool:
         """Return True for inline emphasis elements.
 
@@ -1582,14 +1592,7 @@ class WikiHtmlConverter:
         # paragraph in single-column reading order.  Scoped to that container:
         # ordinary definition lists keep the single-newline row joiner below.
         in_col_begin = (
-            not in_table
-            and not in_list
-            and any(
-                isinstance(ancestor, Tag)
-                and ancestor.name == "div"
-                and "col-begin" in ancestor.get_attribute_list("class")
-                for ancestor in ele.parents
-            )
+            not in_table and not in_list and self._in_col_begin_container(ele)
         )
         # Inside a list item, join <dd> children inline with <p> separator
         # so the list item stays on one line.  Outside a list, use newlines.
