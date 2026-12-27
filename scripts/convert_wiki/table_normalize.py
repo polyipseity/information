@@ -236,6 +236,26 @@ def _transform_col_begin_table(ele: Tag) -> None:
     if not cell_dls:
         return
 
+    # Parsoid drops the inline ``font-weight: bold`` style that the
+    # clipboard DOM carries on every col-begin <dt>.  Restore it here,
+    # col-begin-scoped, so both inputs render ``__term__`` through the
+    # ordinary emphasis path.  A term already bold via CSS or a
+    # <b>/<strong> descendant is left untouched, so the clipboard DOM is a
+    # no-op (no nested ``____`` markers).
+    for dl in cell_dls:
+        for dt in dl.find_all("dt", recursive=False):
+            if dt.find(["b", "strong"]) is not None:
+                continue
+            style = str(dt.get("style", ""))
+            if table_dom._BOLD_FONT_STYLE_REGEX.search(style):
+                continue
+            existing = style.strip()
+            if existing:
+                separator = "" if existing.endswith(";") else ";"
+                dt["style"] = f"{existing}{separator} font-weight: bold"
+            else:
+                dt["style"] = "font-weight: bold"
+
     # Detach before clearing: extract() preserves the dt/dd descendants,
     # while table.clear() below removes the leftover tbody/tr/td
     # scaffolding.  Decomposing a row first would destroy the dt/dd tags.
