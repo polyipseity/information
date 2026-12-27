@@ -2283,6 +2283,13 @@ class WikiHtmlConverter:
                 ele, self._soup, self._names_map
             )
 
+        if "col-begin" in classes:
+            # Borderless multi-column definition-list layout.  Unwrap the
+            # table into plain <dl> blocks and let normal block child
+            # conversion render them in single-column reading order.
+            table_normalize._transform_col_begin_table(ele)
+            return None
+
         if "numblk" not in classes and ele.find("tbody", recursive=False) is None:
             table_normalize._flatten_nested_tables(ele, self._soup)
             table_normalize._normalize_table_cells(ele, self._soup)

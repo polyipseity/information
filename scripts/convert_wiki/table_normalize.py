@@ -202,6 +202,59 @@ def _bold_infobox_dividers(ele: Tag, soup: Tag) -> None:
         cell.append(bold)
 
 
+def _transform_col_begin_table(ele: Tag) -> None:
+    """Unwrap a Wikipedia col-begin layout table into single-column ``<dl>`` blocks.
+
+    col-begin is a borderless multi-column definition-list layout: one
+    ``<tr>``, one ``<td class="col-break">`` per column, each holding a
+    ``<dl>`` of ``<dt>`` term / ``<dd>`` description pairs.  The pipe-table
+    writer crams the single row onto one line and pairs left/right entries
+    by row, inventing associations between the two cells.  Detach each
+    cell ``<dl>`` in document (reading) order, drop the
+    table/tbody/tr/td scaffolding, and leave the ``<dl>``s as direct
+    children of the container (renamed ``<div>``) so the ordinary prose
+    definition-list renderer emits flush-left bold terms and indented
+    descriptions.  Original ``<dt>``/``<dd>`` tags and children are
+    preserved.
+    """
+    table = ele if getattr(ele, "name", None) == "table" else ele.find_parent("table")
+    if not isinstance(table, Tag) or table.name != "table":
+        return
+    if "col-begin" not in table.get_attribute_list("class"):
+        return
+
+    # Cell dls in document order: every left-cell entry then every
+    # right-cell entry.  col-begin is a single <tr> with one td per column,
+    # each holding one <dl>.
+    cell_dls: list[Tag] = []
+    for tr in table_dom._table_rows(table):
+        for cell in tr.find_all(table_dom._TD_OR_TH, recursive=False):
+            dl = cell.find("dl", recursive=False)
+            if isinstance(dl, Tag):
+                cell_dls.append(dl)
+
+    if not cell_dls:
+        return
+
+    # Detach before clearing: extract() preserves the dt/dd descendants,
+    # while table.clear() below removes the leftover tbody/tr/td
+    # scaffolding.  Decomposing a row first would destroy the dt/dd tags.
+    for dl in cell_dls:
+        dl.extract()
+
+    # Remove tbody/thead/tfoot/tr/td/th plus whitespace text nodes.  Keep
+    # `table` itself because convert() is currently walking that element.
+    table.clear()
+
+    for dl in cell_dls:
+        table.append(dl)
+
+    # No longer a data table: a plain block container so no table-cell
+    # context survives for dl/dd descendants.  Keep the col-begin class;
+    # the converter emits no tag or style for this div, so it is harmless.
+    table.name = "div"
+
+
 def _ensure_th_less_header_row(ele: Tag, soup: Tag) -> None:
     """Give a ``<th>``-less table an empty ``<th>`` header row.
 
