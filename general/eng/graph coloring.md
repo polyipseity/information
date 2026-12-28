@@ -436,7 +436,7 @@ __[Fractional coloring](fractional%20coloring.md)__
 &nbsp;&nbsp;&nbsp;&nbsp; Vertices may have multiple colors, and on each edge the sum of the color parts of each vertex is not greater than one
 
 <!-- markdownlint-disable-next-line MD036 -->
-__[Hamiltonian coloring](hamiltonian%20coloring.md)__
+__[Hamiltonian coloring](Hamiltonian%20coloring.md)__
 
 &nbsp;&nbsp;&nbsp;&nbsp; Uses the length of the longest path between two vertices, also known as the detour distance
 
@@ -451,7 +451,7 @@ __[Incidence coloring](incidence%20coloring.md)__
 &nbsp;&nbsp;&nbsp;&nbsp; Each adjacent incidence of vertex and edge is colored with distinct colors (annotation: An _incidence_ is a vertex-edge pair $(v, e)$ where vertex $v$ is an endpoint of edge $e$, and two incidences are _adjacent_ when they share a vertex, share an edge, or the edge connecting their two distinct vertices is itself one of the two edges.)
 
 <!-- markdownlint-disable-next-line MD036 -->
-__[Inherited vertex coloring](perfect%20matching.md#Connection%20to%20Graph%20Coloring)__
+__[Inherited vertex coloring](perfect%20matching.md#connection%20to%20graph%20coloring)__
 
 &nbsp;&nbsp;&nbsp;&nbsp; A set of vertex colorings induced by perfect matchings of [edge-colored Graphs](edge%20coloring.md). (annotation: Each vertex takes the color of its endpoint on the unique edge incident to it in a perfect matching $M$. For example, on $C_4$ with opposite edges colored red and blue (and bi-colored edges assigning each endpoint its own side's color), $M_1=\{v_1v_2,v_3v_4\}$ induces $(R,R,R,R)$ while $M_2=\{v_2v_3,v_4v_1\}$ induces $(B,B,B,B)$.)
 
@@ -476,7 +476,7 @@ __[List edge-coloring](list%20edge-coloring.md)__
 &nbsp;&nbsp;&nbsp;&nbsp; Each edge chooses from a list of colors (annotation: as opposed to a global list of colors for ordinary edge coloring)
 
 <!-- markdownlint-disable-next-line MD036 -->
-__[L\(_h_, _k_\)-coloring](l(h,%20k)-coloring.md)__
+__[L\(_h_, _k_\)-coloring](L(h,%20k)-coloring.md)__
 
 &nbsp;&nbsp;&nbsp;&nbsp; Difference of colors at adjacent vertices is at least _h_ and difference of colors of vertices at a distance two is at least _k_. A particular case is [L\(2,1\)-coloring](L(2,1)-coloring.md). (annotation: The ordinary vertex coloring is a L\(1,0\)-coloring.)
 
@@ -531,7 +531,7 @@ __[Strong edge coloring](strong%20edge%20coloring.md)__
 &nbsp;&nbsp;&nbsp;&nbsp; Edges are colored such that each color class induces a matching \(equivalent to coloring the square of the line graph\)
 
 <!-- markdownlint-disable-next-line MD036 -->
-__[_T_-coloring](t-coloring.md)__
+__[_T_-coloring](T-coloring.md)__
 
 &nbsp;&nbsp;&nbsp;&nbsp; Absolute value of the difference between two colors of adjacent vertices must not belong to fixed set _T_ (annotation: Ordinary vertex coloring is the special case of _T_ containing 0 exactly.)
 
@@ -565,15 +565,15 @@ __[Weak coloring](weak%20coloring.md)__
 > - __[Equitable coloring](equitable%20coloring.md)__ ::@:: The sizes of color classes differ by at most one
 > - __[Exact coloring](exact%20coloring.md)__ ::@:: Every pair of colors appears on exactly one edge (annotation: Compare with _complete coloring_ and _harmonious coloring_.)
 > - __[Fractional coloring](fractional%20coloring.md)__ ::@:: Vertices may have multiple colors, and on each edge the sum of the color parts of each vertex is not greater than one
-> - __[Hamiltonian coloring](hamiltonian%20coloring.md)__ ::@:: Uses the length of the longest path between two vertices, also known as the detour distance
+> - __[Hamiltonian coloring](Hamiltonian%20coloring.md)__ ::@:: Uses the length of the longest path between two vertices, also known as the detour distance
 > - __[Harmonious coloring](harmonious%20coloring.md)__ ::@:: Every pair of colors appears on at most one edge (annotation: Compare with _complete coloring_ and _exact coloring_.)
 > - __[Incidence coloring](incidence%20coloring.md)__ ::@:: Each adjacent incidence of vertex and edge is colored with distinct colors (annotation: An _incidence_ is a vertex-edge pair $(v, e)$ where vertex $v$ is an endpoint of edge $e$, and two incidences are _adjacent_ when they share a vertex, share an edge, or the edge connecting their two distinct vertices is itself one of the two edges.)
-> - __[Inherited vertex coloring](perfect%20matching.md#Connection%20to%20Graph%20Coloring)__ ::@:: A set of vertex colorings induced by perfect matchings of [edge-colored Graphs](edge%20coloring.md). (annotation: Each vertex takes the color of its endpoint on the unique edge incident to it in a perfect matching $M$. For example, on $C_4$ with opposite edges colored red and blue (and bi-colored edges assigning each endpoint its own side's color), $M_1=\{v_1v_2,v_3v_4\}$ induces $(R,R,R,R)$ while $M_2=\{v_2v_3,v_4v_1\}$ induces $(B,B,B,B)$.)
+> - __[Inherited vertex coloring](perfect%20matching.md#connection%20to%20graph%20coloring)__ ::@:: A set of vertex colorings induced by perfect matchings of [edge-colored Graphs](edge%20coloring.md). (annotation: Each vertex takes the color of its endpoint on the unique edge incident to it in a perfect matching $M$. For example, on $C_4$ with opposite edges colored red and blue (and bi-colored edges assigning each endpoint its own side's color), $M_1=\{v_1v_2,v_3v_4\}$ induces $(R,R,R,R)$ while $M_2=\{v_2v_3,v_4v_1\}$ induces $(B,B,B,B)$.)
 > - __[Interval coloring](interval%20coloring.md)__ ::@:: A partition of vertices of an [ordered graph](ordered%20graph.md) into intervals such that two adjacent vertices in the same interval (annotation: ... are not allowed)
 > - __[Interval edge coloring](interval%20edge%20coloring.md)__ ::@:: A color of edges meeting in a common vertex must be contiguous \(unrelated to the above entry (annotation: on _interval coloring_)\)
 > - __[List coloring](list%20coloring.md)__ ::@:: Each vertex chooses from a list of colors (annotation: as opposed to a global list of colors for ordinary vertex coloring)
 > - __[List edge-coloring](list%20edge-coloring.md)__ ::@:: Each edge chooses from a list of colors (annotation: as opposed to a global list of colors for ordinary edge coloring)
-> - __[L\(_h_, _k_\)-coloring](l(h,%20k)-coloring.md)__ ::@:: Difference of colors at adjacent vertices is at least _h_ and difference of colors of vertices at a distance two is at least _k_. A particular case is [L\(2,1\)-coloring](L(2,1)-coloring.md). (annotation: The ordinary vertex coloring is a L\(1,0\)-coloring.)
+> - __[L\(_h_, _k_\)-coloring](L(h,%20k)-coloring.md)__ ::@:: Difference of colors at adjacent vertices is at least _h_ and difference of colors of vertices at a distance two is at least _k_. A particular case is [L\(2,1\)-coloring](L(2,1)-coloring.md). (annotation: The ordinary vertex coloring is a L\(1,0\)-coloring.)
 > - __[Oriented coloring](oriented%20coloring.md)__ ::@:: Takes into account orientation of edges of the graph (annotation: All arcs between any two color classes must point in the same direction (no reversed arcs between the same pair of colors).)
 > - __[Packing coloring](packing%20coloring.md)__ ::@:: The distance between any two vertices with the same color must be greater than the assigned color's value (annotation: Ordinary vertex coloring is the special case where every color gets assigned 1.)
 > - __[Path coloring](path%20coloring.md)__ ::@:: Models a routing problem in graphs (annotation: Path coloring assigns colors to a given set of paths in a graph so that any two paths sharing an edge receive different colors. The goal is to minimize the number of colors.)
@@ -584,7 +584,7 @@ __[Weak coloring](weak%20coloring.md)__
 > - __[Star coloring](star%20coloring.md)__ ::@:: Every 2-chromatic subgraph is a disjoint collection of [stars](star%20(graph%20theory).md)
 > - __[Strong coloring](strong%20coloring.md)__ ::@:: Every color appears in every partition of equal size exactly once
 > - __[Strong edge coloring](strong%20edge%20coloring.md)__ ::@:: Edges are colored such that each color class induces a matching \(equivalent to coloring the square of the line graph\)
-> - __[_T_-coloring](t-coloring.md)__ ::@:: Absolute value of the difference between two colors of adjacent vertices must not belong to fixed set _T_ (annotation: Ordinary vertex coloring is the special case of _T_ containing 0 exactly.)
+> - __[_T_-coloring](T-coloring.md)__ ::@:: Absolute value of the difference between two colors of adjacent vertices must not belong to fixed set _T_ (annotation: Ordinary vertex coloring is the special case of _T_ containing 0 exactly.)
 > - __[Total coloring](total%20coloring.md)__ ::@:: Vertices and edges are colored
 > - __[Triangle-free edge coloring](monochromatic%20triangle.md)__ ::@:: The edges are colored so that each color class forms a [triangle-free](triangle-free%20graph.md) subgraph
 > - __[Weak coloring](weak%20coloring.md)__ ::@:: An improper vertex coloring where every non-isolated node has at least one neighbor with a different color
