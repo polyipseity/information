@@ -370,9 +370,185 @@ For example, let there be {@{a vertex $v$<!-- markdown separator -->adjacent to 
 <!-- markdownlint-disable-next-line MD024 -->
 ### other colorings
 
-|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| __[Adjacent-vertex-distinguishing-total coloring](adjacent-vertex-distinguishing-total%20coloring.md)__A total coloring with the additional restriction that any two adjacent vertices have different color sets__[Acyclic coloring](acyclic%20coloring.md)__Every 2-chromatic subgraph is acyclic__[B-coloring](b-coloring.md)__Each color class contains a vertex that has a neighbor in all other color classes.__Bounded coloring__A coloring in which the number of vertices per color is bounded__[Centered coloring](centered%20coloring.md)__Every connected [induced subgraph](induced%20subgraph.md) has a color that is used exactly once__[Circular coloring](circular%20coloring.md)__Motivated by task systems in which production proceeds in a cyclic way__[Cocoloring](cocoloring.md)__An improper vertex coloring where every color class induces an independent set or a clique__[Complete coloring](complete%20coloring.md)__Every pair of colors appears on at least one edge__[Defective coloring](defective%20coloring.md)__An improper vertex coloring where every color class induces a bounded degree subgraph.__[Distinguishing coloring](distinguishing%20coloring.md)__An improper vertex coloring that destroys all the symmetries of the graph__[Equitable coloring](equitable%20coloring.md)__The sizes of color classes differ by at most one__[Exact coloring](exact%20coloring.md)__Every pair of colors appears on exactly one edge__[Fractional coloring](fractional%20coloring.md)__Vertices may have multiple colors, and on each edge the sum of the color parts of each vertex is not greater than one__[Hamiltonian coloring](hamiltonian%20coloring.md)__Uses the length of the longest path between two vertices, also known as the detour distance__[Harmonious coloring](harmonious%20coloring.md)__Every pair of colors appears on at most one edge__[Incidence coloring](incidence%20coloring.md)__Each adjacent incidence of vertex and edge is colored with distinct colors__[Inherited vertex coloring](perfect%20matching.md#Connection%20to%20Graph%20Coloring)__A set of vertex colorings induced by perfect matchings of [edge-colored Graphs](edge%20coloring.md). | __[Interval coloring](interval%20coloring.md)__A partition of vertices of an [ordered graph](ordered%20graph.md) into intervals such that two adjacent vertices in the same interval__[Interval edge coloring](interval%20edge%20coloring.md)__A color of edges meeting in a common vertex must be contiguous \(unrelated to the above entry\)__[List coloring](list%20coloring.md)__Each vertex chooses from a list of colors__[List edge-coloring](list%20edge-coloring.md)__Each edge chooses from a list of colors__[L\(_h_, _k_\)-coloring](l(h,%20k)-coloring.md)__Difference of colors at adjacent vertices is at least _h_ and difference of colors of vertices at a distance two is at least _k_. A particular case is [L\(2,1\)-coloring](L(2,1)-coloring.md).__[Oriented coloring](oriented%20coloring.md)__Takes into account orientation of edges of the graph__[Packing coloring](packing%20coloring.md)__The distance between any two vertices with the same color must be greater than the assigned color's value__[Path coloring](path%20coloring.md)__Models a routing problem in graphs__[Radio coloring](radio%20coloring.md)__Sum of the distance between the vertices and the difference of their colors is greater than _k_ + 1, where _k_ is a positive integer.__[Rank coloring](rank%20coloring.md)__If two vertices have the same color _i_, then every path between them contain a vertex with color greater than _i___[Subcoloring](subcoloring.md)__An improper vertex coloring where every color class induces a union of cliques__[Sum coloring](sum%20coloring.md)__The criterion of minimalization is the sum of colors__[Star coloring](star%20coloring.md)__Every 2-chromatic subgraph is a disjoint collection of [stars](star%20(graph%20theory).md)__[Strong coloring](strong%20coloring.md)__Every color appears in every partition of equal size exactly once__[Strong edge coloring](strong%20edge%20coloring.md)__Edges are colored such that each color class induces a matching \(equivalent to coloring the square of the line graph\)__[_T_-coloring](t-coloring.md)__Absolute value of the difference between two colors of adjacent vertices must not belong to fixed set _T___[Total coloring](total%20coloring.md)__Vertices and edges are colored__[Triangle-free edge coloring](monochromatic%20triangle.md)__The edges are colored so that each color class forms a [triangle-free](triangle-free%20graph.md) subgraph__[Weak coloring](weak%20coloring.md)__An improper vertex coloring where every non-isolated node has at least one neighbor with a different color |
+<!-- markdownlint-disable-next-line MD036 -->
+__[Adjacent-vertex-distinguishing-total coloring](adjacent-vertex-distinguishing-total%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; A total coloring with the additional restriction that any two adjacent vertices have different color sets
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Acyclic coloring](acyclic%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Every 2-chromatic subgraph is acyclic
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[B-coloring](b-coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Each color class contains a vertex that has a neighbor in all other color classes.
+
+<!-- markdownlint-disable-next-line MD036 -->
+__Bounded coloring__
+
+&nbsp;&nbsp;&nbsp;&nbsp; A coloring in which the number of vertices per color is bounded
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Centered coloring](centered%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Every connected [induced subgraph](induced%20subgraph.md) has a color that is used exactly once
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Circular coloring](circular%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Motivated by task systems in which production proceeds in a cyclic way
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Cocoloring](cocoloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; An improper vertex coloring where every color class induces an independent set or a clique
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Complete coloring](complete%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Every pair of colors appears on at least one edge
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Defective coloring](defective%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; An improper vertex coloring where every color class induces a bounded degree subgraph.
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Distinguishing coloring](distinguishing%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; An improper vertex coloring that destroys all the symmetries of the graph
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Equitable coloring](equitable%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; The sizes of color classes differ by at most one
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Exact coloring](exact%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Every pair of colors appears on exactly one edge
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Fractional coloring](fractional%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Vertices may have multiple colors, and on each edge the sum of the color parts of each vertex is not greater than one
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Hamiltonian coloring](hamiltonian%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Uses the length of the longest path between two vertices, also known as the detour distance
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Harmonious coloring](harmonious%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Every pair of colors appears on at most one edge
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Incidence coloring](incidence%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Each adjacent incidence of vertex and edge is colored with distinct colors
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Inherited vertex coloring](perfect%20matching.md#Connection%20to%20Graph%20Coloring)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; A set of vertex colorings induced by perfect matchings of [edge-colored Graphs](edge%20coloring.md).
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Interval coloring](interval%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; A partition of vertices of an [ordered graph](ordered%20graph.md) into intervals such that two adjacent vertices in the same interval
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Interval edge coloring](interval%20edge%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; A color of edges meeting in a common vertex must be contiguous \(unrelated to the above entry\)
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[List coloring](list%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Each vertex chooses from a list of colors
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[List edge-coloring](list%20edge-coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Each edge chooses from a list of colors
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[L\(_h_, _k_\)-coloring](l(h,%20k)-coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Difference of colors at adjacent vertices is at least _h_ and difference of colors of vertices at a distance two is at least _k_. A particular case is [L\(2,1\)-coloring](L(2,1)-coloring.md).
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Oriented coloring](oriented%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Takes into account orientation of edges of the graph
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Packing coloring](packing%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; The distance between any two vertices with the same color must be greater than the assigned color's value
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Path coloring](path%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Models a routing problem in graphs
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Radio coloring](radio%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Sum of the distance between the vertices and the difference of their colors is greater than _k_ + 1, where _k_ is a positive integer.
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Rank coloring](rank%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; If two vertices have the same color _i_, then every path between them contain a vertex with color greater than _i_
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Subcoloring](subcoloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; An improper vertex coloring where every color class induces a union of cliques
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Sum coloring](sum%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; The criterion of minimalization is the sum of colors
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Star coloring](star%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Every 2-chromatic subgraph is a disjoint collection of [stars](star%20(graph%20theory).md)
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Strong coloring](strong%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Every color appears in every partition of equal size exactly once
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Strong edge coloring](strong%20edge%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Edges are colored such that each color class induces a matching \(equivalent to coloring the square of the line graph\)
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[_T_-coloring](t-coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Absolute value of the difference between two colors of adjacent vertices must not belong to fixed set _T_
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Total coloring](total%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; Vertices and edges are colored
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Triangle-free edge coloring](monochromatic%20triangle.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; The edges are colored so that each color class forms a [triangle-free](triangle-free%20graph.md) subgraph
+
+<!-- markdownlint-disable-next-line MD036 -->
+__[Weak coloring](weak%20coloring.md)__
+
+&nbsp;&nbsp;&nbsp;&nbsp; An improper vertex coloring where every non-isolated node has at least one neighbor with a different color
 
 {@{Coloring}@} can {@{also be considered}@} for {@{[signed graphs](signed%20graph.md) (annotation: each edge has a positive or negative sign) and [gain graphs](gain%20graph.md) (annotation: a generalization of a signed graph using elements of a group instead of positive or negative sign only)}@}.
 
